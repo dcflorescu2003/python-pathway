@@ -93,7 +93,7 @@ practicalButton.onclick=()=>{example();let weighted=isWeighted(mode);let labels=
 const originalGraphRender=render;render=function(){if(!Object.keys(scenarioLabels).length)scenarioNote.textContent='';originalGraphRender()};
 </script><script>
 (function(){var p=new URLSearchParams(location.search);var m=p.get('m'),g=p.get('g'),k=p.get('t');
-document.body.classList.add('embed');var st=document.createElement('style');st.textContent='body.embed>header,body.embed #back,body.embed .theory-panel,body.embed #oldTheory,body.embed #xh,body.embed #xgroup,body.embed #lab>.bar>[data-mode]{display:none!important}body.embed .wrap{padding:12px}';document.head.appendChild(st);
+document.body.classList.add('embed');var st=document.createElement('style');st.textContent='body.embed>header,body.embed #back,body.embed .theory-panel,body.embed #oldTheory,body.embed #xh,body.embed #xgroup,body.embed #lab>.bar>[data-mode],body.embed #heading,body.embed #xtitle{display:none!important}body.embed .wrap{padding:12px}body.embed{--bg:#0f1219;--panel:#161c28;--ink:#e6edf6;--muted:#8b9ab0;--line:#2b2e3b;--accent:#00ffaa;--green:#34d399;--blue:#00aaff;--orange:#ffb454}body.embed .primary,body.embed .active{background:#00ffaa;border-color:#00ffaa;color:#0f1219}';document.head.appendChild(st);
 var KEY='pyro-algolab-graph';
 try{if(m){var saved=localStorage.getItem(KEY);openMode(m);if(saved){loadText(saved);rebuild();}}
 else if(g){Array.prototype.forEach.call(document.querySelectorAll('#tiles .tile'),function(b){if(b.querySelector('b').textContent===g)b.click()});if(k){var s=document.getElementById('xtype');s.value=k;s.dispatchEvent(new Event('change'));}}}catch(e){console.error(e)}

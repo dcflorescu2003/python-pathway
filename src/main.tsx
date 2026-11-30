@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import { Capacitor } from "@capacitor/core";
 import { installNativeAuthPersistence } from "./integrations/supabase/native-persistence";
+import { registerPwaServiceWorker } from "./lib/pwa-registration";
 import "./index.css";
 
 async function bootstrap() {
@@ -34,6 +35,9 @@ async function bootstrap() {
       <App />
     </HelmetProvider>,
   );
+  // Înregistrarea PWA se face doar din wrapper-ul protejat: în preview/dev
+  // wrapper-ul dezînregistrează worker-ul în loc să-l instaleze.
+  void registerPwaServiceWorker();
 }
 
 bootstrap();

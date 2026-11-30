@@ -17,6 +17,11 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
+      // Înregistrarea se face din wrapper-ul protejat (src/lib/pwa-registration.ts),
+      // nu din injectarea automată a plugin-ului.
+      injectRegister: null,
+      // În dev (preview-ul Lovable) plugin-ului nu trebuie să emită service worker.
+      devOptions: { enabled: false },
       includeAssets: ["favicon.ico", "icon-192.png", "icon-512.png"],
       manifest: {
         name: "PyRo - Învață Python",
@@ -47,7 +52,10 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
-        navigateFallbackDenylist: [/^\/~oauth/],
+        // /algolab (laboratorul static din iframe) și /~oauth nu trebuie să fie
+        // interceptate de navigateFallback: altfel Service Worker-ul servește
+        // aplicația React, care randează pagina 404 în locul simulatorului.
+        navigateFallbackDenylist: [/^\/~oauth/, /^\/algolab/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

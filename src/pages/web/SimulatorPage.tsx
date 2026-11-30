@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -13,6 +14,44 @@ export default function SimulatorPage() {
   const { slug } = useParams();
   const sim = simulators.find((s) => s.slug === slug);
   useSeoHead({ canonicalPath: sim ? `/simulatoare/${sim.slug}` : undefined, noindex: !sim, ogType: "article" });
+
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [frameHeight, setFrameHeight] = useState(1200);
+
+  // Înălțimea iframe-ului se ajustează la conținutul simulatorului, ca să nu
+  // rămână spațiu mort sau bară de derulare în interiorul paginii.
+  useEffect(() => {
+    const frame = iframeRef.current;
+    if (!frame) return;
+    let observer: ResizeObserver | undefined;
+    let timers: number[] = [];
+
+    const measure = () => {
+      const doc = frame.contentDocument;
+      if (!doc?.body) return;
+      const next = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (next > 40) setFrameHeight(next + 16);
+    };
+
+    const attach = () => {
+      measure();
+      const doc = frame.contentDocument;
+      if (doc?.body && typeof ResizeObserver !== "undefined") {
+        observer = new ResizeObserver(measure);
+        observer.observe(doc.body);
+      }
+      timers = [150, 500, 1500].map((delay) => window.setTimeout(measure, delay));
+    };
+
+    if (frame.contentDocument?.readyState === "complete") attach();
+    else frame.addEventListener("load", attach);
+
+    return () => {
+      frame.removeEventListener("load", attach);
+      observer?.disconnect();
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [sim?.slug]);
 
   if (!sim) {
     return (
@@ -59,7 +98,15 @@ export default function SimulatorPage() {
         )}
 
         <div className="mt-6 overflow-hidden rounded-xl border border-border/60">
-          <iframe key={sim.slug} title={`Simulator ${sim.title}`} src={`/algolab/index.html?${sim.query}`} className="h-[1400px] w-full bg-background" loading="lazy" />
+          <iframe
+            ref={iframeRef}
+            key={sim.slug}
+            title={`Simulator ${sim.title}`}
+            src={`/algolab/index.html?${sim.query}`}
+            style={{ height: frameHeight }}
+            className="w-full bg-background"
+            loading="lazy"
+          />
         </div>
 
         <article className="mx-auto mt-10 max-w-3xl space-y-8">
