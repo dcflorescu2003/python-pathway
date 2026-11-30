@@ -64,6 +64,8 @@ const LearnIndexPage = lazy(() => import("./pages/web/LearnIndexPage"));
 const LearnChapterPage = lazy(() => import("./pages/web/LearnChapterPage"));
 const PseudocodeIndexPage = lazy(() => import("./pages/web/PseudocodeIndexPage"));
 const PseudocodeEditorPage = lazy(() => import("./pages/web/PseudocodeEditorPage"));
+const SimulatorIndexPage = lazy(() => import("./pages/web/SimulatorIndexPage"));
+const SimulatorPage = lazy(() => import("./pages/web/SimulatorPage"));
 const PseudocodeSimulatorPage = lazy(() => import("./pages/web/PseudocodeSimulatorPage"));
 const PseudocodeLessonPage = lazy(() => import("./pages/web/PseudocodeLessonPage"));
 const PseudocodeProblemPage = lazy(() => import("./pages/web/PseudocodeProblemPage"));
@@ -111,6 +113,8 @@ const AppRoutes = () => {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/invata" element={<WebOnly><LearnIndexPage /></WebOnly>} />
           <Route path="/invata/:slug" element={<WebOnly><LearnChapterPage /></WebOnly>} />
+          <Route path="/simulatoare" element={<WebOnly><SimulatorIndexPage /></WebOnly>} />
+          <Route path="/simulatoare/:slug" element={<WebOnly><SimulatorPage /></WebOnly>} />
           <Route path="/pseudocod" element={<WebOnly><PseudocodeIndexPage /></WebOnly>} />
           <Route path="/pseudocod/editor" element={<WebOnly><PseudocodeEditorPage /></WebOnly>} />
           <Route path="/pseudocod/simulator" element={<WebOnly><PseudocodeSimulatorPage /></WebOnly>} />

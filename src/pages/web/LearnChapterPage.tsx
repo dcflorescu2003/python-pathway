@@ -8,6 +8,7 @@ import { useSeoHead } from "@/hooks/useSeoHead";
 import { learnChapters } from "@/data/learnChapters";
 import { chapterTheories } from "@/data/chapterTheory";
 import { advancedTheories } from "@/data/advancedTheory";
+import { simulatorsForChapter } from "@/data/simulators";
 
 const LearnChapterPage = () => {
   const { slug } = useParams();
@@ -38,6 +39,7 @@ const LearnChapterPage = () => {
     );
   }
 
+  const sims = simulatorsForChapter(chapter.slug);
   const index = learnChapters.indexOf(chapter);
   const prev = index > 0 ? learnChapters[index - 1] : undefined;
   const next = index < learnChapters.length - 1 ? learnChapters[index + 1] : undefined;
@@ -93,6 +95,20 @@ const LearnChapterPage = () => {
             </section>
           ))}
         </div>
+
+        {sims.length > 0 && (
+          <div className="mt-12 rounded-xl border border-primary/40 bg-muted/20 p-6">
+            <h2 className="text-lg font-semibold">Simulare și aplicație practică</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Rulează pas cu pas algoritmii din această lecție, pe date alese de tine.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {sims.map((s) => (
+                <Button key={s.slug} asChild variant="outline" className="min-h-12 gap-2">
+                  <Link to={`/simulatoare/${s.slug}`}>{s.title}<ArrowRight className="h-4 w-4" /></Link>
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-12 rounded-xl border border-border/60 bg-muted/20 p-6 text-center">
           <h2 className="text-lg font-semibold">Exersează ce ai învățat</h2>
