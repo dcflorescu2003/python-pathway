@@ -165,12 +165,6 @@ export const advancedTheories: ChapterTheory[] = [
         code: "def palindrom(s):\n    if len(s) <= 1:\n        return True\n    return s[0] == s[-1] and palindrom(s[1:-1])\n\ndef maxim(lst):\n    if len(lst) == 1:\n        return lst[0]\n    rest = maxim(lst[1:])\n    return lst[0] if lst[0] > rest else rest\n\nprint(palindrom('capac'), palindrom('casa'))   # True False\nprint(maxim([4, 17, 2, 9]))                    # 17",
       },
       {
-        title: "Capcana Fibonacci și memoizarea",
-        content:
-          "Formula fib(n) = fib(n-1) + fib(n-2) este corectă, dar varianta recursivă directă recalculează aceleași valori de foarte multe ori. Pentru n = 35 se fac aproape 30 de milioane de apeluri!\n\nSoluția se numește memoizare: păstrăm rezultatele deja calculate într-un dicționar și le refolosim. Python oferă decoratorul @lru_cache, care face asta automat.\n\nAceastă idee — să nu rezolvi de două ori aceeași subproblemă — stă la baza programării dinamice din clasa a XI-a.",
-        code: "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(90))   # 2880067194370816120 — instant",
-      },
-      {
         title: "Recursiv sau iterativ?",
         content:
           "Orice algoritm recursiv poate fi scris și cu bucle. Cum alegi?\n\n• Recursivitatea e potrivită când problema are o structură „în trepte” naturală: arbori, generări, Divide et Impera, backtracking.\n• Varianta iterativă e de preferat pentru prelucrări simple, liniare (suma cifrelor, factorial), pentru că nu consumă stiva și e puțin mai rapidă.\n\nLa examene, scrie mereu cazul de bază primul — așa nu-l uiți.",
