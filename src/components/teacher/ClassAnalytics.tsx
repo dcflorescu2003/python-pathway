@@ -401,9 +401,9 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
     );
   }
 
-  const SortHead = ({ k, children, align = "right" }: { k: SortKey; children: React.ReactNode; align?: "left" | "right" }) => (
+  const SortHead = ({ k, children, align = "right", last = false }: { k: SortKey; children: React.ReactNode; align?: "left" | "right"; last?: boolean }) => (
     <TableHead
-      className={`cursor-pointer select-none whitespace-nowrap h-9 px-2 text-xs sticky top-0 z-10 bg-card ${align === "right" ? "text-right" : "left-0 z-20"}`}
+      className={`cursor-pointer select-none whitespace-nowrap h-9 px-2 text-xs sticky top-0 z-10 bg-card ${last ? "pr-6" : ""} ${align === "right" ? "text-right" : "left-0 z-20"}`}
       onClick={() => toggleSort(k)}
     >
       <span className="inline-flex items-center gap-1">
@@ -513,7 +513,7 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
             Situația elevilor
           </h3>
           <TopScrollbar targetRef={tableScrollRef} />
-          <div ref={tableScrollRef} className="max-h-[60vh] overflow-auto rounded-md border border-border">
+          <div ref={tableScrollRef} className="max-h-[60vh] overflow-auto [scrollbar-gutter:stable] rounded-md border border-border">
             <table className="w-full caption-bottom text-sm">
               <TableHeader>
                 <TableRow>
@@ -525,7 +525,7 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
                   <SortHead k="testsSubmitted">Teste</SortHead>
                   <SortHead k="lastActivity">Ultima activ.</SortHead>
                   <SortHead k="streak">Streak</SortHead>
-                  <SortHead k="xp">XP</SortHead>
+                  <SortHead k="xp" last>XP</SortHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -563,7 +563,7 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
                       {fmtDate(s.lastActivity)}
                     </TableCell>
                     <TableCell className="text-right font-mono text-sm py-1.5 px-2">{s.streak}</TableCell>
-                    <TableCell className="text-right font-mono text-sm py-1.5 px-2">{s.xp}</TableCell>
+                    <TableCell className="text-right font-mono text-sm py-1.5 pl-2 pr-6">{s.xp}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
