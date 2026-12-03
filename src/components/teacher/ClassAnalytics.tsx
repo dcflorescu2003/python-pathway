@@ -1,5 +1,5 @@
 import { fetchAllPaginated } from "@/lib/supabasePagination";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useClassMembers } from "@/hooks/useTeacher";
@@ -61,8 +61,40 @@ const fmtDate = (d: string | null) => (d ? new Date(d).toLocaleDateString("ro-RO
 
 type SortKey = keyof Pick<
   StudentRow,
-  "name" | "lessons" | "reviews" | "problems" | "avgLessonScore" | "avgTestScore" | "testsSubmitted" | "lastActivity" | "streak" | "xp"
+  "name" | "lessons" | "problems" | "avgLessonScore" | "avgTestScore" | "testsSubmitted" | "lastActivity" | "streak" | "xp"
 >;
+
+
+/** Horizontal scrollbar above a wide table, kept in sync with its scroll container. */
+const TopScrollbar = ({ targetRef }: { targetRef: React.RefObject<HTMLDivElement> }) => {
+  const barRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const target = targetRef.current;
+    const bar = barRef.current;
+    if (!target || !bar) return;
+    const measure = () => {
+      setWidth(target.scrollWidth);
+      setVisible(target.scrollWidth > target.clientWidth + 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(target);
+    if (target.firstElementChild) ro.observe(target.firstElementChild);
+    let syncing = false;
+    const fromTarget = () => { if (syncing) { syncing = false; return; } syncing = true; bar.scrollLeft = target.scrollLeft; };
+    const fromBar = () => { if (syncing) { syncing = false; return; } syncing = true; target.scrollLeft = bar.scrollLeft; };
+    target.addEventListener("scroll", fromTarget);
+    bar.addEventListener("scroll", fromBar);
+    return () => { ro.disconnect(); target.removeEventListener("scroll", fromTarget); bar.removeEventListener("scroll", fromBar); };
+  }, [targetRef]);
+  return (
+    <div ref={barRef} aria-hidden className={`overflow-x-auto overflow-y-hidden mb-1 ${visible ? "" : "hidden"}`}>
+      <div style={{ width, height: 1 }} />
+    </div>
+  );
+};
 
 const KpiCard = ({ icon: Icon, value, label, hint, tone }: {
   icon: any; value: string | number; label: string; hint?: string; tone?: "danger" | "warn";
@@ -93,6 +125,7 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
 
   const [sinceJoin, setSinceJoin] = useState(true);
   const [sortKey, setSortKey] = useState<SortKey>("avgLessonScore");
+  const tableScrollRef = useRef<HTMLDivElement>(null);
   const [sortAsc, setSortAsc] = useState(false);
   const [buildingFull, setBuildingFull] = useState(false);
 
@@ -432,7 +465,6 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
           icon={Code2}
           value={kpis.problems}
           label="Probleme"
-          hint={`${kpis.reviews} recapitulări`}
         />
         <KpiCard
           icon={Award}
@@ -480,13 +512,13 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
             <Award className="h-4 w-4 text-primary" />
             Situația elevilor
           </h3>
-          <div className="max-h-[60vh] overflow-auto rounded-md border border-border">
-            <Table className="text-sm">
+          <TopScrollbar targetRef={tableScrollRef} />
+          <div ref={tableScrollRef} className="max-h-[60vh] overflow-auto rounded-md border border-border">
+            <table className="w-full caption-bottom text-sm">
               <TableHeader>
                 <TableRow>
                   <SortHead k="name" align="left">Elev</SortHead>
                   <SortHead k="lessons">Lecții</SortHead>
-                  <SortHead k="reviews">Recap.</SortHead>
                   <SortHead k="problems">Probleme</SortHead>
                   <SortHead k="avgLessonScore">Medie lecții</SortHead>
                   <SortHead k="avgTestScore">Medie teste</SortHead>
@@ -508,7 +540,6 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
                       </div>
                     </TableCell>
                     <TableCell className="text-right font-mono text-sm py-1.5 px-2">{s.lessons}</TableCell>
-                    <TableCell className="text-right font-mono text-sm py-1.5 px-2">{s.reviews}</TableCell>
                     <TableCell className="text-right font-mono text-sm py-1.5 px-2">{s.problems}</TableCell>
                     <TableCell className="text-right py-1.5 px-2">
                       {s.avgLessonScore === null ? (
@@ -536,7 +567,7 @@ const ClassAnalytics = ({ classId, className: clsName }: Props) => {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </table>
           </div>
         </CardContent>
       </Card>
