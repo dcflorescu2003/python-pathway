@@ -14,6 +14,7 @@ describe("AdSense Google CMP and platform protection", () => {
   beforeEach(() => {
     localStorage.clear();
     document.getElementById("pyro-adsense-script")?.remove();
+    document.getElementById("pyro-google-fc-script")?.remove();
     delete (window as PrivacyWindow).googlefc;
     window.history.replaceState({}, "", "/invata/clasa-9");
     vi.mocked(Capacitor.isNativePlatform).mockReturnValue(false);
@@ -23,6 +24,12 @@ describe("AdSense Google CMP and platform protection", () => {
     loadAdSense();
     expect(document.querySelector('script[src*="adsbygoogle.js"]')).not.toBeNull();
     expect(localStorage.getItem("cookie_consent")).toBeNull();
+  });
+
+  it("loads Google's consent message tag and does not pre-create its namespace", () => {
+    loadAdSense();
+    expect(document.querySelector('script[src^="https://fundingchoicesmessages.google.com/i/pub-8441862030200888"]')).not.toBeNull();
+    expect((window as PrivacyWindow).googlefc).toBeUndefined();
   });
 
   it("does not treat a legacy refusal as a reason to hide Google's consent settings", () => {

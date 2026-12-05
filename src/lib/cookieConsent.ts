@@ -17,6 +17,18 @@ type PrivacyWindow = Window & { googlefc?: GooglePrivacyMessaging };
 
 const ADSENSE_CLIENT = "ca-pub-8441862030200888";
 const ADSENSE_SCRIPT_ID = "pyro-adsense-script";
+const FC_SCRIPT_ID = "pyro-google-fc-script";
+const FC_SRC = "https://fundingchoicesmessages.google.com/i/pub-8441862030200888?ers=1";
+
+// Google's official "googlefcPresent" signal: tells AdSense the Google CMP is on the page.
+const signalGooglefcPresent = () => {
+  if (window.frames.namedItem?.("googlefcPresent")) return;
+  if (!document.body) return;
+  const frame = document.createElement("iframe");
+  frame.name = "googlefcPresent";
+  frame.style.cssText = "width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;display:none";
+  document.body.appendChild(frame);
+};
 
 export const getCookieConsent = (): CookieConsent | null => {
   try {
@@ -54,7 +66,14 @@ export const loadAdSense = () => {
   if (!isAdSenseContentPath(window.location.pathname)) return;
   if (document.getElementById(ADSENSE_SCRIPT_ID)) return;
 
-  getPrivacyMessaging();
+  // Do NOT pre-create window.googlefc: AdSense then assumes a CMP exists and skips the message.
+  const fc = document.createElement("script");
+  fc.id = FC_SCRIPT_ID;
+  fc.async = true;
+  fc.src = FC_SRC;
+  document.head.appendChild(fc);
+  signalGooglefcPresent();
+
   const script = document.createElement("script");
   script.id = ADSENSE_SCRIPT_ID;
   script.async = true;
