@@ -41,7 +41,7 @@ export default function SimArticleView({ a }: { a: SimArticle }) {
       </section>
       <section>
         <H2>Exemplu rezolvat</H2>
-        <p className="mt-2 font-mono text-sm text-primary">{a.example.input}</p>
+        <p className="mt-2 text-sm text-muted-foreground">Date de intrare: <span className="font-mono text-primary">{a.example.input}</span></p>
         <ol className="mt-3 space-y-2 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-foreground/90">
           {a.example.trace.map((t, i) => <li key={i}><span className="font-mono text-muted-foreground">{i + 1}.</span> {t}</li>)}
         </ol>
