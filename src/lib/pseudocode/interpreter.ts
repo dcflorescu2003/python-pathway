@@ -38,7 +38,7 @@ function preprocessVisualSyntax(code: string): string {
     // Check if it's a block end marker: |[] at any nesting level
     if (/^\s*(\|\s*)+\[\]\s*$/.test(line)) {
       if (blockStack.length > 0) {
-        const lastBlock = blockStack.pop()!;
+        const lastBlock = blockStack.pop();
         switch (lastBlock) {
           case 'daca':
             result.push('sfarsit daca');
@@ -65,6 +65,12 @@ function preprocessVisualSyntax(code: string): string {
     // Remove pipe markers and curly braces from the line
     let processed = line.replace(/^(\s*)(\|\s*)+/, '$1');
     processed = processed.replace(/\{/g, '').replace(/\}/g, '');
+    // Normalize accented closing keywords without touching text literals or source lines.
+    processed = processed
+      .replace(/^(\s*)sf[âa]r[șşs]it\s+dac[ăa](?=\s|$)/iu, '$1sfarsit daca')
+      .replace(/^(\s*)sf[âa]r[șşs]it\s+c[âa]t\s+timp\b/iu, '$1sfarsit cat timp')
+      .replace(/^(\s*)sf[âa]r[șşs]it\s+pentru\b/iu, '$1sfarsit pentru')
+      .replace(/^(\s*)p[âa]n[ăa]\s+c[âa]nd\b/iu, '$1pana cand');
     // Restore "||" (logical OR)
     processed = processed.replace(/\u0001OR\u0001/g, '||');
     const trimmedProcessed = processed.trim();

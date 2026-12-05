@@ -490,14 +490,14 @@ export const pseudoProblems: PseudoProblem[] = [
     title: "Ridicarea la putere",
     difficulty: "ușor",
     statement:
-      "Se citesc două numere naturale a și b. Calculați a la puterea b prin înmulțiri repetate, fără operatorul de putere.",
-    inputFormat: "Două numere naturale a și b.",
+      "Se citesc două numere naturale a și b, cu a >= 1 sau b >= 1 (excludem cazul 0 la puterea 0). Calculați a la puterea b prin înmulțiri repetate, fără operatorul de putere.",
+    inputFormat: "Două numere naturale a și b, nu ambele 0.",
     outputFormat: "Valoarea lui a^b.",
     tests: ["2\n10", "5\n0", "3\n4", "10\n6"],
     hint: "p <- 1, apoi înmulțește p cu a de b ori.",
     explanation: [
       "Ridicarea la putere înseamnă înmulțirea repetată a bazei cu ea însăși.",
-      "Orice număr la puterea 0 dă 1, iar bucla cu b = 0 nu se execută, deci rezultatul rămâne corect.",
+      "Orice număr nenul la puterea 0 dă 1, iar bucla cu b = 0 nu se execută. Cazul 0 la puterea 0 este exclus din enunț.",
     ],
     solution: `citeste a, b\np <- 1\npentru i <- 1, b executa\n  p <- p * a\nsfarsit pentru\nscrie p`,
   },

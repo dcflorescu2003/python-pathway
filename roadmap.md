@@ -19,3 +19,7 @@
 - [x] Patru teste pentru protecția nativă și consimțământ; verificare în browser pe desktop, mobil și cu JavaScript dezactivat.
 - [x] Mesajul Google CMP este publicat: activare pe paginile educaționale web, înlocuirea bannerului local și redeschiderea preferințelor prin Google.
 - [x] Teste și verificarea încărcării pe desktop/mobil, fără banner dublu; setările folosesc coada Google. Mesajul real pe domeniul public se verifică după publicarea site-ului (cererile Google au fost izolate în testul local).
+# Corecturi raport exerciții
+- [x] Corecturi lecții, articole și pseudocod (F1–F4, N1–N12, N21–N22 și typo-uri).
+- [x] Corecturi exerciții interactive în sursa locală (F5–F9, N13–N20); aceste exerciții vechi nu există în cele 3.587 de date live. Patru explicații despre divizori din conținutul actual au fost corectate și recitite.
+- [x] 89 teste de execuție/validare; lecții publice verificate desktop/mobil. Lecția autentificată nu a putut fi verificată vizual: a rămas la încărcare; actualizările live au fost verificate prin recitirea datelor.

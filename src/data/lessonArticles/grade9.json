@@ -308,11 +308,11 @@
         "output": "-4072 13 4\n"
       },
       {
-        "title": "5. Construirea inversului unui număr",
+        "title": "5. Construirea oglinditului unui număr",
         "paragraphs": [
-          "Inversul numeric se construiește adăugând fiecare cifră extrasă la dreapta rezultatului parțial. Înmulțirea rezultatului cu zece eliberează poziția unităților, apoi adunarea introduce cifra nouă. Formula invers = invers * 10 + cifra trebuie aplicată înainte de eliminarea cifrei din numărul de lucru.",
-          "Zerourile aflate la sfârșitul numărului inițial nu se păstrează la începutul unui întreg. De exemplu, inversul numeric al lui 1200 este 21, nu un obiect care memorează două zerouri inițiale. Dacă problema cere păstrarea exactă a caracterelor, atunci trebuie folosită o reprezentare textuală, nu doar un întreg.",
-          "O aplicație apropiată este testarea unui palindrom numeric: compari inversul cu valoarea inițială nenegativă. Nu compara inversul cu variabila consumată de buclă, deoarece aceasta a devenit zero. Alegerea numelor initial, n și invers face rolurile mai ușor de urmărit."
+          "Oglinditul se construiește adăugând fiecare cifră extrasă la dreapta rezultatului parțial. Înmulțirea rezultatului cu zece eliberează poziția unităților, apoi adunarea introduce cifra nouă. Formula invers = invers * 10 + cifra trebuie aplicată înainte de eliminarea cifrei din numărul de lucru.",
+          "Zerourile aflate la sfârșitul numărului inițial nu se păstrează la începutul unui întreg. De exemplu, oglinditul lui 1200 este 21, nu un obiect care memorează două zerouri inițiale. Dacă problema cere păstrarea exactă a caracterelor, atunci trebuie folosită o reprezentare textuală, nu doar un întreg.",
+          "O aplicație apropiată este testarea unui palindrom numeric: compari oglinditul cu valoarea inițială nenegativă. Nu compara oglinditul cu variabila consumată de buclă, deoarece aceasta a devenit zero. În cod, numele invers desemnează oglinditul, nu inversul matematic 1/n."
         ],
         "code": "initial = 1221\nn = initial\ninvers = 0\nwhile n > 0:\n    invers = invers * 10 + n % 10\n    n //= 10\nprint(invers)\nprint(initial == invers)",
         "output": "1221\nTrue\n"
@@ -351,7 +351,7 @@
       "Inițializezi produsul cu zero, astfel încât toate înmulțirile ulterioare păstrează zero.",
       "Folosești / în loc de // la eliminarea ultimei cifre și pierzi algoritmul pe întregi.",
       "Consideri că zero are zero cifre, deși reprezentarea sa zecimală are o cifră.",
-      "Modifici numărul original și încerci apoi să îl compari cu inversul construit.",
+      "Modifici numărul original și încerci apoi să îl compari cu oglinditul construit.",
       "Incluzi santinela în numărul valorilor prelucrate, deși ea marchează doar sfârșitul."
     ],
     "exercises": [
@@ -364,7 +364,7 @@
         "a": "Rezultatul este 6. Extragerea produce succesiv cifrele 5, 0, 0 și 1; zerourile nu schimbă suma, dar sunt pași reali ai prelucrării."
       },
       {
-        "q": "Care este inversul numeric al lui 2300?",
+        "q": "Care este oglinditul numărului 2300?",
         "a": "Este 32. Cifrele extrase sunt 0, 0, 3 și 2; zerourile inițiale ale rezultatului nu se păstrează în reprezentarea unui număr întreg."
       },
       {

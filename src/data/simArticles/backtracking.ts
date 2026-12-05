@@ -711,7 +711,7 @@ int main() {
   },
   {
     "q": "Care este identificatorul celulei (2,1) într-o matrice cu patru coloane?",
-    "a": "Cu indici de la zero este 2·4+1+1=10. Calculul folosește numărul coloanelor, nu numărul liniilor."
+    "a": "Indicii i și j pornesc de la 0, dar identificatorii celulelor pornesc de la 1: id = i·m + j + 1 = 2·4 + 1 + 1 = 10. m este numărul coloanelor, nu al liniilor."
   }
 ],
     faq: [

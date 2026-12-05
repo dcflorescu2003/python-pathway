@@ -50,7 +50,7 @@ const QuizExercise = ({ exercise, onAnswer, feedback }: Props) => {
               key={opt.id}
               disabled={feedback !== null}
               onClick={() => setSelected(opt.id)}
-              className={`w-full text-left rounded-lg border p-4 font-mono text-sm transition-all ${classes}`}
+              className={`w-full whitespace-pre-wrap text-left rounded-lg border p-4 font-mono text-sm transition-all ${classes}`}
             >
               <span className="mr-3 inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-xs">
                 {opt.id.toUpperCase()}

@@ -140,6 +140,7 @@ export const pseudoLessons: PseudoLesson[] = [
         paragraphs: [
           "Atunci când știm dinainte de câte ori trebuie repetat un bloc, folosim structura pentru. Contorul primește pe rând toate valorile de la valoarea inițială la cea finală: pentru i <- 1, n executa.",
           "Blocul se încheie cu sfarsit pentru. Orice buclă pentru poate fi rescrisă cu cât timp, dar pentru este mai scurtă și mai greu de greșit.",
+          "Pasul este implicit 1. Îl poți preciza ca a treia valoare: pentru i <- 10, 1, -3 executa ia valorile 10, 7, 4, 1. Cu un pas negativ contorul scade; capătul final este inclus dacă este atins exact. Pasul nu poate fi 0.",
         ],
         code: `citeste n\npentru i <- 1, n executa\n  scrie i * i\nsfarsit pentru`,
         input: "5",
@@ -215,12 +216,12 @@ export const pseudoLessons: PseudoLesson[] = [
     slug: "oglinditul-unui-numar-si-palindrom",
     number: 8,
     title: "Oglinditul unui număr și numere palindrom",
-    description: "Cum construim inversul unui număr cifră cu cifră și cum verificăm dacă un număr este palindrom, în pseudocod.",
+    description: "Cum construim oglinditul unui număr cifră cu cifră și cum verificăm dacă un număr este palindrom, în pseudocod.",
     sections: [
       {
         heading: "Construirea oglinditului",
         paragraphs: [
-          "Oglinditul (inversul) lui 1234 este 4321. Extragem cifrele de la coadă, ca la suma cifrelor, dar le „lipim” la dreapta unui număr nou: ogl <- ogl * 10 + c. Înmulțirea cu 10 face loc unei cifre noi la final.",
+          "Oglinditul lui 1234 este 4321. Extragem cifrele de la coadă, ca la suma cifrelor, dar le „lipim” la dreapta unui număr nou: ogl <- ogl * 10 + c. Înmulțirea cu 10 face loc unei cifre noi la final.",
           "Urmărire pentru n = 123: ogl = 0*10+3 = 3; ogl = 3*10+2 = 32; ogl = 32*10+1 = 321.",
         ],
         code: `citeste n\nogl <- 0\ncat timp n <> 0 executa\n  ogl <- ogl * 10 + n mod 10\n  n <- n div 10\nsfarsit cat timp\nscrie ogl`,
@@ -247,6 +248,7 @@ export const pseudoLessons: PseudoLesson[] = [
         heading: "Divizorii unui număr",
         paragraphs: [
           "d este divizor al lui n dacă împărțirea lui n la d nu dă rest: n mod d = 0. Cea mai simplă metodă este să încercăm toate valorile d de la 1 la n.",
+          "În aceste lecții numim divizori proprii divizorii diferiți de 1 și de n. Pentru 12 aceștia sunt 2, 3, 4, 6, cu suma 15. La numere perfecte și abundente folosim explicit suma divizorilor mai mici decât numărul, care include și 1.",
         ],
         code: `citeste n\npentru d <- 1, n executa\n  daca n mod d = 0 atunci\n    scrie d\n  sfarsit daca\nsfarsit pentru`,
         input: "12",
@@ -288,8 +290,8 @@ export const pseudoLessons: PseudoLesson[] = [
       {
         heading: "Număr perfect",
         paragraphs: [
-          "Un număr este perfect dacă este egal cu suma divizorilor săi proprii (toți divizorii, mai puțin el însuși). Exemple: 6 = 1 + 2 + 3 și 28 = 1 + 2 + 4 + 7 + 14.",
-          "Adunăm divizorii de la 1 la n div 2 (niciun divizor propriu nu e mai mare decât jumătatea) și comparăm suma cu n.",
+          "Un număr natural mai mare decât 1 este perfect dacă este egal cu suma divizorilor săi mai mici decât el, inclusiv 1. Exemple: 6 = 1 + 2 + 3 și 28 = 1 + 2 + 4 + 7 + 14.",
+          "Adunăm divizorii de la 1 la n div 2 (niciun divizor mai mic decât n nu e mai mare decât jumătatea lui n) și comparăm suma cu n.",
         ],
         code: `citeste n\ns <- 0\npentru d <- 1, n div 2 executa\n  daca n mod d = 0 atunci\n    s <- s + d\n  sfarsit daca\nsfarsit pentru\ndaca s = n si n > 1 atunci\n  scrie "DA"\naltfel\n  scrie "NU"\nsfarsit daca`,
         input: "28",

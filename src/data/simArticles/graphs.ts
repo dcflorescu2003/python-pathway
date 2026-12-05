@@ -333,11 +333,11 @@ int main() {
 ],
     exercises: [
   {
-    "q": "Dați un graf cu patru noduri unde ordinele coincid.",
+    "q": "Dă un graf cu patru noduri unde ordinele coincid.",
     "a": "Lanțul 1–2–3–4, cu sursa 1, produce 1,2,3,4 pentru ambele. Nu există o ramificație care să permită diferențierea explorării pe niveluri de cea pe adâncime."
   },
   {
-    "q": "Dați un arbore unde ordinele diferă, dar părinții coincid.",
+    "q": "Dă un arbore unde ordinele diferă, dar părinții coincid.",
     "a": "Muchiile 1–2, 1–3, 2–4 dau BFS 1,2,3,4 și DFS 1,2,4,3. În ambele, părinții sunt tata[2]=1, tata[3]=1 și tata[4]=2."
   },
   {

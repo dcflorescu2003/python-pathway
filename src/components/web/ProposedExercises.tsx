@@ -11,8 +11,8 @@ export const ProposedExercises = ({ items }: { items?: ProposedExercise[] }) => 
       <div className="mt-3 space-y-3">
         {items.map((e, k) => (
           <details key={k} className="rounded-lg border border-border/60 p-4">
-            <summary className="cursor-pointer leading-relaxed">{k + 1}. {e.q}</summary>
-            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{e.a}</p>
+            <summary className="cursor-pointer whitespace-pre-wrap break-words leading-relaxed">{k + 1}. {e.q}</summary>
+            <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground">{e.a}</p>
           </details>
         ))}
       </div>
