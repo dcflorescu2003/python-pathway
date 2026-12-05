@@ -24,9 +24,42 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="google-site-verification" content="hHFIUXOY7L_jZDmB18vPZdWCAIQe8kQAI-YZpmWBV0g" />
     <meta name="google-adsense-account" content="ca-pub-8441862030200888" />
-    <!-- Eticheta de mai sus permite verificarea AdSense fără încărcarea reclamelor.
-         Scriptul rămâne condiționat de consimțământ și de platforma web;
-         nu îl înlocuiți cu un script extern necondiționat (aplicații native / GDPR). -->
+    <!-- Google CMP + AdSense, încărcate din prima clipă DOAR pe pyroskill.info, pe paginile
+         publice de conținut, în fereastra principală și niciodată în aplicațiile native.
+         Aceleași id-uri ca src/lib/cookieConsent.ts, ca să nu se încarce de două ori.
+         Nu le înlocuiți cu un <script src> necondiționat (aplicații native / GDPR). -->
+    <script id="pyro-adsense-bootstrap">
+      (function (w, d) {
+        try {
+          if (w.Capacitor && w.Capacitor.isNativePlatform && w.Capacitor.isNativePlatform()) return;
+          if (w.self !== w.top) return;
+          if (!/^pyroskill\.info$/.test(w.location.hostname)) return;
+          var path = w.location.pathname;
+          if (!(path === "/" || /^\/(invata|pseudocod|simulatoare|tutoriale)(?:\/|$)/.test(path))) return;
+          if (d.getElementById("pyro-adsense-script")) return;
+          var fc = d.createElement("script");
+          fc.id = "pyro-google-fc-script";
+          fc.async = true;
+          fc.src = "https://fundingchoicesmessages.google.com/i/pub-8441862030200888?ers=1";
+          d.head.appendChild(fc);
+          var ads = d.createElement("script");
+          ads.id = "pyro-adsense-script";
+          ads.async = true;
+          ads.crossOrigin = "anonymous";
+          ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8441862030200888";
+          d.head.appendChild(ads);
+          var signal = function () {
+            if (!d.body) { setTimeout(signal, 0); return; }
+            if (d.querySelector('iframe[name="googlefcPresent"]')) return;
+            var f = d.createElement("iframe");
+            f.name = "googlefcPresent";
+            f.style.cssText = "width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;display:none";
+            d.body.appendChild(f);
+          };
+          signal();
+        } catch (e) {}
+      })(window, document);
+    </script>
     <script>
       // Canonicalize www -> non-www for consistency with sitemap/canonical tags.
       if (window.location.hostname.startsWith("www.")) {
