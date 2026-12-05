@@ -1,5 +1,5 @@
 import { learnChapters } from "./learnChapters";
-import { lessonArticles } from "./lessonArticles";
+import { articlesForChapter as articlesOf } from "./lessonArticles";
 import { pseudoLessons } from "./pseudocodeLessons";
 import { pseudoProblemGroups } from "./pseudocodeProblemGroups";
 import { simulators, type SimGroup } from "./simulators";
@@ -36,12 +36,16 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
     { id: "probleme-pseudocod", title: "Probleme de pseudocod, pe teme", resources: pseudoProblemGroups.map((g) => ({ title: g.title, href: `/pseudocod/probleme/${g.slug}`, kind: "Probleme", description: g.description })) },
     { id: "python", title: "Python: fundamente și structuri de control", resources: [
       ...chapters("recapitulare-fundamente"),
-      ...lessonArticles.map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
+      ...articlesOf("recapitulare-fundamente").map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
     ] },
     { id: "aplicatii-python", title: "Prelucrări de date și aplicații în Python", resources: learnChapters.filter((c) => c.grade === 9 && c.slug !== "recapitulare-fundamente").flatMap((c) => chapters(c.slug)) },
   ];
   if (grade === 10) return [
-    { id: "structuri-date", title: "Șiruri de caractere și structuri de date", resources: chapters("siruri-de-caractere", "matrice", "tupluri-dictionare-multimi") },
+    { id: "structuri-date", title: "Șiruri de caractere și structuri de date", resources: [
+      ...chapters("siruri-de-caractere"),
+      ...articlesOf("siruri-de-caractere").map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
+      ...chapters("matrice", "tupluri-dictionare-multimi"),
+    ] },
     { id: "recursivitate", title: "Recursivitate", resources: [...chapters("recursivitate"), ...simulationResources("Recursivitate")] },
     { id: "eficienta", title: "Eficiența algoritmilor și sume parțiale", resources: chapters("eficienta-si-sume-partiale") },
   ];
