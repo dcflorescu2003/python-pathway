@@ -56,7 +56,7 @@ describe("AdSense Google CMP and platform protection", () => {
     document.body.appendChild(frame);
     const framedWindow = frame.contentWindow;
     if (!framedWindow) throw new Error("Frame window missing");
-    const self = vi.spyOn(window, "self", "get").mockReturnValue(framedWindow);
+    const self = vi.spyOn(window, "self", "get").mockReturnValue(framedWindow as typeof window);
     try {
       loadAdSense();
       openCookieSettings();
