@@ -5,6 +5,7 @@ import WebLayout from "@/components/web/WebLayout";
 import { Button } from "@/components/ui/button";
 import { useSeoHead } from "@/hooks/useSeoHead";
 import { learnChapters } from "@/data/learnChapters";
+import { learnGrades } from "@/data/learnGrades";
 
 const LearnIndexPage = () => {
   useSeoHead({
@@ -37,6 +38,15 @@ const LearnIndexPage = () => {
       </section>
 
       <section className="mx-auto max-w-4xl px-4 py-12">
+        <h2 className="mb-4 text-2xl font-semibold">Alege clasa</h2>
+        <div className="mb-12 grid gap-4 sm:grid-cols-3">
+          {learnGrades.map((g) => <Link key={g.grade} to={`/invata/clasa-${g.grade}`} className="group rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary">
+            <BookOpen aria-hidden="true" className="mb-3 h-6 w-6 text-primary" />
+            <h3 className="text-xl font-semibold">{g.label}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{g.description}</p>
+            <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">Toate lecțiile și articolele<ArrowRight className="h-4 w-4 shrink-0" /></span>
+          </Link>)}
+        </div>
         {([9, 10, 11] as const).map((grade) => (
         <div key={grade} className="mb-12">
         <h2 className="mb-4 font-mono text-sm uppercase tracking-wider text-primary">

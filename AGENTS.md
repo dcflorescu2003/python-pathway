@@ -7,3 +7,4 @@
 - Test single-device lock lives in DB RPCs (claim_submission_device / allow_submission_new_device) with a trigger blocking direct writes to device_* columns; the client only sends a per-submission localStorage token — keeps the lock unforgeable from the browser.
 - Algorithm simulators (/simulatoare/*) embed the static lab public/algolab/index.html via iframe with ?m= (graphs) or ?g=&t= (others); graph pages share the graph through localStorage — keeps one simulation engine for all pages.
 - Short pseudocode problems are published grouped by theme (src/data/pseudocodeProblemGroups.ts → /pseudocod/probleme/:group); old per-problem URLs redirect to group#slug and only group URLs go in the sitemap — fewer, richer pages for AdSense/SEO.
+- Grade learning hubs share a data-driven resource catalogue and page component, linking existing articles rather than duplicating them — keeps curriculum navigation consistent and canonical URLs stable.

@@ -61,6 +61,7 @@ const StudentTutorialDetail = lazy(() => import("./pages/web/StudentTutorialDeta
 const TeacherTutorialsIndex = lazy(() => import("./pages/web/TeacherTutorialsIndex"));
 const TeacherTutorialDetail = lazy(() => import("./pages/web/TeacherTutorialDetail"));
 const LearnIndexPage = lazy(() => import("./pages/web/LearnIndexPage"));
+const LearnGradePage = lazy(() => import("./pages/web/LearnGradePage"));
 const LearnChapterPage = lazy(() => import("./pages/web/LearnChapterPage"));
 const LessonArticlePage = lazy(() => import("./pages/web/LessonArticlePage"));
 const PseudocodeIndexPage = lazy(() => import("./pages/web/PseudocodeIndexPage"));
@@ -113,6 +114,9 @@ const AppRoutes = () => {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/invata" element={<WebOnly><LearnIndexPage /></WebOnly>} />
+          <Route path="/invata/clasa-9" element={<WebOnly><LearnGradePage grade={9} /></WebOnly>} />
+          <Route path="/invata/clasa-10" element={<WebOnly><LearnGradePage grade={10} /></WebOnly>} />
+          <Route path="/invata/clasa-11" element={<WebOnly><LearnGradePage grade={11} /></WebOnly>} />
           <Route path="/invata/:slug" element={<WebOnly><LearnChapterPage /></WebOnly>} />
           <Route path="/invata/:slug/:article" element={<WebOnly><LessonArticlePage /></WebOnly>} />
           <Route path="/simulatoare" element={<WebOnly><SimulatorIndexPage /></WebOnly>} />

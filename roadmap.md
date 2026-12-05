@@ -7,3 +7,8 @@
 # Simulatoare: integrare în pagină
 - [x] Decis cu utilizatorul: rămân în laboratorul actual, integrat vizual în pagină.
 - [x] Laboratorul arată ca parte din pagină: fără antet propriu, culorile PyRo, înălțime automată.
+
+# Lecții gratuite pe clase
+- [x] Pagini IX–XI cu toate resursele în ordine logică; pseudocod primul la IX.
+- [x] Submeniu desktop/mobil, acces din prezentarea generală și sitemap unic actualizat.
+- [x] Verificare navigare și afișare pe desktop și mobil.
