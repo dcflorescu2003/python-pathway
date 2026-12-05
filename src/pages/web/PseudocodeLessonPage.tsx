@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { useSeoHead } from "@/hooks/useSeoHead";
 import PseudocodeRunner from "@/components/web/PseudocodeRunner";
 import { pseudoLessons, getPseudoLesson } from "@/data/pseudocodeLessons";
+import { pseudoLessonExercises } from "@/data/chapterExercises";
+import { ProposedExercises, PracticeCta } from "@/components/web/ProposedExercises";
 
 const PseudocodeLessonPage = () => {
   const { slug } = useParams();
@@ -53,6 +55,9 @@ const PseudocodeLessonPage = () => {
             )}
           </section>
         ))}
+
+        <ProposedExercises items={pseudoLessonExercises[lesson.slug]} />
+        <PracticeCta />
 
         <nav className="mt-12 flex flex-wrap justify-between gap-3">
           {prev ? (

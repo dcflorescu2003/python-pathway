@@ -10,6 +10,8 @@ import { chapterTheories } from "@/data/chapterTheory";
 import { advancedTheories } from "@/data/advancedTheory";
 import { simulatorsForChapter } from "@/data/simulators";
 import { articlesForChapter } from "@/data/lessonArticles";
+import { chapterExercises } from "@/data/chapterExercises";
+import { ProposedExercises, PracticeCta } from "@/components/web/ProposedExercises";
 
 const LearnChapterPage = () => {
   const { slug } = useParams();
@@ -98,6 +100,8 @@ const LearnChapterPage = () => {
           ))}
         </div>
 
+        <ProposedExercises items={chapterExercises[chapter.slug]} />
+
         {deepArticles.length > 0 && (
           <div className="mt-12 rounded-xl border border-primary/40 bg-muted/20 p-6">
             <h2 className="text-lg font-semibold">Articole aprofundate</h2>
@@ -128,19 +132,7 @@ const LearnChapterPage = () => {
           </div>
         )}
 
-        <div className="mt-12 rounded-xl border border-border/60 bg-muted/20 p-6 text-center">
-          <h2 className="text-lg font-semibold">Exersează ce ai învățat</h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            Acest capitol are exerciții interactive și probleme de cod în aplicația PyRo — cu
-            corectare automată și explicații. Gratuit, fără instalare.
-          </p>
-          <Button asChild className="mt-4 gap-2">
-            <Link to="/auth">
-              Începe exercițiile gratuit
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+        <PracticeCta />
 
         <nav className="mt-10 flex items-center justify-between gap-4 border-t border-border/60 pt-6">
           {prev ? (
