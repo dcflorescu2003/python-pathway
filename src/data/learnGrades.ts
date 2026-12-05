@@ -27,6 +27,10 @@ const simulationResources = (group: SimGroup): LearningResource[] => simulators.
   title: s.title, href: `/simulatoare/${s.slug}`, kind: "Simulator", description: "Articol, exemple rezolvate și simulare interactivă.",
 }));
 
+const articleResources = (chapterSlug: string): LearningResource[] => articlesOf(chapterSlug).map((a) => ({
+  title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description,
+}));
+
 export function sectionsForGrade(grade: Grade): LearningSection[] {
   if (grade === 9) return [
     { id: "pseudocod", title: "Algoritmi și pseudocod", resources: [
@@ -44,10 +48,11 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
     { id: "structuri-date", title: "Șiruri de caractere și structuri de date", resources: [
       ...chapters("siruri-de-caractere"),
       ...articlesOf("siruri-de-caractere").map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
-      ...chapters("matrice", "tupluri-dictionare-multimi"),
+      ...chapters("matrice"), ...articleResources("matrice"),
+      ...chapters("tupluri-dictionare-multimi"), ...articleResources("tupluri-dictionare-multimi"),
     ] },
-    { id: "recursivitate", title: "Recursivitate", resources: [...chapters("recursivitate"), ...simulationResources("Recursivitate")] },
-    { id: "eficienta", title: "Eficiența algoritmilor și sume parțiale", resources: chapters("eficienta-si-sume-partiale") },
+    { id: "recursivitate", title: "Recursivitate", resources: [...chapters("recursivitate"), ...articleResources("recursivitate"), ...simulationResources("Recursivitate")] },
+    { id: "eficienta", title: "Eficiența algoritmilor și sume parțiale", resources: [...chapters("eficienta-si-sume-partiale"), ...articleResources("eficienta-si-sume-partiale")] },
   ];
   return [
     { id: "greedy", title: "Metoda Greedy", resources: [...chapters("greedy-divide-et-impera"), ...simulationResources("Greedy")] },
