@@ -1,1 +1,664 @@
-[]
+[
+  {
+    "slug": "operatori-python",
+    "chapterSlug": "recapitulare-fundamente",
+    "title": "Operatori în Python: calcule, comparații și expresii",
+    "description": "Învață operatorii Python, prioritatea lor, împărțirea numerelor negative, scurtcircuitarea și conversiile, prin exemple explicate.",
+    "intro": [
+      "Un operator transformă una sau mai multe valori într-un rezultat. Valorile asupra cărora acționează se numesc operanzi, iar construcția completă se numește expresie. Într-un algoritm, expresiile apar peste tot: calculăm o medie, verificăm dacă un număr este par sau stabilim dacă un element există într-o colecție.",
+      "Pentru a înțelege un program, nu este suficient să recunoști simbolurile. Trebuie să urmărești tipurile operanzilor, ordinea evaluării și valoarea obținută. Exemplele următoare folosesc date stabilite în program, astfel încât să poată fi executate direct și comparate cu rezultatele prezentate."
+    ],
+    "sections": [
+      {
+        "title": "1. Operatorii aritmetici și împărțirea",
+        "paragraphs": [
+          "Adunarea, scăderea și înmulțirea se scriu cu +, - și *. Operatorul / realizează împărțirea obișnuită și produce un număr de tip float chiar dacă rezultatul matematic este întreg. Operatorul ** ridică la putere: baza se află în stânga, iar exponentul în dreapta. Semnul minus poate fi și unar, ca în -x.",
+          "Operatorul // calculează câtul rotunjit în jos, spre minus infinit, nu spre zero. Operatorul % produce restul astfel încât a = (a // b) * b + a % b, pentru b diferit de zero. Dacă restul nu este zero, el are semnul împărțitorului. De aceea, regulile învățate pentru numere naturale trebuie aplicate atent numerelor negative.",
+          "Pentru algoritmii pe cifre folosim de obicei numere nenegative și împărțitorul 10. Atunci n % 10 dă ultima cifră, iar n // 10 o elimină. Împărțirea la zero este interzisă pentru /, // și % și provoacă o excepție ZeroDivisionError."
+        ],
+        "code": "print(7 + 3, 7 - 3, 7 * 3)\nprint(7 / 2, 8 / 2, 2 ** 4)\nfor a, b in [(-7, 3), (7, -3), (-7, -3)]:\n    print(a // b, a % b, (a // b) * b + a % b)",
+        "output": "10 4 21\n3.5 4.0 16\n-3 2 -7\n-3 -2 7\n2 -1 -7\n"
+      },
+      {
+        "title": "2. Atribuire simplă și compusă",
+        "paragraphs": [
+          "Atribuirea cu = leagă un nume de o valoare; nu verifică egalitatea. Membrul drept se evaluează înainte ca variabila din stânga să fie actualizată. Astfel, x = x + 1 este corect dacă x exista deja. Formele +=, -=, *=, /=, //=, %= și **= exprimă actualizări frecvente.",
+          "Pentru numere, x += 3 are efectul numeric al instrucțiunii x = x + 3. Nu generaliza însă această echivalență la toate obiectele: unele obiecte mutabile pot fi modificate direct prin atribuirea compusă. Există și forme compuse pentru operatorii pe biți. Atribuirea multiplă permite schimbarea valorilor fără o variabilă auxiliară."
+        ],
+        "code": "x = 10\nx += 5\nx //= 4\nprint(x)\na, b = 2, 9\na, b = b, a\nprint(a, b)",
+        "output": "3\n9 2\n"
+      },
+      {
+        "title": "3. Comparații și înlănțuirea lor",
+        "paragraphs": [
+          "Operatorii <, <=, >, >=, == și != compară valori și produc rezultate booleene: True sau False. Pentru verificarea egalității folosim două semne egal. O condiție precum 1 <= nota <= 10 exprimă direct apartenența la un interval închis, fiind mai apropiată de scrierea matematică.",
+          "Comparația înlănțuită a < b < c înseamnă a < b and b < c, cu evaluarea expresiei din mijloc o singură dată. Ea nu înseamnă compararea rezultatului boolean al primei relații cu c. La capetele intervalului, alegerea dintre < și <= trebuie făcută după enunț, nu după intuiție."
+        ],
+        "code": "nota = 8\nprint(1 <= nota <= 10)\nprint(nota == 10, nota != 10)\nprint(3 < 5 < 5)",
+        "output": "True\nFalse True\nFalse\n"
+      },
+      {
+        "title": "4. Operatori logici și evaluare scurtcircuit",
+        "paragraphs": [
+          "Operatorul and cere îndeplinirea ambelor condiții, or cere îndeplinirea cel puțin a uneia, iar not neagă valoarea de adevăr. Python evaluează de la stânga la dreapta și se oprește când rezultatul este deja decis: pentru and la primul operand fals, pentru or la primul operand adevărat.",
+          "Această scurtcircuitare permite verificări sigure. În expresia d != 0 and n / d > 2, împărțirea nu se execută dacă d este zero. Ordinea condițiilor contează deci și pentru corectitudine, nu doar pentru viteză. În plus, and și or întorc unul dintre operanzi, nu obligatoriu un bool; not întoarce întotdeauna un bool."
+        ],
+        "code": "n, d = 12, 0\nprint(d != 0 and n / d > 2)\nprint(not (n < 0))\nprint(\"\" or \"anonim\")\nprint(5 and 9)",
+        "output": "False\nTrue\nanonim\n9\n"
+      },
+      {
+        "title": "5. Apartenență și identitate",
+        "paragraphs": [
+          "Operatorul in verifică apartenența: într-o listă caută un element, într-un șir caută un subșir, iar într-un dicționar caută implicit o cheie. Forma not in exprimă absența. Compară cu atenție tipurile: numărul 3 și textul \"3\" nu sunt aceeași valoare.",
+          "Operatorul is verifică dacă două nume se referă la același obiect, nu dacă obiectele au conținut egal. Folosește == pentru valori și is None pentru absența unei valori. Eventualele reutilizări interne ale unor numere sau șiruri nu trebuie transformate în reguli ale algoritmului."
+        ],
+        "code": "a = [1, 2]\nb = [1, 2]\nc = a\nprint(a == b, a is b, a is c)\nprint(2 in a, 3 not in a)\nprint(\"tor\" in \"calculator\")\nx = None\nprint(x is None)",
+        "output": "True False True\nTrue True\nTrue\nTrue\n"
+      },
+      {
+        "title": "6. Operatori pe biți",
+        "paragraphs": [
+          "Operatorii pe biți lucrează asupra reprezentării binare a numerelor întregi. & păstrează pozițiile cu doi biți egali cu unu, | păstrează pozițiile cu cel puțin un unu, iar ^ păstrează pozițiile unde biții diferă. Nu îi confunda cu and și or, care decid pe baza valorilor de adevăr.",
+          "Deplasarea x << k mută biții la stânga și, pentru întregi, echivalează cu înmulțirea cu 2 ** k. Deplasarea x >> k echivalează cu x // (2 ** k). Numărul pozițiilor trebuie să fie nenegativ. Inversarea ~x are valoarea -x - 1; nu presupune o reprezentare limitată automat la opt biți."
+        ],
+        "code": "a, b = 6, 3\nprint(a & b, a | b, a ^ b)\nprint(~a)\nprint(a << 1, a >> 1)\nprint(-7 >> 1)",
+        "output": "2 7 5\n-7\n12 3\n-4\n"
+      },
+      {
+        "title": "7. Prioritatea: tabel și verificare",
+        "paragraphs": [
+          "Tabel de prioritate, de sus în jos: nivel 1 — paranteze de grupare; nivel 2 — **; nivel 3 — +x, -x, ~x; nivel 4 — *, /, //, %; nivel 5 — +, -; nivel 6 — <<, >>; nivel 7 — &; nivel 8 — ^; nivel 9 — |; nivel 10 — comparații, in, not in, is, is not; nivel 11 — not; nivel 12 — and; nivel 13 — or. Tabelul acoperă operatorii studiați aici, nu întreaga gramatică Python.",
+          "La același nivel, operațiile aritmetice obișnuite se grupează de regulă de la stânga la dreapta, dar puterile se grupează de la dreapta la stânga. Prin urmare, 2 ** 3 ** 2 înseamnă 2 ** (3 ** 2). Puterea are o particularitate cu semnul unar: -2 ** 2 este -(2 ** 2), dar 2 ** -2 este permis. Când intenția nu este evidentă, scrie paranteze."
+        ],
+        "code": "print(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(2 ** 3 ** 2)\nprint(-2 ** 2, (-2) ** 2, 2 ** -2)",
+        "output": "14\n20\n512\n-4 4 0.25\n"
+      },
+      {
+        "title": "8. Conversii de tip și alegerea expresiei",
+        "paragraphs": [
+          "Funcțiile int, float, str și bool convertesc valori atunci când conversia are sens. int aplicat unui număr real elimină partea fracționară prin apropiere de zero; nu este același lucru cu împărțirea întreagă rotunjită în jos. Conversia int(\"12\") este validă, dar int(\"12.5\") produce ValueError.",
+          "Adunarea numerelor nu este aceeași operație cu alăturarea șirurilor. Expresia \"12\" + \"3\" produce textul \"123\". Înainte de a scrie formula unui exercițiu, stabilește ce reprezintă fiecare valoare și ce tip trebuie să aibă rezultatul. O conversie explicită la locul potrivit clarifică intenția și previne rezultate aparent surprinzătoare."
+        ],
+        "code": "print(int(\"12\") + 3)\nprint(\"12\" + str(3))\nprint(int(-3.8), -7 // 2)\nprint(float(\"2.5\") * 2)\nprint(bool(0), bool(\"0\"))",
+        "output": "15\n123\n-3 -4\n5.0\nFalse True\n"
+      }
+    ],
+    "pitfalls": [
+      "Folosești = în loc de == într-o comparație, confundând atribuirea cu testarea egalității.",
+      "Presupui că // elimină zecimalele spre zero și obții rezultate greșite pentru numere negative.",
+      "Compari conținutul listelor cu is, deși ai nevoie de operatorul ==.",
+      "Pui împărțirea înaintea verificării numitorului și pierzi protecția scurtcircuitării.",
+      "Înlocuiești and cu &, deși operatorii au semnificații și priorități diferite.",
+      "Crezi că bool(\"False\") este False; orice șir nevid are valoare de adevăr adevărată."
+    ],
+    "exercises": [
+      {
+        "q": "Ce valori au -17 // 5 și -17 % 5?",
+        "a": "Câtul este -4, iar restul este 3. Verificarea identității dă (-4) * 5 + 3 = -17; câtul se rotunjește spre minus infinit."
+      },
+      {
+        "q": "Scrie condiția ca x să fie între 10 și 20, inclusiv, și par.",
+        "a": "Condiția este 10 <= x <= 20 and x % 2 == 0. Prima parte verifică intervalul, iar a doua verifică restul împărțirii la doi."
+      },
+      {
+        "q": "Ce afișează print(3 + 2 ** 3 * 2)?",
+        "a": "Afișează 19: mai întâi se calculează puterea 8, apoi produsul 16, iar la final adunarea cu 3."
+      },
+      {
+        "q": "Cum verifici sigur dacă 100 / x este mai mare decât 4?",
+        "a": "Scrii x != 0 and 100 / x > 4. Dacă x este zero, al doilea operand nu se evaluează și împărțirea periculoasă este evitată."
+      },
+      {
+        "q": "De ce [4] == [4] este adevărat, dar identitatea lor este falsă?",
+        "a": "Cele două liste create separat au același conținut, deci sunt egale, însă sunt obiecte distincte. Egalitatea descrie valorile, iar identitatea descrie obiectul referit."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Pot aduna un număr și un șir?",
+        "a": "Nu direct prin +. Convertești șirul în număr pentru calcul sau numărul în șir pentru concatenare, în funcție de scop."
+      },
+      {
+        "q": "Este / potrivit pentru eliminarea ultimei cifre?",
+        "a": "Nu. Pentru un întreg nenegativ folosești // 10; operatorul / produce un rezultat real și nu exprimă eliminarea unei cifre."
+      },
+      {
+        "q": "Trebuie memorată toată prioritatea?",
+        "a": "Este util să cunoști nivelurile principale, dar parantezele explicite sunt preferabile în expresiile greu de citit. Claritatea contează mai mult decât economisirea câtorva caractere."
+      }
+    ]
+  },
+  {
+    "slug": "if-elif-else-si-match",
+    "chapterSlug": "recapitulare-fundamente",
+    "title": "Decizii în Python: if, elif, else și match-case",
+    "description": "Construiește decizii corecte în Python cu if, elif, else și match-case: condiții, ramuri, valori truthy și exemple explicate.",
+    "intro": [
+      "Un algoritm nu execută întotdeauna aceleași operații. Dacă nota este suficientă, elevul promovează; altfel, rezultatul trebuie tratat diferit. Instrucțiunile de decizie aleg ce bloc de cod se execută în funcție de date. Ele transformă regulile unui enunț în pași preciși și verificabili.",
+      "În Python, blocurile sunt delimitate prin indentare, nu prin acolade. Vom folosi consecvent patru spații pentru fiecare nivel. Exemplele pornesc de la comparații simple și ajung la match-case, disponibil în Python 3.10 sau într-o versiune mai nouă. Datele sunt deja definite, fără citire de la tastatură."
+    ],
+    "sections": [
+      {
+        "title": "1. Structura if și alternativa else",
+        "paragraphs": [
+          "Instrucțiunea if este urmată de o condiție și de două puncte. Blocul indentat se execută numai dacă acea condiție are valoare de adevăr adevărată. Clauza else, opțională, oferă alternativa pentru situația în care condiția este falsă. Cele două ramuri se exclud: la o evaluare se execută exact una dintre ele.",
+          "Înainte să scrii codul, formulează întrebarea la care răspunde condiția. Pentru paritate întrebăm dacă restul împărțirii la doi este zero. Valoarea zero este și ea pară; nu inventăm o excepție care nu apare în definiție. După blocul deciziei, execuția continuă cu prima instrucțiune revenită la nivelul exterior."
+        ],
+        "code": "n = 14\nif n % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")\nprint(\"verificare încheiată\")",
+        "output": "par\nverificare încheiată\n"
+      },
+      {
+        "title": "2. Mai multe situații: if, elif, else",
+        "paragraphs": [
+          "Clauza elif permite testarea unei noi condiții numai dacă toate condițiile anterioare au fost false. Un lanț poate conține mai multe clauze elif și cel mult o clauză else, aflată la final. Prima condiție adevărată selectează ramura, iar restul condițiilor din lanț nu se mai evaluează.",
+          "Ordinea devine esențială când intervalele se suprapun. Dacă verifici mai întâi nota >= 5, atunci o notă de 10 intră deja în această ramură. Pentru clasificări începem fie cu intervalele cele mai restrictive, fie construim condiții care se exclud clar. Mai multe instrucțiuni if independente nu sunt echivalente cu un singur lanț."
+        ],
+        "code": "nota = 9\nif not 1 <= nota <= 10:\n    print(\"notă invalidă\")\nelif nota >= 9:\n    print(\"foarte bine\")\nelif nota >= 5:\n    print(\"promovat\")\nelse:\n    print(\"nepromovat\")",
+        "output": "foarte bine\n"
+      },
+      {
+        "title": "3. Condiții compuse și cazuri de frontieră",
+        "paragraphs": [
+          "Folosim and când toate cerințele trebuie îndeplinite, or când este suficientă una și not când negăm o condiție. Expresia 1 <= zi <= 7 poate fi combinată cu o verificare suplimentară. Nu scriem zi == 6 or 7 pentru weekend: valoarea 7 este adevărată logic, deci expresia nu testează ceea ce pare să spună.",
+          "Pentru fiecare condiție de interval verifică limita inferioară, o valoare interioară și limita superioară, apoi două valori din exterior. La o problemă despre vârste între 14 și 18 ani inclusiv, numerele 13, 14, 16, 18 și 19 sunt teste utile. Parantezele fac vizibilă gruparea condițiilor, chiar când prioritatea limbajului ar fi suficientă.",
+          "Scurtcircuitarea permite să verificăm mai întâi dacă o operație este sigură. De exemplu, verificarea numitorului trebuie pusă înaintea împărțirii într-o expresie cu and. Separă validarea datelor de clasificarea lor atunci când o singură condiție ar deveni prea lungă."
+        ],
+        "code": "varsta, acord = 15, True\nif 14 <= varsta <= 18 and acord:\n    print(\"înscriere acceptată\")\nzi = 7\nif zi == 6 or zi == 7:\n    print(\"weekend\")",
+        "output": "înscriere acceptată\nweekend\n"
+      },
+      {
+        "title": "4. Decizii imbricate",
+        "paragraphs": [
+          "Un if imbricat este plasat în interiorul unei ramuri a altui if. Este util atunci când a doua întrebare are sens numai după rezolvarea primei. De exemplu, analizăm dacă un număr este pozitiv și doar apoi verificăm dacă are două cifre. Indentarea arată că această verificare depinde de prima.",
+          "Fiecare else aparține instrucțiunii if aflate la același nivel de indentare. Pentru a evita confuziile, citește programul pe blocuri complete. Dacă toate ramurile verifică aceeași variabilă fără dependențe reale, un lanț elif poate fi mai clar decât multe niveluri imbricate. Nu orice problemă cu mai multe cazuri necesită imbricare."
+        ],
+        "code": "n = 24\nif n > 0:\n    if n < 100 and n >= 10:\n        print(\"pozitiv cu două cifre\")\n    else:\n        print(\"pozitiv, dar nu cu două cifre\")\nelse:\n    print(\"nepozitiv\")",
+        "output": "pozitiv cu două cifre\n"
+      },
+      {
+        "title": "5. Expresia condițională",
+        "paragraphs": [
+          "Forma x if conditie else y este o expresie care produce o valoare. Mai întâi se evaluează condiția, apoi numai una dintre expresiile x și y. Ea este potrivită pentru alegerea unui mesaj scurt, a unui minim sau a unei valori implicite. Ordinea cuvintelor diferă de forma instrucțiunii if.",
+          "Nu confunda o expresie care produce o valoare cu un bloc care execută mai mulți pași. Dacă fiecare alternativă necesită calcule, afișări și actualizări, folosește if și else pe linii separate. Expresiile condiționale imbricate sunt permise, dar ascund ușor logica; într-un program educațional, lizibilitatea este prioritară."
+        ],
+        "code": "a, b = 8, 3\nminim = a if a < b else b\neticheta = \"par\" if minim % 2 == 0 else \"impar\"\nprint(minim, eticheta)",
+        "output": "3 impar\n"
+      },
+      {
+        "title": "6. Valori truthy și falsy",
+        "paragraphs": [
+          "Condiția unui if nu trebuie să fie scrisă obligatoriu ca o comparație. Python interpretează valorile într-un context logic: zero, None, False și colecțiile goale sunt falsy, adică sunt tratate ca false. Numerele nenule și colecțiile nevide sunt truthy, adică sunt tratate ca adevărate.",
+          "Șirul \"0\" este nevid și, prin urmare, adevărat logic, deși reprezintă textual numărul zero. La fel, \"False\" nu este valoarea booleană False. Dacă vrei să verifici strict absența unei valori, scrie x is None; o verificare simplă if x ar respinge și valori valide precum zero sau o listă goală."
+        ],
+        "code": "for valoare in [0, -2, \"\", \"0\", [], [0], None]:\n    print(repr(valoare), bool(valoare))\nnume = \"\"\nprint(nume if nume else \"anonim\")",
+        "output": "0 False\n-2 True\n'' False\n'0' True\n[] False\n[0] True\nNone False\nanonim\n"
+      },
+      {
+        "title": "7. match-case: literali, alternative și cazul implicit",
+        "paragraphs": [
+          "Instrucțiunea match compară un subiect cu tipare, în ordinea ramurilor case. Pentru început, putem privi tiparele literale drept cazuri pentru anumite valori: un număr sau un text concret. Prima ramură al cărei tipar se potrivește și a cărei gardă este adevărată este executată; nu este necesar break între ramuri.",
+          "Simbolul | reunește tipare alternative în aceeași ramură. Tiparul _ se potrivește oricărei valori și nu o memorează; fără gardă, trebuie să fie ultimul, altfel ramurile următoare ar fi inaccesibile. Dacă niciun tipar nu se potrivește și nu există caz implicit, nu se execută nicio ramură. match nu este o înlocuire obligatorie pentru orice if."
+        ],
+        "code": "comanda = \"salvare\"\nmatch comanda:\n    case \"deschidere\":\n        print(\"Deschid documentul\")\n    case \"salvare\" | \"salvează\":\n        print(\"Salvez documentul\")\n    case _:\n        print(\"Comandă necunoscută\")",
+        "output": "Salvez documentul\n"
+      },
+      {
+        "title": "8. Capturare și gărzi cu if",
+        "paragraphs": [
+          "Un nume simplu într-un tipar, precum valoare, capturează subiectul: leagă numele de valoarea analizată. Nu îl compară automat cu o variabilă existentă cu acel nume. Aceasta este una dintre cele mai importante deosebiri dintre tipare și expresiile obișnuite. Pentru cazuri elementare constante, folosește literali expliciți.",
+          "După tipar putem adăuga o gardă cu if. Garda este evaluată numai dacă tiparul s-a potrivit; dacă este falsă, se încearcă ramura următoare. În exemplu presupunem că scorul este întreg, deoarece comparația cu zero trebuie să aibă sens. Pentru tipuri arbitrare ar trebui adăugată și validarea tipului.",
+          "Alege match pentru categorii și structuri de date recunoscute prin tipare, iar if pentru relații numerice generale. Aceeași problemă poate avea mai multe rezolvări corecte. Criteriul practic este ca cititorul să înțeleagă rapid ce situații sunt acoperite și unde ajung valorile neprevăzute."
+        ],
+        "code": "scor = 12\nmatch scor:\n    case 0:\n        print(\"fără puncte\")\n    case valoare if valoare > 0:\n        print(\"punctaj pozitiv:\", valoare)\n    case _:\n        print(\"punctaj invalid\")",
+        "output": "punctaj pozitiv: 12\n"
+      }
+    ],
+    "pitfalls": [
+      "Omiți două puncte după if, elif, else, match sau case și programul nu mai poate fi analizat corect.",
+      "Amesteci tabulări și spații, făcând structura blocurilor ambiguă sau invalidă.",
+      "Scrii x == 1 or 2 în loc de x == 1 or x == 2.",
+      "Testezi întâi cazul general într-un lanț elif, făcând inutilă o ramură mai specifică.",
+      "Pui un nume simplu după case și te aștepți la comparație, deși el capturează valoarea.",
+      "Consideri că un șir cu textul False este fals logic, deși orice șir nevid este adevărat."
+    ],
+    "exercises": [
+      {
+        "q": "Clasifică un număr ca negativ, zero sau pozitiv.",
+        "a": "Testezi mai întâi n < 0, apoi într-un elif n == 0, iar else acoperă numerele pozitive. Cele trei categorii sunt exhaustive și nu se suprapun."
+      },
+      {
+        "q": "Scrie o expresie care calculează valoarea absolută fără abs.",
+        "a": "Rezultatul este n if n >= 0 else -n. Pentru zero și numere pozitive păstrăm valoarea; pentru un număr negativ îi schimbăm semnul."
+      },
+      {
+        "q": "De ce două instrucțiuni if pot afișa două mesaje?",
+        "a": "Fiecare if independent își evaluează propria condiție. Dacă ambele condiții sunt adevărate, se execută ambele blocuri; un lanț if/elif ar selecta numai prima ramură potrivită."
+      },
+      {
+        "q": "Cum grupezi comenzile \"da\" și \"d\" într-un match?",
+        "a": "Scrii case \"da\" | \"d\": și apoi blocul comun. Operatorul de alternativă unește două tipare literale, fără să ceară două blocuri identice."
+      },
+      {
+        "q": "Când este utilă garda unui case?",
+        "a": "Când potrivirea tiparului nu este suficientă. De exemplu, case x if x > 10 capturează valoarea și acceptă ramura numai dacă ea depășește pragul, presupunând date numerice."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Este obligatoriu else după if?",
+        "a": "Nu. Fără else, dacă testul este fals, blocul este sărit și execuția continuă după el. Folosești alternativa doar când există o acțiune necesară."
+      },
+      {
+        "q": "Funcționează match în orice Python 3?",
+        "a": "Nu. Sintaxa match-case a fost introdusă în Python 3.10. În versiunile mai vechi, rescrii selecția cu if, elif și else."
+      },
+      {
+        "q": "Este _ o variabilă capturată într-un tipar?",
+        "a": "Nu. Într-un tipar match, _ este un caz universal care ignoră valoarea. Pentru a o folosi în bloc, alegi un nume de capturare obișnuit."
+      }
+    ]
+  },
+  {
+    "slug": "bucla-while",
+    "chapterSlug": "recapitulare-fundamente",
+    "title": "Bucla while în Python: de la contoare la algoritmul lui Euclid",
+    "description": "Învață bucla while prin contoare, acumulatoare, cifrele unui număr, algoritmul lui Euclid și citirea simulată până la zero.",
+    "intro": [
+      "Bucla while repetă un bloc atât timp cât o condiție este adevărată. Este potrivită când nu știm de la început câte repetări vor fi necesare, dar putem descrie situația în care procesul continuă. Exemple naturale sunt eliminarea cifrelor unui număr sau repetarea împărțirilor din algoritmul lui Euclid.",
+      "O rezolvare corectă trebuie să explice atât rezultatul, cât și oprirea. Vom urmări starea variabilelor înainte și după fiecare pas, alegând exemple suficient de mici pentru verificare manuală. Toate datele sunt incluse în cod; o listă va simula valorile primite succesiv de un program interactiv."
+    ],
+    "sections": [
+      {
+        "title": "1. Condiția se verifică înaintea blocului",
+        "paragraphs": [
+          "Scrierea unei bucle începe cu while, urmat de condiție și de două puncte. Corpul indentat se execută numai când testul este adevărat. La finalul corpului, programul revine la condiție. Dacă aceasta este falsă chiar de la început, corpul nu se execută nici măcar o dată.",
+          "Pentru a înțelege traseul, notează într-un tabel valoarea variabilei înaintea testului, rezultatul testului și valoarea după actualizare. În exemplu, valorile afișate sunt 1, 2 și 3; valoarea 4 este atinsă, dar nu mai intră în corp. Ea face condiția falsă și explică oprirea."
+        ],
+        "code": "i = 1\nwhile i <= 3:\n    print(i)\n    i += 1\nprint(\"după buclă:\", i)",
+        "output": "1\n2\n3\ndupă buclă: 4\n"
+      },
+      {
+        "title": "2. Contoare și acumulatoare",
+        "paragraphs": [
+          "Un contor măsoară câte elemente sau câți pași au fost prelucrați. Un acumulator păstrează un rezultat parțial, precum o sumă sau un produs. Pentru sumă pornim de la zero, elementul neutru al adunării; pentru produs pornim de la unu. Inițializarea greșită poate compromite rezultatul chiar dacă repetarea este corectă.",
+          "În calculul sumei primelor n numere naturale pozitive, înaintea fiecărei iterații suma conține termenii deja parcurși. Adăugăm termenul curent și apoi avansăm contorul. Această proprietate, păstrată de la un pas la altul, se numește invariantă și oferă o justificare mai solidă decât verificarea unui singur exemplu.",
+          "Pentru n egal cu zero, corpul nu se execută, iar suma rămâne zero. Acesta este un rezultat firesc pentru o sumă fără termeni. Separă însă această convenție matematică de cerința enunțului: dacă problema cere n pozitiv, datele negative trebuie respinse sau tratate explicit."
+        ],
+        "code": "n = 5\ni = 1\nsuma = 0\nwhile i <= n:\n    suma += i\n    i += 1\nprint(suma)\nprint(\"termeni:\", i - 1)",
+        "output": "15\ntermeni: 5\n"
+      },
+      {
+        "title": "3. Condiția de oprire și progresul",
+        "paragraphs": [
+          "O buclă are nevoie de o modificare care o apropie de oprire. Pentru o numărătoare descrescătoare, variabila poate scădea cu unu până la zero. În algoritmii pe cifre, numărul se micșorează prin împărțire întreagă la zece. Nu este suficient ca o variabilă să se schimbe: trebuie să se schimbe în direcția potrivită.",
+          "În exemplu calculăm câte dublări sunt necesare pentru a ajunge la un prag sau a-l depăși. Valoarea pornește de la unu, nu de la zero: zero dublat rămâne zero. Deoarece lucrăm cu întregi și pragul este pozitiv, valoarea crește suficient pentru ca bucla să se oprească.",
+          "Observă diferența dintre < și <=. Cu <, procesul se oprește și la egalitate; cu <= ar mai realiza un pas. Cazurile în care pragul este exact o putere a lui doi sunt cele mai bune teste pentru această diferență de frontieră."
+        ],
+        "code": "prag = 20\nvaloare = 1\npasi = 0\nwhile valoare < prag:\n    valoare *= 2\n    pasi += 1\nprint(valoare, pasi)",
+        "output": "32 5\n"
+      },
+      {
+        "title": "4. Extragerea și însumarea cifrelor",
+        "paragraphs": [
+          "Pentru un întreg nenegativ, restul împărțirii la zece este ultima cifră, iar câtul întreg elimină această cifră. Repetând operațiile, prelucrăm cifrele de la dreapta la stânga. Păstrăm numărul inițial într-o variabilă separată dacă avem nevoie să îl afișăm sau să îl comparăm ulterior.",
+          "Pentru numere negative aplicăm mai întâi abs, deoarece împărțirea întreagă a numerelor negative se rotunjește spre minus infinit. Fără normalizare, o prelucrare cu while n != 0 poate ajunge la -1 și poate rămâne acolo. Semnul nu este o cifră și nu trebuie adăugat la sumă.",
+          "Numărul zero cere atenție. Suma cifrelor sale este zero, deci inițializarea obișnuită dă deja răspunsul corect, chiar dacă nu intrăm în buclă. Pentru numărul de cifre, însă, rezultatul corect este unu; acest caz trebuie tratat separat, nu confundat cu absența cifrelor."
+        ],
+        "code": "initial = -4072\nn = abs(initial)\nsuma = 0\ncifre = 1 if n == 0 else 0\nwhile n > 0:\n    cifra = n % 10\n    suma += cifra\n    cifre += 1\n    n //= 10\nprint(initial, suma, cifre)",
+        "output": "-4072 13 4\n"
+      },
+      {
+        "title": "5. Construirea inversului unui număr",
+        "paragraphs": [
+          "Inversul numeric se construiește adăugând fiecare cifră extrasă la dreapta rezultatului parțial. Înmulțirea rezultatului cu zece eliberează poziția unităților, apoi adunarea introduce cifra nouă. Formula invers = invers * 10 + cifra trebuie aplicată înainte de eliminarea cifrei din numărul de lucru.",
+          "Zerourile aflate la sfârșitul numărului inițial nu se păstrează la începutul unui întreg. De exemplu, inversul numeric al lui 1200 este 21, nu un obiect care memorează două zerouri inițiale. Dacă problema cere păstrarea exactă a caracterelor, atunci trebuie folosită o reprezentare textuală, nu doar un întreg.",
+          "O aplicație apropiată este testarea unui palindrom numeric: compari inversul cu valoarea inițială nenegativă. Nu compara inversul cu variabila consumată de buclă, deoarece aceasta a devenit zero. Alegerea numelor initial, n și invers face rolurile mai ușor de urmărit."
+        ],
+        "code": "initial = 1221\nn = initial\ninvers = 0\nwhile n > 0:\n    invers = invers * 10 + n % 10\n    n //= 10\nprint(invers)\nprint(initial == invers)",
+        "output": "1221\nTrue\n"
+      },
+      {
+        "title": "6. Algoritmul lui Euclid",
+        "paragraphs": [
+          "Cel mai mare divizor comun al două numere poate fi calculat prin resturi succesive. Proprietatea folosită este cmmdc(a, b) = cmmdc(b, a % b), pentru b diferit de zero. Înlocuim simultan perechea până când al doilea număr devine zero; primul conține atunci rezultatul.",
+          "Atribuirea simultană este importantă: partea dreaptă se calculează folosind valorile vechi ale ambelor variabile. Dacă am scrie mai întâi a = b și apoi b = a % b, am pierde vechiul a. Pentru intrări negative folosim valorile absolute, obținând un rezultat nenegativ.",
+          "Oprirea este justificată de faptul că restul este nenegativ și strict mai mic decât împărțitorul pozitiv. Astfel, al doilea termen scade până la zero. Dacă exact unul dintre numere este zero, răspunsul este modulul celuilalt. Pentru perechea (0, 0), codul întoarce zero ca convenție algoritmică, deși definiția școlară cere de obicei excluderea cazului."
+        ],
+        "code": "a, b = abs(84), abs(30)\nwhile b != 0:\n    a, b = b, a % b\nprint(a)",
+        "output": "6\n"
+      },
+      {
+        "title": "7. Citire până la zero, simulată cu o listă",
+        "paragraphs": [
+          "Unele enunțuri cer prelucrarea valorilor până la întâlnirea unui santinelă: o valoare specială care marchează sfârșitul datelor. Pentru santinela zero, aceasta nu intră în sumă și nici în numărul elementelor. În exemplele fără input, folosim o listă și un indice care indică următoarea valoare disponibilă.",
+          "Condiția verifică mai întâi dacă indicele este valid și abia apoi accesează elementul. Datorită scurtcircuitării lui and, lista nu este accesată în afara limitelor. Programul rămâne sigur chiar dacă lista este goală sau dacă zero nu apare deloc; în ultimul caz, sunt consumate toate elementele disponibile.",
+          "Valorile de după primul zero nu se prelucrează. Acesta este sensul expresiei „până la zero”, diferit de „ignoră toate zerourile”. Dacă trebuie calculată media, împărțim suma la contor numai după ce verificăm că acesta este diferit de zero."
+        ],
+        "code": "date = [8, -3, 5, 0, 99]\ni = 0\nsuma = 0\ncontor = 0\nwhile i < len(date) and date[i] != 0:\n    suma += date[i]\n    contor += 1\n    i += 1\nprint(suma, contor)",
+        "output": "10 3\n"
+      },
+      {
+        "title": "8. Bucle infinite și verificarea algoritmului",
+        "paragraphs": [
+          "O buclă infinită apare atunci când condiția rămâne adevărată fără o ieșire accesibilă. Cauzele frecvente sunt uitarea actualizării contorului, modificarea altei variabile sau o actualizare în sens greșit. Rescrierea accidentală a contorului la aceeași valoare în fiecare iterație anulează progresul.",
+          "Nu executa intenționat un exemplu suspect fără să îl urmărești mai întâi pe hârtie. Alege o mărime întreagă nenegativă care scade strict la fiecare pas sau arată că o valoare crescătoare va depăși sigur pragul. Un număr maxim de pași poate ajuta la diagnosticare, dar nu înlocuiește justificarea algoritmului.",
+          "La testare folosește un caz obișnuit, unul care nu intră deloc în buclă și unul care execută exact o iterație. Pentru cifre, adaugă zero și un număr terminat în zero. Pentru Euclid, adaugă numere egale, numere prime între ele și un argument nul. Aceste teste verifică structura, nu doar un rezultat convenabil."
+        ]
+      }
+    ],
+    "pitfalls": [
+      "Uiți actualizarea variabilei din condiție, iar bucla nu mai ajunge la oprire.",
+      "Inițializezi produsul cu zero, astfel încât toate înmulțirile ulterioare păstrează zero.",
+      "Folosești / în loc de // la eliminarea ultimei cifre și pierzi algoritmul pe întregi.",
+      "Consideri că zero are zero cifre, deși reprezentarea sa zecimală are o cifră.",
+      "Modifici numărul original și încerci apoi să îl compari cu inversul construit.",
+      "Incluzi santinela în numărul valorilor prelucrate, deși ea marchează doar sfârșitul."
+    ],
+    "exercises": [
+      {
+        "q": "Cum afișezi numerele de la 5 la 1 cu while?",
+        "a": "Inițializezi i cu 5, repeți cât timp i >= 1, afișezi i și apoi scazi unu. Actualizarea descrescătoare face ca i să ajungă la zero și bucla să se oprească."
+      },
+      {
+        "q": "Ce sumă a cifrelor obții pentru 1005?",
+        "a": "Rezultatul este 6. Extragerea produce succesiv cifrele 5, 0, 0 și 1; zerourile nu schimbă suma, dar sunt pași reali ai prelucrării."
+      },
+      {
+        "q": "Care este inversul numeric al lui 2300?",
+        "a": "Este 32. Cifrele extrase sunt 0, 0, 3 și 2; zerourile inițiale ale rezultatului nu se păstrează în reprezentarea unui număr întreg."
+      },
+      {
+        "q": "Ce perechi apar în algoritmul lui Euclid pentru 35 și 15?",
+        "a": "Perechile sunt (35, 15), (15, 5) și (5, 0). Resturile sunt 5 și 0, deci cel mai mare divizor comun este 5."
+      },
+      {
+        "q": "Ce se prelucrează din lista [0, 7, 9] dacă santinela este zero?",
+        "a": "Niciun element. Prima valoare marchează deja încheierea, așa că suma și contorul rămân zero. Media nu trebuie calculată prin împărțire la contor."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Când aleg while în loc de for?",
+        "a": "Alegi while când continuarea depinde natural de o condiție care se schimbă în timpul execuției, nu de parcurgerea directă a unei colecții."
+      },
+      {
+        "q": "Poate corpul să nu se execute niciodată?",
+        "a": "Da. Condiția este verificată înaintea primei iterații. De aceea, inițializarea trebuie să ofere rezultate corecte și când nu se execută niciun pas."
+      },
+      {
+        "q": "De ce păstrăm o copie a numărului?",
+        "a": "Algoritmii pe cifre consumă numărul de lucru prin împărțiri succesive. Copia păstrează datele inițiale pentru afișare, comparații și verificarea rezultatului."
+      }
+    ]
+  },
+  {
+    "slug": "bucla-for-si-range",
+    "chapterSlug": "recapitulare-fundamente",
+    "title": "Bucla for și range în Python: parcurgeri și calcule",
+    "description": "Descoperă for și range: pași negativi, șiruri, liste, enumerate, sume, produse și bucle imbricate, cu exemple explicate.",
+    "intro": [
+      "Bucla for parcurge, pe rând, elementele unui obiect iterabil. În clasa a IX-a, cele mai întâlnite exemple sunt intervalele generate cu range, șirurile de caractere și listele. Spre deosebire de while, programatorul nu trebuie să actualizeze manual poziția pentru o parcurgere obișnuită.",
+      "O parcurgere bine aleasă exprimă direct intenția algoritmului: pentru fiecare notă, pentru fiecare caracter sau pentru fiecare număr dintr-un interval. Vom construi sume, produse și modele simple, urmărind atent limitele intervalelor. Exemplele sunt autonome și folosesc exclusiv date definite în program."
+    ],
+    "sections": [
+      {
+        "title": "1. Cum funcționează for",
+        "paragraphs": [
+          "Forma de bază este for element in colectie:, urmată de un bloc indentat. La fiecare iterație, variabila element primește următoarea valoare. Când nu mai există valori, repetarea se încheie, iar programul continuă după bloc. O colecție goală produce zero iterații, fără să fie nevoie de o condiție specială.",
+          "Variabila de parcurgere este un nume ales de programator. Un nume precum nota arată mai bine rolul valorii decât o literă arbitrară, dacă nu avem nevoie de un indice. Reatribuirea acestei variabile în corp nu modifică automat elementul din listă și nu schimbă ordinea valorilor furnizate de parcurgere."
+        ],
+        "code": "note = [8, 10, 7]\nfor nota in note:\n    print(\"nota:\", nota)\nprint(\"gata\")",
+        "output": "nota: 8\nnota: 10\nnota: 7\ngata\n"
+      },
+      {
+        "title": "2. range și limita exclusă",
+        "paragraphs": [
+          "Funcția range descrie o succesiune de întregi. Forma range(stop) pornește de la zero, iar range(start, stop) pornește de la start. În ambele cazuri, pasul implicit este unu. Limita stop nu este inclusă niciodată. Astfel, range(1, 6) furnizează valorile de la 1 la 5, nu până la 6 inclusiv.",
+          "Forma completă range(start, stop, pas) permite schimbarea diferenței dintre valori consecutive. Pentru un pas pozitiv, valorile trebuie să rămână strict mai mici decât stop. Dacă start este deja mai mare sau egal cu stop, intervalul este gol. Nu apare automat o numărătoare descrescătoare.",
+          "Obiectul range nu construiește de la început o listă cu toate valorile, fiind potrivit și pentru intervale mari. În exemplu folosim list doar pentru a vedea clar succesiunile. Într-un algoritm obișnuit putem parcurge direct range, fără această conversie și fără memorarea întregii liste."
+        ],
+        "code": "print(list(range(5)))\nprint(list(range(1, 6)))\nprint(list(range(2, 11, 3)))\nprint(list(range(5, 2)))",
+        "output": "[0, 1, 2, 3, 4]\n[1, 2, 3, 4, 5]\n[2, 5, 8]\n[]\n"
+      },
+      {
+        "title": "3. Pași negativi și numărare descrescătoare",
+        "paragraphs": [
+          "Pentru o parcurgere descrescătoare, pasul trebuie să fie negativ. Atunci valorile continuă cât timp sunt strict mai mari decât stop. Pentru a include valoarea 1 într-o numărătoare de la 5 în jos, folosim stop egal cu zero. Aceeași regulă a limitei excluse rămâne valabilă în ambele direcții.",
+          "Pasul nu poate fi zero: range ar produce ValueError, deoarece o succesiune fără progres nu poate fi descrisă astfel. Alegerea unui semn nepotrivit produce însă adesea doar un interval gol, nu o eroare. De aceea, când nu se afișează nimic, verifică mai întâi relația dintre start, stop și semnul pasului."
+        ],
+        "code": "for i in range(5, 0, -1):\n    print(i, end=\" \")\nprint()\nprint(list(range(10, 1, -3)))\nprint(list(range(1, 5, -1)))",
+        "output": "5 4 3 2 1 \n[10, 7, 4]\n[]\n"
+      },
+      {
+        "title": "4. Șiruri și liste: valori sau poziții?",
+        "paragraphs": [
+          "Parcurgerea directă a unui șir furnizează caracterele sale, iar parcurgerea unei liste furnizează elementele listei. Dacă vrei doar să numeri vocale, să aduni valori sau să selectezi elemente, nu ai nevoie obligatoriu de indici. O buclă directă elimină riscul accesării unei poziții inexistente.",
+          "Dacă trebuie să înlocuiești elementele listei, pozițiile pot fi utile. Cu range(len(lista)) obții indicii valizi de la zero până la lungime minus unu. Instrucțiunea lista[i] = ... modifică elementul, pe când atribuirea unei noi valori variabilei de parcurgere nu îl înlocuiește în listă.",
+          "Nu adăuga și nu elimina elemente din aceeași listă în timp ce o parcurgi direct, decât dacă înțelegi exact consecințele. Poți sări elemente sau prelungi neintenționat procesul. Pentru filtrare, o strategie sigură la început este construirea unei liste noi cu valorile acceptate."
+        ],
+        "code": "text = \"informatica\"\nvocale = 0\nfor caracter in text:\n    if caracter in \"aeiou\":\n        vocale += 1\nprint(vocale)\nvalori = [2, 5, 7]\nfor i in range(len(valori)):\n    valori[i] *= 2\nprint(valori)",
+        "output": "5\n[4, 10, 14]\n"
+      },
+      {
+        "title": "5. enumerate: poziție și valoare împreună",
+        "paragraphs": [
+          "Funcția enumerate produce perechi formate dintr-un contor și elementul curent. Este potrivită atunci când afișăm o listă numerotată sau căutăm poziția unui element. Implicit, contorul începe de la zero, dar argumentul start permite o numerotare mai apropiată de formularea unui catalog sau clasament.",
+          "Diferențiază indicele real al listei de numărul folosit numai pentru prezentare. Cu enumerate(lista, start=1), numărul afișat începe de la unu, dar primul element al listei rămâne la indicele zero. Nu folosi automat numărul de prezentare pentru accesarea listei, deoarece ai deplasa toate pozițiile.",
+          "Despachetarea perechii în două variabile, precum pozitie și nume, face codul clar. Nu este necesar să ții separat un contor inițializat și incrementat manual. Mai puține actualizări explicite înseamnă mai puține ocazii de a uita un pas sau de a număra de două ori."
+        ],
+        "code": "nume = [\"Ana\", \"Dinu\", \"Mara\"]\nfor pozitie, elev in enumerate(nume, start=1):\n    print(pozitie, elev)",
+        "output": "1 Ana\n2 Dinu\n3 Mara\n"
+      },
+      {
+        "title": "6. Sume și produse prin acumulare",
+        "paragraphs": [
+          "Un acumulator păstrează rezultatul calculat până la momentul curent. Pentru sumă folosim inițial zero, iar pentru produs folosim unu. Fiecare iterație extinde rezultatul cu un termen nou. Dacă inițializezi produsul cu zero, toate înmulțirile ulterioare vor produce tot zero, indiferent de date.",
+          "Factorialul unui întreg nenegativ n este produsul numerelor de la 1 la n, cu convenția că factorialul lui zero este unu. Intervalul range(1, n + 1) include exact factorii necesari. Pentru n egal cu zero, intervalul este gol și produsul rămâne unu, deci inițializarea rezolvă natural cazul special.",
+          "Pentru suma numerelor pare putem fie să verificăm paritatea fiecărui număr, fie să alegem direct un pas egal cu doi. A doua variantă exprimă mai precis mulțimea termenilor. Totuși, verificarea unei condiții în corp rămâne necesară când selecția nu poate fi descrisă simplu printr-un pas constant."
+        ],
+        "code": "n = 5\nsuma = 0\nprodus = 1\nfor i in range(1, n + 1):\n    suma += i\n    produs *= i\nprint(suma, produs)\nsuma_pare = 0\nfor i in range(2, 11, 2):\n    suma_pare += i\nprint(suma_pare)",
+        "output": "15 120\n30\n"
+      },
+      {
+        "title": "7. Bucle imbricate: tabel și modele",
+        "paragraphs": [
+          "O buclă imbricată se află în corpul altei bucle. Pentru fiecare valoare a variabilei exterioare, bucla interioară este parcursă complet. Dacă exteriorul are trei iterații și interiorul are patru la fiecare pas, corpul interior se execută de douăsprezece ori. Această multiplicare explică de ce imbricarea crește rapid volumul de lucru.",
+          "Într-un tabel al înmulțirii, exteriorul poate alege linia, iar interiorul coloana. Construim valorile unei linii și le afișăm împreună, pentru o ieșire ușor de verificat. La un triunghi de stele, numărul repetărilor interioare depinde de linie: prima are o stea, a doua două și așa mai departe.",
+          "Poziția instrucțiunii de afișare schimbă forma rezultatului. Dacă trecerea la linie nouă se face în interiorul buclei coloanelor, fiecare element ajunge pe propria linie. Urmărește indentarea și stabilește explicit ce se întâmplă o dată pe element și ce se întâmplă o dată pe linie."
+        ],
+        "code": "for linie in range(1, 4):\n    produse = []\n    for coloana in range(1, 4):\n        produse.append(str(linie * coloana))\n    print(\" \".join(produse))\nprint(\"triunghi:\")\nfor linie in range(1, 5):\n    stele = \"\"\n    for coloana in range(linie):\n        stele += \"*\"\n    print(stele)",
+        "output": "1 2 3\n2 4 6\n3 6 9\ntriunghi:\n*\n**\n***\n****\n"
+      },
+      {
+        "title": "8. for sau while? Alegerea structurii",
+        "paragraphs": [
+          "Folosim de regulă for pentru o colecție cunoscută sau un număr de pași descris prin range. Folosim while când continuarea depinde de evoluția unei condiții, cum se întâmplă la extragerea cifrelor până la epuizarea numărului. Ambele pot exprima multe dintre aceleași calcule, dar nu sunt la fel de clare în orice situație.",
+          "Pentru parcurgerea numerelor de la unu la trei, varianta while trebuie să inițializeze, să testeze și să actualizeze contorul. Varianta for adună aceste detalii într-un singur antet. În schimb, pentru algoritmul lui Euclid, un range artificial ar necesita estimarea inutilă a numărului de repetări.",
+          "Nu modifica variabila unui for pentru a încerca să sari la altă poziție. Următoarea iterație va prelua următoarea valoare din iterabil, indiferent de atribuirea ta. Dacă algoritmul cere salturi calculate dinamic sau reveniri, un while cu indice controlat explicit poate descrie mai corect procesul."
+        ],
+        "code": "suma_for = 0\nfor i in range(1, 4):\n    suma_for += i\nsuma_while = 0\ni = 1\nwhile i <= 3:\n    suma_while += i\n    i += 1\nprint(suma_for, suma_while)",
+        "output": "6 6\n"
+      }
+    ],
+    "pitfalls": [
+      "Incluzi mental limita stop, deși range o exclude întotdeauna.",
+      "Folosești un pas pozitiv pentru o numărătoare descrescătoare și obții o parcurgere goală.",
+      "Alegi pasul zero, ceea ce provoacă ValueError în locul unei repetări valide.",
+      "Confuzi numerotarea de la unu din enumerate cu indicii reali ai listei.",
+      "Inițializezi un produs cu zero și anulezi întregul calcul.",
+      "Modifici lista prin ștergeri în timpul parcurgerii directe și sari neintenționat elemente."
+    ],
+    "exercises": [
+      {
+        "q": "Ce valori produce range(3, 12, 4)?",
+        "a": "Produce 3, 7 și 11. Următoarea valoare ar fi 15, care nu mai este strict mai mică decât limita 12."
+      },
+      {
+        "q": "Scrie un range pentru 8, 6, 4, 2.",
+        "a": "Folosești range(8, 1, -2). Limita 1 nu este inclusă; succesiunea se oprește după 2, înainte de a ajunge la zero."
+      },
+      {
+        "q": "Cum numerotezi elevii începând de la unu?",
+        "a": "Parcurgi enumerate(elevi, start=1) și despachetezi fiecare pereche în numar și elev. Numerotarea este pentru afișare, fără schimbarea indicilor listei."
+      },
+      {
+        "q": "De câte ori rulează interiorul a două bucle cu 4 și 5 pași?",
+        "a": "De douăzeci de ori, dacă interiorul are cinci pași pentru fiecare dintre cei patru pași exteriori și nu există ieșiri anticipate."
+      },
+      {
+        "q": "De ce factorialul lui zero rămâne unu în algoritmul prezentat?",
+        "a": "Produsul este inițializat cu unu, iar range(1, 1) este gol. Nicio înmulțire nu îl schimbă, ceea ce respectă definiția factorialului pentru zero."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Este range o listă?",
+        "a": "Nu. Este un obiect care descrie o succesiune de întregi fără să memoreze o listă completă de valori. Poate fi parcurs direct cu for."
+      },
+      {
+        "q": "Trebuie să folosesc range pentru orice listă?",
+        "a": "Nu. Dacă ai nevoie numai de elemente, parcurgi lista direct. Folosești indici sau enumerate când poziția face parte din problemă."
+      },
+      {
+        "q": "Pot parcurge un șir de caractere?",
+        "a": "Da. La fiecare iterație primești un caracter reprezentat ca șir de lungime unu, pe care îl poți compara, afișa sau număra."
+      }
+    ]
+  },
+  {
+    "slug": "break-continue-else-la-bucle",
+    "chapterSlug": "recapitulare-fundamente",
+    "title": "break, continue și else la bucle în Python",
+    "description": "Înțelege break, continue, pass și else la for și while prin căutări, prima apariție, numere prime și comparații cu variabile flag.",
+    "intro": [
+      "O buclă descrie o repetare, dar uneori rezultatul devine cunoscut înainte de parcurgerea tuturor datelor. La căutarea unui element, prima potrivire poate fi suficientă. În alte probleme, anumite valori trebuie ignorate, fără să abandonăm restul prelucrării. Python oferă instrucțiuni diferite pentru aceste două intenții.",
+      "Vom distinge între oprirea buclei, sărirea unei iterații și o instrucțiune care nu face nimic. Vom analiza și clauza else asociată buclelor, care exprimă elegant încheierea fără break. Exemplele sunt autonome, folosesc date prestabilite și pot fi urmărite manual înainte de executare."
+    ],
+    "sections": [
+      {
+        "title": "1. break: oprirea imediată a buclei",
+        "paragraphs": [
+          "Instrucțiunea break încheie imediat cea mai apropiată buclă în care se află. Instrucțiunile rămase în corpul acelei iterații nu se mai execută, iar programul continuă după buclă. Ea poate apărea atât într-un for, cât și într-un while, de obicei în interiorul unei decizii if.",
+          "În exemplu, valorile sunt prelucrate numai până la prima valoare negativă. Aceasta nu este adunată, deoarece verificarea și break preced actualizarea sumei. Dacă am inversa ordinea celor două operații, valoarea negativă ar intra deja în rezultat. Poziția ieșirii anticipate face deci parte din algoritm.",
+          "Nu folosi break ca să ascunzi o condiție de repetare neclară. Dacă numărul pașilor este cunoscut, un range potrivit poate fi mai simplu. Ieșirea anticipată este justificată când descoperirea unei informații face inutilă continuarea sau când întâlnim un marcaj de sfârșit."
+        ],
+        "code": "valori = [4, 7, -2, 10]\nsuma = 0\nfor valoare in valori:\n    if valoare < 0:\n        break\n    suma += valoare\nprint(suma)\nprint(\"după buclă\")",
+        "output": "11\ndupă buclă\n"
+      },
+      {
+        "title": "2. continue: omitem numai pasul curent",
+        "paragraphs": [
+          "Instrucțiunea continue abandonează restul iterației curente, dar nu încheie bucla. Într-un for, execuția trece la următorul element. Într-un while, execuția revine la evaluarea condiției. Este utilă pentru filtrarea datelor: întâi respingem cazurile neinteresante, apoi păstrăm prelucrarea principală la un nivel de indentare mic.",
+          "Exemplul adună numai numerele strict pozitive. Pentru zero și numere negative se execută continue, astfel încât actualizările sumei și contorului sunt sărite. Observă diferența față de break: după o valoare respinsă, elementele ulterioare sunt în continuare analizate.",
+          "Într-un while trebuie verificat dacă actualizarea care asigură progresul se execută și pe traseul cu continue. Dacă incrementarea indicelui se află după continue, ea poate fi sărită la nesfârșit. O soluție este să avansezi indicele înaintea filtrării, păstrând separat valoarea curentă."
+        ],
+        "code": "valori = [3, 0, -4, 8, 2]\nsuma = 0\ncontor = 0\nfor valoare in valori:\n    if valoare <= 0:\n        continue\n    suma += valoare\n    contor += 1\nprint(suma, contor)",
+        "output": "13 3\n"
+      },
+      {
+        "title": "3. pass nu schimbă fluxul execuției",
+        "paragraphs": [
+          "Instrucțiunea pass nu execută nicio operație. Este un substituent pentru un bloc care trebuie să existe sintactic, dar al cărui conținut nu este încă implementat. Spre deosebire de continue, nu sare peste instrucțiunile următoare; spre deosebire de break, nu oprește repetarea.",
+          "În exemplu, chiar și pentru valoarea doi se ajunge la afișare. Ramura if conține pass și se încheie normal, după care execuția continuă în corpul buclei. Acest exemplu separă clar cele trei comportamente, care pot părea asemănătoare când sunt descrise informal drept „nu mai facem nimic”.",
+          "Într-o rezolvare finală, un pass rămas din etapa de schiță poate indica o cerință uitată. Un comentariu singur nu poate înlocui un bloc obligatoriu, deoarece comentariile sunt ignorate la analiza instrucțiunilor. Folosește pass intenționat și explică de ce un anumit caz nu necesită acțiuni."
+        ],
+        "code": "for numar in range(1, 4):\n    if numar == 2:\n        pass\n    print(numar)",
+        "output": "1\n2\n3\n"
+      },
+      {
+        "title": "4. else la for: încheiere fără break",
+        "paragraphs": [
+          "Clauza else a unei bucle for se execută dacă iterabilul este epuizat fără executarea unui break pentru acea buclă. Ea aparține buclei, nu instrucțiunii if din interior, deci este aliniată cu for. Nu înseamnă „dacă nu s-a intrat în buclă” și nici „dacă ultima condiție if a fost falsă”.",
+          "La căutare, afișăm rezultatul și ieșim imediat când apare potrivirea. Dacă toate elementele au fost încercate fără succes, se execută else. Și lista goală conduce la else: nu există elemente rămase și nu s-a executat break. Astfel, cazul fără date este tratat natural.",
+          "Un continue nu împiedică executarea lui else, deoarece nu produce ieșirea anticipată din buclă. O excepție netratată sau ieșirea din funcție prin return întrerupe însă execuția înainte de această clauză. Formularea precisă este importantă: else nu este un bloc care rulează obligatoriu în orice împrejurare."
+        ],
+        "code": "date = [6, 9, 12]\ncautat = 7\nfor valoare in date:\n    if valoare == cautat:\n        print(\"găsit\")\n        break\nelse:\n    print(\"absent\")",
+        "output": "absent\n"
+      },
+      {
+        "title": "5. Prima apariție și comparația cu un flag",
+        "paragraphs": [
+          "Un flag este o variabilă care memorează dacă un eveniment s-a produs. În varianta clasică, pornim cu gasit = False, schimbăm valoarea la prima potrivire și verificăm flagul după buclă. Varianta for-else elimină această stare suplimentară atunci când singura întrebare finală este dacă am ieșit prin break.",
+          "Pentru prima apariție folosim enumerate, care furnizează atât indicele, cât și valoarea. Ieșirea imediată garantează că nu înlocuim poziția cu una ulterioară. Indicii sunt numerotați de la zero; dacă enunțul cere poziții de la unu, adaptăm afișarea sau folosim o numerotare corespunzătoare.",
+          "Flagul nu este o greșeală și poate fi mai familiar la început. El rămâne util dacă rezultatul logic trebuie folosit în mai multe calcule ulterioare. Alege varianta care exprimă mai clar cerința, dar nu amesteca inutil un flag și else pentru aceeași informație."
+        ],
+        "code": "date = [5, 2, 5, 8]\ncautat = 5\nfor indice, valoare in enumerate(date):\n    if valoare == cautat:\n        print(\"prima apariție:\", indice)\n        break\nelse:\n    print(\"absent\")\ngasit = False\nfor indice, valoare in enumerate(date):\n    if valoare == cautat:\n        gasit = True\n        print(\"cu flag:\", indice)\n        break\nif not gasit:\n    print(\"absent\")",
+        "output": "prima apariție: 0\ncu flag: 0\n"
+      },
+      {
+        "title": "6. Număr prim: căutarea unui divizor",
+        "paragraphs": [
+          "Un număr natural este prim dacă este mai mare decât unu și are numai divizorii unu și el însuși. Pentru a demonstra că nu este prim, este suficient să găsim un singur divizor propriu. De aceea, break este potrivit: după găsirea divizorului, alte încercări nu schimbă verdictul.",
+          "Nu trebuie să încercăm divizori mai mari decât rădăcina pătrată a numărului. Dacă n = a * b și ambii factori ar fi mai mari decât rădăcina lui n, produsul ar depăși n. Cel puțin unul dintre factorii unei descompuneri nebanale se află deci în intervalul testat. Folosim isqrt pentru rădăcina întreagă exactă, fără aproximări reale.",
+          "Numerele mai mici decât doi sunt tratate separat. Pentru doi și trei, intervalul divizorilor este gol, iar else confirmă corect că sunt prime. Nu lăsa aceste cazuri la voia întâmplării: ele verifică legătura dintre definiția matematică și limitele folosite în program."
+        ],
+        "code": "from math import isqrt\nfor n in [1, 2, 21, 29]:\n    if n < 2:\n        print(n, \"nu este prim\")\n    else:\n        for divizor in range(2, isqrt(n) + 1):\n            if n % divizor == 0:\n                print(n, \"nu este prim; divizor:\", divizor)\n                break\n        else:\n            print(n, \"este prim\")",
+        "output": "1 nu este prim\n2 este prim\n21 nu este prim; divizor: 3\n29 este prim\n"
+      },
+      {
+        "title": "7. else la while și condiția devenită falsă",
+        "paragraphs": [
+          "La while, clauza else se execută când condiția buclei devine falsă fără executarea unui break. Se execută și atunci când condiția este falsă de la prima evaluare. Dacă găsim o soluție și ieșim prin break, blocul else este sărit, la fel ca în cazul unei căutări cu for.",
+          "Exemplul caută primul pătrat perfect cel puțin egal cu un prag, fără să depășească o limită pentru rădăcină. Pentru primul prag există soluție și se execută break. Pentru al doilea prag sunt încercate toate rădăcinile permise, condiția devine falsă și se afișează mesajul de eșec.",
+          "Păstrează în minte două întrebări separate: de ce continuă bucla și de ce s-ar opri anticipat? Prima aparține condiției while, iar a doua deciziei care conține break. Această separare ajută la justificarea algoritmului și la alegerea testelor pentru ambele trasee."
+        ],
+        "code": "for prag in [20, 40]:\n    radacina = 1\n    while radacina <= 5:\n        if radacina * radacina >= prag:\n            print(prag, \"->\", radacina * radacina)\n            break\n        radacina += 1\n    else:\n        print(prag, \"-> fără soluție în limită\")",
+        "output": "20 -> 25\n40 -> fără soluție în limită\n"
+      },
+      {
+        "title": "8. Bucle imbricate și verificarea traseelor",
+        "paragraphs": [
+          "În bucle imbricate, break oprește numai bucla cea mai apropiată. În exemplu, fiecare linie este căutată separat; găsirea unui număr par într-o linie nu împiedică analizarea liniilor următoare. Clauza else aparține buclei interioare și semnalează numai absența unui număr par din linia curentă.",
+          "Dacă ai nevoie să închei întreaga căutare la prima potrivire dintr-un tabel, poți propaga informația printr-un flag verificat de bucla exterioară sau poți organiza căutarea într-o funcție care întoarce rezultatul. Nu presupune că două niveluri se opresc printr-un singur break.",
+          "Testează separat o potrivire la început, una la sfârșit și absența potrivirii. Adaugă o colecție goală pentru verificarea lui else. Pentru continue, include valori respinse consecutive. Astfel verifici nu doar răspunsul final, ci și dacă programul parcurge exact datele necesare și își păstrează progresul."
+        ],
+        "code": "tabel = [[1, 4, 6], [3, 5], [8, 9]]\nfor numar_linie, linie in enumerate(tabel, start=1):\n    for valoare in linie:\n        if valoare % 2 == 0:\n            print(numar_linie, \"primul par:\", valoare)\n            break\n    else:\n        print(numar_linie, \"fără numere pare\")",
+        "output": "1 primul par: 4\n2 fără numere pare\n3 primul par: 8\n"
+      }
+    ],
+    "pitfalls": [
+      "Confunzi break cu continue: primul încheie bucla, al doilea abandonează doar iterația curentă.",
+      "Aliniezi else cu if în loc de for sau while și schimbi complet sensul programului.",
+      "Crezi că else nu se execută pentru o colecție goală, deși nu a existat niciun break.",
+      "Uiți actualizarea din while pe traseul cu continue și creezi o repetare infinită.",
+      "Presupui că break oprește toate buclele imbricate, nu doar pe cea mai apropiată.",
+      "La testarea primalității, omiți cazul n < 2 și clasifici greșit zero sau unu."
+    ],
+    "exercises": [
+      {
+        "q": "Ce afișează o căutare for-else într-o listă goală?",
+        "a": "Se execută blocul else, deoarece parcurgerea este deja epuizată și nu s-a executat break. Într-o căutare obișnuită, acesta afișează mesajul de absență."
+      },
+      {
+        "q": "Un continue împiedică else al buclei?",
+        "a": "Nu. El trece la următoarea iterație. Dacă repetarea ajunge apoi la încheiere normală, fără break, else se execută; valorile sărite nu modifică această regulă."
+      },
+      {
+        "q": "De ce este suficient primul divizor găsit pentru a declara numărul compus?",
+        "a": "Existența unui singur divizor diferit de unu și de număr contrazice definiția primalității. Alți divizori nu mai pot schimba verdictul, deci putem opri căutarea."
+      },
+      {
+        "q": "Cum păstrezi prima poziție a valorii 7 într-o listă?",
+        "a": "Parcurgi perechile indice-valoare cu enumerate și, la prima egalitate cu 7, memorezi sau afișezi indicele și execuți break. Fără oprire, poți suprascrie rezultatul cu o apariție ulterioară."
+      },
+      {
+        "q": "Ce diferență există între pass și continue într-un if din interiorul buclei?",
+        "a": "După pass se execută instrucțiunile următoare din aceeași iterație. După continue, acestea sunt sărite și controlul trece la următorul element sau la testul buclei while."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Este else obligatoriu după o buclă?",
+        "a": "Nu. Îl folosești când încheierea fără break necesită o acțiune distinctă, precum raportarea unei căutări fără rezultat."
+      },
+      {
+        "q": "Este o variabilă flag mai puțin corectă decât for-else?",
+        "a": "Nu. Ambele variante sunt corecte dacă sunt implementate bine. Flagul păstrează explicit o stare, iar for-else exprimă direct încheierea fără ieșire anticipată."
+      },
+      {
+        "q": "Se execută else după break chiar dacă nu mai rămăseseră elemente?",
+        "a": "Nu. Contează executarea lui break, nu numărul elementelor rămase. Chiar și un break produs la ultimul element sare peste clauza else a acelei bucle."
+      }
+    ]
+  }
+]
