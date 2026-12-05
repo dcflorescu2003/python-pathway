@@ -9,6 +9,7 @@ import { learnChapters } from "@/data/learnChapters";
 import { chapterTheories } from "@/data/chapterTheory";
 import { advancedTheories } from "@/data/advancedTheory";
 import { simulatorsForChapter } from "@/data/simulators";
+import { articlesForChapter } from "@/data/lessonArticles";
 
 const LearnChapterPage = () => {
   const { slug } = useParams();
@@ -40,6 +41,7 @@ const LearnChapterPage = () => {
   }
 
   const sims = simulatorsForChapter(chapter.slug);
+  const deepArticles = articlesForChapter(chapter.slug);
   const index = learnChapters.indexOf(chapter);
   const prev = index > 0 ? learnChapters[index - 1] : undefined;
   const next = index < learnChapters.length - 1 ? learnChapters[index + 1] : undefined;
@@ -95,6 +97,22 @@ const LearnChapterPage = () => {
             </section>
           ))}
         </div>
+
+        {deepArticles.length > 0 && (
+          <div className="mt-12 rounded-xl border border-primary/40 bg-muted/20 p-6">
+            <h2 className="text-lg font-semibold">Articole aprofundate</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Explicații detaliate, exemple rulate și exerciții cu răspuns.</p>
+            <ul className="mt-4 space-y-2">
+              {deepArticles.map((d) => (
+                <li key={d.slug}>
+                  <Link to={`/invata/${chapter.slug}/${d.slug}`} className="flex min-h-12 items-center justify-between gap-2 rounded-lg border border-border/60 px-4 py-2 hover:border-primary">
+                    <span>{d.title}</span><ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {sims.length > 0 && (
           <div className="mt-12 rounded-xl border border-primary/40 bg-muted/20 p-6">
