@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { useSeoHead } from "@/hooks/useSeoHead";
 import { simulators, getSimTheory, getSimContext } from "@/data/simulators";
 import { learnChapters } from "@/data/learnChapters";
+import { getSimArticle } from "@/data/simArticles";
+import SimArticleView from "@/components/web/SimArticleView";
 
 const LABELS = ["Ce rezolvă", "Cum funcționează", "Exemplu", "Ce urmărești în simulare", "Complexitate", "Încearcă singur"];
 
@@ -66,6 +68,7 @@ export default function SimulatorPage() {
 
   const theory = getSimTheory(sim.key) ?? [];
   const context = getSimContext(sim.key);
+  const article = getSimArticle(sim.key);
   const siblings = simulators.filter((s) => s.group === sim.group);
   const i = siblings.indexOf(sim);
   const prev = siblings[i - 1];
@@ -122,6 +125,7 @@ export default function SimulatorPage() {
               <p className="mt-2 leading-relaxed text-foreground/90">{t}</p>
             </section>
           ))}
+          {article && <SimArticleView a={article} />}
           {chapters.length > 0 && (
             <section>
               <h2 className="text-xl font-semibold">Lecția asociată</h2>
