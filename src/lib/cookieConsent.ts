@@ -22,7 +22,7 @@ const FC_SRC = "https://fundingchoicesmessages.google.com/i/pub-8441862030200888
 
 // Google's official "googlefcPresent" signal: tells AdSense the Google CMP is on the page.
 const signalGooglefcPresent = () => {
-  if (window.frames.namedItem?.("googlefcPresent")) return;
+  if (document.querySelector('iframe[name="googlefcPresent"]')) return;
   if (!document.body) return;
   const frame = document.createElement("iframe");
   frame.name = "googlefcPresent";
