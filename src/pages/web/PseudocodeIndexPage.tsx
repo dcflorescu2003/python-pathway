@@ -5,7 +5,8 @@ import WebLayout from "@/components/web/WebLayout";
 import { Button } from "@/components/ui/button";
 import { useSeoHead } from "@/hooks/useSeoHead";
 import { pseudoLessons } from "@/data/pseudocodeLessons";
-import { pseudoProblems, pseudoChapters } from "@/data/pseudocodeProblems";
+import { pseudoChapters } from "@/data/pseudocodeProblems";
+import { pseudoProblemGroups } from "@/data/pseudocodeProblemGroups";
 
 const PseudocodeIndexPage = () => {
   useSeoHead({ canonicalPath: "/pseudocod", ogType: "website" });
@@ -61,21 +62,21 @@ const PseudocodeIndexPage = () => {
               Probleme — Capitolul {ch}: {pseudoChapters[ch].title}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">{pseudoChapters[ch].description}</p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {pseudoProblems.filter((p) => p.chapter === ch).map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    to={`/pseudocod/probleme/${p.slug}`}
-                    className="flex min-h-[48px] items-center justify-between gap-2 rounded-lg border border-border/60 bg-card px-4 py-3 hover:border-primary/50"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Code2 className="h-4 w-4 text-primary" /> {p.title}
-                    </span>
-                    <span className="text-xs font-mono text-muted-foreground">{p.difficulty}</span>
-                  </Link>
-                </li>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {pseudoProblemGroups.filter((g) => g.chapter === ch).map((g) => (
+                <Link
+                  key={g.slug}
+                  to={`/pseudocod/probleme/${g.slug}`}
+                  className="group rounded-xl border border-border/60 bg-card p-5 hover:border-primary/50"
+                >
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                    <Code2 className="h-4 w-4 text-primary" /> {g.problems.length} probleme
+                  </div>
+                  <h3 className="mt-2 text-lg font-semibold group-hover:text-primary">{g.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{g.description}</p>
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
         ))}
 
