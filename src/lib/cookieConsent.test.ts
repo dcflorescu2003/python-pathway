@@ -1,44 +1,94 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Capacitor } from "@capacitor/core";
-import { loadAdSenseIfConsented, setCookieConsent } from "./cookieConsent";
+import { isAdSenseContentPath, loadAdSense, openCookieSettings, setCookieConsent } from "./cookieConsent";
 
 vi.mock("@capacitor/core", () => ({
   Capacitor: { isNativePlatform: vi.fn(() => false) },
 }));
 
-describe("AdSense consent and platform protection", () => {
+type PrivacyWindow = Window & {
+  googlefc?: { callbackQueue: Array<{ CONSENT_API_READY: () => void }>; showRevocationMessage?: () => void };
+};
+
+describe("AdSense Google CMP and platform protection", () => {
   beforeEach(() => {
     localStorage.clear();
     document.getElementById("pyro-adsense-script")?.remove();
+    delete (window as PrivacyWindow).googlefc;
+    window.history.replaceState({}, "", "/invata/clasa-9");
     vi.mocked(Capacitor.isNativePlatform).mockReturnValue(false);
   });
 
-  it("does not load AdSense before a consent choice", () => {
-    loadAdSenseIfConsented();
-    expect(document.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
+  it("bootstraps the published Google CMP before a local consent choice", () => {
+    loadAdSense();
+    expect(document.querySelector('script[src*="adsbygoogle.js"]')).not.toBeNull();
+    expect(localStorage.getItem("cookie_consent")).toBeNull();
   });
 
-  it("does not load AdSense when only essential storage is accepted", () => {
+  it("does not treat a legacy refusal as a reason to hide Google's consent settings", () => {
     setCookieConsent("essential");
-    loadAdSenseIfConsented();
-    expect(document.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
+    loadAdSense();
+    expect(document.querySelector('script[src*="adsbygoogle.js"]')).not.toBeNull();
+    expect(localStorage.getItem("cookie_consent")).toBe("essential");
   });
 
-  it("never loads web ads on native platforms even with accepted consent", () => {
+  it("never loads web ads or privacy messaging on native platforms", () => {
     setCookieConsent("accepted");
     vi.mocked(Capacitor.isNativePlatform).mockReturnValue(true);
-    loadAdSenseIfConsented();
+    loadAdSense();
+    openCookieSettings();
     expect(document.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
+    expect((window as PrivacyWindow).googlefc).toBeUndefined();
   });
 
-  it("loads the correct publisher only once on consenting web browsers", () => {
-    setCookieConsent("accepted");
-    loadAdSenseIfConsented();
-    loadAdSenseIfConsented();
+  it("loads the correct publisher only once on public content pages", () => {
+    loadAdSense();
+    loadAdSense();
     const scripts = document.head.querySelectorAll<HTMLScriptElement>('script[src*="adsbygoogle.js"]');
     expect(scripts).toHaveLength(1);
     expect(scripts[0]?.src).toBe("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8441862030200888");
     expect(scripts[0]?.async).toBe(true);
     expect(scripts[0]?.crossOrigin).toBe("anonymous");
+  });
+
+  it("never bootstraps Google messaging inside an iframe", () => {
+    const frame = document.createElement("iframe");
+    document.body.appendChild(frame);
+    const framedWindow = frame.contentWindow;
+    if (!framedWindow) throw new Error("Frame window missing");
+    const self = vi.spyOn(window, "self", "get").mockReturnValue(framedWindow);
+    try {
+      loadAdSense();
+      openCookieSettings();
+      expect(document.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
+      expect((window as PrivacyWindow).googlefc).toBeUndefined();
+    } finally {
+      self.mockRestore();
+      frame.remove();
+    }
+  });
+
+  it.each(["/auth", "/account", "/teacher", "/test/123", "/privacy-policy", "/algolab/index.html", "/invata-fake"])("does not bootstrap on interface or unrelated page %s", (path) => {
+    window.history.replaceState({}, "", path);
+    loadAdSense();
+    expect(document.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
+    expect(isAdSenseContentPath(path)).toBe(false);
+  });
+
+  it.each(["/", "/invata/clasa-9", "/pseudocod/simulator", "/simulatoare/factorial", "/tutoriale/profesori"])("allows public educational content %s", (path) => {
+    expect(isAdSenseContentPath(path)).toBe(true);
+  });
+
+  it("queues the official Google revocation entrypoint without changing a local choice", () => {
+    setCookieConsent("essential");
+    openCookieSettings();
+    const messaging = (window as PrivacyWindow).googlefc;
+    const reopen = vi.fn();
+    if (!messaging) throw new Error("Google privacy queue missing");
+    messaging.showRevocationMessage = reopen;
+    expect(reopen).not.toHaveBeenCalled();
+    messaging.callbackQueue[0]?.CONSENT_API_READY();
+    expect(reopen).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem("cookie_consent")).toBe("essential");
   });
 });

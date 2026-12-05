@@ -17,4 +17,5 @@
 - [x] Verificare prin eticheta statică existentă; păstrarea sitemap-pages.xml ca unic sitemap.
 - [x] Text educațional pentru JavaScript dezactivat și linkuri pentru preferințele de publicitate în politica de confidențialitate.
 - [x] Patru teste pentru protecția nativă și consimțământ; verificare în browser pe desktop, mobil și cu JavaScript dezactivat.
-- [ ] Încărcarea AdSense independent de banner: utilizatorul a confirmat că mesajul Google CMP nu este încă publicat; așteaptă publicarea și validarea integrării.
+- [x] Mesajul Google CMP este publicat: activare pe paginile educaționale web, înlocuirea bannerului local și redeschiderea preferințelor prin Google.
+- [x] Teste și verificarea încărcării pe desktop/mobil, fără banner dublu; setările folosesc coada Google. Mesajul real pe domeniul public se verifică după publicarea site-ului (cererile Google au fost izolate în testul local).

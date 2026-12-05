@@ -84,7 +84,7 @@ const PrivacyPolicyPage = () => {
           Folosim stocare locală esențială pentru autentificare și funcționarea aplicației (de exemplu, sesiunea de login și progresul). Acestea sunt strict necesare și nu cer consimțământ.
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-          Pe site-ul web, doar dacă vă dați acordul prin bannerul de consimțământ, Google AdSense poate folosi cookie-uri și tehnologii similare pentru a afișa reclame, inclusiv reclame personalizate, care susțin varianta gratuită a aplicației. Google poate prelucra date conform{" "}
+          Pe paginile educaționale ale site-ului web, Google AdSense gestionează preferințele de publicitate prin mesajul oficial Google. Utilizarea cookie-urilor și a datelor pentru personalizarea reclamelor depinde de alegerile exprimate în acest mesaj. Google poate prelucra date conform{" "}
           <a
             href="https://policies.google.com/technologies/partner-sites"
             target="_blank"
@@ -93,10 +93,10 @@ const PrivacyPolicyPage = () => {
           >
             politicii Google privind site-urile partenere
           </a>
-          . Fără acordul dumneavoastră, scriptul AdSense nu se încarcă deloc.
+          . Scriptul Google se încarcă pentru a putea afișa mesajul de consimțământ; încărcarea lui nu reprezintă acceptarea reclamelor personalizate. Alegerea salvată în vechiul banner PyRo nu înlocuiește consimțământul cerut de Google. În aplicațiile native iOS și Android nu încărcăm acest script web.
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-          Vă puteți modifica oricând alegerea din butonul „Setări cookie-uri" din subsolul site-ului. Dacă retrageți consimțământul după ce l-ați acordat, reclamele deja încărcate rămân până la reîmprospătarea paginii, dar nu se mai încarcă altele noi.
+          Vă puteți modifica oricând alegerea din butonul „Setări cookie-uri" din subsolul site-ului. Acest buton redeschide mesajul Google, unde puteți revizui sau retrage consimțământul. Afișarea reclamelor este gestionată de Google în funcție de preferințele dumneavoastră și de regulile aplicabile.
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed mt-2">
           Puteți gestiona sau dezactiva personalizarea reclamelor Google din{" "}

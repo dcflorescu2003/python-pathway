@@ -8,5 +8,5 @@
 - Algorithm simulators (/simulatoare/*) embed the static lab public/algolab/index.html via iframe with ?m= (graphs) or ?g=&t= (others); graph pages share the graph through localStorage — keeps one simulation engine for all pages.
 - Short pseudocode problems are published grouped by theme (src/data/pseudocodeProblemGroups.ts → /pseudocod/probleme/:group); old per-problem URLs redirect to group#slug and only group URLs go in the sitemap — fewer, richer pages for AdSense/SEO.
 - Grade learning hubs share a data-driven resource catalogue and page component, linking existing articles rather than duplicating them — keeps curriculum navigation consistent and canonical URLs stable.
-- AdSense loading must enforce the native-platform guard inside the loader and preserve consent gating; the static account meta tag handles ownership verification without unconditional third-party requests.
+- AdSense bootstraps the published Google CMP only on public educational pages and outside native apps/iframes; Google owns TCF consent and settings use its callback queue, never a legacy localStorage acceptance — avoids circular consent loading and duplicate banners.
 - The index.html noscript catalogue is an accessibility fallback, not per-route prerendering; never treat it as the full article HTML or an AdSense approval fix.
