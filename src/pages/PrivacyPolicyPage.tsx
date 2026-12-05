@@ -29,7 +29,7 @@ const PrivacyPolicyPage = () => {
       </header>
 
       <main className="px-6 py-6 max-w-2xl mx-auto prose prose-sm prose-invert">
-        <p className="text-xs text-muted-foreground mb-6">Ultima actualizare: 19 septembrie 2026</p>
+        <p className="text-xs text-muted-foreground mb-6">Ultima actualizare: 5 decembrie 2026</p>
 
         <h2 className="text-base font-bold text-foreground mt-6 mb-2">1. Introducere</h2>
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -97,6 +97,17 @@ const PrivacyPolicyPage = () => {
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed mt-2">
           Vă puteți modifica oricând alegerea din butonul „Setări cookie-uri" din subsolul site-ului. Dacă retrageți consimțământul după ce l-ați acordat, reclamele deja încărcate rămân până la reîmprospătarea paginii, dar nu se mai încarcă altele noi.
+        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+          Puteți gestiona sau dezactiva personalizarea reclamelor Google din{" "}
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+            Setările pentru reclame Google
+          </a>
+          . Pentru preferințele privind publicitatea bazată pe interese ale altor furnizori participanți, puteți consulta{" "}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+            opțiunile Digital Advertising Alliance
+          </a>
+          . Aceste setări nu retrag automat consimțământul acordat pe PyRo și nu elimină neapărat toate reclamele; folosiți și „Setări cookie-uri” pentru alegerea privind acest site.
         </p>
 
         <h2 className="text-base font-bold text-foreground mt-6 mb-2">9. Minori</h2>

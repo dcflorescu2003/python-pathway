@@ -3,6 +3,8 @@
 // Notă: această cheie e intenționat globală (nu namespaced pe user.id) —
 // consimțământul ține de browser/dispozitiv, nu de contul autentificat.
 
+import { Capacitor } from "@capacitor/core";
+
 export type CookieConsent = "accepted" | "essential";
 
 const CONSENT_KEY = "cookie_consent";
@@ -36,8 +38,10 @@ export const openCookieSettings = () => {
 // Încarcă scriptul AdSense DOAR după consimțământul explicit al utilizatorului.
 // Fără accept, scriptul nu ajunge niciodată în pagină.
 export const loadAdSenseIfConsented = () => {
-  if (getCookieConsent() !== "accepted") return;
+  // Protecția rămâne în loader, indiferent de cine îl apelează.
+  if (Capacitor.isNativePlatform()) return;
   if (typeof document === "undefined") return;
+  if (getCookieConsent() !== "accepted") return;
   if (document.getElementById(ADSENSE_SCRIPT_ID)) return;
 
   const script = document.createElement("script");

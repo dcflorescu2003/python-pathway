@@ -12,3 +12,9 @@
 - [x] Pagini IX–XI cu toate resursele în ordine logică; pseudocod primul la IX.
 - [x] Submeniu desktop/mobil, acces din prezentarea generală și sitemap unic actualizat.
 - [x] Verificare navigare și afișare pe desktop și mobil.
+
+# Pregătire AdSense fără ocolirea consimțământului
+- [x] Verificare prin eticheta statică existentă; păstrarea sitemap-pages.xml ca unic sitemap.
+- [x] Text educațional pentru JavaScript dezactivat și linkuri pentru preferințele de publicitate în politica de confidențialitate.
+- [x] Patru teste pentru protecția nativă și consimțământ; verificare în browser pe desktop, mobil și cu JavaScript dezactivat.
+- [ ] Încărcarea AdSense independent de banner: utilizatorul a confirmat că mesajul Google CMP nu este încă publicat; așteaptă publicarea și validarea integrării.

@@ -24,7 +24,9 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="google-site-verification" content="hHFIUXOY7L_jZDmB18vPZdWCAIQe8kQAI-YZpmWBV0g" />
     <meta name="google-adsense-account" content="ca-pub-8441862030200888" />
-    <!-- AdSense se încarcă dinamic din aplicație DOAR după consimțământul GDPR (vezi src/lib/cookieConsent.ts). -->
+    <!-- Eticheta de mai sus permite verificarea AdSense fără încărcarea reclamelor.
+         Scriptul rămâne condiționat de consimțământ și de platforma web;
+         nu îl înlocuiți cu un script extern necondiționat (aplicații native / GDPR). -->
     <script>
       // Canonicalize www -> non-www for consistency with sitemap/canonical tags.
       if (window.location.hostname.startsWith("www.")) {
@@ -116,7 +118,30 @@
       })();
     </script>
 
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <main>
+          <h1>PyRo — Python și informatică pentru liceu</h1>
+          <p>PyRo oferă lecții gratuite de informatică, exemple rezolvate și exerciții pentru elevii de liceu. Materialele sunt organizate pe clase, de la pseudocod și fundamentele Python până la recursivitate, grafuri și tehnici de programare.</p>
+          <p>JavaScript este dezactivat în acest browser. Activează-l pentru a deschide lecțiile complete și a folosi exercițiile și simulatoarele interactive.</p>
+          <h2>Lecții gratuite, în ordine de studiu</h2>
+          <ul>
+            <li><a href="/invata/clasa-9">Clasa a IX-a</a>: mai întâi pseudocod, apoi Python — operatori, decizii cu if și match, bucle while și for, break, continue și else.</li>
+            <li><a href="/invata/clasa-10">Clasa a X-a</a>: structuri de date, recursivitate și aplicații practice.</li>
+            <li><a href="/invata/clasa-11">Clasa a XI-a</a>: grafuri, backtracking, programare dinamică, Greedy și Divide et Impera.</li>
+          </ul>
+          <h2>Exemple și aplicații practice</h2>
+          <p>Articolele explică pașii algoritmilor, prezintă exemple de cod și rezultate, greșeli frecvente și exerciții. Simulatoarele permit urmărirea execuției pas cu pas.</p>
+          <ul>
+            <li><a href="/invata">Toate lecțiile gratuite</a></li>
+            <li><a href="/pseudocod">Lecții și probleme de pseudocod</a></li>
+            <li><a href="/simulatoare">Simulatoare de algoritmi</a></li>
+            <li><a href="/about">Despre PyRo</a></li>
+            <li><a href="/privacy-policy">Politica de confidențialitate</a></li>
+          </ul>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
