@@ -234,7 +234,7 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                         <CardContent className="p-0">
                           <button
                             onClick={() => setExpandedChallenge(isExpanded ? null : ch.id)}
-                            className="w-full p-3 flex items-center justify-between text-left"
+                            className="w-full px-3 pt-3 pb-2 flex items-center justify-between gap-2 text-left"
                           >
                             <div className="flex items-center gap-2 flex-1 min-w-0">
                               {ch.item_type === "lesson" ? (
@@ -254,29 +254,30 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                                 </p>
                               </div>
                             </div>
-                            <div className="flex items-center gap-1 shrink-0">
-                              <input
-                                type="date"
-                                aria-label="Termen limită"
-                                title="Modifică termenul"
-                                value={ch.due_date ?? ""}
-                                onClick={(e) => e.stopPropagation()}
-                                onChange={(e) => handleDueDateChange(ch.id, e.target.value)}
-                                className="h-8 w-[130px] rounded-md border border-input bg-background px-1 text-[11px] text-foreground"
-                              />
-                              <button
-                                onClick={(e) => { e.stopPropagation(); handleDeleteChallenge(ch.id); }}
-                                className="p-1.5 rounded-md hover:bg-destructive/10 text-muted-foreground hover:text-destructive"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
-                              {isExpanded ? (
-                                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-                              ) : (
-                                <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                              )}
-                            </div>
+                            {isExpanded ? (
+                              <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+                            ) : (
+                              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                            )}
                           </button>
+                          <div className="flex flex-wrap items-center gap-2 px-3 pb-3">
+                            <input
+                              type="date"
+                              aria-label="Termen limită"
+                              title="Modifică termenul"
+                              value={ch.due_date ?? ""}
+                              onChange={(e) => handleDueDateChange(ch.id, e.target.value)}
+                              className="h-10 min-w-[140px] rounded-md border border-input bg-background px-2 text-xs text-foreground"
+                            />
+                            <button
+                              type="button"
+                              aria-label="Șterge"
+                              onClick={() => handleDeleteChallenge(ch.id)}
+                              className="ml-auto flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
 
                           {isExpanded && ch.item_type === "problem" && (() => {
                             const prob = allProblems.find((p) => p.id === ch.item_id);
@@ -378,7 +379,7 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
     return (
       <Card key={g.key} className="border-primary/30">
         <CardContent className="p-0">
-          <button onClick={() => setExpandedGroup(open ? null : g.key)} className="w-full p-3 flex items-center justify-between text-left gap-2">
+          <button onClick={() => setExpandedGroup(open ? null : g.key)} className="w-full px-3 pt-3 pb-2 flex items-center justify-between text-left gap-2">
             <div className="flex items-center gap-2 flex-1 min-w-0">
               <Target className="h-4 w-4 text-primary shrink-0" />
               <div className="min-w-0">
@@ -392,35 +393,33 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                 )}
               </div>
             </div>
-            <div className="flex items-center gap-1 shrink-0">
+            {open ? <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
+          </button>
+          <div className="flex flex-wrap items-center gap-2 px-3 pb-3">
               {isScheduled(g.publish_at) && (
                 <button type="button" title="Publică acum" aria-label="Publică acum"
-                  onClick={async (e) => {
-                    e.stopPropagation();
+                  onClick={async () => {
                     try { await updateGroup.mutateAsync({ ids, patch: { publish_at: new Date().toISOString() } }); toast.success("Provocare publicată"); }
                     catch { toast.error("Nu am putut publica provocarea"); }
                   }}
-                  className="h-8 rounded-md border border-primary/40 px-2 text-[11px] font-semibold text-primary">Publică acum</button>
+                  className="h-10 rounded-md border border-primary/40 px-3 text-xs font-semibold text-primary">Publică acum</button>
               )}
               <input type="date" aria-label="Termen limită provocare" title="Modifică termenul pentru toată provocarea"
-                value={g.due_date ?? ""} onClick={(e) => e.stopPropagation()}
+                value={g.due_date ?? ""}
                 onChange={async (e) => {
                   try { await updateGroup.mutateAsync({ ids, patch: { due_date: e.target.value || null } }); toast.success("Termen actualizat"); }
                   catch { toast.error("Nu am putut actualiza termenul"); }
                 }}
-                className="h-8 w-[130px] rounded-md border border-input bg-background px-1 text-[11px] text-foreground" />
-              <button aria-label="Șterge provocarea"
-                onClick={async (e) => {
-                  e.stopPropagation();
+                className="h-10 min-w-[140px] rounded-md border border-input bg-background px-2 text-xs text-foreground" />
+              <button type="button" aria-label="Șterge provocarea"
+                onClick={async () => {
                   if (!confirm(`Ștergi provocarea „${g.title}” (${g.items.length} itemi)?`)) return;
                   try { await deleteGroup.mutateAsync(ids); toast.success("Provocare eliminată."); } catch { toast.error("Eroare."); }
                 }}
-                className="p-1.5 rounded-md hover:bg-destructive/10 text-muted-foreground hover:text-destructive">
-                <Trash2 className="h-3.5 w-3.5" />
+                className="ml-auto flex h-10 w-10 items-center justify-center rounded-md hover:bg-destructive/10 text-muted-foreground hover:text-destructive">
+                <Trash2 className="h-4 w-4" />
               </button>
-              {open ? <ChevronDown className="h-4 w-4 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 text-muted-foreground" />}
-            </div>
-          </button>
+          </div>
           {open && <div className="border-t border-border p-2 space-y-2">{g.items.map(renderChallengeCard)}</div>}
         </CardContent>
       </Card>
