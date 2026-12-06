@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useClassMembers, useClassChallenges, useDeleteChallenge, useUpdateChallengeDueDate, useUpdateChallengeGroup, useDeleteChallengeGroup, useRemoveClassMember } from "@/hooks/useTeacher";
-import { groupChallenges, type ChallengeGroup } from "@/lib/challengeGroups";
+import { groupChallenges, isScheduled, formatPublishAt, type ChallengeGroup } from "@/lib/challengeGroups";
 import { useChapters } from "@/hooks/useChapters";
 import { useProblems } from "@/hooks/useProblems";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -387,9 +387,21 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                   {g.items.length} {g.items.length === 1 ? "item" : "itemi"} · {doneAll}/{members.length} elevi au terminat tot
                   {g.due_date && ` · Termen: ${formatDueDate(g.due_date)}`}
                 </p>
+                {isScheduled(g.publish_at) && g.publish_at && (
+                  <p className="text-[10px] font-semibold text-amber-400">Programată · se publică pe {formatPublishAt(g.publish_at)}</p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
+              {isScheduled(g.publish_at) && (
+                <button type="button" title="Publică acum" aria-label="Publică acum"
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    try { await updateGroup.mutateAsync({ ids, patch: { publish_at: new Date().toISOString() } }); toast.success("Provocare publicată"); }
+                    catch { toast.error("Nu am putut publica provocarea"); }
+                  }}
+                  className="h-8 rounded-md border border-primary/40 px-2 text-[11px] font-semibold text-primary">Publică acum</button>
+              )}
               <input type="date" aria-label="Termen limită provocare" title="Modifică termenul pentru toată provocarea"
                 value={g.due_date ?? ""} onClick={(e) => e.stopPropagation()}
                 onChange={async (e) => {

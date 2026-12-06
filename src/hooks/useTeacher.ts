@@ -193,7 +193,7 @@ export function useDeleteClass() {
 export function useCreateChallenge() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (challenges: { class_id: string; item_type: string; item_id: string; due_date?: string | null; group_id?: string; group_title?: string | null; sort_order?: number }[]) => {
+    mutationFn: async (challenges: { class_id: string; item_type: string; item_id: string; due_date?: string | null; group_id?: string; group_title?: string | null; sort_order?: number; publish_at?: string }[]) => {
       const { error } = await supabase.from("challenges").insert(challenges);
       if (error) throw error;
     },
@@ -215,7 +215,7 @@ export function useUpdateChallengeDueDate() {
 export function useUpdateChallengeGroup() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ ids, patch }: { ids: string[]; patch: { due_date?: string | null; group_title?: string | null } }) => {
+    mutationFn: async ({ ids, patch }: { ids: string[]; patch: { due_date?: string | null; group_title?: string | null; publish_at?: string } }) => {
       const { error } = await supabase.from("challenges").update(patch).in("id", ids);
       if (error) throw error;
     },

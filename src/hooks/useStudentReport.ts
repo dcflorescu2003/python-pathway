@@ -34,7 +34,8 @@ export function useReportDeps(classId: string | null) {
       const { data } = await supabase
         .from("challenges")
         .select("item_type, item_id, due_date, group_title, created_at, sort_order")
-        .eq("class_id", classId as string);
+        .eq("class_id", classId as string)
+        .lte("publish_at", new Date().toISOString());
       return (data ?? []) as any[];
     },
     enabled: !!classId,

@@ -30,3 +30,16 @@ describe("groupChallenges", () => {
     expect(groups[0].items.map((i) => i.id)).toEqual(["y", "z", "x"]);
   });
 });
+
+import { isScheduled, isDueBeforePublish } from "./challengeGroups";
+describe("publicare programată", () => {
+  it("o provocare cu data publicării în viitor e programată", () => {
+    const now = new Date("2026-12-06T10:00:00Z");
+    expect(isScheduled("2026-12-07T08:00:00Z", now)).toBe(true);
+    expect(isScheduled("2026-12-06T09:00:00Z", now)).toBe(false);
+  });
+  it("termenul nu poate fi înaintea zilei publicării", () => {
+    expect(isDueBeforePublish("2026-12-05", "2026-12-07T10:00:00")).toBe(true);
+    expect(isDueBeforePublish("2026-12-07", "2026-12-07T10:00:00")).toBe(false);
+  });
+});

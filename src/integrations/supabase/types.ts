@@ -93,6 +93,7 @@ export type Database = {
           id: string
           item_id: string
           item_type: string
+          publish_at: string
           sort_order: number
         }
         ComputedFields: never
@@ -105,6 +106,7 @@ export type Database = {
           id?: string
           item_id: string
           item_type: string
+          publish_at?: string
           sort_order?: number
         }
         Update: {
@@ -116,6 +118,7 @@ export type Database = {
           id?: string
           item_id?: string
           item_type?: string
+          publish_at?: string
           sort_order?: number
         }
         Relationships: [

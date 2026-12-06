@@ -92,6 +92,13 @@
       "when": 1795679141257,
       "tag": "0012_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796550437013,
+      "tag": "0013_challenge_publish_at",
+      "breakpoints": true
     }
   ]
 }

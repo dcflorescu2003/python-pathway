@@ -5,6 +5,7 @@ export interface GroupableChallenge {
   created_at: string;
   due_date: string | null;
   sort_order?: number | null;
+  publish_at?: string | null;
 }
 
 export interface ChallengeGroup<T extends GroupableChallenge> {
@@ -12,6 +13,7 @@ export interface ChallengeGroup<T extends GroupableChallenge> {
   title: string;
   created_at: string;
   due_date: string | null;
+  publish_at: string | null;
   items: T[];
 }
 
@@ -26,7 +28,7 @@ export function groupChallenges<T extends GroupableChallenge>(rows: T[]): Challe
     const key = r.group_id || r.id;
     let g = map.get(key);
     if (!g) {
-      g = { key, title: r.group_title || defaultGroupTitle(r.created_at), created_at: r.created_at, due_date: r.due_date, items: [] };
+      g = { key, title: r.group_title || defaultGroupTitle(r.created_at), created_at: r.created_at, due_date: r.due_date, publish_at: r.publish_at ?? null, items: [] };
       map.set(key, g);
     }
     g.items.push(r);
@@ -34,4 +36,21 @@ export function groupChallenges<T extends GroupableChallenge>(rows: T[]): Challe
   }
   for (const g of map.values()) g.items.sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
   return [...map.values()].sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+/** True while a challenge is scheduled and not yet visible to students. */
+export function isScheduled(publishAt: string | null | undefined, now: Date = new Date()): boolean {
+  return !!publishAt && new Date(publishAt).getTime() > now.getTime();
+}
+
+/** Due date (YYYY-MM-DD) must not be before the publish day. */
+export function isDueBeforePublish(dueDate: string | null | undefined, publishAt: string | null | undefined): boolean {
+  if (!dueDate || !publishAt) return false;
+  const d = new Date(publishAt);
+  const pub = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return dueDate < pub;
+}
+
+export function formatPublishAt(publishAt: string): string {
+  return new Date(publishAt).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }

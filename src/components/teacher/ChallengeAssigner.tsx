@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useChapters } from "@/hooks/useChapters";
 import { useProblems } from "@/hooks/useProblems";
 import { useCreateChallenge } from "@/hooks/useTeacher";
+import { isScheduled, isDueBeforePublish, formatPublishAt } from "@/lib/challengeGroups";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookOpen, Code, Check, ChevronDown, ChevronRight, Eye } from "lucide-react";
 import { toast } from "sonner";
@@ -93,6 +94,7 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
   const allProblems = problemsData?.problems ?? [];
   const createChallenge = useCreateChallenge();
   const [dueDate, setDueDate] = useState<string>("");
+  const [publishAtLocal, setPublishAtLocal] = useState<string>("");
   const [selected, setSelected] = useState<{ type: string; id: string }[]>([]);
   const [expandedChapter, setExpandedChapter] = useState<string | null>(null);
   const [expandedLesson, setExpandedLesson] = useState<string | null>(null);
@@ -114,16 +116,22 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
 
   const handleAssign = async () => {
     if (selected.length === 0) return;
+    const publishAt = publishAtLocal ? new Date(publishAtLocal).toISOString() : null;
+    const scheduled = isScheduled(publishAt);
+    if (isDueBeforePublish(dueDate, publishAt)) {
+      toast.error("Termenul limită nu poate fi înaintea datei de publicare.");
+      return;
+    }
     try {
       await createChallenge.mutateAsync(
         (() => {
           const group_id = crypto.randomUUID();
           const group_title = groupTitle.trim() || null;
-          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title }));
+          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title, ...(scheduled && publishAt ? { publish_at: publishAt } : {}) }));
         })()
       );
 
-      try {
+      if (!scheduled) try {
         const { data: members } = await supabase
           .from("class_members")
           .select("student_id")
@@ -150,7 +158,7 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
         console.error("Notification error:", notifErr);
       }
 
-      toast.success(`${selected.length} provocări atribuite!`);
+      toast.success(scheduled && publishAt ? `Provocare programată pentru ${formatPublishAt(publishAt)}` : `${selected.length} provocări atribuite!`);
       onClose();
     } catch {
       toast.error("Eroare la atribuirea provocărilor.");
@@ -299,6 +307,13 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
         <input id="challenge-title" value={groupTitle} onChange={(e) => setGroupTitle(e.target.value)} maxLength={80}
           placeholder="ex: Tema – Structuri repetitive"
           className="h-12 rounded-md border border-input bg-background px-3 text-sm text-foreground" />
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label htmlFor="challenge-publish" className="text-xs font-medium text-muted-foreground">Data și ora publicării (gol = acum)</label>
+        <input id="challenge-publish" type="datetime-local" value={publishAtLocal} onChange={(e) => setPublishAtLocal(e.target.value)}
+          className="h-12 rounded-md border border-input bg-background px-3 text-sm text-foreground" />
+        <p className="text-[11px] text-muted-foreground">Până atunci o vezi doar tu și co-profesorii clasei.</p>
       </div>
 
       <div className="flex flex-col gap-1">
