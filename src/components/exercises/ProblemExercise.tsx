@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import CodeEditor, { useAutocompletePreference } from "@/components/CodeEditor";
 import RichContent from "@/components/RichContent";
-import { usePyodide, type TestResult } from "@/hooks/usePyodide";
+import { usePyodide, isTimeoutError, type TestResult } from "@/hooks/usePyodide";
 import { toast } from "sonner";
 
 interface TestCase {
@@ -59,6 +59,7 @@ const ProblemExercise = ({ exercise, onAnswer, feedback }: ProblemExerciseProps)
   };
 
   const visibleResults = results ? results.filter((r) => !r.hidden) : null;
+  const hiddenTimeout = results?.find((r) => r.hidden && isTimeoutError(r.error));
   const passedCount = results?.filter((r) => r.passed).length ?? 0;
   const totalCount = results?.length ?? 0;
 
@@ -154,6 +155,10 @@ const ProblemExercise = ({ exercise, onAnswer, feedback }: ProblemExerciseProps)
               </CardContent>
             </Card>
           ))}
+
+          {hiddenTimeout && (
+            <p className="text-xs font-mono text-destructive">Test ascuns: {hiddenTimeout.error}</p>
+          )}
 
           {passedCount < totalCount && exercise.solution && (
             <div className="space-y-3 pt-2">

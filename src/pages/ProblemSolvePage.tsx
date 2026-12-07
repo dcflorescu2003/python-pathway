@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import CodeEditor, { useAutocompletePreference } from "@/components/CodeEditor";
 import RichContent from "@/components/RichContent";
 import { useProblems } from "@/hooks/useProblems";
-import { usePyodide, type TestResult, type StaticCheckResult } from "@/hooks/usePyodide";
+import { usePyodide, isTimeoutError, SKIPPED_AFTER_TIMEOUT_MESSAGE, type TestResult, type StaticCheckResult } from "@/hooks/usePyodide";
 import { useProgress } from "@/hooks/useProgress";
 import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/integrations/supabase/client";
@@ -246,6 +246,13 @@ const ProblemSolvePage = () => {
                     {result.passed ? <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" /> : <XCircle className="h-4 w-4 text-destructive flex-shrink-0" />}
                     <span className="text-sm font-medium text-foreground">Test {i + 1} {result.hidden ? "(ascuns)" : ""}</span>
                   </div>
+                  {result.hidden && !result.passed && result.error && (
+                    <p className="pl-6 text-xs font-mono text-destructive">
+                      {isTimeoutError(result.error) || result.error === SKIPPED_AFTER_TIMEOUT_MESSAGE
+                        ? result.error
+                        : "Eroare la rulare"}
+                    </p>
+                  )}
                   {!result.hidden && (
                     <div className="pl-6 space-y-1">
                       {(result.input || result.expectedOutput) && (

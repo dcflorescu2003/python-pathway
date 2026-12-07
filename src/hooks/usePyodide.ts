@@ -52,6 +52,15 @@ export interface StaticCheckResult {
   hidden?: boolean;
 }
 
+export const SKIPPED_AFTER_TIMEOUT_MESSAGE =
+  "Test nerulat: execuția a fost oprită după depășirea timpului la un test anterior.";
+
+/** True when an error is a time-limit stop (watchdog loop or hard timeout). */
+export function isTimeoutError(error?: string): boolean {
+  if (!error) return false;
+  return error.includes(INFINITE_LOOP_MESSAGE) || error.startsWith("Timeout:");
+}
+
 const normalize = (s: string) => (s ?? "").replace(/\r\n/g, "\n").replace(/\s+$/g, "");
 
 const FALLBACK_EXECUTION_ERROR = "Eroare la rularea codului. Verifică instrucțiunile și încearcă din nou.";
@@ -129,7 +138,8 @@ export function usePyodide() {
         const pyodide = await ensureLoaded();
         const results: TestResult[] = [];
 
-        for (const tc of testCases) {
+        for (let tcIndex = 0; tcIndex < testCases.length; tcIndex++) {
+          const tc = testCases[tcIndex];
           const inputFiles = tc.inputFiles || {};
           const expectedFiles = tc.expectedFiles || {};
           const allFileNames = new Set([...Object.keys(inputFiles), ...Object.keys(expectedFiles)]);
@@ -243,6 +253,21 @@ finally:
             for (const name of allFileNames) {
               try { pyodide.FS.unlink(name); } catch { /* ignore */ }
             }
+          }
+          // Early abort: after an infinite loop / timeout, don't freeze the
+          // browser running the remaining tests; mark them as not run.
+          if (isTimeoutError(results[results.length - 1]?.error)) {
+            for (const rest of testCases.slice(tcIndex + 1)) {
+              results.push({
+                input: rest.input ?? "",
+                expectedOutput: rest.expectedOutput ?? "",
+                actualOutput: "",
+                passed: false,
+                error: SKIPPED_AFTER_TIMEOUT_MESSAGE,
+                hidden: rest.hidden,
+              });
+            }
+            break;
           }
         }
 

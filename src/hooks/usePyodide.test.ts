@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatStudentPythonError, INFINITE_LOOP_MESSAGE } from "./usePyodide";
+import { formatStudentPythonError, INFINITE_LOOP_MESSAGE, isTimeoutError, SKIPPED_AFTER_TIMEOUT_MESSAGE } from "./usePyodide";
 
 describe("formatStudentPythonError", () => {
   it("keeps only the student line and final NameError", () => {
@@ -48,5 +48,15 @@ ZeroDivisionError: division by zero`);
   it("reports an infinite loop with the student's line", () => {
     const err = new Error('PythonError: Traceback (most recent call last):\n  File "<exec>", line 14, in <module>\n  File "main.py", line 3, in <module>\n  File "<exec>", line 9, in _pyro_guard\nTimeoutError: PYRO_INFINITE_LOOP');
     expect(formatStudentPythonError(err)).toBe(`Linia 3: ${INFINITE_LOOP_MESSAGE}`);
+  });
+});
+
+describe("isTimeoutError", () => {
+  it("detects infinite loop and hard timeout, not other errors or skipped tests", () => {
+    expect(isTimeoutError(`Linia 3: ${INFINITE_LOOP_MESSAGE}`)).toBe(true);
+    expect(isTimeoutError("Timeout: codul a depășit 10 secunde")).toBe(true);
+    expect(isTimeoutError("Linia 2: NameError: x")).toBe(false);
+    expect(isTimeoutError(SKIPPED_AFTER_TIMEOUT_MESSAGE)).toBe(false);
+    expect(isTimeoutError(undefined)).toBe(false);
   });
 });
