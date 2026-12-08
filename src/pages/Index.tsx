@@ -60,14 +60,15 @@ import { useSeoHead } from "@/hooks/useSeoHead";
 
 
 const Index = (): JSX.Element => {
-  useSeoHead({
-    title: "PyRo — Învață Python pas cu pas",
-    description: "Tablou de bord PyRo: lecții interactive de Python, probleme rezolvate, XP și clasamente pentru elevi de liceu.",
-    canonicalPath: "/",
-  });
-
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+  // Descrierea tabloului de bord doar pentru utilizatori conectați; vizitatorii
+  // (și crawlerele) primesc descrierea paginii publice din LandingPage.
+  useSeoHead({
+    title: user ? "PyRo — Învață Python pas cu pas" : undefined,
+    description: user ? "Tablou de bord PyRo: lecții interactive de Python, probleme rezolvate, XP și clasamente pentru elevi de liceu." : undefined,
+    canonicalPath: "/",
+  });
   const { progress, setLivesFromReward, pendingAwards } = useProgress();
   const { data: chapters, isLoading: chaptersLoading } = useChapters();
   const { challenges: allChallenges, isChallenge } = useChallenges();

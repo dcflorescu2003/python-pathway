@@ -37,6 +37,19 @@ describe("pagini pre-generate", () => {
     expect(titles.size).toBe(routes.length);
   });
 
+  it("descrierile paginilor din sitemap sunt unice și nu sunt cea implicită", () => {
+    const locs = [...sitemap.matchAll(/<loc>https:\/\/pyroskill\.info(.*?)<\/loc>/g)].map((m) => m[1] || "/");
+    const descs = locs.map((r) => pages[r]?.description ?? "");
+    expect(descs.filter((d) => !d || d.startsWith("Învață Python pas cu pas, exersând. Aplicație"))).toEqual([]);
+    const dup = descs.filter((d, i) => descs.indexOf(d) !== i);
+    expect(dup).toEqual([]);
+    expect(pages["/"].description).not.toContain("Tablou de bord");
+  });
+
+  it("simulatorul de pseudocod are text de prezentare", () => {
+    expect(rootText(renderPrerenderedHtml(template, "/pseudocod/simulator", pages["/pseudocod/simulator"])).split(/\s+/).filter(Boolean).length).toBeGreaterThan(250);
+  });
+
   it("pagina 404 are noindex direct în HTML", () => {
     expect(renderNotFoundHtml(template)).toContain('<meta name="robots" content="noindex" />');
   });

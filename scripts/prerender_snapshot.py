@@ -38,8 +38,16 @@ EXTRACT = r"""
     return `<${t}>${pre ? inner : inner.trim()}</${t}>`;
   };
   const main = root.querySelector('main') || root;
-  const desc = document.querySelector('meta[name="description"]');
-  return { title: document.title, description: desc ? desc.content : '', html: walk(main, false).replace(/[ \t]{2,}(?![^<]*<\/code>)/g,' ').trim() };
+  const DEFAULT = 'Învață Python pas cu pas, exersând. Aplicație educațională';
+  const html = walk(main, false).replace(/[ \t]{2,}(?![^<]*<\/code>)/g,' ').trim();
+  // Helmet adaugă propriul meta la final; primul este cel implicit din index.html.
+  const metas = [...document.querySelectorAll('meta[name="description"]')].map(m => m.content || '');
+  let description = [...metas].reverse().find(c => c && !c.startsWith(DEFAULT)) || '';
+  if (!description) {
+    const text = (main.querySelector('h1') ? [...main.querySelectorAll('p')].map(p => p.textContent).join(' ') : main.textContent).replace(/\s+/g,' ').trim();
+    description = text.length <= 155 ? text : text.slice(0, 155).replace(/\s+\S*$/, '') + '…';
+  }
+  return { title: document.title, description, html };
 }
 """
 
@@ -53,9 +61,9 @@ async def grab(ctx, path, out, warn):
         except Exception:
             pass  # pagina folosește titlul implicit
         # Deschide acordeoanele (răspunsuri, întrebări frecvente) ca textul lor să fie în HTML.
-        await page.evaluate("""() => document.querySelectorAll('#root main [aria-expanded="false"]').forEach(b => b.click())""")
+        await page.evaluate("""() => document.querySelectorAll('#root main [aria-expanded="false"]:not([role="combobox"])').forEach(b => b.click())""")
         try:
-            await expect(page.locator('#root main [aria-expanded="false"]')).to_have_count(0, timeout=3000)
+            await expect(page.locator('#root main [aria-expanded="false"]:not([role="combobox"])')).to_have_count(0, timeout=3000)
         except AssertionError:
             pass  # acordeon cu un singur panou deschis: rămâne doar ultimul
         data = await page.evaluate(EXTRACT)
