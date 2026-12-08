@@ -219,8 +219,11 @@ const LandingPage = () => {
       <section className="mx-auto max-w-5xl px-4 py-14">
         <h2 className="text-2xl font-semibold sm:text-3xl">Ce înveți în PyRo</h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
-          Curriculum-ul acoperă programa de informatică pentru clasa a IX-a, structurată în șase
-          capitole care merg de la zero până la programe complete cu liste și funcții.
+          Curriculum-ul acoperă programa de informatică pentru clasele IX–XI: pseudocod și Python
+          de la zero în clasa a IX-a, șiruri, matrice, recursivitate și eficiență în clasa a X-a,
+          apoi grafuri, backtracking, Greedy și programare dinamică în clasa a XI-a — cu{" "}
+          <Link to="/simulatoare" className="text-primary underline-offset-4 hover:underline">simulatoare de algoritmi</Link> și{" "}
+          <Link to="/pseudocod" className="text-primary underline-offset-4 hover:underline">lecții de pseudocod</Link>.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {chapters.map((c) => (
@@ -234,8 +237,10 @@ const LandingPage = () => {
           <div>
             <h3 className="font-semibold">Începe gratuit cu prima lecție</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Am publicat teoria completă a celor șase capitole în acces liber — o poți citi
-              chiar acum, fără cont și fără instalare.
+              Teoria completă e în acces liber, pe clase:{" "}
+              <Link to="/invata/clasa-9" className="text-primary hover:underline">clasa a IX-a</Link>,{" "}
+              <Link to="/invata/clasa-10" className="text-primary hover:underline">clasa a X-a</Link> și{" "}
+              <Link to="/invata/clasa-11" className="text-primary hover:underline">clasa a XI-a</Link> — fără cont și fără instalare.
             </p>
           </div>
           <Button asChild className="mt-4 shrink-0 gap-2 sm:mt-0">

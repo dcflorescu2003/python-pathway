@@ -31,6 +31,7 @@ const LessonArticlePage = () => {
     );
   }
 
+  const gradeLabel = chapter.grade === 11 ? "a XI-a" : chapter.grade === 10 ? "a X-a" : "a IX-a";
   const list = articlesForChapter(chapter.slug);
   const i = list.indexOf(a);
   const prev = list[i - 1];
@@ -39,7 +40,7 @@ const LessonArticlePage = () => {
   return (
     <WebLayout>
       <Helmet>
-        <title>{`${a.title} — Python clasa a IX-a | PyRo`}</title>
+        <title>{`${a.title} — Python clasa ${gradeLabel} | PyRo`}</title>
         <meta name="description" content={a.description} />
       </Helmet>
       <article className="mx-auto max-w-3xl px-4 py-12">
@@ -47,7 +48,7 @@ const LessonArticlePage = () => {
           <Link to={`/invata/${chapter.slug}`}><ArrowLeft className="h-4 w-4" />{chapter.title}</Link>
         </Button>
         <header className="mt-4">
-          <p className="text-xs font-mono uppercase tracking-wider text-primary">Clasa a IX-a · Articol aprofundat</p>
+          <p className="text-xs font-mono uppercase tracking-wider text-primary">Clasa {gradeLabel} · Articol aprofundat</p>
           <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">{a.title}</h1>
           <p className="mt-3 text-muted-foreground">{a.description}</p>
         </header>

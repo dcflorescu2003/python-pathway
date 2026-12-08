@@ -11,6 +11,10 @@ async function bootstrap() {
   // WKWebView's localStorage may have been evicted by iOS and the user gets
   // logged out moments after login. On web this is a no-op.
   if (Capacitor.isNativePlatform()) {
+    // Pe web zoomul rămâne permis (accesibilitate); aplicațiile native îl blochează.
+    document
+      .querySelector('meta[name="viewport"]')
+      ?.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
     try {
       await installNativeAuthPersistence();
     } catch (err) {
