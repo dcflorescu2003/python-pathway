@@ -263,6 +263,14 @@
    {
     "q": "De ce linia citită din fișier are \\n?",
     "a": "Fiecare linie se termină cu caracterul de linie nouă; elimină-l cu strip() sau rstrip('\\n')."
+   },
+   {
+    "q": "Ce face split() fără argument față de split(' ')?",
+    "a": "Fără argument împarte la orice grup de spații, taburi sau linii noi și ignoră spațiile de la capete; split(' ') împarte la fiecare spațiu și poate produce șiruri goale."
+   },
+   {
+    "q": "De ce join() dă eroare la o listă de numere?",
+    "a": "join lipește doar șiruri; convertește mai întâi: ' '.join(map(str, lista))."
    }
   ]
  },
@@ -347,6 +355,14 @@
    {
     "q": "ord funcționează și pentru diacritice?",
     "a": "Da, întoarce codul Unicode, de exemplu ord('ă') = 259."
+   },
+   {
+    "q": "Ce cod au literele mari și mici?",
+    "a": "'A'..'Z' au codurile 65..90, iar 'a'..'z' 97..122; diferența dintre o literă mică și perechea ei mare este 32."
+   },
+   {
+    "q": "Cum transform caracterul '7' în numărul 7?",
+    "a": "int('7') sau ord('7') - ord('0'); ambele dau 7."
    }
   ]
  },
@@ -431,6 +447,14 @@
    {
     "q": "f-string sau format()?",
     "a": "f-string-urile sunt mai scurte și mai rapide; format() e util când șablonul e stocat separat."
+   },
+   {
+    "q": "Cum afișez un număr cu exact două zecimale?",
+    "a": "f'{x:.2f}' rotunjește și afișează două zecimale, de exemplu 3.14159 devine 3.14."
+   },
+   {
+    "q": "Cum aliniez textul într-o coloană?",
+    "a": "Cu lățime și aliniere: f'{nume:<10}' la stânga, f'{nume:>10}' la dreapta, f'{nume:^10}' centrat."
    }
   ]
  },
@@ -523,6 +547,14 @@
    {
     "q": "La bacalaureat pot folosi metodele str?",
     "a": "Da, în Python metodele standard sunt permise; contează corectitudinea și claritatea."
+   },
+   {
+    "q": "Cum verific dacă un cuvânt este palindrom?",
+    "a": "Compară șirul cu inversul lui: s == s[::-1]."
+   },
+   {
+    "q": "Cum număr vocalele dintr-un text?",
+    "a": "sum(1 for c in text.lower() if c in 'aeiou') numără fiecare caracter care este vocală."
    }
   ]
  },
@@ -600,6 +632,14 @@
    {
     "q": "Există un tip matrice în Python?",
     "a": "Nu în limbajul de bază; folosim liste de liste (sau biblioteca numpy)."
+   },
+   {
+    "q": "De ce nu e bine [[0] * m] * n?",
+    "a": "Creează n referințe către aceeași linie: modifici un element și se schimbă în toate liniile. Folosește [[0] * m for _ in range(n)]."
+   },
+   {
+    "q": "Cum citesc o matrice de la tastatură?",
+    "a": "Pentru fiecare linie: a.append(list(map(int, input().split())))."
    }
   ]
  },
@@ -663,7 +703,20 @@
     "a": "6 (n(n-1)/2)."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "Cum recunosc elementele de pe diagonala principală?",
+    "a": "Au indicii egali: i == j."
+   },
+   {
+    "q": "Și pe diagonala secundară?",
+    "a": "Pentru o matrice n × n, i + j == n - 1 (cu indici de la 0)."
+   },
+   {
+    "q": "Ce elemente sunt deasupra diagonalei principale?",
+    "a": "Cele cu j > i; cele de sub ea au j < i."
+   }
+  ]
  },
  {
   "slug": "vecinii-unei-celule-in-matrice",
@@ -725,7 +778,20 @@
     "a": "4."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "De ce folosim vectori de deplasare dx și dy?",
+    "a": "Scriu o singură buclă pentru toți vecinii, în loc de patru sau opt condiții separate."
+   },
+   {
+    "q": "Cum evit ieșirea din matrice?",
+    "a": "Verifici 0 <= i < n și 0 <= j < m înainte de a accesa vecinul."
+   },
+   {
+    "q": "Ce diferă între 4 și 8 vecini?",
+    "a": "Cu 4 vecini te miști sus, jos, stânga, dreapta; cu 8 adaugi și cele patru diagonale."
+   }
+  ]
  },
  {
   "slug": "tupluri-in-python",
@@ -795,7 +861,20 @@
     "a": "True."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "Care e diferența dintre tuplu și listă?",
+    "a": "Tuplul nu poate fi modificat după creare și poate fi cheie de dicționar; lista se poate modifica."
+   },
+   {
+    "q": "Cum creez un tuplu cu un singur element?",
+    "a": "Cu virgulă: (5,). Fără virgulă, (5) este doar numărul 5."
+   },
+   {
+    "q": "Cum interschimb două variabile?",
+    "a": "a, b = b, a, prin împachetare și despachetare de tupluri."
+   }
+  ]
  },
  {
   "slug": "dictionare-in-python",
@@ -874,7 +953,20 @@
     "a": "d.pop(cheie, None)."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "Ce se întâmplă dacă cer o cheie inexistentă?",
+    "a": "d[cheie] dă KeyError; d.get(cheie, 0) întoarce valoarea implicită fără eroare."
+   },
+   {
+    "q": "Pot folosi o listă drept cheie?",
+    "a": "Nu, cheile trebuie să fie imutabile (numere, șiruri, tupluri)."
+   },
+   {
+    "q": "Cum număr aparițiile cu un dicționar?",
+    "a": "d[x] = d.get(x, 0) + 1 pentru fiecare element x."
+   }
+  ]
  },
  {
   "slug": "multimi-in-python",
@@ -937,7 +1029,20 @@
     "a": "set(a) <= set(b)."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "Păstrează mulțimea ordinea elementelor?",
+    "a": "Nu garantează o ordine; folosește sorted(m) când ai nevoie de ordine."
+   },
+   {
+    "q": "Cum creez o mulțime goală?",
+    "a": "Cu set(); {} creează un dicționar gol."
+   },
+   {
+    "q": "De ce e rapid x in m?",
+    "a": "Căutarea într-o mulțime durează în medie timp constant, față de parcurgerea întregii liste."
+   }
+  ]
  },
  {
   "slug": "cum-functioneaza-recursivitatea",
@@ -1000,7 +1105,20 @@
     "a": "return 0 if n == 0 else n + s(n - 1)."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "Ce este cazul de bază?",
+    "a": "Condiția în care funcția se oprește și întoarce un rezultat fără să se mai autoapeleze."
+   },
+   {
+    "q": "Când prefer recursivitatea în locul unei bucle?",
+    "a": "Când problema se împarte natural în subprobleme de același tip, ca la arbori sau backtracking."
+   },
+   {
+    "q": "Pot mări limita de recursivitate?",
+    "a": "Da, cu sys.setrecursionlimit, dar adâncimile foarte mari pot bloca programul; de obicei e mai bine o variantă iterativă."
+   }
+  ]
  },
  {
   "slug": "probleme-rezolvate-recursivitate",
@@ -1070,7 +1188,20 @@
     "a": "0."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "De ce putere rapidă e mai eficientă?",
+    "a": "Înjumătățește exponentul la fiecare pas, deci face aproximativ log₂(n) înmulțiri în loc de n."
+   },
+   {
+    "q": "Cum funcționează cmmdc recursiv?",
+    "a": "cmmdc(a, b) = a dacă b == 0, altfel cmmdc(b, a % b) — algoritmul lui Euclid."
+   },
+   {
+    "q": "Cum inversez recursiv un șir?",
+    "a": "inv(s) = s dacă len(s) <= 1, altfel inv(s[1:]) + s[0]."
+   }
+  ]
  },
  {
   "slug": "complexitatea-algoritmilor",
@@ -1132,7 +1263,20 @@
     "a": "Nu, ar fi 10¹² operații."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "Ce înseamnă O(n)?",
+    "a": "Numărul de operații crește proporțional cu dimensiunea datelor: dublezi n, se dublează timpul."
+   },
+   {
+    "q": "De ce O(log n) e atât de rapid?",
+    "a": "Datele se înjumătățesc la fiecare pas; pentru un milion de elemente sunt doar circa 20 de pași."
+   },
+   {
+    "q": "Contează constantele din complexitate?",
+    "a": "Pentru n mare contează mai ales ordinul de creștere; constantele fac diferența doar între algoritmi de același ordin."
+   }
+  ]
  },
  {
   "slug": "sume-partiale-si-vectori-de-frecventa",
@@ -1202,6 +1346,19 @@
     "a": "Când valorile sunt foarte mari sau negative fără deplasare."
    }
   ],
-  "faq": []
+  "faq": [
+   {
+    "q": "Cum calculez suma pe intervalul [st, dr] cu sume parțiale?",
+    "a": "Cu s[i] = suma primelor i elemente, suma este s[dr + 1] - s[st] (indici de la 0)."
+   },
+   {
+    "q": "Când folosesc un vector de frecvență?",
+    "a": "Când valorile sunt numere mici, într-un interval cunoscut, de exemplu cifre sau note."
+   },
+   {
+    "q": "Ce câștig față de calculul direct?",
+    "a": "După o pregătire în O(n), fiecare întrebare primește răspuns în O(1) în loc de O(n)."
+   }
+  ]
  }
 ]
