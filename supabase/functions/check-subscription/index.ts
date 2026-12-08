@@ -160,6 +160,23 @@ serve(async (req) => {
     // Premium manual acordat unui profesor verificat = tier „Profesor AI”.
     const manualTeacherTier = manualActive && manualProfile?.teacher_status === "verified";
 
+    // Oglindă server-side pentru abonamentele Stripe „Profesor AI” (folosită de is_ai_teacher în baza de date)
+    try {
+      const TEACHER_AI_PRODUCT_IDS = ["prod_UJyuT97MzPvyj8", "prod_UJyudq2JiikIbg"];
+      if (stripeActive && productId && TEACHER_AI_PRODUCT_IDS.includes(productId)) {
+        await supabaseClient.from("ai_teacher_entitlements").upsert({
+          user_id: userId,
+          valid_until: subscriptionEnd ?? new Date(Date.now() + 35 * 86400000).toISOString(),
+          source: "stripe",
+          updated_at: new Date().toISOString(),
+        });
+      } else {
+        await supabaseClient.from("ai_teacher_entitlements").delete().eq("user_id", userId).eq("source", "stripe");
+      }
+    } catch (e) {
+      logStep("AI entitlement mirror error", { message: String(e) });
+    }
+
     const isPremium = stripeActive || couponActive || playActive || manualActive;
 
     const profileUpdate: Record<string, any> = { is_premium: isPremium };

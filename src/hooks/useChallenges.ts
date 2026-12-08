@@ -13,6 +13,8 @@ export interface ActiveChallenge {
   due_date: string | null;
   group_id: string | null;
   group_title: string | null;
+  tandem_enabled?: boolean;
+  tandem_mode?: string | null;
 }
 
 export function useChallenges() {

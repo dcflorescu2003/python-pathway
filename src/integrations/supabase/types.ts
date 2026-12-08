@@ -33,6 +33,28 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_teacher_entitlements: {
+        Row: {
+          source: string
+          updated_at: string
+          user_id: string
+          valid_until: string
+        }
+        ComputedFields: never
+        Insert: {
+          source?: string
+          updated_at?: string
+          user_id: string
+          valid_until: string
+        }
+        Update: {
+          source?: string
+          updated_at?: string
+          user_id?: string
+          valid_until?: string
+        }
+        Relationships: []
+      }
       app_version_config: {
         Row: {
           is_active: boolean
@@ -95,6 +117,8 @@ export type Database = {
           item_type: string
           publish_at: string
           sort_order: number
+          tandem_enabled: boolean
+          tandem_mode: string | null
         }
         ComputedFields: never
         Insert: {
@@ -108,6 +132,8 @@ export type Database = {
           item_type: string
           publish_at?: string
           sort_order?: number
+          tandem_enabled?: boolean
+          tandem_mode?: string | null
         }
         Update: {
           class_id?: string
@@ -120,6 +146,8 @@ export type Database = {
           item_type?: string
           publish_at?: string
           sort_order?: number
+          tandem_enabled?: boolean
+          tandem_mode?: string | null
         }
         Relationships: [
           {
@@ -1481,6 +1509,121 @@ export type Database = {
         }
         Relationships: []
       }
+      tandem_invites: {
+        Row: {
+          challenge_id: string
+          created_at: string
+          from_student: string
+          id: string
+          status: string
+          to_student: string
+        }
+        ComputedFields: never
+        Insert: {
+          challenge_id: string
+          created_at?: string
+          from_student: string
+          id?: string
+          status?: string
+          to_student: string
+        }
+        Update: {
+          challenge_id?: string
+          created_at?: string
+          from_student?: string
+          id?: string
+          status?: string
+          to_student?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tandem_invites_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tandem_team_members: {
+        Row: {
+          challenge_id: string
+          id: string
+          student_id: string
+          team_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          challenge_id: string
+          id?: string
+          student_id: string
+          team_id: string
+        }
+        Update: {
+          challenge_id?: string
+          id?: string
+          student_id?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tandem_team_members_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "challenges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tandem_team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "tandem_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tandem_teams: {
+        Row: {
+          challenge_id: string
+          class_id: string
+          code_text: string
+          created_at: string
+          id: string
+          solved_at: string | null
+          updated_at: string
+          ydoc_state: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          challenge_id: string
+          class_id: string
+          code_text?: string
+          created_at?: string
+          id?: string
+          solved_at?: string | null
+          updated_at?: string
+          ydoc_state?: string | null
+        }
+        Update: {
+          challenge_id?: string
+          class_id?: string
+          code_text?: string
+          created_at?: string
+          id?: string
+          solved_at?: string | null
+          updated_at?: string
+          ydoc_state?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tandem_teams_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_classes: {
         Row: {
           created_at: string
@@ -2157,6 +2300,15 @@ export type Database = {
       }
     }
     Functions: {
+      _tandem_alias: { Args: { _uid: string }; Returns: string }
+      _tandem_build_random: {
+        Args: { _challenge_id: string }
+        Returns: undefined
+      }
+      _tandem_teacher_check: {
+        Args: { _challenge_id: string }
+        Returns: string
+      }
       accept_co_teacher_invite: { Args: { p_code: string }; Returns: Json }
       admin_get_anomalies: { Args: { p_days?: number }; Returns: Json }
       admin_get_stats: { Args: { p_days?: number }; Returns: Json }
@@ -2502,6 +2654,7 @@ export type Database = {
         Args: { p_submission_id: string }
         Returns: number
       }
+      is_ai_teacher: { Args: { _user_id: string }; Returns: boolean }
       is_class_member: {
         Args: { _class_id: string; _user_id: string }
         Returns: boolean
@@ -2512,6 +2665,10 @@ export type Database = {
       }
       is_class_teacher: {
         Args: { _class_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_tandem_member: {
+        Args: { _team_id: string; _user_id: string }
         Returns: boolean
       }
       is_verified_teacher: { Args: { _user_id: string }; Returns: boolean }
@@ -2585,6 +2742,33 @@ export type Database = {
       student_can_view_test: { Args: { p_test_id: string }; Returns: boolean }
       submit_teacher_verification: {
         Args: { p_data?: Json; p_method: string }
+        Returns: Json
+      }
+      tandem_assign_random: {
+        Args: { _challenge_id: string }
+        Returns: undefined
+      }
+      tandem_can_use_topic: { Args: { _topic: string }; Returns: boolean }
+      tandem_get_state: { Args: { _challenge_id: string }; Returns: Json }
+      tandem_invite: {
+        Args: { _challenge_id: string; _to: string }
+        Returns: undefined
+      }
+      tandem_mark_solved: { Args: { _team_id: string }; Returns: undefined }
+      tandem_respond_invite: {
+        Args: { _accept: boolean; _invite_id: string }
+        Returns: undefined
+      }
+      tandem_save: {
+        Args: { _code_text: string; _team_id: string; _ydoc_state: string }
+        Returns: undefined
+      }
+      tandem_set_teams: {
+        Args: { _challenge_id: string; _teams: Json }
+        Returns: undefined
+      }
+      tandem_teacher_overview: {
+        Args: { _challenge_id: string }
         Returns: Json
       }
       teacher_owns_test_item: {

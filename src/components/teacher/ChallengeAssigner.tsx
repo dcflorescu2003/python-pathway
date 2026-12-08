@@ -12,6 +12,9 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Exercise } from "@/hooks/useChapters";
 import type { Problem } from "@/hooks/useProblems";
 import RichContent from "@/components/RichContent";
+import { Switch } from "@/components/ui/switch";
+import { useSubscription } from "@/hooks/useSubscription";
+import { TANDEM_MODE_LABEL, type TandemMode } from "@/lib/tandemTeams";
 
 export const ProblemPreview = ({ problem, full = false }: { problem: Problem; full?: boolean }) => {
   const visibleTests = problem.testCases.filter((t) => !t.hidden);
@@ -102,6 +105,10 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
   const [previewProblem, setPreviewProblem] = useState<string | null>(null);
   const [expandedProblemChapter, setExpandedProblemChapter] = useState<string | null>(null);
   const [groupTitle, setGroupTitle] = useState("");
+  const { isTeacherPremium } = useSubscription();
+  const [tandemOn, setTandemOn] = useState(false);
+  const [tandemMode, setTandemMode] = useState<TandemMode>("student_choice");
+  const hasProblemSelected = selected.some((s) => s.type === "problem");
 
   const toggle = (type: string, id: string) => {
     setSelected((prev) => {
@@ -127,7 +134,7 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
         (() => {
           const group_id = crypto.randomUUID();
           const group_title = groupTitle.trim() || null;
-          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title, ...(scheduled && publishAt ? { publish_at: publishAt } : {}) }));
+          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title, ...(scheduled && publishAt ? { publish_at: publishAt } : {}), ...(tandemOn && isTeacherPremium && s.type === "problem" ? { tandem_enabled: true, tandem_mode: tandemMode } : {}) }));
         })()
       );
 
@@ -308,6 +315,35 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
           placeholder="ex: Tema – Structuri repetitive"
           className="h-12 rounded-md border border-input bg-background px-3 text-sm text-foreground" />
       </div>
+
+      {hasProblemSelected && (
+        <div className="rounded-lg border border-border p-3 space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <label htmlFor="tandem-toggle" className="text-sm font-medium text-foreground">
+              🤝 Rezolvare în tandem
+              <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full bg-warning/15 text-warning font-semibold">Profesor AI</span>
+            </label>
+            <Switch id="tandem-toggle" checked={tandemOn && isTeacherPremium} disabled={!isTeacherPremium} onCheckedChange={setTandemOn} />
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            {isTeacherPremium
+              ? "Elevii lucrează câte doi pe același cod, în timp real. Dacă testele trec, amândoi primesc XP. Se aplică doar problemelor selectate."
+              : "Disponibil cu planul Profesor AI: elevii lucrează în perechi pe același cod, în timp real."}
+          </p>
+          {tandemOn && isTeacherPremium && (
+            <div className="grid gap-1.5" role="radiogroup" aria-label="Cum se formează echipele">
+              {(Object.keys(TANDEM_MODE_LABEL) as TandemMode[]).map((m) => (
+                <button key={m} type="button" role="radio" aria-checked={tandemMode === m} onClick={() => setTandemMode(m)}
+                  className={`min-h-12 text-left px-3 rounded-md border text-sm ${tandemMode === m ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-secondary"}`}>
+                  {TANDEM_MODE_LABEL[m]}
+                </button>
+              ))}
+              {tandemMode === "manual" && <p className="text-[11px] text-muted-foreground">După atribuire, apasă „Echipe” pe cardul provocării ca să formezi perechile.</p>}
+              {tandemMode === "random" && <p className="text-[11px] text-muted-foreground">Perechile se formează automat la publicare; număr impar → ultima echipă are 3 elevi.</p>}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-col gap-1">
         <label htmlFor="challenge-publish" className="text-xs font-medium text-muted-foreground">Data și ora publicării (gol = acum)</label>

@@ -206,7 +206,7 @@ const StudentTab = ({ memberClassName, onLeaveClass }: StudentTabProps) => {
       // Find the chapter for this lesson to build correct route
       navigate(`/lesson/${ch.item_id}`);
     } else if (ch.item_type === "problem") {
-      navigate(`/problem/${ch.item_id}`);
+      navigate(ch.tandem_enabled ? `/tandem/${ch.id}` : `/problem/${ch.item_id}`);
     }
   };
 
@@ -246,7 +246,7 @@ const StudentTab = ({ memberClassName, onLeaveClass }: StudentTabProps) => {
                   <div key={ch.id} className={`flex items-center gap-2 rounded-lg px-2.5 py-2 ${finished ? "bg-primary/5" : "bg-muted/50"}`}>
                     {finished ? <CheckCircle className="h-4 w-4 text-green-600 shrink-0" /> : <div className="h-4 w-4 rounded-full border-2 border-muted-foreground/30 shrink-0" />}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-foreground truncate">{ch.item_title}</p>
+                      <p className="text-sm text-foreground truncate">{ch.item_title}{ch.tandem_enabled && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full border border-accent/40 text-accent align-middle">🤝 În tandem</span>}</p>
                       <p className="text-[11px] text-muted-foreground">
                         {ch.item_type === "lesson"
                           ? `Lecție${finished && score !== null ? ` · Best: ${score}%` : ""}`

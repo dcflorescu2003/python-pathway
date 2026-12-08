@@ -38,6 +38,7 @@ const LessonPage = lazy(() => import("./pages/LessonPage"));
 const LeaderboardPage = lazy(() => import("./pages/LeaderboardPage"));
 const ProblemsPage = lazy(() => import("./pages/ProblemsPage"));
 const ProblemSolvePage = lazy(() => import("./pages/ProblemSolvePage"));
+const TandemPage = lazy(() => import("./pages/TandemPage"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
@@ -99,6 +100,7 @@ const AppRoutes = () => {
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/problems" element={<ProblemsPage />} />
           <Route path="/problem/:problemId" element={<ProblemSolvePage />} />
+          <Route path="/tandem/:challengeId" element={<TandemPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           

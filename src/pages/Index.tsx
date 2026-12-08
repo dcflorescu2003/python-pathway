@@ -504,6 +504,8 @@ const Index = (): JSX.Element => {
                           onClick={() =>
                             c.item_type === "lesson"
                               ? navigate(`/lesson/${c.item_id}`)
+                              : c.tandem_enabled
+                              ? navigate(`/tandem/${c.id}`)
                               : navigate(`/problem/${c.item_id}`)
                           }
                           className="w-full flex items-center gap-2 rounded-lg bg-card border border-border p-2.5 text-left hover:border-primary/50 transition-colors"

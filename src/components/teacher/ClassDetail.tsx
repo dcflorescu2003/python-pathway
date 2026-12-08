@@ -16,6 +16,7 @@ import TestResults from "./TestResults";
 import StudentCompetencyView from "./StudentCompetencyView";
 import StudentReport from "./StudentReport";
 import CoTeachersSection from "./CoTeachersSection";
+import TandemTeamsDialog from "@/components/tandem/TandemTeamsDialog";
 
 import { ArrowLeft, Copy, Trash2, Target, BookOpen, Code, Zap, Flame, CheckCircle, XCircle, ChevronDown, ChevronRight, BarChart3, FileText, Clock, Users, Eye, UserMinus } from "lucide-react";
 import {
@@ -55,6 +56,7 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
   const allProblems = problemsData?.problems ?? [];
   const [showAssigner, setShowAssigner] = useState(false);
   const [expandedChallenge, setExpandedChallenge] = useState<string | null>(null);
+  const [tandemDialog, setTandemDialog] = useState<{ id: string; title: string } | null>(null);
   const [viewingResultsTestId, setViewingResultsTestId] = useState<string | null>(null);
   const [viewingResultsTitle, setViewingResultsTitle] = useState<string>("");
   const [expandedStudentId, setExpandedStudentId] = useState<string | null>(null);
@@ -269,6 +271,12 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                               onChange={(e) => handleDueDateChange(ch.id, e.target.value)}
                               className="h-10 min-w-[140px] rounded-md border border-input bg-background px-2 text-xs text-foreground"
                             />
+                            {ch.tandem_enabled && (
+                              <button type="button" onClick={() => setTandemDialog({ id: ch.id, title: getItemName(ch.item_type, ch.item_id) })}
+                                className="h-10 rounded-md border border-accent/40 px-3 text-xs font-semibold text-accent">
+                                🤝 Echipe
+                              </button>
+                            )}
                             <button
                               type="button"
                               aria-label="Șterge"
@@ -664,6 +672,7 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <TandemTeamsDialog challengeId={tandemDialog?.id ?? null} title={tandemDialog?.title ?? ""} onClose={() => setTandemDialog(null)} />
     </div>
   );
 };

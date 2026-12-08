@@ -69,7 +69,7 @@ interface CodeEditorProps {
   onToggleAutocomplete?: (on: boolean) => void;
 }
 
-const pythonHighlighting = HighlightStyle.define([
+export const pythonHighlighting = HighlightStyle.define([
   { tag: tags.keyword, color: "hsl(var(--accent))" },
   { tag: [tags.function(tags.variableName), tags.definition(tags.variableName)], color: "hsl(var(--primary))" },
   { tag: [tags.string, tags.special(tags.string)], color: "hsl(var(--success))" },
@@ -79,7 +79,7 @@ const pythonHighlighting = HighlightStyle.define([
   { tag: tags.variableName, color: "hsl(var(--foreground))" },
 ]);
 
-const editorTheme = EditorView.theme({
+export const editorTheme = EditorView.theme({
   "&": {
     minHeight: "200px",
     height: "100%",
