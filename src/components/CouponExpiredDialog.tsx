@@ -49,7 +49,7 @@ const CouponExpiredDialog = ({ open, onOpenChange, onSubscribe, onStayFree, coup
           </DialogTitle>
           <DialogDescription className="text-center text-foreground/70">
             {isTeacher
-              ? "Perioada ta gratuită de Profesor AI s-a încheiat. Prelungește pentru a păstra beneficiile!"
+              ? "Perioada ta gratuită de Profesor AI s-a încheiat. Prelungește pentru a păstra beneficiile, inclusiv rezolvarea în tandem a provocărilor!"
               : "Perioada ta gratuită de Premium s-a încheiat. Alege cum vrei să continui:"}
           </DialogDescription>
         </DialogHeader>

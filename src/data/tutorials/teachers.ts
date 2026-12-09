@@ -155,6 +155,16 @@ export const teacherTutorials: TutorialArticle[] = [
         image: { src: challengeAssignerAsset.url, alt: "Ecranul de atribuire provocări cu lista de capitole, butoanele Lectii/Probleme și acțiunea Atribuie" },
         tip: "Folosește provocările pentru teme suplimentare, recapitulare sau exerciții pe puncte slabe — fără deadline strict.",
       },
+      {
+        heading: "Rezolvare în tandem (Profesor AI)",
+        body: [
+          "Cu planul Profesor AI poți activa „Rezolvare în tandem” când atribui o problemă: elevii scriu împreună același cod, în timp real, fiecare din contul lui.",
+          "Alegi cum se formează echipele: elevii își aleg singuri partenerul prin invitație, distribuire aleatorie sau alocare manuală de către tine.",
+          "Echipele sunt de câte doi elevi; dacă numărul este impar, o echipă poate avea trei. Când testele trec, toți membrii echipei primesc XP.",
+          "Tu poți urmări echipele și codul lor comun din pagina provocării.",
+        ],
+        tip: "Tandemul merge foarte bine la probleme cu funcții: un elev definește o funcție, colegul pe următoarea.",
+      },
     ],
   },
   {
@@ -271,7 +281,7 @@ export const teacherTutorials: TutorialArticle[] = [
   {
     slug: "premium-profesor",
     title: "Premium Profesor: ce primești în plus",
-    excerpt: "Mai multe teste, AI grading extins, export PDF, vieți infinite.",
+    excerpt: "Mai multe teste, AI grading extins, rezolvare în tandem, export PDF, vieți infinite.",
     durationMin: 2,
     sections: [
       {
@@ -279,7 +289,8 @@ export const teacherTutorials: TutorialArticle[] = [
         body: [
           "Free: până la 20 teste salvate, fără AI grading.",
           "Premium: 40 teste, 3 exerciții AI per test, export PDF.",
-          "AI Teacher: 60 teste, limită AI mai generoasă, prioritate la suport.",
+          "AI Teacher: 60 teste, limită AI mai generoasă, rezolvarea provocărilor în tandem, prioritate la suport.",
+          "Rezolvare în tandem: elevii lucrează în perechi pe același cod, în timp real, fiecare din contul lui — de exemplu unul scrie o funcție, colegul pe următoarea.",
         ],
         image: { src: teacherPremiumDialogAsset.url, alt: "Dialog Premium Profesor AI: 60 teste salvate, 4 itemi AI per test, feedback automat, statistici avansate, corectură AI și vieți nelimitate" },
       },
