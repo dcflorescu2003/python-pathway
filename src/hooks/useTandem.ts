@@ -8,7 +8,9 @@ export interface TandemState {
   problem_id: string;
   mode: TandemMode;
   me: string;
-  team: { id: string; ydoc_state: string | null; code_text: string; solved_at: string | null; members: TandemMember[] } | null;
+  rotation_minutes?: number | null;
+  server_now?: string;
+  team: { id: string; created_at?: string; ydoc_state: string | null; code_text: string; solved_at: string | null; members: TandemMember[] } | null;
   available?: TandemMember[];
   incoming?: { id: string; from: string; name: string }[];
   outgoing?: string[];

@@ -119,6 +119,7 @@ export type Database = {
           sort_order: number
           tandem_enabled: boolean
           tandem_mode: string | null
+          tandem_rotation_minutes: number | null
         }
         ComputedFields: never
         Insert: {
@@ -134,6 +135,7 @@ export type Database = {
           sort_order?: number
           tandem_enabled?: boolean
           tandem_mode?: string | null
+          tandem_rotation_minutes?: number | null
         }
         Update: {
           class_id?: string
@@ -148,6 +150,7 @@ export type Database = {
           sort_order?: number
           tandem_enabled?: boolean
           tandem_mode?: string | null
+          tandem_rotation_minutes?: number | null
         }
         Relationships: [
           {

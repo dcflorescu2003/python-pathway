@@ -52,3 +52,15 @@ export function groupByTeamNumber(assignments: Record<string, number | null | un
   }
   return [...map.keys()].sort((a, b) => a - b).map((k) => map.get(k)!);
 }
+
+/** Intervalele fixe de schimb al rolurilor (null = toți scriu simultan). */
+export const TANDEM_ROTATION_OPTIONS = [null, 5, 10] as const;
+export type TandemRotation = (typeof TANDEM_ROTATION_OPTIONS)[number];
+
+/** Cine scrie acum: rândul trece la următorul membru după fiecare interval, pornind de la crearea echipei. */
+export function rotationTurn(startMs: number, nowMs: number, minutes: number, memberCount: number) {
+  const period = minutes * 60_000;
+  const elapsed = Math.max(0, nowMs - startMs);
+  const turn = Math.floor(elapsed / period);
+  return { driverIndex: memberCount > 0 ? turn % memberCount : 0, remainingMs: period - (elapsed % period) };
+}

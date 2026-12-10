@@ -14,7 +14,7 @@ import type { Problem } from "@/hooks/useProblems";
 import RichContent from "@/components/RichContent";
 import { Switch } from "@/components/ui/switch";
 import { useSubscription } from "@/hooks/useSubscription";
-import { TANDEM_MODE_LABEL, type TandemMode } from "@/lib/tandemTeams";
+import { TANDEM_MODE_LABEL, TANDEM_ROTATION_OPTIONS, type TandemMode, type TandemRotation } from "@/lib/tandemTeams";
 
 export const ProblemPreview = ({ problem, full = false }: { problem: Problem; full?: boolean }) => {
   const visibleTests = problem.testCases.filter((t) => !t.hidden);
@@ -108,6 +108,7 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
   const { isTeacherPremium } = useSubscription();
   const [tandemOn, setTandemOn] = useState(false);
   const [tandemMode, setTandemMode] = useState<TandemMode>("student_choice");
+  const [tandemRotation, setTandemRotation] = useState<TandemRotation>(null);
   const hasProblemSelected = selected.some((s) => s.type === "problem");
 
   const toggle = (type: string, id: string) => {
@@ -134,7 +135,7 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
         (() => {
           const group_id = crypto.randomUUID();
           const group_title = groupTitle.trim() || null;
-          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title, ...(scheduled && publishAt ? { publish_at: publishAt } : {}), ...(tandemOn && isTeacherPremium && s.type === "problem" ? { tandem_enabled: true, tandem_mode: tandemMode } : {}) }));
+          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title, ...(scheduled && publishAt ? { publish_at: publishAt } : {}), ...(tandemOn && isTeacherPremium && s.type === "problem" ? { tandem_enabled: true, tandem_mode: tandemMode, tandem_rotation_minutes: tandemRotation } : {}) }));
         })()
       );
 
@@ -340,6 +341,16 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
               ))}
               {tandemMode === "manual" && <p className="text-[11px] text-muted-foreground">După atribuire, apasă „Echipe” pe cardul provocării ca să formezi perechile.</p>}
               {tandemMode === "random" && <p className="text-[11px] text-muted-foreground">Perechile se formează automat la publicare; număr impar → ultima echipă are 3 elevi.</p>}
+              <p className="text-xs font-medium text-foreground pt-2">Cum scriu elevii</p>
+              <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Cum scriu elevii">
+                {TANDEM_ROTATION_OPTIONS.map((r) => (
+                  <button key={String(r)} type="button" role="radio" aria-checked={tandemRotation === r} onClick={() => setTandemRotation(r)}
+                    className={`min-h-12 px-2 rounded-md border text-sm ${tandemRotation === r ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-secondary"}`}>
+                    {r === null ? "Simultan" : `Schimb la ${r} min`}
+                  </button>
+                ))}
+              </div>
+              {tandemRotation !== null && <p className="text-[11px] text-muted-foreground">Un elev scrie, celălalt urmărește și îl ghidează; rolurile se schimbă automat la fiecare {tandemRotation} minute.</p>}
             </div>
           )}
         </div>

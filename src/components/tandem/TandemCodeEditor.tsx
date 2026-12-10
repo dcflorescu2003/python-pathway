@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as Y from "yjs";
 import { yCollab, yUndoManagerKeymap } from "y-codemirror.next";
 import { Awareness, encodeAwarenessUpdate, applyAwarenessUpdate, removeAwarenessStates } from "y-protocols/awareness";
-import { EditorState } from "@codemirror/state";
+import { EditorState, Compartment } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers, drawSelection, highlightActiveLine } from "@codemirror/view";
 import { defaultKeymap, indentWithTab } from "@codemirror/commands";
 import { python } from "@codemirror/lang-python";
@@ -31,11 +31,17 @@ interface Props {
   onSolvedBroadcast?: () => void;
   /** Called by parent to obtain a function that broadcasts "solved". */
   registerSolvedSender?: (fn: () => void) => void;
+  /** În modul cu schimb de roluri, observatorul nu poate scrie. */
+  readOnly?: boolean;
 }
 
 /** Editor de cod comun: Yjs peste un canal privat de broadcast al echipei, cu salvare periodică. */
-const TandemCodeEditor = ({ teamId, initialState, userName, userIndex, onCodeChange, onPeersChange, onSolvedBroadcast, registerSolvedSender }: Props) => {
+const TandemCodeEditor = ({ teamId, initialState, userName, userIndex, onCodeChange, onPeersChange, onSolvedBroadcast, registerSolvedSender, readOnly = false }: Props) => {
   const hostRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<EditorView | null>(null);
+  const roRef = useRef(new Compartment());
+  const readOnlyRef = useRef(readOnly);
+  readOnlyRef.current = readOnly;
   const [status, setStatus] = useState<"connecting" | "online" | "offline">("connecting");
   const cbRef = useRef({ onCodeChange, onPeersChange, onSolvedBroadcast });
   cbRef.current = { onCodeChange, onPeersChange, onSolvedBroadcast };
@@ -111,9 +117,11 @@ const TandemCodeEditor = ({ teamId, initialState, userName, userIndex, onCodeCha
           indentUnit.of("    "), EditorState.tabSize.of(4), python(), syntaxHighlighting(pythonHighlighting), editorTheme,
           keymap.of([...yUndoManagerKeymap, indentWithTab, ...defaultKeymap]),
           yCollab(ytext, awareness, { undoManager }),
+          roRef.current.of([EditorState.readOnly.of(readOnlyRef.current), EditorView.editable.of(!readOnlyRef.current)]),
         ],
       }),
     });
+    viewRef.current = view;
     cbRef.current.onCodeChange(ytext.toString());
 
     const onHide = () => { if (saveTimer) { clearTimeout(saveTimer); save(); } };
@@ -124,12 +132,17 @@ const TandemCodeEditor = ({ teamId, initialState, userName, userIndex, onCodeCha
       if (saveTimer) { clearTimeout(saveTimer); save(); }
       removeAwarenessStates(awareness, [doc.clientID], "local");
       supabase.removeChannel(channel);
+      viewRef.current = null;
       view.destroy();
       awareness.destroy();
       doc.destroy();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teamId]);
+
+  useEffect(() => {
+    viewRef.current?.dispatch({ effects: roRef.current.reconfigure([EditorState.readOnly.of(readOnly), EditorView.editable.of(!readOnly)]) });
+  }, [readOnly]);
 
   return (
     <div className="rounded-xl border border-border overflow-hidden">

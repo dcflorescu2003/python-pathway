@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Loader2, Play, CheckCircle2, XCircle, Users, UserPlus, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { useProblems } from "@/hooks/useProblems";
 import { usePyodide, isTimeoutError, SKIPPED_AFTER_TIMEOUT_MESSAGE, type TestResult } from "@/hooks/usePyodide";
 import { useProgress } from "@/hooks/useProgress";
 import { useTandemState, useTandemInvite, useTandemRespond } from "@/hooks/useTandem";
+import { rotationTurn } from "@/lib/tandemTeams";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -30,6 +31,15 @@ const TandemPage = () => {
   const [results, setResults] = useState<TestResult[] | null>(null);
   const sendSolved = useRef<() => void>(() => {});
   const awardedRef = useRef(false);
+  const [clientNow, setClientNow] = useState(() => Date.now());
+  const rotation = state?.rotation_minutes ?? null;
+  useEffect(() => {
+    if (!rotation) return;
+    const t = setInterval(() => setClientNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [rotation]);
+  // Diferența dintre ceasul serverului și al dispozitivului, ca rândul să fie același pe ambele telefoane.
+  const offset = useMemo(() => (state?.server_now ? new Date(state.server_now).getTime() - Date.now() : 0), [state?.server_now]);
 
   const problem = problemsData?.problems.find((p) => p.id === state?.problem_id);
   const itemKey = problem ? `problem-${problem.id}` : "";
@@ -62,6 +72,11 @@ const TandemPage = () => {
   const meIndex = team ? Math.max(0, team.members.findIndex((m) => m.id === state.me)) : 0;
   const myName = team?.members.find((m) => m.id === state.me)?.name ?? "Eu";
   const partners = team?.members.filter((m) => m.id !== state.me) ?? [];
+  const turn = rotation && team?.created_at && !team.solved_at
+    ? rotationTurn(new Date(team.created_at).getTime(), clientNow + offset, rotation, team.members.length) : null;
+  const driver = turn ? team!.members[turn.driverIndex] : null;
+  const iAmDriver = !turn || driver?.id === state.me;
+  const clock = turn ? `${Math.floor(turn.remainingMs / 60000)}:${String(Math.floor((turn.remainingMs % 60000) / 1000)).padStart(2, "0")}` : "";
 
   const handleRun = async () => {
     if (!problem || !team) return;
@@ -164,7 +179,15 @@ const TandemPage = () => {
                 </Badge>
               ))}
             </div>
+            {turn && (
+              <div role="status" className={`rounded-lg border p-3 text-sm ${iAmDriver ? "border-primary/40 bg-primary/10 text-primary" : "border-accent/40 bg-accent/10 text-accent"}`}>
+                {iAmDriver
+                  ? <>⌨️ <b>Ești la tastatură.</b> Rândul trece la partener în <span className="font-mono">{clock}</span>.</>
+                  : <>👀 <b>Scrie {driver?.name}.</b> Urmărește și ghidează-l; rândul tău vine în <span className="font-mono">{clock}</span>.</>}
+              </div>
+            )}
             <TandemCodeEditor
+              readOnly={!iAmDriver}
               teamId={team.id}
               initialState={team.ydoc_state}
               userName={myName}

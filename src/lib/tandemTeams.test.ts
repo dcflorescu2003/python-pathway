@@ -39,3 +39,17 @@ describe("groupByTeamNumber", () => {
     expect(groupByTeamNumber({ a: 1, b: 2, c: 1, d: null, e: 2 })).toEqual([["a", "c"], ["b", "e"]]);
   });
 });
+
+import { rotationTurn } from "./tandemTeams";
+describe("rotationTurn", () => {
+  it("primul membru scrie în primele 5 minute", () => {
+    expect(rotationTurn(0, 4 * 60_000, 5, 2)).toEqual({ driverIndex: 0, remainingMs: 60_000 });
+  });
+  it("rândul trece la partener după 5 minute și revine după 10", () => {
+    expect(rotationTurn(0, 5 * 60_000, 5, 2).driverIndex).toBe(1);
+    expect(rotationTurn(0, 10 * 60_000, 5, 2).driverIndex).toBe(0);
+  });
+  it("la echipa de 3, fiecare are rând la 10 minute", () => {
+    expect(rotationTurn(0, 25 * 60_000, 10, 3).driverIndex).toBe(2);
+  });
+});
