@@ -113,6 +113,13 @@
       "when": 1796887992876,
       "tag": "0015_tandem_rotation",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796924986661,
+      "tag": "0016_tandem_roster_names",
+      "breakpoints": true
     }
   ]
 }
