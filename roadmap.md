@@ -23,3 +23,9 @@
 - [x] Corecturi lecții, articole și pseudocod (F1–F4, N1–N12, N21–N22 și typo-uri).
 - [x] Corecturi exerciții interactive în sursa locală (F5–F9, N13–N20); aceste exerciții vechi nu există în cele 3.587 de date live. Patru explicații despre divizori din conținutul actual au fost corectate și recitite.
 - [x] 89 teste de execuție/validare; lecții publice verificate desktop/mobil. Lecția autentificată nu a putut fi verificată vizual: a rămas la încărcare; actualizările live au fost verificate prin recitirea datelor.
+
+# Profesor AI: tandem și expirare
+- [ ] Prelungire acces manual până la 28 februarie 2027, fără scurtarea accesului mai lung/nedeterminat.
+- [ ] Notificare tandem în clopoțel și push pentru profesorii AI actuali.
+- [ ] Atenționări cu 7/2 zile înainte și la expirare; dialog pentru accesul manual expirat.
+- [ ] Teste de reguli și verificare autentificată.

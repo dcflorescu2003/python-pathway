@@ -2695,6 +2695,14 @@ export type Database = {
         }
         Returns: number
       }
+      notify_ai_teacher_expiry: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          body: string
+          title: string
+          user_id: string
+        }[]
+      }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {

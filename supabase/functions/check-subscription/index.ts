@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { manualPremiumStatus } from "../_shared/manual-premium.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -153,8 +154,9 @@ serve(async (req) => {
       .eq("user_id", userId)
       .maybeSingle();
 
-    const manualActive = !!manualProfile?.premium_manual &&
-      (!manualProfile.premium_manual_until || new Date(manualProfile.premium_manual_until) > now);
+    const { active: manualActive, expired: manualExpired } = manualPremiumStatus(
+      manualProfile, now.getTime(), stripeActive || couponActive || playActive
+    );
     if (manualActive) logStep("Active manual admin premium", { until: manualProfile?.premium_manual_until });
 
     // Premium manual acordat unui profesor verificat = tier „Profesor AI”.
@@ -181,7 +183,7 @@ serve(async (req) => {
 
     const profileUpdate: Record<string, any> = { is_premium: isPremium };
     // (teacher coupon expiration logic preserved below)
-    if (couponExpired && !stripeActive && !couponActive && !playActive) {
+    if (couponExpired && !stripeActive && !couponActive && !playActive && !manualActive) {
       if (couponType === "teacher") {
         const { data: profile } = await supabaseClient
           .from("profiles")
@@ -210,13 +212,13 @@ serve(async (req) => {
       ? playEnd
       : (subscriptionEnd || couponEnd ||
         (manualActive ? (manualProfile?.premium_manual_until ?? null) : null));
-    const finalCouponType = source === "admin" && manualTeacherTier ? "teacher" : couponType;
+    const finalCouponType = (source === "admin" && manualTeacherTier) || manualExpired ? "teacher" : couponType;
 
     return new Response(JSON.stringify({
       subscribed: isPremium,
       subscription_end: finalEnd,
       source,
-      coupon_expired: couponExpired && !stripeActive && !playActive && !manualActive,
+      coupon_expired: (couponExpired || manualExpired) && !stripeActive && !playActive && !manualActive && !couponActive,
       coupon_type: finalCouponType,
       coupon_days_remaining: couponDaysRemaining,
       product_id: finalProductId,

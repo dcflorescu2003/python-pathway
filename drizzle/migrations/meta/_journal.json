@@ -120,6 +120,20 @@
       "when": 1796924986661,
       "tag": "0016_tandem_roster_names",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796968797620,
+      "tag": "0017_ai_teacher_expiry_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796968869905,
+      "tag": "0018_ai_expiry_notification_link",
+      "breakpoints": true
     }
   ]
 }

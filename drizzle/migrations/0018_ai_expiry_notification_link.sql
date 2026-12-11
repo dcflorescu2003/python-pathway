@@ -1,0 +1,1 @@
+DO $$ BEGIN EXECUTE replace(pg_get_functiondef('public.notify_ai_teacher_expiry()'::regprocedure), '''/cont''', '''/auth'''); END $$;
