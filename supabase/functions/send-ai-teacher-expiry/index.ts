@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   const token = authorization.slice(7);
   const admin = createClient(url, key, { auth: { persistSession: false } });
   try {
-    const parsed = z.object({ action: z.enum(["expiry", "announce_tandem"]).default("expiry") }).strict().safeParse(await req.json().catch(() => null));
+    const parsed = z.object({ action: z.literal("expiry").default("expiry") }).strict().safeParse(await req.json().catch(() => null));
     if (!parsed.success) return respond({ error: "Invalid request" }, 400);
     if (token !== key) {
       const anon = Deno.env.get("SUPABASE_ANON_KEY");
@@ -29,19 +29,11 @@ Deno.serve(async (req) => {
       const { data: isAdmin, error: roleError } = await admin.rpc("has_role", { _user_id: uid, _role: "admin" });
       if (roleError || !isAdmin) return respond({ error: "Forbidden" }, 403);
     }
-    let reminders: Array<{ user_id: string; title: string; body: string }> = [];
-    if (parsed.data.action === "announce_tandem") {
-      const { data, error } = await admin.from("notifications").select("user_id,title,body")
-        .eq("title", "🤝 Nou: codare în tandem la provocări!");
-      if (error) throw error;
-      reminders = data ?? [];
-    } else {
-      const { data, error } = await admin.rpc("notify_ai_teacher_expiry");
-      if (error) throw error;
-      reminders = data ?? [];
-      const { error: cleanupError } = await admin.rpc("expire_manual_premium");
-      if (cleanupError) throw cleanupError;
-    }
+    const { data, error } = await admin.rpc("notify_ai_teacher_expiry");
+    if (error) throw error;
+    const reminders: Array<{ user_id: string; title: string; body: string }> = data ?? [];
+    const { error: cleanupError } = await admin.rpc("expire_manual_premium");
+    if (cleanupError) throw cleanupError;
     const groups = new Map<string, { title: string; body: string; ids: string[] }>();
     for (const row of reminders ?? []) {
       const key = `${row.title}\n${row.body}`;
