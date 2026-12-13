@@ -134,6 +134,13 @@
       "when": 1796968869905,
       "tag": "0018_ai_expiry_notification_link",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797179623267,
+      "tag": "0019_teacher_verification_permissive_codes",
+      "breakpoints": true
     }
   ]
 }
