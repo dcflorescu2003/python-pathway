@@ -735,7 +735,7 @@ function gradeExercise(exercise: any, answerData: any, maxPoints: number): numbe
       });
       if (acceptedAnswers.includes(studentAnswer)) correct++;
     }
-    return Math.round((correct / blanks.length) * maxPoints);
+    return partialPoints(correct, blanks.length, maxPoints);
   }
 
   if (type === "order") {
@@ -771,14 +771,14 @@ function gradeExercise(exercise: any, answerData: any, maxPoints: number): numbe
         const current = linesById.get(studentOrder[i]);
         if (prev && current && effectiveOrder(current) >= effectiveOrder(prev)) inOrderPairs++;
       }
-      return Math.round((inOrderPairs / correctOrder.length) * maxPoints);
+      return partialPoints(inOrderPairs, correctOrder.length, maxPoints);
     }
 
     let correctPositions = 0;
     for (let i = 0; i < correctOrder.length; i++) {
       if (studentOrder[i] === correctOrder[i] || studentTexts[i] === expectedTexts[i]) correctPositions++;
     }
-    return Math.round((correctPositions / correctOrder.length) * maxPoints);
+    return partialPoints(correctPositions, correctOrder.length, maxPoints);
   }
 
   if (type === "match") {
@@ -789,10 +789,16 @@ function gradeExercise(exercise: any, answerData: any, maxPoints: number): numbe
       const studentAnswer = answerData.matches?.[pair.id] || "";
       if (normalizeLoose(studentAnswer) === normalizeLoose(pair.id) || normalizeLoose(studentAnswer) === normalizeLoose(pair.right)) correct++;
     }
-    return Math.round((correct / pairs.length) * maxPoints);
+    return partialPoints(correct, pairs.length, maxPoints);
   }
 
   return 0;
+}
+
+function partialPoints(correct: number, total: number, maxPoints: number): number {
+  if (total <= 0) return 0;
+  if (correct >= total) return maxPoints;
+  return Math.min(maxPoints, Math.round((correct / total) * maxPoints * 100) / 100);
 }
 
 function roundHalf(n: number): number {

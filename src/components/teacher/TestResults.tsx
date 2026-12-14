@@ -816,7 +816,7 @@ const splitAlternatives = (value: unknown): string[] => {
     }
     if (ch === "(" || ch === "[" || ch === "{") depth++;
     else if (ch === ")" || ch === "]" || ch === "}") depth = Math.max(0, depth - 1);
-    if (depth === 0 && (ch === "," || ch === "|" || ch === ";" || ch === "/")) {
+    if (depth === 0 && (ch === "," || ch === "|" || ch === ";")) {
       parts.push(buf);
       buf = "";
     } else {
