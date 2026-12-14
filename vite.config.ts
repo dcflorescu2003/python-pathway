@@ -79,7 +79,7 @@ export default defineConfig(({ mode }) => ({
         ],
       },
     }),
-    prerenderPlugin(),
+    process.env.PYRO_NATIVE !== "1" && prerenderPlugin(),
   ].filter(Boolean),
   resolve: {
     alias: {
