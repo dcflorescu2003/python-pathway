@@ -141,6 +141,13 @@
       "when": 1797179623267,
       "tag": "0019_teacher_verification_permissive_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797316029610,
+      "tag": "0020_challenge_drafts_and_editing",
+      "breakpoints": true
     }
   ]
 }

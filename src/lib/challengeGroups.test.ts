@@ -31,7 +31,28 @@ describe("groupChallenges", () => {
   });
 });
 
-import { isScheduled, isDueBeforePublish } from "./challengeGroups";
+import { isScheduled, isDueBeforePublish, isChallengePublished, toLocalPublishInput } from "./challengeGroups";
+describe("drafturi", () => {
+  const base = { id: "draft", created_at: "2026-12-15T08:00:00Z", due_date: null };
+  it("păstrează starea draft și data dorită în grup", () => {
+    const group = groupChallenges([{ ...base, is_draft: true, publish_at: "infinity", draft_publish_at: "2027-01-10T08:00:00Z" }])[0];
+    expect(group.is_draft).toBe(true);
+    expect(group.draft_publish_at).toBe("2027-01-10T08:00:00Z");
+  });
+  it("un draft nu devine public după data programată", () => {
+    expect(isChallengePublished({ ...base, is_draft: true, publish_at: "2026-12-10T08:00:00Z" })).toBe(false);
+    expect(isChallengePublished({ ...base, publish_at: "infinity" })).toBe(false);
+  });
+  it("numai provocările publicate și neprogramate sunt publice", () => {
+    const now = new Date("2026-12-15T09:00:00Z");
+    expect(isChallengePublished({ ...base, is_draft: false, publish_at: "2026-12-15T08:00:00Z" }, now)).toBe(true);
+    expect(isChallengePublished({ ...base, is_draft: false, publish_at: "2026-12-16T08:00:00Z" }, now)).toBe(false);
+  });
+  it("data infinită nu ajunge în câmpul de editare", () => {
+    expect(toLocalPublishInput("infinity")).toBe("");
+    expect(toLocalPublishInput("2026-12-15T08:00:00")).toBe("2026-12-15T08:00");
+  });
+});
 describe("publicare programată", () => {
   it("o provocare cu data publicării în viitor e programată", () => {
     const now = new Date("2026-12-06T10:00:00Z");

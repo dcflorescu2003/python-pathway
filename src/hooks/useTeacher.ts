@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import type { Database } from "@/integrations/supabase/types";
 
 function generateJoinCode(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -193,11 +194,24 @@ export function useDeleteClass() {
 export function useCreateChallenge() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (challenges: { class_id: string; item_type: string; item_id: string; due_date?: string | null; group_id?: string; group_title?: string | null; sort_order?: number; publish_at?: string; tandem_enabled?: boolean; tandem_mode?: string | null }[]) => {
+    mutationFn: async (challenges: { class_id: string; item_type: string; item_id: string; due_date?: string | null; group_id?: string; group_title?: string | null; sort_order?: number; publish_at?: string; is_draft?: boolean; draft_publish_at?: string | null; tandem_enabled?: boolean; tandem_mode?: string | null; tandem_rotation_minutes?: number | null }[]) => {
       const { error } = await supabase.from("challenges").insert(challenges);
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["class-challenges"] }),
+  });
+}
+
+export function useSaveChallengeGroup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (args: Database["public"]["Functions"]["save_challenge_group"]["Args"]) => {
+      const { error } = await supabase.rpc("save_challenge_group", args);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      ["class-challenges", "student-challenges", "report-challenges", "tandem-overview", "tandem-state"].forEach((key) => qc.invalidateQueries({ queryKey: [key] }));
+    },
   });
 }
 

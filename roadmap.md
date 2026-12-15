@@ -29,3 +29,8 @@
 - [x] Notificare tandem în clopoțel și push pentru profesorii AI actuali.
 - [x] Atenționări cu 7/2 zile înainte și la expirare; dialog pentru accesul manual expirat.
 - [x] Teste de reguli și verificare autentificată; test complet de expirare cu profesor fictiv neefectuat (crearea contului nu a fost aprobată).
+
+# Drafturi și editare provocări
+- [x] Protecție drafturi și salvare atomică a editărilor.
+- [x] Formular comun creare/editare și lista drafturilor.
+- [x] 13 teste și verificare autentificată: creare draft, reîncărcare, publicare, editare desktop/mobil; compilare fără erori. Accesul elevilor verificat în politici, nu printr-un cont de elev.

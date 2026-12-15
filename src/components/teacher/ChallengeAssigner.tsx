@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useChapters } from "@/hooks/useChapters";
 import { useProblems } from "@/hooks/useProblems";
-import { useCreateChallenge } from "@/hooks/useTeacher";
-import { isScheduled, isDueBeforePublish, formatPublishAt } from "@/lib/challengeGroups";
+import { useCreateChallenge, useSaveChallengeGroup } from "@/hooks/useTeacher";
+import { isScheduled, isDueBeforePublish, formatPublishAt, toLocalPublishInput, type ChallengeGroup, type GroupableChallenge } from "@/lib/challengeGroups";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookOpen, Code, Check, ChevronDown, ChevronRight, Eye } from "lucide-react";
 import { toast } from "sonner";
@@ -52,6 +52,7 @@ interface ChallengeAssignerProps {
   classId: string;
   existingChallengeIds: string[];
   onClose: () => void;
+  editingGroup?: ChallengeGroup<GroupableChallenge & { item_type: string; item_id: string; tandem_enabled?: boolean; tandem_mode?: string | null; tandem_rotation_minutes?: number | null }>;
 }
 
 const ExercisePreview = ({ exercise }: { exercise: Exercise }) => {
@@ -90,25 +91,28 @@ const ExercisePreview = ({ exercise }: { exercise: Exercise }) => {
   );
 };
 
-const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: ChallengeAssignerProps) => {
+const ChallengeAssigner = ({ classId, existingChallengeIds, onClose, editingGroup }: ChallengeAssignerProps) => {
   const { data: chapters = [] } = useChapters();
   const { data: problemsData } = useProblems();
   const problemChapters = problemsData?.problemChapters ?? [];
   const allProblems = problemsData?.problems ?? [];
   const createChallenge = useCreateChallenge();
-  const [dueDate, setDueDate] = useState<string>("");
-  const [publishAtLocal, setPublishAtLocal] = useState<string>("");
-  const [selected, setSelected] = useState<{ type: string; id: string }[]>([]);
+  const saveGroup = useSaveChallengeGroup();
+  const saving = createChallenge.isPending || saveGroup.isPending;
+  const [dueDate, setDueDate] = useState<string>(editingGroup?.due_date ?? "");
+  const [publishAtLocal, setPublishAtLocal] = useState<string>(toLocalPublishInput(editingGroup?.is_draft ? editingGroup.draft_publish_at : editingGroup?.publish_at));
+  const [selected, setSelected] = useState<{ type: string; id: string }[]>(editingGroup?.items.map((item) => ({ type: item.item_type, id: item.item_id })) ?? []);
   const [expandedChapter, setExpandedChapter] = useState<string | null>(null);
   const [expandedLesson, setExpandedLesson] = useState<string | null>(null);
   const [previewLesson, setPreviewLesson] = useState<string | null>(null);
   const [previewProblem, setPreviewProblem] = useState<string | null>(null);
   const [expandedProblemChapter, setExpandedProblemChapter] = useState<string | null>(null);
-  const [groupTitle, setGroupTitle] = useState("");
+  const [groupTitle, setGroupTitle] = useState(editingGroup?.items[0]?.group_title ?? "");
   const { isTeacherPremium } = useSubscription();
-  const [tandemOn, setTandemOn] = useState(false);
-  const [tandemMode, setTandemMode] = useState<TandemMode>("student_choice");
-  const [tandemRotation, setTandemRotation] = useState<TandemRotation>(null);
+  const tandemItem = editingGroup?.items.find((item) => item.tandem_enabled);
+  const [tandemOn, setTandemOn] = useState(!!tandemItem);
+  const [tandemMode, setTandemMode] = useState<TandemMode>((tandemItem?.tandem_mode as TandemMode) ?? "student_choice");
+  const [tandemRotation, setTandemRotation] = useState<TandemRotation>((tandemItem?.tandem_rotation_minutes as TandemRotation) ?? null);
   const hasProblemSelected = selected.some((s) => s.type === "problem");
 
   const toggle = (type: string, id: string) => {
@@ -122,24 +126,32 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
   const isSelected = (type: string, id: string) => selected.some((s) => s.type === type && s.id === id);
   const isExisting = (id: string) => existingChallengeIds.includes(id);
 
-  const handleAssign = async () => {
+  const handleAssign = async (draft = false) => {
     if (selected.length === 0) return;
     const publishAt = publishAtLocal ? new Date(publishAtLocal).toISOString() : null;
     const scheduled = isScheduled(publishAt);
-    if (isDueBeforePublish(dueDate, publishAt)) {
+    if (!draft && isDueBeforePublish(dueDate, publishAt ?? new Date().toISOString())) {
       toast.error("Termenul limită nu poate fi înaintea datei de publicare.");
       return;
     }
     try {
-      await createChallenge.mutateAsync(
+      if (editingGroup) {
+        await saveGroup.mutateAsync({
+          _class_id: classId, _ids: editingGroup.items.map((item) => item.id),
+          _items: selected.map((s) => ({ item_type: s.type, item_id: s.id })),
+          _title: groupTitle.trim(), _due_date: dueDate || null, _publish_at: publishAt,
+          _is_draft: draft, _tandem_enabled: tandemOn, _tandem_mode: tandemOn ? tandemMode : null,
+          _rotation: tandemOn ? tandemRotation : null,
+        });
+      } else await createChallenge.mutateAsync(
         (() => {
           const group_id = crypto.randomUUID();
           const group_title = groupTitle.trim() || null;
-          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title, ...(scheduled && publishAt ? { publish_at: publishAt } : {}), ...(tandemOn && isTeacherPremium && s.type === "problem" ? { tandem_enabled: true, tandem_mode: tandemMode, tandem_rotation_minutes: tandemRotation } : {}) }));
+          return selected.map((s, i) => ({ class_id: classId, item_type: s.type, item_id: s.id, sort_order: i, due_date: dueDate || null, group_id, group_title, is_draft: draft, draft_publish_at: draft ? publishAt : null, ...(publishAt ? { publish_at: publishAt } : {}), ...(tandemOn && isTeacherPremium && s.type === "problem" ? { tandem_enabled: true, tandem_mode: tandemMode, tandem_rotation_minutes: tandemRotation } : {}) }));
         })()
       );
 
-      if (!scheduled) try {
+      if (!draft && !scheduled && (!editingGroup || editingGroup.is_draft)) try {
         const { data: members } = await supabase
           .from("class_members")
           .select("student_id")
@@ -166,19 +178,21 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
         console.error("Notification error:", notifErr);
       }
 
-      toast.success(scheduled && publishAt ? `Provocare programată pentru ${formatPublishAt(publishAt)}` : `${selected.length} provocări atribuite!`);
+      toast.success(draft ? "Draft salvat. Elevii nu îl văd." : editingGroup && !editingGroup.is_draft ? "Provocare actualizată!" : scheduled && publishAt ? `Provocare programată pentru ${formatPublishAt(publishAt)}` : `${selected.length} provocări atribuite!`);
       onClose();
-    } catch {
-      toast.error("Eroare la atribuirea provocărilor.");
+    } catch (error) {
+      toast.error((error as { message?: string }).message || "Eroare la salvarea provocării.");
     }
   };
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-foreground">Atribuie provocări</h3>
+        <h3 className="text-lg font-bold text-foreground">{editingGroup ? "Editează provocarea" : "Atribuie provocări"}</h3>
         <span className="text-sm text-muted-foreground">{selected.length} selectate</span>
       </div>
+
+      {editingGroup && <p className="text-xs text-muted-foreground">Progresul existent se păstrează. Itemii cu progres sau echipe tandem nu pot fi eliminați; modul tandem nu poate fi schimbat după formarea echipelor.</p>}
 
       <Tabs defaultValue="lessons">
         <TabsList className="w-full">
@@ -324,7 +338,7 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
               🤝 Rezolvare în tandem
               <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full bg-warning/15 text-warning font-semibold">Profesor AI</span>
             </label>
-            <Switch id="tandem-toggle" checked={tandemOn && isTeacherPremium} disabled={!isTeacherPremium} onCheckedChange={setTandemOn} />
+              <Switch id="tandem-toggle" checked={tandemOn} disabled={!isTeacherPremium} onCheckedChange={setTandemOn} />
           </div>
           <p className="text-[11px] text-muted-foreground">
             {isTeacherPremium
@@ -369,12 +383,13 @@ const ChallengeAssigner = ({ classId, existingChallengeIds, onClose }: Challenge
           className="h-12 rounded-md border border-input bg-background px-3 text-sm text-foreground" />
       </div>
 
-      <div className="flex gap-2">
-        <Button variant="outline" onClick={onClose} className="flex-1">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={onClose} disabled={saving} className="flex-1 min-h-12">
           Anulează
         </Button>
-        <Button onClick={handleAssign} disabled={selected.length === 0 || createChallenge.isPending} className="flex-1">
-          {createChallenge.isPending ? "Se salvează..." : `Atribuie (${selected.length})`}
+        {(!editingGroup || editingGroup.is_draft || isScheduled(editingGroup.publish_at)) && <Button variant="secondary" onClick={() => handleAssign(true)} disabled={selected.length === 0 || saving} className="flex-1 min-h-12">Salvează draft</Button>}
+        <Button onClick={() => handleAssign(false)} disabled={selected.length === 0 || saving} className="flex-1 min-h-12">
+          {saving ? "Se salvează..." : editingGroup && !editingGroup.is_draft ? "Salvează modificările" : publishAtLocal && isScheduled(new Date(publishAtLocal).toISOString()) ? "Programează" : "Publică"}
         </Button>
       </div>
     </div>

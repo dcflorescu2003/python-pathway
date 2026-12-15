@@ -109,10 +109,12 @@ export type Database = {
         Row: {
           class_id: string
           created_at: string
+          draft_publish_at: string | null
           due_date: string | null
           group_id: string | null
           group_title: string | null
           id: string
+          is_draft: boolean
           item_id: string
           item_type: string
           publish_at: string
@@ -125,10 +127,12 @@ export type Database = {
         Insert: {
           class_id: string
           created_at?: string
+          draft_publish_at?: string | null
           due_date?: string | null
           group_id?: string | null
           group_title?: string | null
           id?: string
+          is_draft?: boolean
           item_id: string
           item_type: string
           publish_at?: string
@@ -140,10 +144,12 @@ export type Database = {
         Update: {
           class_id?: string
           created_at?: string
+          draft_publish_at?: string | null
           due_date?: string | null
           group_id?: string | null
           group_title?: string | null
           id?: string
+          is_draft?: boolean
           item_id?: string
           item_type?: string
           publish_at?: string
@@ -2738,6 +2744,21 @@ export type Database = {
         Returns: undefined
       }
       revoke_teacher_status: { Args: { p_user_id: string }; Returns: undefined }
+      save_challenge_group: {
+        Args: {
+          _class_id: string
+          _due_date: string
+          _ids: string[]
+          _is_draft: boolean
+          _items: Json
+          _publish_at: string
+          _rotation: number
+          _tandem_enabled: boolean
+          _tandem_mode: string
+          _title: string
+        }
+        Returns: undefined
+      }
       save_submission_draft: {
         Args: { p_answers: Json; p_submission_id: string }
         Returns: undefined

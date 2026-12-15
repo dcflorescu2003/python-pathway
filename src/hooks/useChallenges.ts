@@ -38,6 +38,8 @@ export function useChallenges() {
         .from("challenges")
         .select("*")
         .in("class_id", classIds)
+        .eq("is_draft", false)
+        .lte("publish_at", new Date().toISOString())
         .order("created_at", { ascending: false });
 
       if (!challengeData || challengeData.length === 0) return [];

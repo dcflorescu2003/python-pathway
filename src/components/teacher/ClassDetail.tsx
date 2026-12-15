@@ -55,6 +55,7 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
   const { isTeacherPremium } = useSubscription();
   const allProblems = problemsData?.problems ?? [];
   const [showAssigner, setShowAssigner] = useState(false);
+  const [editingGroupKey, setEditingGroupKey] = useState<string | null>(null);
   const [expandedChallenge, setExpandedChallenge] = useState<string | null>(null);
   const [tandemDialog, setTandemDialog] = useState<{ id: string; title: string } | null>(null);
   const [viewingResultsTestId, setViewingResultsTestId] = useState<string | null>(null);
@@ -154,8 +155,10 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
   };
 
   const challengeGroups = groupChallenges(challenges as any[]) as ChallengeGroup<(typeof challenges)[number]>[];
-  const activeChallenges = challengeGroups.filter((g) => !isChallengeExpired(g.due_date));
-  const expiredChallenges = challengeGroups.filter((g) => isChallengeExpired(g.due_date));
+  const draftChallenges = challengeGroups.filter((g) => g.is_draft);
+  const activeChallenges = challengeGroups.filter((g) => !g.is_draft && !isChallengeExpired(g.due_date));
+  const expiredChallenges = challengeGroups.filter((g) => !g.is_draft && isChallengeExpired(g.due_date));
+  const editingGroup = challengeGroups.find((g) => g.key === editingGroupKey);
 
   const handleDeleteChallenge = async (id: string) => {
     try {
@@ -185,8 +188,6 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
   const getDisplayPercent = (_itemType: string, _itemId: string, rawScore: number): number => {
     return Math.min(100, Math.max(0, rawScore));
   };
-
-  const existingChallengeIds = challenges.map((c) => c.item_id);
 
   const getStudentStatus = (itemType: string, itemId: string, studentId: string) => {
     const key = getChallengeProgressKey(itemType, itemId);
@@ -396,7 +397,8 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                   {g.items.length} {g.items.length === 1 ? "item" : "itemi"} · {doneAll}/{members.length} elevi au terminat tot
                   {g.due_date && ` · Termen: ${formatDueDate(g.due_date)}`}
                 </p>
-                {isScheduled(g.publish_at) && g.publish_at && (
+                {g.is_draft && <p className="text-xs font-semibold text-muted-foreground">Draft · vizibil doar profesorilor clasei</p>}
+                {!g.is_draft && isScheduled(g.publish_at) && g.publish_at && (
                   <p className="text-[10px] font-semibold text-amber-400">Programată · se publică pe {formatPublishAt(g.publish_at)}</p>
                 )}
               </div>
@@ -404,6 +406,8 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
             {open ? <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
           </button>
           <div className="flex flex-wrap items-center gap-2 px-3 pb-3">
+              <Button variant="outline" size="sm" className="min-h-12" onClick={() => { setEditingGroupKey(g.key); setShowAssigner(true); }}>Editează</Button>
+              {g.is_draft && <Button size="sm" className="min-h-12" onClick={() => { setEditingGroupKey(g.key); setShowAssigner(true); }}>Publică draftul</Button>}
               {isScheduled(g.publish_at) && (
                 <button type="button" title="Publică acum" aria-label="Publică acum"
                   onClick={async () => {
@@ -606,7 +610,7 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
             </CollapsibleTrigger>
             <CollapsibleContent className="pt-2">
               <div className="flex justify-end mb-2">
-                <Button size="sm" variant="outline" onClick={() => setShowAssigner(true)} className="gap-1">
+                <Button size="sm" variant="outline" onClick={() => { setEditingGroupKey(null); setShowAssigner(true); }} className="gap-1">
                   <Target className="h-3.5 w-3.5" /> Atribuie
                 </Button>
               </div>
@@ -615,9 +619,11 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                 <Card className="mb-3">
                   <CardContent className="p-4">
                     <ChallengeAssigner
+                      key={editingGroupKey ?? "new"}
                       classId={classId}
-                      existingChallengeIds={existingChallengeIds}
-                      onClose={() => setShowAssigner(false)}
+                      existingChallengeIds={challenges.filter((c) => !editingGroup?.items.some((item) => item.id === c.id)).map((c) => c.item_id)}
+                      editingGroup={editingGroup}
+                      onClose={() => { setShowAssigner(false); setEditingGroupKey(null); }}
                     />
                   </CardContent>
                 </Card>
@@ -627,6 +633,8 @@ const ClassDetail = ({ classId, className: clsName, joinCode, onBack, isOwner = 
                 <p className="text-sm text-muted-foreground px-1">Nicio provocare atribuită.</p>
               ) : (
                 <div className="space-y-2">
+                  {draftChallenges.length > 0 && <h3 className="text-sm font-semibold">Drafturi ({draftChallenges.length})</h3>}
+                  {draftChallenges.map(renderGroupCard)}
                   {activeChallenges.map(renderGroupCard)}
                   {activeChallenges.length === 0 && <p className="text-sm text-muted-foreground px-1">Nicio provocare activă.</p>}
                   {expiredChallenges.length > 0 && (

@@ -35,6 +35,7 @@ export function useReportDeps(classId: string | null) {
         .from("challenges")
         .select("item_type, item_id, due_date, group_title, created_at, sort_order")
         .eq("class_id", classId as string)
+        .eq("is_draft", false)
         .lte("publish_at", new Date().toISOString());
       return (data ?? []) as any[];
     },
