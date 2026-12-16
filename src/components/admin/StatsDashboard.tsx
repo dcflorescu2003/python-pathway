@@ -13,7 +13,7 @@ import {
 import {
   ResponsiveContainer, ComposedChart, Line, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend,
 } from "recharts";
-import { RefreshCw, Users, Crown, GraduationCap, BookOpen, Code2, ClipboardList, Flame, Smartphone, School } from "lucide-react";
+import { RefreshCw, Users, Crown, GraduationCap, BookOpen, Code2, ClipboardList, Flame, Smartphone, School, CreditCard } from "lucide-react";
 
 interface StatsData {
   days: number;
@@ -62,8 +62,59 @@ interface Anomaly {
   signals: number; risk: "scazut" | "mediu" | "ridicat";
 }
 
+interface StripeSub {
+  id: string; email: string | null; customer_name: string | null; status: string;
+  plan: "student" | "teacher" | "other"; interval: "month" | "year" | "other";
+  amount: number; currency: string; created: number; current_period_end: number | null;
+  cancel_at_period_end: boolean; canceled_at: number | null;
+}
+
+interface StripeStats {
+  days: number; truncated: boolean;
+  summary: {
+    active: number; student: number; student_monthly: number; student_yearly: number;
+    teacher: number; teacher_monthly: number; teacher_yearly: number; other: number;
+    past_due: number; canceling: number; new_period: number; canceled_period: number;
+    total_ever: number; mrr: Record<string, number>;
+  };
+  subscriptions: StripeSub[];
+}
+
+const PLAN_LABELS: Record<StripeSub["plan"], string> = {
+  student: "Elev Premium", teacher: "Profesor AI", other: "Alt plan",
+};
+const INTERVAL_LABELS: Record<StripeSub["interval"], string> = {
+  month: "lunar", year: "anual", other: "",
+};
+const formatMoney = (minor: number, currency: string) =>
+  `${(minor / 100).toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency.toUpperCase()}`;
+const formatDay = (sec: number | null) => (sec ? new Date(sec * 1000).toLocaleDateString("ro-RO") : "—");
+
+const stripeStatus = (sub: StripeSub) => {
+  if (sub.status === "canceled") return { label: "Anulat", className: "border-destructive text-destructive" };
+  if (sub.status === "past_due") return { label: "Plată eșuată", className: "border-destructive text-destructive" };
+  if (sub.cancel_at_period_end) return { label: "Se oprește", className: "border-amber-500 text-amber-500" };
+  if (sub.status === "trialing") return { label: "Perioadă de probă", className: "border-cyan-500 text-cyan-500" };
+  return { label: "Activ", className: "border-emerald-500 text-emerald-500" };
+};
+
 const StatsDashboard = () => {
   const [days, setDays] = useState("30");
+
+  const stripeQuery = useQuery({
+    queryKey: ["admin-stripe-stats", days],
+    queryFn: async () => {
+      const { data, error } = await supabase.functions.invoke("admin-stripe-stats", {
+        body: { days: parseInt(days) },
+      });
+      if (error) throw error;
+      if ((data as any)?.error) throw new Error(String((data as any).error));
+      return data as StripeStats;
+    },
+    staleTime: 1000 * 60 * 5,
+    retry: false,
+  });
+  const stripe = stripeQuery.data;
 
   const { data, isLoading, isFetching, refetch, error } = useQuery({
     queryKey: ["admin-stats", days],
@@ -113,8 +164,8 @@ const StatsDashboard = () => {
             <SelectItem value="90">Ultimele 90 zile</SelectItem>
           </SelectContent>
         </Select>
-        <Button variant="outline" size="icon" onClick={() => refetch()} disabled={isFetching}>
-          <RefreshCw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
+        <Button variant="outline" size="icon" onClick={() => { refetch(); stripeQuery.refetch(); }} disabled={isFetching || stripeQuery.isFetching}>
+          <RefreshCw className={`h-4 w-4 ${isFetching || stripeQuery.isFetching ? "animate-spin" : ""}`} />
         </Button>
       </div>
 
@@ -151,6 +202,15 @@ const StatsDashboard = () => {
               icon={Smartphone} label="Abonamente magazine"
               value={data.store_subscriptions.android_active + data.store_subscriptions.ios_active}
               hint={`${data.store_subscriptions.android_active} Google Play · ${data.store_subscriptions.ios_active} App Store (total istoric: ${data.store_subscriptions.android_total + data.store_subscriptions.ios_total})`}
+            />
+            <StatCard
+              icon={CreditCard} label="Abonamente web (Stripe)"
+              value={stripe ? stripe.summary.active : stripeQuery.isLoading ? "…" : "—"}
+              hint={
+                stripe
+                  ? `${stripe.summary.student} Elev Premium · ${stripe.summary.teacher} Profesor AI${stripe.summary.other ? ` · ${stripe.summary.other} alt plan` : ""}`
+                  : stripeQuery.isLoading ? "se încarcă din Stripe" : "nu s-au putut încărca"
+              }
             />
             <StatCard
               icon={GraduationCap} label="Profesori" value={s!.teachers}
@@ -206,6 +266,126 @@ const StatsDashboard = () => {
                   <Line type="monotone" dataKey="active_users" name="Utilizatori activi" stroke="#22d3ee" strokeWidth={2} dot={false} />
                 </ComposedChart>
               </ResponsiveContainer>
+            </CardContent>
+          </Card>
+
+          <Card className="border-border">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base">
+                Abonamente web (Stripe)
+                <span className="ml-2 text-xs font-normal text-muted-foreground">
+                  (active acum și cele anulate în perioada selectată)
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+              {stripeQuery.isLoading && (
+                <div className="p-4 text-sm text-muted-foreground text-center">Se încarcă abonamentele din Stripe...</div>
+              )}
+              {stripeQuery.error && (
+                <div className="p-4 text-sm text-destructive">
+                  Abonamentele din Stripe nu au putut fi încărcate: {(stripeQuery.error as Error).message}
+                </div>
+              )}
+              {stripe && (
+                <>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 px-4 pb-4 text-sm">
+                    <div>
+                      <div className="text-xs text-muted-foreground">Elev Premium</div>
+                      <div className="font-mono text-foreground">
+                        {stripe.summary.student_monthly} lunar · {stripe.summary.student_yearly} anual
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-muted-foreground">Profesor AI</div>
+                      <div className="font-mono text-foreground">
+                        {stripe.summary.teacher_monthly} lunar · {stripe.summary.teacher_yearly} anual
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-muted-foreground">Venit lunar estimat</div>
+                      <div className="font-mono text-foreground">
+                        {Object.entries(stripe.summary.mrr).map(([c, v]) => formatMoney(v, c)).join(" · ") || "—"}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-muted-foreground">În perioadă</div>
+                      <div className="font-mono text-foreground">
+                        +{stripe.summary.new_period} noi · {stripe.summary.canceled_period} anulate
+                      </div>
+                    </div>
+                  </div>
+                  {(stripe.summary.canceling > 0 || stripe.summary.past_due > 0) && (
+                    <div className="px-4 pb-3 text-xs text-muted-foreground">
+                      {stripe.summary.canceling} se opresc la sfârșitul perioadei · {stripe.summary.past_due} cu plată eșuată
+                    </div>
+                  )}
+                  {stripe.truncated && (
+                    <div className="px-4 pb-3 text-xs text-amber-500">
+                      Sunt prea multe abonamente pentru a fi citite toate; cifrele sunt parțiale.
+                    </div>
+                  )}
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Abonat</TableHead>
+                          <TableHead>Plan</TableHead>
+                          <TableHead className="text-right">Preț</TableHead>
+                          <TableHead className="text-right">Stare</TableHead>
+                          <TableHead className="text-right">Început</TableHead>
+                          <TableHead className="text-right">Următoarea plată</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {stripe.subscriptions.map((sub) => {
+                          const st = stripeStatus(sub);
+                          const ends = sub.status === "canceled" || sub.cancel_at_period_end;
+                          return (
+                            <TableRow key={sub.id}>
+                              <TableCell>
+                                <div className="flex flex-col">
+                                  <span className="text-sm text-foreground">{sub.email || "—"}</span>
+                                  {sub.customer_name && (
+                                    <span className="text-xs text-muted-foreground">{sub.customer_name}</span>
+                                  )}
+                                </div>
+                              </TableCell>
+                              <TableCell className="text-sm whitespace-nowrap">
+                                {PLAN_LABELS[sub.plan]}
+                                {INTERVAL_LABELS[sub.interval] && (
+                                  <span className="text-xs text-muted-foreground"> · {INTERVAL_LABELS[sub.interval]}</span>
+                                )}
+                              </TableCell>
+                              <TableCell className="text-right font-mono text-sm whitespace-nowrap">
+                                {formatMoney(sub.amount, sub.currency)}
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <Badge variant="outline" className={`text-[10px] whitespace-nowrap ${st.className}`}>{st.label}</Badge>
+                              </TableCell>
+                              <TableCell className="text-right text-xs text-muted-foreground whitespace-nowrap">
+                                {formatDay(sub.created)}
+                              </TableCell>
+                              <TableCell className="text-right text-xs text-muted-foreground whitespace-nowrap">
+                                {sub.status === "canceled"
+                                  ? `anulat ${formatDay(sub.canceled_at)}`
+                                  : ends ? `până la ${formatDay(sub.current_period_end)}` : formatDay(sub.current_period_end)}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                        {stripe.subscriptions.length === 0 && (
+                          <TableRow>
+                            <TableCell colSpan={6} className="text-center text-sm text-muted-foreground py-6">
+                              Niciun abonament web
+                            </TableCell>
+                          </TableRow>
+                        )}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </>
+              )}
             </CardContent>
           </Card>
 
