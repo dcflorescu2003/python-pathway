@@ -102,7 +102,7 @@ const LessonArticlePage = () => {
               {a.exercises.map((e, k) => (
                 <details key={k} className="rounded-lg border border-border/60 p-4">
                   <summary className="cursor-pointer leading-relaxed">{k + 1}. {e.q}</summary>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{e.a}</p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{e.a}</p>
                 </details>
               ))}
             </div>
@@ -115,6 +115,16 @@ const LessonArticlePage = () => {
               ))}
             </div>
           </section>
+          {!!a.related?.length && (
+            <section>
+              <H2>Vezi și</H2>
+              <ul className="mt-3 list-disc space-y-2 pl-6">
+                {a.related.map((link) => (
+                  <li key={link.to}><Link to={link.to} className="text-primary underline underline-offset-4">{link.label}</Link></li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
         <div className="mt-12 rounded-xl border border-border/60 bg-muted/20 p-6 text-center">
           <h2 className="text-lg font-semibold">Exersează ce ai învățat</h2>

@@ -34,3 +34,8 @@
 - [x] Protecție drafturi și salvare atomică a editărilor.
 - [x] Formular comun creare/editare și lista drafturilor.
 - [x] 13 teste și verificare autentificată: creare draft, reîncărcare, publicare, editare desktop/mobil; compilare fără erori. Accesul elevilor verificat în politici, nu printr-un cont de elev.
+
+# Lecția Construirea numerelor
+- [x] Articol exact, două figuri, legături între articole și răspunsuri indentate.
+- [x] Sitemap și prerender actualizate.
+- [x] Toate cele 255 de teste trec; figurile, canonicalul, navigarea și răspunsul indentat verificate în browser pe desktop și telefon.

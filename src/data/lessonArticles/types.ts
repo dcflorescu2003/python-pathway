@@ -15,4 +15,5 @@ export interface LessonArticle {
   pitfalls: string[];
   exercises: { q: string; a: string }[];
   faq: { q: string; a: string }[];
+  related?: { to: string; label: string }[];
 }

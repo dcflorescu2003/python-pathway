@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Tabel de urmărire: oglinditul lui 4170</title>
+  <desc>Cifrele extrase: 0, 7, 1, 4. Valorile lui r: 0, 7, 71, 714.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="40" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">Stare inițială: n = 4170, r = 0</text>
+  <rect x="30" y="58" width="660" height="48" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="70" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">pas</text>
+  <text x="180" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">n (înainte)</text>
+  <text x="310" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">c = n % 10</text>
+  <text x="470" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">r = r * 10 + c</text>
+  <text x="625" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">n = n // 10</text>
+  <rect x="30" y="112" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="70" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="180" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">417<tspan fill="#00e5a0">0</tspan></text>
+  <text x="310" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="470" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">0·10 + 0 = 0</text>
+  <text x="625" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">417</text>
+  <rect x="30" y="162" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="70" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">2</text>
+  <text x="180" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">41<tspan fill="#00e5a0">7</tspan></text>
+  <text x="310" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">7</text>
+  <text x="470" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">0·10 + 7 = 7</text>
+  <text x="625" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">41</text>
+  <rect x="30" y="212" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="70" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">3</text>
+  <text x="180" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">4<tspan fill="#00e5a0">1</tspan></text>
+  <text x="310" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="470" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7·10 + 1 = 71</text>
+  <text x="625" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">4</text>
+  <rect x="30" y="262" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="70" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">4</text>
+  <text x="180" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle"><tspan fill="#00e5a0">4</tspan></text>
+  <text x="310" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">4</text>
+  <text x="470" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">71·10 + 4 = 714</text>
+  <text x="625" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">0</text>
+  <text x="40" y="344" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">n a devenit 0, deci bucla se oprește.</text>
+  <text x="40" y="370" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">Se afișează r = <tspan fill="#00e5a0" font-weight="700">714</tspan>. Zeroul de la sfârșitul lui 4170 nu se păstrează.</text>
+</svg>

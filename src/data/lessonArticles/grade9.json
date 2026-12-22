@@ -841,6 +841,191 @@
         "q": "Cât de rapid este algoritmul de parcurgere a cifrelor?",
         "a": "Corpul buclei se execută o dată pentru fiecare cifră. Un număr natural n ≥ 1 are ⌊log₁₀ n⌋ + 1 cifre, deci chiar și pentru numere foarte mari numărul de pași este mic. În Python, numerele întregi nu au o limită fixă de mărime, așa că schema funcționează și pentru numere cu sute de cifre."
       }
+    ],
+    "related": [
+      { "to": "/invata/prelucrari-numerice/construirea-numerelor-adaugare-la-dreapta", "label": "Construirea numerelor și oglinditul" },
+      { "to": "/pseudocod/probleme/cifrele-unui-numar", "label": "Probleme în pseudocod cu cifrele unui număr" }
+    ]
+  },
+  {
+    "slug": "construirea-numerelor-adaugare-la-dreapta",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Construirea numerelor în Python: adăugarea cifrelor la dreapta și oglinditul",
+    "description": "Cum adaugi o cifră la dreapta unui număr cu n * 10 + c, cum construiești un număr cifră cu cifră și cum obții oglinditul și verifici un palindrom.",
+    "intro": [
+      "În lecția despre cifrele unui număr am desfăcut un număr în cifre cu % și //. Acum facem drumul invers: pornim de la cifre și construim un număr. Avem nevoie de o singură formulă, n = n * 10 + c, care adaugă cifra c la dreapta numărului n.",
+      "Vedem întâi de ce funcționează formula, apoi o folosim când cifra depinde de o condiție, când cifrele sosesc una câte una și când le luăm dintr-un alt număr. Așa ajungem la oglindit și la palindrom. Pe parcurs urmărim cu atenție cifra 0, care se poate pierde fără ca programul să semnaleze vreo eroare."
+    ],
+    "sections": [
+      {
+        "title": "De ce n * 10 + c adaugă o cifră la dreapta",
+        "paragraphs": [
+          "Când înmulțim un număr natural cu 10, fiecare cifră trece la rangul următor: unitățile devin zeci, zecile devin sute și așa mai departe. Pe poziția unităților rămâne 0. Dacă adunăm acum o cifră c, ea ocupă exact locul liber. Pentru n = 36 și c = 5 obținem 36 · 10 = 360, apoi 360 + 5 = 365.",
+          "Formula este corectă doar dacă c este o cifră, adică un număr întreg de la 0 la 9. Pentru c = 12 am obține 36 · 10 + 12 = 372, nu 3612, deoarece 12 nu încape pe o singură poziție.",
+          "Nu confunda adăugarea unei cifre cu adunarea: 36 + 5 este 41, iar 36 * 10 + 5 este 365. Operația este inversa celei din lecția precedentă: dacă m = n * 10 + c, atunci m % 10 este c, iar m // 10 este n."
+        ],
+        "figure": {
+          "src": "/images/lectii/adaugare-cifra-la-dreapta.svg",
+          "alt": "Adăugarea cifrei 5 la dreapta numărului 36: 36 înmulțit cu 10 devine 360, apoi 360 plus 5 devine 365.",
+          "caption": "Figura 1. Înmulțirea cu 10 eliberează poziția unităților, iar adunarea așază cifra pe această poziție.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "n = 36\nc = 5\nm = n * 10 + c\nprint(n + c)\nprint(m)\nprint(m % 10, m // 10)\nprint(36 * 10 + 12)",
+        "output": "41\n365\n5 36\n372"
+      },
+      {
+        "title": "Adăugarea mai multor cifre, una după alta",
+        "paragraphs": [
+          "Pentru a adăuga mai multe cifre repetăm aceeași atribuire. Pornim de la 8 și adăugăm pe rând cifrele 0, 6 și 1: 8, apoi 80, 806 și 8061. Fiecare rezultat devine punctul de plecare pentru pasul următor.",
+          "Dacă pornim de la 0, numărul este format numai din cifrele adăugate, deoarece 0 * 10 + c este chiar c. De aceea 0 este valoarea inițială potrivită atunci când construim un număr de la zero."
+        ],
+        "code": "n = 8\nn = n * 10 + 0\nprint(n)\nn = n * 10 + 6\nprint(n)\nn = n * 10 + 1\nprint(n)",
+        "output": "80\n806\n8061"
+      },
+      {
+        "title": "Cifra adăugată depinde de o condiție",
+        "paragraphs": [
+          "Uneori problema nu dă cifra direct, ci o regulă de alegere. Separăm atunci cele două etape: mai întâi stabilim valoarea lui c, apoi aplicăm formula o singură dată. Programul este mai scurt și mai ușor de verificat decât dacă am repeta formula în fiecare ramură.",
+          "Exemplu: la dreapta lui n adăugăm 0 dacă n este multiplu de 3, 1 dacă restul împărțirii la 3 este 1 și 2 în celălalt caz. Pentru că alegerea se face după valori constante ale aceleiași expresii, putem folosi if, elif și else sau instrucțiunea match, disponibilă începând cu Python 3.10. Pentru n = 47, restul este 2, deci obținem 472.",
+          "Pentru intervale, de exemplu „ultima cifră este mai mică decât 5”, varianta cu if este mai clară. În exemplul dat observăm și că cifra adăugată este chiar restul, deci alegerea se poate scrie direct c = n % 3."
+        ],
+        "code": "n = 47\nmatch n % 3:\n    case 0:\n        c = 0\n    case 1:\n        c = 1\n    case _:\n        c = 2\nprint(n * 10 + c)\nprint(n * 10 + n % 3)",
+        "output": "472\n472"
+      },
+      {
+        "title": "Construirea unui număr din cifre primite pe rând",
+        "paragraphs": [
+          "Presupunem că primim cifrele unui număr de la stânga la dreapta și vrem să obținem numărul. Pornim cu n = 0, iar pentru fiecare cifră aplicăm n = n * 10 + c. După fiecare pas, n este numărul format din cifrele primite până în acel moment.",
+          "În program, cifrele sunt 7, 2, 0 și 4, iar valorile lui n sunt 7, 72, 720 și 7204. Într-un program interactiv, fiecare cifră ar fi citită cu int(input()).",
+          "Zerourile de la început nu se păstrează, deoarece un număr nu memorează zerouri nesemnificative: din cifrele 0, 0, 5 obținem 5. Pentru un cod în care zerourile contează, cum este un cod PIN, folosim un șir de caractere, nu un număr."
+        ],
+        "code": "n = 0\nfor c in 7, 2, 0, 4:\n    n = n * 10 + c\n    print(n)",
+        "output": "7\n72\n720\n7204"
+      },
+      {
+        "title": "Oglinditul unui număr",
+        "paragraphs": [
+          "Oglinditul unui număr se obține scriindu-i cifrele în ordine inversă. Combinăm cele două scheme: cu n % 10 și n // 10 scoatem cifrele lui n de la dreapta la stânga, iar cu r = r * 10 + c le adăugăm la dreapta rezultatului. Prima cifră scoasă ajunge astfel cea mai semnificativă, deci ordinea se inversează de la sine.",
+          "Tabelul din figura 2 urmărește execuția pentru n = 4170. Prima cifră scoasă este 0, iar r rămâne 0. Rezultatul final este 714, nu 0714: zerourile de la sfârșitul lui n devin zerouri la început și dispar.",
+          "Consecința este că oglinditul oglinditului nu este întotdeauna numărul inițial. Din 4170 obținem 714, iar din 714 obținem 417. Pentru numerele naturale nenule care nu se termină cu 0, aplicarea de două ori redă numărul inițial."
+        ],
+        "figure": {
+          "src": "/images/lectii/oglindit-tabel-urmarire.svg",
+          "alt": "Tabel de urmărire pentru oglinditul lui 4170: cifrele extrase sunt 0, 7, 1, 4, iar r devine 0, 7, 71, 714.",
+          "caption": "Figura 2. Tabelul de urmărire pentru n = 4170. Cifra 0 extrasă prima nu se vede în rezultat.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "n = 4170\nr = 0\nwhile n > 0:\n    c = n % 10\n    r = r * 10 + c\n    n = n // 10\nprint(r)",
+        "output": "714"
+      },
+      {
+        "title": "Aplicație: numere palindrom",
+        "paragraphs": [
+          "Un număr natural este palindrom dacă este egal cu oglinditul său, de exemplu 7, 44 sau 35253. Calculăm oglinditul și îl comparăm cu numărul inițial.",
+          "Bucla modifică numărul din care scoatem cifrele, așa că lucrăm pe o copie x. Dacă am folosi direct n, la final am compara r cu 0 și programul ar răspunde greșit pentru orice număr nenul.",
+          "Un număr nenul care se termină cu 0 nu poate fi palindrom, deoarece prima cifră a unui număr nenul nu este 0. Pentru n = 0 bucla nu se execută, r rămâne 0, iar răspunsul este corect: 0 este palindrom."
+        ],
+        "code": "n = 35253\nx = n\nr = 0\nwhile x > 0:\n    r = r * 10 + x % 10\n    x //= 10\nif r == n:\n    print(n, \"este palindrom\")\nelse:\n    print(n, \"nu este palindrom\")",
+        "output": "35253 este palindrom"
+      },
+      {
+        "title": "Păstrăm doar anumite cifre",
+        "paragraphs": [
+          "Dacă adăugăm cifra numai atunci când îndeplinește o condiție, construim un număr din cifrele selectate. Din 58391 păstrăm cifrele impare. Ele sunt scoase în ordinea 1, 9, 3, 5, deci obținem 1935, adică ordinea inversă față de scrierea lui n.",
+          "Pentru a păstra ordinea inițială, adăugăm cifrele la stânga rezultatului, tehnică prezentată în lecția următoare. Inversarea rezultatului încă o dată funcționează aici, dar nu este o metodă generală: dacă printre cifrele păstrate se află 0, acesta se poate pierde.",
+          "Rezultatul 0 cere atenție. Pentru cifrele impare, r = 0 înseamnă sigur că nu există nicio cifră impară. Dacă păstrăm însă cifrele pare, r = 0 poate însemna fie că nu există cifre pare, fie că toate cifrele pare sunt 0. În acest caz folosim și un contor."
+        ],
+        "code": "n = 58391\nr = 0\nwhile n > 0:\n    c = n % 10\n    if c % 2 == 1:\n        r = r * 10 + c\n    n //= 10\nprint(r)",
+        "output": "1935"
+      },
+      {
+        "title": "Alipirea a două numere",
+        "paragraphs": [
+          "Aceeași idee permite alipirea unui număr întreg la dreapta altuia. Pentru a alipi 805 la dreapta lui 46 avem nevoie de trei poziții libere, deci înmulțim cu 1000: 46 · 1000 + 805 = 46805.",
+          "În general, dacă b are k cifre, rezultatul este a * 10**k + b. Puterea potrivită se poate construi fără să numărăm separat cifrele: pornim cu p = 10 și o înmulțim cu 10 cât timp p <= b. La final, p este cea mai mică putere a lui 10, cel puțin egală cu 10, care este strict mai mare decât b.",
+          "Condiția este p <= b, nu p < b. Pentru b = 10, varianta greșită s-ar opri la p = 10 și ar păstra o singură poziție liberă pentru un număr de două cifre. Metoda este corectă și pentru b = 0, care are o cifră: p rămâne 10."
+        ],
+        "code": "a = 46\nb = 805\np = 10\nwhile p <= b:\n    p *= 10\nprint(p)\nprint(a * p + b)",
+        "output": "1000\n46805"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru n = 90634 urmărim valorile lui r. Cifrele sunt scoase în ordinea 4, 3, 6, 0, 9. Condiția c >= 4 păstrează 4, 6 și 9.",
+          "Cifra 4 dă r = 4. Cifra 3 este ignorată. Cifra 6 dă r = 46. Cifra 0 este ignorată. Cifra 9 dă r = 469. Programul afișează 469: cifrele cel puțin egale cu 4, în ordine inversă față de n.",
+          "O întrebare înrudită: care este cel mai mic număr natural pentru care programul afișează 469? Numărul trebuie să conțină cifrele 9, 6 și 4 în această ordine, eventual cu cifre mai mici decât 4 printre ele. Cel mai mic are numai trei cifre: 964."
+        ],
+        "code": "n = 90634\nr = 0\nwhile n > 0:\n    c = n % 10\n    if c >= 4:\n        r = r * 10 + c\n    n //= 10\nprint(r)",
+        "output": "469"
+      }
+    ],
+    "pitfalls": [
+      "Scrii n + c în loc de n * 10 + c: faci o adunare obișnuită, nu adaugi o cifră.",
+      "Scrii n * (10 + c): parantezele schimbă calculul. Pentru n = 36 și c = 5 obții 540, nu 365.",
+      "Adaugi cu * 10 un număr de două cifre. Pentru două cifre înmulțești cu 100, pentru trei cifre cu 1000.",
+      "Pornești oglinditul de la r = 1 în loc de r = 0: în fața rezultatului apare o cifră 1 în plus.",
+      "Compari oglinditul cu n după ce bucla l-a adus pe n la 0. Păstrează valoarea inițială într-o altă variabilă.",
+      "Te aștepți ca oglinditul lui 4170 să fie 0714. Ca număr, rezultatul este 714."
+    ],
+    "exercises": [
+      {
+        "q": "Ce valoare are n după n = 9, n = n * 10 + 0, n = n * 10 + 9?",
+        "a": "909. Valorile sunt 9, apoi 90, apoi 909."
+      },
+      {
+        "q": "Scrie expresia care adaugă la dreapta lui n ultima cifră a lui n încă o dată.",
+        "a": "n * 10 + n % 10. Pentru n = 253 se obține 2533."
+      },
+      {
+        "q": "Care este oglinditul lui 10200, calculat ca număr?",
+        "a": "201. Cele două zerouri de la final devin zerouri la început și nu se păstrează."
+      },
+      {
+        "q": "Câte numere naturale de trei cifre sunt palindrom?",
+        "a": "90. Cifra sutelor poate fi aleasă în 9 moduri, cifra zecilor în 10 moduri, iar cifra unităților trebuie să fie egală cu cifra sutelor."
+      },
+      {
+        "q": "Scrie un program care construiește numărul format din cifrele nenule ale lui n, în ordine inversă.",
+        "a": "n = int(input())\nr = 0\nwhile n > 0:\n    c = n % 10\n    if c != 0:\n        r = r * 10 + c\n    n //= 10\nprint(r)\n\nPentru n = 50308 se afișează 835."
+      },
+      {
+        "q": "Numerele a = 7 și b = 100 se alipesc, în această ordine. Cu ce putere a lui 10 înmulțim a și ce rezultat obținem?",
+        "a": "b are trei cifre, deci înmulțim cu 1000: 7 · 1000 + 100 = 7100."
+      },
+      {
+        "q": "Dă un exemplu de număr de patru cifre al cărui oglindit are două cifre.",
+        "a": "De exemplu 3400, cu oglinditul 43. Numărul trebuie să se termine cu exact două zerouri."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cum adaug o cifră la dreapta unui număr în Python?",
+        "a": "Folosești n = n * 10 + c, unde c este o cifră de la 0 la 9. Înmulțirea cu 10 eliberează poziția unităților, iar adunarea pune cifra pe acea poziție."
+      },
+      {
+        "q": "Pot calcula oglinditul cu șiruri de caractere?",
+        "a": "Da. Pentru un număr natural n, int(str(n)[::-1]) dă același rezultat. Varianta aritmetică este cea cerută de obicei în exercițiile despre cifre și se poate scrie în orice limbaj."
+      },
+      {
+        "q": "De ce dispar zerourile din oglindit?",
+        "a": "Zerourile aflate la sfârșitul numărului ajung la începutul oglinditului, unde nu schimbă valoarea. Zerourile din interior se păstrează: oglinditul lui 305 este 503."
+      },
+      {
+        "q": "Cum adaug o cifră la stânga?",
+        "a": "Înmulțești cifra cu puterea potrivită a lui 10 și aduni numărul: pentru a pune 5 în fața lui 36 calculezi 5 * 100 + 36 = 536. Tehnica este tema lecției următoare."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+        "label": "Cifrele unui număr în Python"
+      },
+      {
+        "to": "/pseudocod/probleme/cifrele-unui-numar",
+        "label": "Probleme în pseudocod cu cifrele unui număr"
+      }
     ]
   }
 ]

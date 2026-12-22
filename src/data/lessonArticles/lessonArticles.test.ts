@@ -1,4 +1,4 @@
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
 import { lessonArticles } from "./index";
@@ -12,6 +12,27 @@ describe("lesson articles", () => {
   it("includes the digits article in the numeric processing chapter", () => {
     const a = lessonArticles.find((x) => x.chapterSlug === "prelucrari-numerice" && x.slug === "cifrele-unui-numar");
     expect(a?.sections.filter((s) => s.figure)).toHaveLength(2);
+  });
+
+  it("places the construction article directly after the digits article with both figures", () => {
+    const i = lessonArticles.findIndex((a) => a.slug === "cifrele-unui-numar");
+    expect(i).toBeGreaterThanOrEqual(0);
+    const a = lessonArticles[i + 1];
+    expect(a.slug).toBe("construirea-numerelor-adaugare-la-dreapta");
+    expect(a.chapterSlug).toBe("prelucrari-numerice");
+    expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
+  });
+
+  const related = lessonArticles.flatMap((a) =>
+    (a.related ?? []).map((link) => ({ id: `${a.slug} → ${link.to}`, link })),
+  );
+  const sitemap = readFileSync(path.resolve(process.cwd(), "public/sitemap-pages.xml"), "utf-8");
+  const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+
+  it.each(related)("related link $id is internal and exists in the sitemap", ({ link }) => {
+    expect(link.to.startsWith("/")).toBe(true);
+    expect(link.to.startsWith("//")).toBe(false);
+    expect(sitemapUrls).toContain(`https://pyroskill.info${link.to}`);
   });
 
   const figures = lessonArticles.flatMap((a) =>
