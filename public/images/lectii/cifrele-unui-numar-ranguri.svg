@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Numărul 3072 descompus pe ranguri</title>
+  <desc id="d1">3072 = 3·1000 + 0·100 + 7·10 + 2. Restul împărțirii la 10 este 2, câtul este 307.</desc>
+  <style>
+    .bg{fill:#131622}.box{fill:#1c2030;stroke:#3a4058;stroke-width:1.5}
+    .hl{fill:#0f2f26;stroke:#00e5a0;stroke-width:2}
+    .hl2{fill:none;stroke:#ffb84d;stroke-width:2}
+    .dig{font:700 44px 'Fira Code',ui-monospace,Menlo,Consolas,monospace;fill:#eef0f6;text-anchor:middle}
+    .lab{font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#aeb4c8;text-anchor:middle}
+    .sm{font:13px 'Fira Code',ui-monospace,Menlo,Consolas,monospace;fill:#7f869e;text-anchor:middle}
+    .code{font:600 17px 'Fira Code',ui-monospace,Menlo,Consolas,monospace}
+    .eq{font:16px 'Fira Code',ui-monospace,Menlo,Consolas,monospace;fill:#cfd3e0;text-anchor:middle}
+  </style>
+  <rect class="bg" width="720" height="360" rx="16"/>
+  <text class="eq" x="360" y="38">3072 = 3·1000 + 0·100 + 7·10 + 2·1</text>
+  <!-- ranks -->
+  <g>
+    <rect class="box" x="150" y="96" width="90" height="90" rx="12"/>
+    <rect class="box" x="255" y="96" width="90" height="90" rx="12"/>
+    <rect class="box" x="360" y="96" width="90" height="90" rx="12"/>
+    <rect class="hl"  x="480" y="96" width="90" height="90" rx="12"/>
+    <text class="dig" x="195" y="157">3</text>
+    <text class="dig" x="300" y="157">0</text>
+    <text class="dig" x="405" y="157">7</text>
+    <text class="dig" x="525" y="157" style="fill:#00e5a0">2</text>
+    <text class="lab" x="195" y="80">mii</text>
+    <text class="lab" x="300" y="80">sute</text>
+    <text class="lab" x="405" y="80">zeci</text>
+    <text class="lab" x="525" y="80">unități</text>
+    <text class="sm" x="195" y="206">rang 3</text><text class="sm" x="195" y="223">×1000</text>
+    <text class="sm" x="300" y="206">rang 2</text><text class="sm" x="300" y="223">×100</text>
+    <text class="sm" x="405" y="206">rang 1</text><text class="sm" x="405" y="223">×10</text>
+    <text class="sm" x="525" y="206">rang 0</text><text class="sm" x="525" y="223">×1</text>
+  </g>
+  <!-- bracket over 307 -->
+  <path class="hl2" d="M150 234 v12 h300 v-12"/>
+  <line x1="300" y1="246" x2="300" y2="268" stroke="#ffb84d" stroke-width="2"/>
+  <line x1="525" y1="232" x2="525" y2="268" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="190" y="270" width="220" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="1.5"/>
+  <text class="code" x="300" y="304" text-anchor="middle" fill="#ffb84d">n // 10 → 307</text>
+  <rect x="440" y="270" width="170" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="1.5"/>
+  <text class="code" x="525" y="304" text-anchor="middle" fill="#00e5a0">n % 10 → 2</text>
+</svg>

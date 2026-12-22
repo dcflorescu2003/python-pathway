@@ -42,7 +42,10 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
       ...chapters("recapitulare-fundamente"),
       ...articlesOf("recapitulare-fundamente").map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
     ] },
-    { id: "aplicatii-python", title: "Prelucrări de date și aplicații în Python", resources: learnChapters.filter((c) => c.grade === 9 && c.slug !== "recapitulare-fundamente").flatMap((c) => chapters(c.slug)) },
+    { id: "aplicatii-python", title: "Prelucrări de date și aplicații în Python", resources: learnChapters.filter((c) => c.grade === 9 && c.slug !== "recapitulare-fundamente").flatMap((c) => [
+      ...chapters(c.slug),
+      ...articlesOf(c.slug).map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
+    ]) },
   ];
   if (grade === 10) return [
     { id: "structuri-date", title: "Șiruri de caractere și structuri de date", resources: [

@@ -56,7 +56,7 @@ export default defineConfig(({ mode }) => ({
         // /algolab (laboratorul static din iframe) și /~oauth nu trebuie să fie
         // interceptate de navigateFallback: altfel Service Worker-ul servește
         // aplicația React, care randează pagina 404 în locul simulatorului.
-        navigateFallbackDenylist: [/^\/~oauth/, /^\/algolab/],
+        navigateFallbackDenylist: [/^\/~oauth/, /^\/algolab/, /^\/images\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

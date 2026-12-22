@@ -660,5 +660,187 @@
         "a": "Nu. Contează executarea lui break, nu numărul elementelor rămase. Chiar și un break produs la ultimul element sare peste clauza else a acelei bucle."
       }
     ]
+  },
+  {
+    "slug": "cifrele-unui-numar",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Cifrele unui număr în Python: n % 10, n // 10 și parcurgerea cu while",
+    "description": "Cum extragi cifrele unui număr natural cu % și //, cum le parcurgi cu while și cum calculezi suma, numărul de cifre, prima cifră și cifra maximă.",
+    "intro": [
+      "Multe probleme de informatică nu privesc numărul ca întreg, ci cifrele din care este scris: suma cifrelor, numărul de cifre, cea mai mare cifră, prima cifră. Python nu are o instrucțiune care să furnizeze direct „a treia cifră” a unui număr, dar oferă doi operatori care, folosiți împreună, rezolvă toate aceste probleme: restul împărțirii (%) și câtul împărțirii întregi (//).",
+      "Pornim de la scrierea zecimală a numerelor și vedem de ce n % 10 este ultima cifră. Apoi extragem cifrele unui număr cu un număr cunoscut de cifre și construim schema generală de parcurgere cu while, pe care o vei folosi în aproape toate lecțiile din capitolul de prelucrări numerice. La final discutăm cazurile care produc cele mai multe greșeli: numărul 0, pierderea valorii inițiale și numerele negative."
+    ],
+    "sections": [
+      {
+        "title": "Scrierea zecimală: fiecare cifră are un rang",
+        "paragraphs": [
+          "În sistemul zecimal, poziția unei cifre stabilește cât valorează ea. În numărul 3072, cifra 2 înseamnă 2 unități, cifra 7 înseamnă 7 zeci, cifra 0 înseamnă 0 sute, iar cifra 3 înseamnă 3 mii: 3072 = 3·1000 + 0·100 + 7·10 + 2. Spunem că cifra unităților are rangul 0, cifra zecilor rangul 1, cifra sutelor rangul 2 și așa mai departe; cifra de rang k se înmulțește cu 10 la puterea k.",
+          "Din această scriere se vede că toate cifrele, cu excepția ultimei, contribuie cu un multiplu de 10. Prin urmare, numărul se poate scrie sub forma n = 10·q + u, unde q = 307 este numărul format din celelalte cifre, iar u = 2 este cifra unităților. Aceasta este exact împărțirea cu rest a lui n la 10: câtul este q, iar restul este u, cu 0 ≤ u ≤ 9. Întreaga lecție se sprijină pe această observație."
+        ],
+        "figure": {
+          "src": "/images/lectii/cifrele-unui-numar-ranguri.svg",
+          "alt": "Numărul 3072 descompus pe ranguri: 3 mii, 0 sute, 7 zeci, 2 unități; n % 10 furnizează cifra 2, iar n // 10 furnizează numărul 307.",
+          "caption": "Figura 1. Fiecare cifră are un rang. Restul împărțirii la 10 este cifra unităților, iar câtul este numărul format din celelalte cifre.",
+          "width": 720,
+          "height": 360
+        },
+        "code": "n = 3072\nprint(3 * 1000 + 0 * 100 + 7 * 10 + 2)\nprint(n == 10 * 307 + 2)",
+        "output": "3072\nTrue"
+      },
+      {
+        "title": "Ultima cifră cu n % 10, eliminarea ei cu n // 10",
+        "paragraphs": [
+          "Operatorul % furnizează restul împărțirii, iar operatorul // furnizează câtul împărțirii întregi. Pentru un număr natural n, expresia n % 10 este ultima cifră, iar n // 10 este numărul rămas după ce ștergem ultima cifră. Dacă n are o singură cifră, n // 10 este 0: nu mai rămâne nimic de prelucrat.",
+          "Aceeași idee funcționează și cu alte puteri ale lui 10. Expresia n % 100 furnizează numărul format din ultimele două cifre, iar n // 100 elimină ultimele două cifre. Atenție: rezultatul lui n % 100 este un număr, nu o pereche de cifre. Pentru 3072 obținem 72, dar pentru 3005 obținem 5, deoarece zeroul din fața unui număr nu se scrie.",
+          "Nu confunda // cu /. Operatorul / realizează împărțirea reală și întoarce întotdeauna o valoare de tip float: 3072 / 10 este 307.2. Cu o valoare reală nu mai putem continua corect extragerea cifrelor, așa că în aceste probleme folosim numai // și %."
+        ],
+        "code": "n = 3072\nprint(n % 10)\nprint(n // 10)\nprint(n % 100, n // 100)\nprint(3005 % 100)\nprint(7 // 10)\nprint(n / 10)",
+        "output": "2\n307\n72 30\n5\n0\n307.2"
+      },
+      {
+        "title": "Cifrele unui număr cu un număr cunoscut de cifre",
+        "paragraphs": [
+          "Când știm câte cifre are numărul, putem obține fiecare cifră printr-o singură expresie. Pentru cifra de rang k, eliminăm mai întâi ultimele k cifre cu n // 10**k, apoi luăm ultima cifră a rezultatului cu % 10. Pentru un număr de trei cifre, unitățile sunt n % 10, zecile sunt n // 10 % 10, iar sutele sunt n // 100. La sute nu mai este nevoie de % 10, deoarece n // 100 are deja o singură cifră.",
+          "Operatorii // și % au aceeași prioritate și se evaluează de la stânga la dreapta, deci n // 10 % 10 înseamnă (n // 10) % 10. Parantezele nu sunt obligatorii, dar le poți scrie pentru claritate.",
+          "Pentru n = 348, suma cifrelor este 3 + 4 + 8 = 15. Cu aceleași cifre putem construi și alte numere. Dacă interschimbăm cifra sutelor cu cifra unităților, obținem 100·8 + 10·4 + 3 = 843. Interschimbarea se scrie în Python prin atribuirea multiplă a, b = b, a, fără o variabilă auxiliară.",
+          "Observă un caz special: pentru n = 120, interschimbarea produce 0·100 + 2·10 + 1 = 21, un număr cu doar două cifre. Rezultatul este corect matematic, dar trebuie avut în vedere atunci când problema cere explicit un număr de trei cifre."
+        ],
+        "code": "n = 348\nu = n % 10\nz = n // 10 % 10\ns = n // 100\nprint(\"sute:\", s, \"zeci:\", z, \"unități:\", u)\nprint(\"suma cifrelor:\", s + z + u)\ns, u = u, s\nprint(\"după interschimbare:\", 100 * s + 10 * z + u)",
+        "output": "sute: 3 zeci: 4 unități: 8\nsuma cifrelor: 15\ndupă interschimbare: 843"
+      },
+      {
+        "title": "Schema generală: parcurgerea cifrelor cu while",
+        "paragraphs": [
+          "Dacă nu știm câte cifre are numărul, repetăm aceleași două operații până când nu mai rămân cifre: luăm ultima cifră, o prelucrăm, apoi o eliminăm. Repetarea se oprește atunci când n devine 0. Schema are trei componente care apar în toate problemele de acest tip: inițializarea rezultatului înainte de buclă, prelucrarea cifrei n % 10 și eliminarea ei cu n = n // 10.",
+          "La fiecare pas, variabila n reține partea încă neprelucrată a numărului, iar s reține suma cifrelor deja prelucrate. Tabelul din figura 2 urmărește execuția pentru n = 3072. Cifrele sunt obținute de la dreapta la stânga: 2, 7, 0, 3. Pentru sumă ordinea nu contează, dar în alte probleme, de exemplu la construirea unui număr nou din cifrele lui n, ordinea contează și trebuie ținută sub control.",
+          "Bucla se termină întotdeauna: pentru orice număr natural n ≥ 1, valoarea n // 10 este strict mai mică decât n, deci n scade la fiecare pas și ajunge la 0. Numărul de repetări este egal cu numărul de cifre ale lui n; pentru un număr de 18 cifre, corpul buclei se execută de 18 ori."
+        ],
+        "figure": {
+          "src": "/images/lectii/cifrele-unui-numar-tabel-urmarire.svg",
+          "alt": "Tabel de urmărire pentru suma cifrelor lui 3072: patru pași, cifrele 2, 7, 0, 3, suma devine 2, 9, 9, 12, iar n devine 307, 30, 3, 0.",
+          "caption": "Figura 2. Tabelul de urmărire pentru n = 3072. La fiecare pas se extrage ultima cifră, se adună la s și se elimină din n.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "n = 3072\ns = 0\nwhile n > 0:\n    cifra = n % 10\n    s = s + cifra\n    n = n // 10\nprint(s)",
+        "output": "12"
+      },
+      {
+        "title": "Aceeași schemă, alte rezultate",
+        "paragraphs": [
+          "Schimbând doar prelucrarea cifrei și valoarea inițială a rezultatului, obținem o întreagă familie de algoritmi:\n• numărul de cifre: un contor pornit de la 0, crescut cu 1 la fiecare pas;\n• produsul cifrelor: pornește de la 1, elementul neutru al înmulțirii, nu de la 0;\n• cifra maximă: pornește de la 0, deoarece orice cifră este cel puțin 0;\n• cifra minimă: pornește de la 9, deoarece orice cifră este cel mult 9;\n• numărul cifrelor pare: un contor crescut doar atunci când cifra % 2 == 0.",
+          "Programul de mai jos calculează toate aceste valori într-o singură parcurgere a numărului 40915. Instrucțiunile n //= 10, nr += 1 și p *= c sunt forme prescurtate (atribuire compusă) pentru n = n // 10, nr = nr + 1 și p = p * c. Observă că produsul cifrelor este 0, deoarece printre cifre se află un 0; dacă problema cere produsul cifrelor nenule, înmulțim doar atunci când c != 0."
+        ],
+        "code": "n = 40915\nnr, p, cmax, cmin, pare = 0, 1, 0, 9, 0\nwhile n > 0:\n    c = n % 10\n    nr += 1\n    p *= c\n    cmax = max(cmax, c)\n    cmin = min(cmin, c)\n    if c % 2 == 0:\n        pare += 1\n    n //= 10\nprint(\"cifre:\", nr)\nprint(\"produs:\", p)\nprint(\"max:\", cmax, \"min:\", cmin)\nprint(\"cifre pare:\", pare)",
+        "output": "cifre: 5\nprodus: 0\nmax: 9 min: 0\ncifre pare: 2"
+      },
+      {
+        "title": "Prima cifră a unui număr",
+        "paragraphs": [
+          "Prima cifră, adică cifra cea mai semnificativă, se obține eliminând cifre de la dreapta până când rămâne o singură cifră. Condiția buclei este acum n >= 10, adică „cât timp numărul are cel puțin două cifre”. Dacă am scrie n > 0, bucla ar face un pas în plus și am ajunge la 0.",
+          "Dacă știm că numărul are exact k cifre, prima cifră se obține direct cu n // 10**(k - 1). Pentru 3072, care are 4 cifre, calculăm 3072 // 1000 = 3."
+        ],
+        "code": "n = 3072\nprint(n // 10**3)\nwhile n >= 10:\n    n //= 10\nprint(n)",
+        "output": "3\n3"
+      },
+      {
+        "title": "Cazul n = 0 și păstrarea valorii inițiale",
+        "paragraphs": [
+          "Numărul 0 are o cifră, cifra 0. Totuși, pentru n = 0 condiția n > 0 este falsă de la început, corpul buclei nu se execută și un contor de cifre ar rămâne 0. Pentru suma cifrelor rezultatul 0 este corect, dar numărul de cifre (care trebuie să fie 1) și produsul cifrelor (care trebuie să fie 0) ar ieși greșit. Soluția este să tratăm separat cazul n = 0 sau să folosim o buclă care execută corpul cel puțin o dată: while True, cu break după eliminarea cifrei.",
+          "A doua capcană: bucla distruge valoarea lui n, care ajunge la 0. Dacă la final trebuie să afișăm și numărul inițial sau să îl folosim în alt calcul, lucrăm pe o copie. În programul de mai jos, n rămâne neschimbat, iar cifrele sunt eliminate din copia x."
+        ],
+        "code": "n = 0\nx = n\nnr = 0\nwhile True:\n    nr += 1\n    x //= 10\n    if x == 0:\n        break\nprint(\"n =\", n)\nprint(\"număr de cifre:\", nr)",
+        "output": "n = 0\nnumăr de cifre: 1"
+      },
+      {
+        "title": "Numere negative: atenție la % și // în Python",
+        "paragraphs": [
+          "Toate exemplele de până acum presupun că n este natural. Pentru numere negative, Python rotunjește câtul împărțirii întregi în jos, spre minus infinit, iar restul are același semn cu împărțitorul. De aceea -3072 % 10 este 8, nu 2, iar -3072 // 10 este -308. Comportamentul diferă de cel din C++, unde -3072 % 10 este -2.",
+          "În plus, pentru un număr negativ condiția n > 0 este falsă de la început. Dacă problema permite numere negative, lucrăm cu valoarea absolută, obținută cu funcția abs()."
+        ],
+        "code": "print(-3072 % 10, -3072 // 10)\nn = abs(-3072)\nprint(n % 10, n // 10)",
+        "output": "8 -308\n2 307"
+      },
+      {
+        "title": "Varianta cu șiruri de caractere",
+        "paragraphs": [
+          "Python permite și o abordare complet diferită: transformăm numărul în text cu str(n) și parcurgem caracterele. Atunci len(str(n)) este numărul de cifre, iar int(c) transformă caracterul c în cifra corespunzătoare.",
+          "Varianta este scurtă și utilă pentru verificarea rezultatelor, dar la clasă și în problemele de algoritmică se cere de obicei metoda aritmetică: ea exersează înțelegerea scrierii poziționale și se poate aplica în orice limbaj de programare. În plus, pentru un număr negativ, str(n) conține și semnul minus, care nu este o cifră."
+        ],
+        "code": "n = 3072\nt = str(n)\nprint(len(t))\ns = 0\nfor c in t:\n    s += int(c)\nprint(s)",
+        "output": "4\n12"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Un tip frecvent de exercițiu îți cere să determini, fără calculator, ce afișează un program. Pentru programul de mai jos, cu n = 52634, urmărim cifrele de la dreapta la stânga: 4, 3, 6, 2, 5.",
+          "Cifra 4 este pară, deci k = 0·10 + 4 = 4. Cifra 3 este impară și este ignorată. Cifra 6 este pară, deci k = 4·10 + 6 = 46. Cifra 2 este pară, deci k = 46·10 + 2 = 462. Cifra 5 este impară. Bucla se oprește când n devine 0, iar programul afișează 462: cifrele pare ale lui n, în ordinea inversă celei în care apar în număr.",
+          "Expresia k = k * 10 + cifra adaugă o cifră la dreapta lui k. O vei studia în detaliu în lecția despre construirea numerelor prin adăugarea cifrelor."
+        ],
+        "code": "n = 52634\nk = 0\nwhile n > 0:\n    if n % 10 % 2 == 0:\n        k = k * 10 + n % 10\n    n //= 10\nprint(k)",
+        "output": "462"
+      }
+    ],
+    "pitfalls": [
+      "Uiți instrucțiunea n //= 10 în corpul buclei: n nu se mai modifică, iar bucla nu se oprește niciodată.",
+      "Folosești n / 10 în loc de n // 10: rezultatul devine de tip float (de exemplu 307.2), iar extragerea cifrelor nu mai funcționează.",
+      "Inițializezi produsul cifrelor cu 0: rezultatul iese mereu 0. Produsul pornește de la 1.",
+      "Pentru n = 0, bucla while n > 0 nu se execută deloc; numărul de cifre trebuie tratat separat, deoarece 0 are o cifră.",
+      "La prima cifră scrii while n > 0 în loc de while n >= 10 și obții 0 în loc de prima cifră.",
+      "Afișezi n după buclă crezând că este valoarea citită; în acel moment n este 0. Lucrează pe o copie a numărului.",
+      "Pentru numere negative, -3072 % 10 este 8 în Python; folosește abs(n) înainte de parcurgere."
+    ],
+    "exercises": [
+      {
+        "q": "Ce afișează print(2024 // 10 % 10)?",
+        "a": "2. Mai întâi se calculează 2024 // 10 = 202, apoi 202 % 10 = 2, adică cifra zecilor."
+      },
+      {
+        "q": "Scrie o expresie care furnizează cifra sutelor unui număr natural n cu cel puțin trei cifre.",
+        "a": "n // 100 % 10. De exemplu, pentru n = 58731: 58731 // 100 = 587, iar 587 % 10 = 7."
+      },
+      {
+        "q": "De câte ori se execută corpul buclei while n > 0: n //= 10 pentru n = 1000000?",
+        "a": "De 7 ori, câte cifre are numărul: cifra 1 urmată de șase zerouri. Valorile lui n după fiecare pas sunt 100000, 10000, 1000, 100, 10, 1 și 0."
+      },
+      {
+        "q": "Scrie un program care afișează câte cifre impare are un număr natural n.",
+        "a": "Folosim schema de parcurgere cu un contor c pornit de la 0, pe care îl creștem cu 1 atunci când n % 10 % 2 == 1, apoi eliminăm cifra cu n //= 10. Pentru n = 13579 se afișează 5, iar pentru n = 2468 se afișează 0."
+      },
+      {
+        "q": "Ce valoare are p la final pentru n = 305, dacă p pornește de la 1 și, cât timp n > 0, se execută p *= n % 10 și n //= 10?",
+        "a": "0, deoarece una dintre cifre este 0. Dacă problema cere produsul cifrelor nenule, înmulțim doar atunci când n % 10 != 0 și obținem 3·5 = 15."
+      },
+      {
+        "q": "Un număr natural n are suma cifrelor egală cu 1. Ce valori poate avea n?",
+        "a": "n are o singură cifră nenulă, iar aceasta este 1; toate celelalte cifre sunt 0. Cum prima cifră a unui număr nu poate fi 0, n este o putere a lui 10: 1, 10, 100, 1000 și așa mai departe."
+      },
+      {
+        "q": "Pentru câte numere naturale de trei cifre expresia n // 100 == n % 10 este adevărată? Dă trei exemple.",
+        "a": "Expresia compară cifra sutelor cu cifra unităților. Cifra sutelor poate fi 1, 2, ..., 9 (9 variante), cifra zecilor poate fi oricare dintre 0, ..., 9 (10 variante), iar cifra unităților este determinată. Rezultă 9·10 = 90 de numere, de exemplu 101, 474 și 999."
+      }
+    ],
+    "faq": [
+      {
+        "q": "De ce n % 10 furnizează ultima cifră?",
+        "a": "Orice număr natural se poate scrie n = 10·q + u, unde u este cifra unităților și 0 ≤ u ≤ 9. Aceasta este chiar împărțirea cu rest a lui n la 10, deci restul n % 10 este u, iar câtul n // 10 este q, numărul format din celelalte cifre."
+      },
+      {
+        "q": "Este mai bine while n > 0 sau while n != 0?",
+        "a": "Pentru numere naturale, cele două condiții sunt echivalente. Varianta while n > 0 este puțin mai sigură: dacă din greșeală n este negativ, bucla nu se execută. Cu while n != 0, un număr negativ duce la o buclă infinită în Python, deoarece -1 // 10 este tot -1."
+      },
+      {
+        "q": "De ce cifrele sunt obținute în ordine inversă?",
+        "a": "Operația n % 10 accesează întotdeauna ultima cifră, iar n // 10 o elimină, deci cifrele sunt prelucrate de la dreapta la stânga. Dacă ai nevoie de ele în ordinea scrierii, poți construi mai întâi oglinditul numărului sau poți lucra cu o putere a lui 10, așa cum vei vedea în lecțiile despre construirea numerelor."
+      },
+      {
+        "q": "Pot folosi str(n) în loc de % și //?",
+        "a": "Da, rezultatul este același pentru numere naturale, iar varianta este utilă pentru verificări. Totuși, exercițiile din capitolul de prelucrări numerice urmăresc metoda aritmetică, pentru că ea arată cum funcționează scrierea pozițională și se aplică la fel în orice limbaj."
+      },
+      {
+        "q": "Cât de rapid este algoritmul de parcurgere a cifrelor?",
+        "a": "Corpul buclei se execută o dată pentru fiecare cifră. Un număr natural n ≥ 1 are ⌊log₁₀ n⌋ + 1 cifre, deci chiar și pentru numere foarte mari numărul de pași este mic. În Python, numerele întregi nu au o limită fixă de mărime, așa că schema funcționează și pentru numere cu sute de cifre."
+      }
+    ]
   }
 ]

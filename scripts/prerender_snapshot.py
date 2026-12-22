@@ -23,6 +23,12 @@ EXTRACT = r"""
     if (n.nodeType === 3) { const t = inPre ? n.textContent : n.textContent.replace(/\s+/g,' '); return esc(t); }
     if (n.nodeType !== 1) return '';
     const tag = n.tagName;
+    // Figurile din articole (img în <figure>) rămân în HTML, cu alt și dimensiuni.
+    if (tag === 'IMG' && n.closest('figure')) {
+      const at = (k) => esc(n.getAttribute(k) || '').replace(/"/g,'&quot;');
+      if (!at('src').startsWith('/images/')) return '';
+      return `<img src="${at('src')}" alt="${at('alt')}" width="${at('width')}" height="${at('height')}" loading="lazy">`;
+    }
     if (DROP.has(tag) || n.getAttribute('aria-hidden') === 'true' || n.hidden) return '';
     const pre = inPre || tag === 'PRE';
     let inner = '';

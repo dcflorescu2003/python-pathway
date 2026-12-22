@@ -65,6 +65,22 @@ const LessonArticlePage = () => {
               <div className="mt-3 space-y-3">
                 {s.paragraphs.map((p, j) => <p key={j} className="whitespace-pre-line leading-relaxed text-foreground/90">{p}</p>)}
               </div>
+              {s.figure && (
+                <figure className="mt-5">
+                  <img
+                    src={s.figure.src}
+                    alt={s.figure.alt}
+                    width={s.figure.width}
+                    height={s.figure.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full rounded-xl border border-border/60"
+                  />
+                  {s.figure.caption && (
+                    <figcaption className="mt-2 text-center text-sm text-muted-foreground">{s.figure.caption}</figcaption>
+                  )}
+                </figure>
+              )}
               {s.code && (
                 <pre className="mt-4 overflow-x-auto rounded-xl border border-border/60 bg-muted/40 p-4 font-mono text-sm leading-relaxed"><code>{s.code}</code></pre>
               )}

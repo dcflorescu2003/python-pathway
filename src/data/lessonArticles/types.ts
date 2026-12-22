@@ -5,7 +5,13 @@ export interface LessonArticle {
   title: string;
   description: string;
   intro: string[];
-  sections: { title: string; paragraphs: string[]; code?: string; output?: string }[];
+  sections: {
+    title: string;
+    paragraphs: string[];
+    figure?: { src: string; alt: string; caption?: string; width: number; height: number };
+    code?: string;
+    output?: string;
+  }[];
   pitfalls: string[];
   exercises: { q: string; a: string }[];
   faq: { q: string; a: string }[];
