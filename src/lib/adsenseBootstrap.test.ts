@@ -28,7 +28,7 @@ describe("index.html static AdSense bootstrap", () => {
     expect(body).toContain("pyro-adsense-script");
   });
 
-  it.each(["/", "/invata/clasa-9", "/pseudocod/simulator", "/simulatoare/factorial", "/tutoriale/profesori"])(
+  it.each(["/", "/invata/clasa-9", "/pseudocod/simulator", "/simulatoare/factorial"])(
     "loads Google's consent tag and AdSense on public page %s",
     (path) => {
       run("pyroskill.info", path);
@@ -36,6 +36,18 @@ describe("index.html static AdSense bootstrap", () => {
       expect(adScript()).not.toBeNull();
     },
   );
+
+  it("does not load either script on tutorials, but still loads both on public lessons", () => {
+    for (const path of ["/tutoriale/elevi", "/tutoriale/profesori/notare-ai"]) {
+      run("pyroskill.info", path);
+      expect(document.getElementById("pyro-google-fc-script")).toBeNull();
+      expect(document.getElementById("pyro-adsense-script")).toBeNull();
+    }
+
+    run("pyroskill.info", "/invata/clasa-9");
+    expect(document.getElementById("pyro-google-fc-script")).not.toBeNull();
+    expect(document.getElementById("pyro-adsense-script")).not.toBeNull();
+  });
 
   it.each(["/auth", "/account", "/teacher", "/test/123", "/algolab/index.html", "/invata-fake"])(
     "does not load on private or interface page %s",

@@ -50,7 +50,7 @@ export const setCookieConsent = (consent: CookieConsent) => {
 // Google CMP owns advertising consent; legacy cookie_consent is not a TCF grant.
 // Load its tag only on public content pages, never in native apps or lab iframes.
 export const isAdSenseContentPath = (pathname: string): boolean =>
-  pathname === "/" || /^\/(invata|pseudocod|simulatoare|tutoriale)(?:\/|$)/.test(pathname);
+  pathname === "/" || /^\/(invata|pseudocod|simulatoare)(?:\/|$)/.test(pathname);
 
 const getPrivacyMessaging = (): GooglePrivacyMessaging => {
   const privacyWindow = window as PrivacyWindow;

@@ -82,8 +82,23 @@ describe("AdSense Google CMP and platform protection", () => {
     expect(isAdSenseContentPath(path)).toBe(false);
   });
 
-  it.each(["/", "/invata/clasa-9", "/pseudocod/simulator", "/simulatoare/factorial", "/tutoriale/profesori"])("allows public educational content %s", (path) => {
+  it.each(["/", "/invata/clasa-9", "/pseudocod/simulator", "/simulatoare/factorial"])("allows public educational content %s", (path) => {
     expect(isAdSenseContentPath(path)).toBe(true);
+  });
+
+  it("does not load either script on tutorials, but still loads both on public lessons", () => {
+    for (const path of ["/tutoriale/elevi", "/tutoriale/profesori/notare-ai"]) {
+      window.history.replaceState({}, "", path);
+      loadAdSense();
+      expect(document.getElementById("pyro-google-fc-script")).toBeNull();
+      expect(document.getElementById("pyro-adsense-script")).toBeNull();
+      expect(isAdSenseContentPath(path)).toBe(false);
+    }
+
+    window.history.replaceState({}, "", "/invata/clasa-9");
+    loadAdSense();
+    expect(document.getElementById("pyro-google-fc-script")).not.toBeNull();
+    expect(document.getElementById("pyro-adsense-script")).not.toBeNull();
   });
 
   it("queues the official Google revocation entrypoint without changing a local choice", () => {

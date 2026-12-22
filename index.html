@@ -34,7 +34,7 @@
           if (w.self !== w.top) return;
           if (!/^pyroskill\.info$/.test(w.location.hostname)) return;
           var path = w.location.pathname;
-          if (!(path === "/" || /^\/(invata|pseudocod|simulatoare|tutoriale)(?:\/|$)/.test(path))) return;
+          if (!(path === "/" || /^\/(invata|pseudocod|simulatoare)(?:\/|$)/.test(path))) return;
           if (d.getElementById("pyro-adsense-script")) return;
           var fc = d.createElement("script");
           fc.id = "pyro-google-fc-script";
