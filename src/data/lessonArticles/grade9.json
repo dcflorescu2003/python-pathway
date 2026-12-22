@@ -843,8 +843,14 @@
       }
     ],
     "related": [
-      { "to": "/invata/prelucrari-numerice/construirea-numerelor-adaugare-la-dreapta", "label": "Construirea numerelor și oglinditul" },
-      { "to": "/pseudocod/probleme/cifrele-unui-numar", "label": "Probleme în pseudocod cu cifrele unui număr" }
+      {
+        "to": "/invata/prelucrari-numerice/construirea-numerelor-adaugare-la-dreapta",
+        "label": "Construirea numerelor și oglinditul"
+      },
+      {
+        "to": "/pseudocod/probleme/cifrele-unui-numar",
+        "label": "Probleme în pseudocod cu cifrele unui număr"
+      }
     ]
   },
   {
@@ -1018,6 +1024,192 @@
       }
     ],
     "related": [
+      {
+        "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+        "label": "Cifrele unui număr în Python"
+      },
+      {
+        "to": "/pseudocod/probleme/cifrele-unui-numar",
+        "label": "Probleme în pseudocod cu cifrele unui număr"
+      }
+    ]
+  },
+  {
+    "slug": "adaugarea-cifrelor-la-stanga",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Adăugarea cifrelor la stânga în Python: ștergerea, înlocuirea și dublarea cifrelor",
+    "description": "Cum adaugi o cifră la stânga unui număr cu o putere a lui 10 și cum ștergi, înlocuiești sau dublezi cifre păstrând ordinea lor inițială.",
+    "intro": [
+      "În lecția precedentă am construit numere adăugând cifre la dreapta și am văzut că, dacă luăm cifrele cu n % 10, rezultatul iese în ordine inversă. Când vrem să păstrăm ordinea din numărul inițial, fiecare cifră nouă trebuie așezată la stânga celor deja puse.",
+      "Pentru asta folosim o variabilă suplimentară, p, care reține puterea lui 10 potrivită poziției următoare. Cu aceeași schemă ștergem anumite cifre, le înlocuim sau le dublăm. Diferența dintre aceste probleme stă aproape numai în momentul și felul în care se modifică p."
+    ],
+    "sections": [
+      {
+        "title": "Cum așezăm o cifră în fața unui număr",
+        "paragraphs": [
+          "Pentru a pune cifra 5 în fața lui 36, cifra trebuie să ajungă pe poziția sutelor: 5 · 100 + 36 = 536. Numărul 36 nu se modifică, iar cifra nouă primește rangul imediat următor celei mai mari poziții ocupate.",
+          "În general, dacă n are k cifre, adăugarea cifrei c la stânga înseamnă c * 10**k + n. La adăugarea la dreapta înmulțeam numărul cu 10; aici înmulțim cifra cu o putere a lui 10 care depinde de lungimea numărului.",
+          "Dacă nu știm câte cifre are n, găsim puterea cu o buclă: pornim cu p = 10 și înmulțim cu 10 cât timp p <= n. Cifra 0 pusă în fața unui număr nu schimbă nimic, deoarece 0 * p + n este chiar n."
+        ],
+        "figure": {
+          "src": "/images/lectii/adaugare-cifra-la-stanga.svg",
+          "alt": "Adăugarea cifrei 5 la stânga numărului 36: 5 înmulțit cu 100 este 500, iar 500 plus 36 este 536.",
+          "caption": "Figura 1. Cifra 5 este mutată pe poziția sutelor, prima poziție liberă din stânga lui 36.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "n = 36\nc = 5\np = 10\nwhile p <= n:\n    p *= 10\nprint(p)\nprint(c * p + n)\nprint(0 * p + n)",
+        "output": "100\n536\n36"
+      },
+      {
+        "title": "Construirea unui număr de la dreapta la stânga",
+        "paragraphs": [
+          "Când construim un număr nou din cifrele lui n, nu este nevoie să căutăm puterea la fiecare pas. Pornim cu m = 0 și p = 1. Pentru fiecare cifră c executăm m = c * p + m, apoi p = p * 10. Prima cifră scoasă, cea a unităților, ajunge tot pe poziția unităților, a doua pe poziția zecilor și așa mai departe.",
+          "Dacă folosim toate cifrele, m devine o copie a lui n. Programul nu pare util, dar este scheletul tuturor transformărilor din această lecție: între scoaterea cifrei și așezarea ei putem interveni cu o condiție sau cu un calcul.",
+          "Variabila p ține locul numărului de cifre deja așezate: după k cifre, p este 10**k. De aceea p se modifică numai atunci când așezăm efectiv ceva în m."
+        ],
+        "code": "n = 7204\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    m = c * p + m\n    p *= 10\n    n //= 10\n    print(m, p)",
+        "output": "4 10\n4 100\n204 1000\n7204 10000"
+      },
+      {
+        "title": "Ștergerea unor cifre cu păstrarea ordinii",
+        "paragraphs": [
+          "Ca să ștergem cifrele care nu ne interesează, le păstrăm doar pe celelalte. Din 58391 ștergem cifrele pare, deci păstrăm cifrele impare. În lecția precedentă, cu adăugare la dreapta, obțineam 1935. Acum obținem 5391, adică ordinea din numărul inițial.",
+          "Tabelul din figura 2 arată ce se întâmplă la pasul 4: cifra 8 este pară, iar m și p rămân neschimbate. Dacă p s-ar înmulți cu 10 și în acest caz, cifra 5 ar ajunge cu o poziție prea departe și rezultatul ar fi 50391.",
+          "Instrucțiunile m = c * p + m și p *= 10 stau deci amândouă în interiorul lui if, iar n //= 10 rămâne în afara lui, deoarece trecem la cifra următoare indiferent dacă am păstrat-o pe cea curentă."
+        ],
+        "figure": {
+          "src": "/images/lectii/stergere-cifre-tabel-urmarire.svg",
+          "alt": "Tabel de urmărire pentru păstrarea cifrelor impare din 58391: m devine 1, 91, 391, rămâne 391 la cifra 8, apoi devine 5391.",
+          "caption": "Figura 2. Păstrarea cifrelor impare din 58391. La cifra 8, nici m, nici p nu se modifică.",
+          "width": 720,
+          "height": 450
+        },
+        "code": "n = 58391\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    if c % 2 == 1:\n        m = c * p + m\n        p *= 10\n    n //= 10\nprint(m)",
+        "output": "5391"
+      },
+      {
+        "title": "Condiții compuse: and, or și not",
+        "paragraphs": [
+          "Condiția de păstrare poate combina mai multe cerințe. Pentru a păstra cifrele din intervalul [2, 6] scriem c >= 2 and c <= 6. Python acceptă și forma 2 <= c <= 6, apropiată de scrierea matematică.",
+          "Putem descrie și cifrele pe care le ștergem: c < 2 or c > 6. Cele două condiții sunt una negația celeilalte. Când negăm o condiție compusă, and devine or, or devine and, iar fiecare comparație se neagă: negația lui c >= 2 este c < 2.",
+          "O greșeală frecventă este c >= 2 or c <= 6. Orice cifră îndeplinește cel puțin una dintre cele două comparații, deci condiția este mereu adevărată și nu se șterge nimic."
+        ],
+        "code": "n = 1926407\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    if c >= 2 and c <= 6:\n        m = c * p + m\n        p *= 10\n    n //= 10\nprint(m)\nc = 9\nprint(c >= 2 and c <= 6, not (c < 2 or c > 6), c >= 2 or c <= 6)",
+        "output": "264\nFalse False True"
+      },
+      {
+        "title": "Înlocuirea unor cifre",
+        "paragraphs": [
+          "La înlocuire, fiecare cifră a lui n produce o cifră în rezultat, deci p se înmulțește cu 10 la fiecare pas. Condiția stabilește numai valoarea cifrei așezate. În exemplu, fiecare cifră 0 din 40207 este înlocuită cu 5, iar rezultatul este 45257.",
+          "Pentru n = 0 trebuie să fim atenți: bucla while n > 0 nu se execută, deci m rămâne 0, deși numărul are o cifră 0 care ar trebui înlocuită cu 5. Dacă problema permite n = 0, tratăm cazul separat.",
+          "Dacă înlocuim prima cifră cu 0, rezultatul are mai puține cifre. De exemplu, dacă înlocuim cifra 4 cu 0 în 4123, obținem 123."
+        ],
+        "code": "n = 40207\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    if c == 0:\n        c = 5\n    m = c * p + m\n    p *= 10\n    n //= 10\nprint(m)",
+        "output": "45257"
+      },
+      {
+        "title": "Dublarea unor cifre",
+        "paragraphs": [
+          "Dacă o cifră c trebuie scrisă de două ori, așezăm deodată numărul format din două cifre egale, adică 11 * c. El ocupă două poziții, așa că p se înmulțește cu 100. Pentru o cifră scrisă o singură dată, p se înmulțește cu 10, ca de obicei.",
+          "În exemplu dublăm numai cifrele pare din 3641. Cifra 1 rămâne 1, cifra 4 devine 44, cifra 6 devine 66, iar cifra 3 rămâne 3. Rezultatul este 366441.",
+          "Regula generală: dacă la un pas așezăm un grup de t cifre, atunci p se înmulțește cu 10**t. Regula funcționează și pentru c = 0: 11 * 0 este 0, dar p crește de 100 de ori, deci cele două zerouri își păstrează locul."
+        ],
+        "code": "n = 3641\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    if c % 2 == 0:\n        m = 11 * c * p + m\n        p *= 100\n    else:\n        m = c * p + m\n        p *= 10\n    n //= 10\nprint(m)",
+        "output": "366441"
+      },
+      {
+        "title": "Ștergerea cifrei dintr-o poziție dată",
+        "paragraphs": [
+          "Dacă știm rangul k al cifrei pe care vrem să o ștergem, nu avem nevoie de buclă. Împărțim numărul în trei: partea din stânga, n // 10**(k + 1), cifra de șters și partea din dreapta, n % 10**k. Apoi alipim partea din stânga cu cea din dreapta.",
+          "Pentru n = 73518 și k = 2, cifra de rang 2 este 5, partea din stânga este 73, iar partea din dreapta este 18. Partea din dreapta ocupă k = 2 poziții, deci rezultatul este 73 · 100 + 18 = 7318.",
+          "Înmulțim cu 10**k chiar dacă partea din dreapta începe cu 0. Pentru 73508 și k = 2, partea din dreapta este 8, dar reprezintă două poziții, 08, iar rezultatul corect este 7308."
+        ],
+        "code": "k = 2\nfor n in 73518, 73508:\n    stanga = n // 10**(k + 1)\n    dreapta = n % 10**k\n    print(stanga, dreapta, stanga * 10**k + dreapta)",
+        "output": "73 18 7318\n73 8 7308"
+      },
+      {
+        "title": "La stânga sau la dreapta?",
+        "paragraphs": [
+          "Când luăm cifrele cu n % 10, alegerea se face după ordinea cerută:\n• ordinea inversă: r = r * 10 + c, fără altă variabilă;\n• ordinea inițială: m = c * p + m, cu p pornit de la 1.",
+          "Cele două metode tratează diferit și cifra 0. Păstrăm cifrele pare din 4050: ele sunt scoase în ordinea 0, 0, 4. La adăugarea la dreapta, zerourile ajung în față și se pierd, iar rezultatul este 4. La adăugarea la stânga, zerourile rămân pe pozițiile lor, iar rezultatul este 400.",
+          "Nici adăugarea la stânga nu păstrează un 0 ajuns primul în rezultat. Dacă păstrăm cifrele pare din 1052, rămân 0 și 2, iar numărul obținut este 2. Nu este o eroare a algoritmului: un număr nu se scrie cu zerouri în față."
+        ],
+        "code": "n = 4050\nr = 0\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    if c % 2 == 0:\n        r = r * 10 + c\n        m = c * p + m\n        p *= 10\n    n //= 10\nprint(r, m)",
+        "output": "4 400"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru n = 27185, cifrele sunt scoase în ordinea 5, 8, 1, 7, 2. Cifrele cel puțin egale cu 5 sunt micșorate cu 5, iar celelalte rămân neschimbate.",
+          "Cifra 5 devine 0: m = 0 și p = 10. Cifra 8 devine 3: m = 30 și p = 100. Cifra 1 rămâne 1: m = 130. Cifra 7 devine 2: m = 2130. Cifra 2 rămâne 2: m = 22130. Programul afișează 22130.",
+          "Observă că cifra 0 de la primul pas contează, chiar dacă m rămâne 0: p a crescut la 10, deci cifra următoare a fost așezată pe poziția zecilor."
+        ],
+        "code": "n = 27185\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    if c >= 5:\n        c -= 5\n    m = c * p + m\n    p *= 10\n    n //= 10\nprint(m)",
+        "output": "22130"
+      }
+    ],
+    "pitfalls": [
+      "Pornești cu p = 0: toate produsele c * p sunt 0, iar rezultatul rămâne 0. Valoarea inițială corectă este 1.",
+      "Pornești cu p = 10 la construirea de la zero: rezultatul are un 0 în plus la final.",
+      "Înmulțești p cu 10 și pentru cifrele pe care nu le păstrezi: în rezultat apar zerouri în plus.",
+      "Pui n //= 10 în interiorul lui if: la prima cifră respinsă, n nu se mai schimbă, iar bucla nu se oprește.",
+      "La dublarea unei cifre înmulțești p cu 10 în loc de 100: grupurile de cifre se suprapun.",
+      "Folosești or în loc de and pentru un interval: c >= 2 or c <= 6 este adevărată pentru orice cifră."
+    ],
+    "exercises": [
+      {
+        "q": "Ce număr obții dacă adaugi cifra 9 la stânga lui 405? Cu ce putere a lui 10 înmulțești cifra?",
+        "a": "9405. Numărul 405 are trei cifre, deci înmulțim cu 1000: 9 · 1000 + 405 = 9405."
+      },
+      {
+        "q": "Ce rezultat obții dacă ștergi toate cifrele impare din 73518, păstrând ordinea celorlalte?",
+        "a": "8. Singura cifră pară din 73518 este 8."
+      },
+      {
+        "q": "Scrie un program care șterge toate cifrele egale cu 0 dintr-un număr natural n, păstrând ordinea celorlalte.",
+        "a": "n = int(input())\nm = 0\np = 1\nwhile n > 0:\n    c = n % 10\n    if c != 0:\n        m = c * p + m\n        p *= 10\n    n //= 10\nprint(m)\n\nPentru n = 50308 se afișează 538."
+      },
+      {
+        "q": "Scrie condiția ca o cifră c să fie pară și mai mare decât 3, apoi negația ei fără operatorul not.",
+        "a": "Condiția este c % 2 == 0 and c > 3. Negația este c % 2 != 0 or c <= 3."
+      },
+      {
+        "q": "Ce rezultat obții dacă dublezi fiecare cifră a lui 105?",
+        "a": "110055. Cifra 0 devine 00 și își păstrează locul, deoarece p se înmulțește cu 100 și la acest pas."
+      },
+      {
+        "q": "Fiecare cifră c a lui 9480 se înlocuiește cu 9 - c. Ce număr se obține?",
+        "a": "519. Cifrele 9, 4, 8, 0 devin 0, 5, 1, 9, iar cifra 0 de la început nu se păstrează."
+      },
+      {
+        "q": "Scrie expresia care șterge cifra zecilor unui număr natural n cu cel puțin două cifre.",
+        "a": "n // 100 * 10 + n % 10. Pentru n = 6274 obținem 62 · 10 + 4 = 624."
+      }
+    ],
+    "faq": [
+      {
+        "q": "De ce p pornește de la 1?",
+        "a": "Prima cifră așezată trebuie să ajungă pe poziția unităților, iar puterea lui 10 corespunzătoare acestei poziții este 10**0, adică 1."
+      },
+      {
+        "q": "Pot evita variabila p?",
+        "a": "Poți construi rezultatul cu adăugare la dreapta și apoi îl poți inversa, dar metoda greșește când printre cifrele păstrate apar zerouri care ajung în față. Varianta cu p este mai scurtă și corectă în aceste cazuri."
+      },
+      {
+        "q": "Cum știu dacă nu am păstrat nicio cifră?",
+        "a": "Verifici p după buclă. Dacă p a rămas 1, nu a fost așezată nicio cifră. Valoarea m = 0 nu este suficientă, deoarece poate proveni și din păstrarea unor cifre 0."
+      },
+      {
+        "q": "Contează ordinea instrucțiunilor m = c * p + m și p *= 10?",
+        "a": "Da. Mai întâi așezăm cifra folosind valoarea curentă a lui p, apoi pregătim p pentru poziția următoare. În ordine inversă, toate cifrele ar fi deplasate cu o poziție la stânga."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/prelucrari-numerice/construirea-numerelor-adaugare-la-dreapta",
+        "label": "Adăugarea cifrelor la dreapta și oglinditul"
+      },
       {
         "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
         "label": "Cifrele unui număr în Python"

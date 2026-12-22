@@ -39,3 +39,8 @@
 - [x] Articol exact, două figuri, legături între articole și răspunsuri indentate.
 - [x] Sitemap și prerender actualizate.
 - [x] Toate cele 255 de teste trec; figurile, canonicalul, navigarea și răspunsul indentat verificate în browser pe desktop și telefon.
+
+# Lecția Adăugarea cifrelor la stânga
+- [x] Articol exact, două figuri, adresă în sitemap (125 adrese, fără duplicate).
+- [x] Verificat în browser: figuri, canonical, „Vezi și”, anterior/următor între cele trei lecții.
+- [x] Prerender regenerat (125 de pagini) și toate testele trecute.
