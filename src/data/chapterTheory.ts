@@ -68,8 +68,8 @@ export const chapterTheories: ChapterTheory[] = [
       },
       {
         title: "Numere prime, perfecte, abundente, deficiente",
-        content: "Clasificarea numerelor după suma divizorilor proprii (toți divizorii < n):\n• perfect — suma = n (ex: 6 = 1+2+3, 28 = 1+2+4+7+14)\n• abundent — suma > n (ex: 12, divizorii proprii 1+2+3+4+6 = 16)\n• deficient — suma < n (ex: 8, divizorii proprii 1+2+4 = 7)\n\nMajoritatea numerelor sunt deficiente. Numerele prime sunt cazul extrem (suma divizorilor proprii = 1).",
-        code: "def suma_divizori_proprii(n):\n    s = 0\n    for d in range(1, n):\n        if n % d == 0:\n            s += d\n    return s\n\ndef clasifica(n):\n    s = suma_divizori_proprii(n)\n    if s == n: return 'perfect'\n    if s > n:  return 'abundent'\n    return 'deficient'\n\nprint(clasifica(6))   # perfect\nprint(clasifica(12))  # abundent\nprint(clasifica(8))   # deficient",
+        content: "Clasificarea numerelor n ≥ 2 după suma s a divizorilor mai mici decât n (inclusiv 1):\n• perfect: s = n (ex: 6 = 1 + 2 + 3, 28 = 1 + 2 + 4 + 7 + 14)\n• abundent: s > n (ex: 12, cu 1 + 2 + 3 + 4 + 6 = 16)\n• deficient: s < n (ex: 8, cu 1 + 2 + 4 = 7)\n\nAtenție: 1 și n sunt divizori improprii. Divizorii proprii sunt numai ceilalți, deci suma de mai sus nu este suma divizorilor proprii.\n\nOrice număr prim este deficient, deoarece singurul său divizor mai mic decât el este 1.",
+        code: "def suma_divizori_mai_mici(n):\n    s = 0\n    for d in range(1, n):\n        if n % d == 0:\n            s += d\n    return s\n\ndef clasifica(n):\n    s = suma_divizori_mai_mici(n)\n    if s == n: return 'perfect'\n    if s > n:  return 'abundent'\n    return 'deficient'\n\nprint(clasifica(6))   # perfect\nprint(clasifica(12))  # abundent\nprint(clasifica(8))   # deficient",
       },
       {
         title: "CMMDC și CMMMC — algoritmul lui Euclid",

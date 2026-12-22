@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Perechile de divizori ai lui 36</title>
+  <desc>1 · 36, 2 · 18, 3 · 12, 4 · 9 și 6 · 6 dau produsul 36.</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M72 192 V44 Q72 30 86 30 H634 Q648 30 648 44 V192" fill="none" stroke="#00e5a0" stroke-width="2" opacity="1.00"/>
+  <rect x="330" y="18" width="60" height="24" rx="4" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="360" y="35" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">1 · 36</text>
+  <path d="M144 192 V80 Q144 66 158 66 H562 Q576 66 576 80 V192" fill="none" stroke="#00e5a0" stroke-width="2" opacity="0.85"/>
+  <rect x="330" y="54" width="60" height="24" rx="4" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="360" y="71" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">2 · 18</text>
+  <path d="M216 192 V116 Q216 102 230 102 H490 Q504 102 504 116 V192" fill="none" stroke="#00e5a0" stroke-width="2" opacity="0.70"/>
+  <rect x="330" y="90" width="60" height="24" rx="4" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="360" y="107" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">3 · 12</text>
+  <path d="M288 192 V152 Q288 138 302 138 H418 Q432 138 432 152 V192" fill="none" stroke="#00e5a0" stroke-width="2" opacity="0.55"/>
+  <rect x="330" y="126" width="60" height="24" rx="4" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="360" y="143" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">4 · 9</text>
+  <rect x="44" y="200" width="56" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="72" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#00e5a0" text-anchor="middle">1</text>
+  <rect x="116" y="200" width="56" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="144" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#00e5a0" text-anchor="middle">2</text>
+  <rect x="188" y="200" width="56" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="216" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#00e5a0" text-anchor="middle">3</text>
+  <rect x="260" y="200" width="56" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="288" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#00e5a0" text-anchor="middle">4</text>
+  <rect x="332" y="200" width="56" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#ffb84d" text-anchor="middle">6</text>
+  <rect x="404" y="200" width="56" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="432" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">9</text>
+  <rect x="476" y="200" width="56" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="504" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">12</text>
+  <rect x="548" y="200" width="56" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="576" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">18</text>
+  <rect x="620" y="200" width="56" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="648" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">36</text>
+  <text x="180" y="280" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">căutăm d cât timp d * d &lt;= n</text>
+  <text x="360" y="280" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#ffb84d" text-anchor="middle">6 · 6</text>
+  <text x="540" y="280" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">obținuți cu n // d</text>
+  <text x="360" y="318" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#cfd3e0" text-anchor="middle">Fiecare pereche are produsul 36.</text>
+</svg>

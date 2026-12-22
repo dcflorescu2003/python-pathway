@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img">
+  <title>Tabel de urmărire: numărarea divizorilor lui 36</title>
+  <desc>Contorul nr devine 2, 4, 6, 8, rămâne 8 la d = 5 și devine 9 la d = 6.</desc>
+  <rect x="0" y="0" width="720" height="500" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="40" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">Stare inițială: n = 36, d = 1, nr = 0</text>
+  <rect x="30" y="58" width="660" height="48" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="80" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">d</text>
+  <text x="195" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">d * d</text>
+  <text x="330" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">n % d</text>
+  <text x="480" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">pereche</text>
+  <text x="625" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">nr</text>
+  <rect x="30" y="112" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="80" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="195" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="330" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="480" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">1 și 36</text>
+  <text x="625" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">+2 → 2</text>
+  <rect x="30" y="162" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="80" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">2</text>
+  <text x="195" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">4</text>
+  <text x="330" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="480" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">2 și 18</text>
+  <text x="625" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">+2 → 4</text>
+  <rect x="30" y="212" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="80" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">3</text>
+  <text x="195" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">9</text>
+  <text x="330" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="480" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">3 și 12</text>
+  <text x="625" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">+2 → 6</text>
+  <rect x="30" y="262" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="80" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">4</text>
+  <text x="195" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">16</text>
+  <text x="330" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="480" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">4 și 9</text>
+  <text x="625" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">+2 → 8</text>
+  <rect x="30" y="312" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="80" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">5</text>
+  <text x="195" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">25</text>
+  <text x="330" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">1</text>
+  <text x="480" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#7f869e" text-anchor="middle">nu este divizor</text>
+  <text x="625" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#7f869e" text-anchor="middle">rămâne 8</text>
+  <rect x="30" y="362" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="80" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">6</text>
+  <text x="195" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">36</text>
+  <text x="330" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">0</text>
+  <text x="480" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">6 (singur)</text>
+  <text x="625" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">+1 → 9</text>
+  <text x="40" y="444" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">La d = 7, d * d = 49 este mai mare decât 36, deci bucla se oprește.</text>
+  <text x="40" y="470" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">Numărul 36 are <tspan fill="#00e5a0" font-weight="700">9</tspan> divizori.</text>
+</svg>

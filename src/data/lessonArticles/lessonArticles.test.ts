@@ -23,6 +23,15 @@ describe("lesson articles", () => {
     expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
   });
 
+  it("places the divisors article directly after the left-insertion article with both figures", () => {
+    const i = lessonArticles.findIndex((a) => a.slug === "adaugarea-cifrelor-la-stanga");
+    expect(i).toBeGreaterThanOrEqual(0);
+    const a = lessonArticles[i + 1];
+    expect(a.slug).toBe("divizorii-unui-numar");
+    expect(a.chapterSlug).toBe("prelucrari-numerice");
+    expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
+  });
+
   const related = lessonArticles.flatMap((a) =>
     (a.related ?? []).map((link) => ({ id: `${a.slug} → ${link.to}`, link })),
   );

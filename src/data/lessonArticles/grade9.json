@@ -1025,6 +1025,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/adaugarea-cifrelor-la-stanga",
+        "label": "Adăugarea cifrelor la stânga"
+      },
+      {
         "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
         "label": "Cifrele unui număr în Python"
       },
@@ -1207,6 +1211,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr în Python"
+      },
+      {
         "to": "/invata/prelucrari-numerice/construirea-numerelor-adaugare-la-dreapta",
         "label": "Adăugarea cifrelor la dreapta și oglinditul"
       },
@@ -1217,6 +1225,208 @@
       {
         "to": "/pseudocod/probleme/cifrele-unui-numar",
         "label": "Probleme în pseudocod cu cifrele unui număr"
+      }
+    ]
+  },
+  {
+    "slug": "divizorii-unui-numar",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Divizorii unui număr în Python: afișare, număr prim și număr perfect",
+    "description": "Cum găsești divizorii unui număr natural, de ce este suficient să cauți până la radical și cum verifici dacă un număr este prim sau perfect.",
+    "intro": [
+      "Multe probleme cu numere naturale se reduc la divizori: afișarea lor, numărarea lor, verificarea unui număr prim sau perfect. Toate pornesc de la același test, n % d == 0, care ne spune dacă d îl împarte exact pe n.",
+      "Începem cu varianta directă, care încearcă toate valorile de la 1 la n, apoi reducem treptat numărul de încercări: întâi la jumătate, apoi până la radicalul lui n. La fiecare pas explicăm de ce nu pierdem niciun divizor."
+    ],
+    "sections": [
+      {
+        "title": "Ce este un divizor",
+        "paragraphs": [
+          "Un număr natural nenul d este divizor al lui n dacă n se împarte exact la d, adică restul este 0. În Python scriem n % d == 0. De exemplu, 4 este divizor al lui 36, deoarece 36 % 4 este 0, dar 5 nu este, deoarece 36 % 5 este 1.",
+          "Orice număr natural nenul n se împarte la 1 și la el însuși. Aceștia se numesc divizori improprii. Ceilalți divizori, dacă există, se numesc divizori proprii. Pentru 36, divizorii proprii sunt 2, 3, 4, 6, 9, 12 și 18.",
+          "În această lecție n este nenul. Numărul 0 este un caz special: 0 % d este 0 pentru orice d nenul, deci 0 are o infinitate de divizori. Invers, testul nu se poate face cu d = 0: n % 0 produce eroarea ZeroDivisionError."
+        ],
+        "code": "n = 36\nprint(n % 4 == 0)\nprint(n % 5 == 0, n % 5)\nprint(n % 1 == 0, n % n == 0)",
+        "output": "True\nFalse 1\nTrue True"
+      },
+      {
+        "title": "Afișarea tuturor divizorilor",
+        "paragraphs": [
+          "Un divizor al numărului nenul n nu poate fi mai mare decât n, deci este suficient să verificăm valorile 1, 2, ..., n. Folosim for, deoarece știm de la început ce valori parcurgem. Limita din dreapta a lui range nu este inclusă, așa că scriem range(1, n + 1).",
+          "Divizorii apar în ordine crescătoare. Parametrul end=\" \" îi afișează pe aceeași linie, separați prin spațiu."
+        ],
+        "code": "n = 36\nfor d in range(1, n + 1):\n    if n % d == 0:\n        print(d, end=\" \")",
+        "output": "1 2 3 4 6 9 12 18 36"
+      },
+      {
+        "title": "Prima îmbunătățire: până la jumătate",
+        "paragraphs": [
+          "Între n / 2 și n nu există niciun divizor, în afară de n. Dacă d este un divizor mai mic decât n, atunci n = d · k, cu k cel puțin 2. Rezultă că d este cel mult n / 2.",
+          "Parcurgem deci numai valorile de la 1 la n // 2 și adăugăm la final divizorul n. Numărul de încercări scade la jumătate, iar divizorii rămân în ordine crescătoare.",
+          "Metoda este corectă și pentru n = 1: range(1, 1) nu conține nicio valoare, iar programul afișează doar 1."
+        ],
+        "code": "n = 36\nfor d in range(1, n // 2 + 1):\n    if n % d == 0:\n        print(d, end=\" \")\nprint(n)",
+        "output": "1 2 3 4 6 9 12 18 36"
+      },
+      {
+        "title": "Divizorii vin în perechi",
+        "paragraphs": [
+          "Dacă d este divizor al lui n, atunci și n // d este divizor, deoarece d · (n // d) = n. Pentru 36 avem perechile 1 și 36, 2 și 18, 3 și 12, 4 și 9, 6 și 6.",
+          "În fiecare pereche, cel mai mic dintre cele două numere este cel mult egal cu radicalul lui n. Dacă ambele ar fi mai mari decât radicalul, produsul lor ar fi mai mare decât n. Este suficient deci să căutăm d cât timp d * d <= n, iar pentru fiecare divizor găsit îl obținem și pe perechea lui.",
+          "Când n este pătrat perfect, perechea din mijloc are ambele numere egale. Pentru 36, d = 6 are perechea tot 6 și trebuie luată în calcul o singură dată. De aici vine testul d != n // d."
+        ],
+        "figure": {
+          "src": "/images/lectii/divizori-perechi.svg",
+          "alt": "Divizorii lui 36 așezați în ordine și legați în perechi cu produsul 36: 1 și 36, 2 și 18, 3 și 12, 4 și 9, iar 6 este pereche cu el însuși.",
+          "caption": "Figura 1. Perechile de divizori ai lui 36. Este suficient să căutăm divizorii până la 6, radicalul lui 36.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "n = 36\nd = 1\nwhile d * d <= n:\n    if n % d == 0:\n        if d != n // d:\n            print(d, n // d)\n        else:\n            print(d)\n    d += 1",
+        "output": "1 36\n2 18\n3 12\n4 9\n6"
+      },
+      {
+        "title": "Numărul și suma divizorilor",
+        "paragraphs": [
+          "Pentru a număra divizorii folosim un contor, iar pentru suma lor un acumulator, ambele pornite de la 0. La fiecare pereche adăugăm 2 la contor și d + n // d la sumă. Dacă perechea are numere egale, adăugăm 1 la contor și d la sumă.",
+          "Figura 2 urmărește numărarea divizorilor lui 36. Pentru d = 5 nu se modifică nimic, iar pentru d = 6 contorul crește doar cu 1. Rezultatul final este 9.",
+          "Observăm că numărul divizorilor este impar numai atunci când există o pereche cu numere egale, adică numai atunci când n este pătrat perfect. Pentru orice alt număr natural nenul, divizorii se grupează câte doi, deci numărul lor este par."
+        ],
+        "figure": {
+          "src": "/images/lectii/numar-divizori-tabel-urmarire.svg",
+          "alt": "Tabel de urmărire pentru numărarea divizorilor lui 36: contorul devine 2, 4, 6, 8, rămâne 8 la d egal cu 5 și devine 9 la d egal cu 6.",
+          "caption": "Figura 2. Numărarea divizorilor lui 36. Bucla se oprește la d = 7, deoarece 7 · 7 = 49 este mai mare decât 36.",
+          "width": 720,
+          "height": 500
+        },
+        "code": "n = 36\nnr = 0\ns = 0\nd = 1\nwhile d * d <= n:\n    if n % d == 0:\n        if d != n // d:\n            nr += 2\n            s += d + n // d\n        else:\n            nr += 1\n            s += d\n    d += 1\nprint(nr, s)",
+        "output": "9 91"
+      },
+      {
+        "title": "Verificarea unui număr prim",
+        "paragraphs": [
+          "Un număr natural n este prim dacă are exact doi divizori: 1 și n. Cel mai mic număr prim este 2. Un număr mai mare decât 1 care nu este prim se numește compus. Numerele 0 și 1 nu sunt nici prime, nici compuse.",
+          "Căutăm cel mai mic divizor d, pornind de la 2. Bucla se oprește în două situații: am găsit un divizor sau d * d a depășit n. În al doilea caz nu mai poate exista niciun divizor propriu, deoarece unul dintre numerele fiecărei perechi ar fi trebuit găsit deja.",
+          "După buclă, numărul este prim dacă n >= 2 și d * d > n. Condiția n >= 2 este obligatorie: pentru n = 1, d * d este 4, deci fără ea programul ar declara greșit că 1 este prim. Pentru 91, bucla se oprește la d = 7, deoarece 91 = 7 · 13."
+        ],
+        "code": "for n in 1, 2, 91, 97:\n    d = 2\n    while d * d <= n and n % d != 0:\n        d += 1\n    if n >= 2 and d * d > n:\n        print(n, \"este prim\")\n    else:\n        print(n, \"nu este prim\")",
+        "output": "1 nu este prim\n2 este prim\n91 nu este prim\n97 este prim"
+      },
+      {
+        "title": "Numere perfecte, deficiente și abundente",
+        "paragraphs": [
+          "Adunăm toți divizorii lui n mai mici decât n, deci și divizorul 1. Comparăm suma s cu n:\n• dacă s = n, numărul este perfect, de exemplu 28 = 1 + 2 + 4 + 7 + 14;\n• dacă s < n, numărul este deficient, de exemplu 8, cu 1 + 2 + 4 = 7;\n• dacă s > n, numărul este abundent, de exemplu 12, cu 1 + 2 + 3 + 4 + 6 = 16.",
+          "Folosim parcurgerea până la jumătate, deoarece n nu trebuie inclus în sumă. Dacă am căuta în perechi, ar trebui să evităm perechea 1 și n, care l-ar adăuga pe n.",
+          "Orice număr prim este deficient, deoarece singurul său divizor mai mic decât el este 1."
+        ],
+        "code": "for n in 28, 8, 12:\n    s = 0\n    for d in range(1, n // 2 + 1):\n        if n % d == 0:\n            s += d\n    if s == n:\n        print(n, s, \"perfect\")\n    elif s < n:\n        print(n, s, \"deficient\")\n    else:\n        print(n, s, \"abundent\")",
+        "output": "28 28 perfect\n8 7 deficient\n12 16 abundent"
+      },
+      {
+        "title": "Divizorii comuni a două numere",
+        "paragraphs": [
+          "Un divizor comun al numerelor nenule a și b le împarte exact pe amândouă. El nu poate fi mai mare decât cel mai mic dintre ele, deci căutăm de la 1 la min(a, b) și verificăm două condiții legate prin and.",
+          "Pentru 60 și 48, divizorii comuni sunt 1, 2, 3, 4, 6 și 12. Cel mai mare dintre ei, 12, este cel mai mare divizor comun. Există o metodă mult mai rapidă pentru a-l calcula, algoritmul lui Euclid, prezentat într-o lecție următoare a capitolului.",
+          "Programul afișează întotdeauna cel puțin un număr, deoarece 1 este divizor al oricărui număr natural."
+        ],
+        "code": "a = 60\nb = 48\nfor d in range(1, min(a, b) + 1):\n    if a % d == 0 and b % d == 0:\n        print(d, end=\" \")",
+        "output": "1 2 3 4 6 12"
+      },
+      {
+        "title": "Cât câștigăm prin reducerea încercărilor",
+        "paragraphs": [
+          "Pentru n = 1000000, prima variantă face un milion de verificări, varianta până la jumătate face 500000, iar căutarea în perechi face numai 1000. Rezultatul este același, dar ultima metodă are de o mie de ori mai puțini pași decât prima.",
+          "Diferența crește odată cu n. Dacă n este de 100 de ori mai mare, prima variantă face de 100 de ori mai mulți pași, iar căutarea în perechi doar de aproximativ 10 ori mai mulți.",
+          "Pentru numere mici, varianta simplă este la fel de bună și dă divizorii în ordine crescătoare. Pentru numere mari sau pentru multe numere verificate la rând, căutarea până la radical este alegerea potrivită."
+        ],
+        "code": "n = 1000000\npasi = 0\nd = 1\nwhile d * d <= n:\n    pasi += 1\n    d += 1\nprint(n, n // 2, pasi)",
+        "output": "1000000 500000 1000"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Programul adună divizorii impari ai lui n. Pentru n = 60, divizorii sunt 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30 și 60. Dintre ei, impari sunt 1, 3, 5 și 15, deci se afișează 1 + 3 + 5 + 15 = 24.",
+          "O întrebare înrudită: care este cel mai mic număr de două cifre pentru care programul afișează 1? Singurul divizor impar trebuie să fie 1, deci numărul nu are niciun factor prim impar. El este o putere a lui 2, iar cea mai mică putere a lui 2 cu două cifre este 16."
+        ],
+        "code": "n = 60\ns = 0\nfor d in range(1, n + 1):\n    if n % d == 0 and d % 2 == 1:\n        s += d\nprint(s)",
+        "output": "24"
+      }
+    ],
+    "pitfalls": [
+      "Pornești cu d = 0: la primul test, n % 0 produce eroarea ZeroDivisionError.",
+      "Scrii range(1, n) și îl pierzi pe n, care este și el divizor.",
+      "Inversezi operanzii: d % n == 0 verifică dacă d este multiplu de n, nu divizor.",
+      "La căutarea în perechi numeri de două ori radicalul unui pătrat perfect. Verifică d != n // d.",
+      "Scrii d * d < n în loc de d * d <= n: pentru 49 nu îl găsești pe 7, iar programul îl declară greșit prim.",
+      "Uiți condiția n >= 2 la numere prime și programul spune că 1 este prim."
+    ],
+    "exercises": [
+      {
+        "q": "Care sunt divizorii lui 28 și în ce perechi se grupează?",
+        "a": "1, 2, 4, 7, 14 și 28. Perechile sunt 1 și 28, 2 și 14, 4 și 7."
+      },
+      {
+        "q": "Câte valori ale lui d verifică fiecare dintre cele trei metode pentru n = 100?",
+        "a": "Varianta directă verifică 100 de valori, varianta până la jumătate 50, iar căutarea în perechi 10, deoarece 10 · 10 = 100 și 11 · 11 = 121."
+      },
+      {
+        "q": "Scrie un program care afișează cel mai mic divizor mai mare decât 1 al unui număr natural n, n >= 2.",
+        "a": "n = int(input())\nd = 2\nwhile n % d != 0:\n    d += 1\nprint(d)\n\nPentru n = 91 se afișează 7. Divizorul găsit este întotdeauna un număr prim."
+      },
+      {
+        "q": "Ce valori ale lui d sunt verificate pentru a stabili că 97 este prim?",
+        "a": "2, 3, 4, 5, 6, 7, 8 și 9. Pentru d = 10, d * d este 100, mai mare decât 97, deci bucla se oprește."
+      },
+      {
+        "q": "Un număr natural nenul are un număr impar de divizori. Ce poți spune despre el?",
+        "a": "Este pătrat perfect. Numai atunci există un divizor care este propria lui pereche."
+      },
+      {
+        "q": "Încadrează numerele 10, 18 și 496: perfect, deficient sau abundent.",
+        "a": "10 este deficient, cu suma 1 + 2 + 5 = 8. 18 este abundent, cu suma 1 + 2 + 3 + 6 + 9 = 21. 496 este perfect, cu suma 1 + 2 + 4 + 8 + 16 + 31 + 62 + 124 + 248 = 496."
+      },
+      {
+        "q": "Ce numere naturale au exact trei divizori?",
+        "a": "Pătratele numerelor prime: 4, 9, 25, 49 și așa mai departe. Dacă p este prim, divizorii lui p · p sunt 1, p și p · p."
+      }
+    ],
+    "faq": [
+      {
+        "q": "De ce caut divizorii doar până la radicalul lui n?",
+        "a": "Divizorii se grupează în perechi cu produsul n, iar cel mai mic număr din fiecare pereche este cel mult egal cu radicalul lui n. Celălalt se obține prin împărțire, n // d."
+      },
+      {
+        "q": "De ce scriem d * d <= n și nu d <= n ** 0.5?",
+        "a": "Comparația d * d <= n lucrează numai cu numere întregi și este exactă. Expresia n ** 0.5 dă un număr real, care poate fi rotunjit greșit când n este foarte mare."
+      },
+      {
+        "q": "Este 1 număr prim?",
+        "a": "Nu. Un număr prim are exact doi divizori, iar 1 are unul singur."
+      },
+      {
+        "q": "Divizorul 1 este divizor propriu?",
+        "a": "Nu. Numerele 1 și n sunt divizorii improprii ai lui n, iar proprii sunt numai ceilalți. La numerele perfecte adunăm divizorii mai mici decât n, deci și pe 1, de aceea nu vorbim acolo despre suma divizorilor proprii. Pentru 6, divizorii proprii sunt 2 și 3, cu suma 5, dar 1 + 2 + 3 = 6."
+      },
+      {
+        "q": "Cum afișez divizorii în ordine crescătoare dacă îi caut în perechi?",
+        "a": "Perechile dau întâi un divizor mic, apoi unul mare, deci ordinea nu este crescătoare. Poți folosi parcurgerea până la jumătate sau poți păstra divizorii într-o listă pe care o sortezi la final."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/prelucrari-numerice/adaugarea-cifrelor-la-stanga",
+        "label": "Adăugarea cifrelor la stânga"
+      },
+      {
+        "to": "/pseudocod/lectii/divizorii-si-multiplii-unui-numar",
+        "label": "Divizorii și multiplii unui număr în pseudocod"
+      },
+      {
+        "to": "/pseudocod/lectii/numar-prim-si-numar-perfect",
+        "label": "Număr prim și număr perfect în pseudocod"
+      },
+      {
+        "to": "/pseudocod/probleme/divizori-si-numere-prime",
+        "label": "Probleme în pseudocod cu divizori și numere prime"
       }
     ]
   }

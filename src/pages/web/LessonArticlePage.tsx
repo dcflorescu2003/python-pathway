@@ -131,9 +131,9 @@ const LessonArticlePage = () => {
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">În aplicația PyRo ai exerciții interactive și probleme cu corectare automată. Gratuit.</p>
           <Button asChild className="mt-4 gap-2"><Link to="/auth">Începe exercițiile gratuit<ArrowRight className="h-4 w-4" /></Link></Button>
         </div>
-        <nav className="mt-10 flex items-center justify-between gap-4 border-t border-border/60 pt-6">
-          {prev ? <Button asChild variant="outline" size="sm" className="gap-1"><Link to={`/invata/${chapter.slug}/${prev.slug}`}><ArrowLeft className="h-4 w-4" />{prev.title}</Link></Button> : <span />}
-          {next && <Button asChild variant="outline" size="sm" className="gap-1"><Link to={`/invata/${chapter.slug}/${next.slug}`}>{next.title}<ArrowRight className="h-4 w-4" /></Link></Button>}
+        <nav className="mt-10 flex flex-col items-center gap-4 border-t border-border/60 pt-6 sm:flex-row sm:justify-between">
+          {prev ? <Button asChild variant="outline" size="sm" className="h-auto max-w-full gap-1 whitespace-normal py-2 text-left sm:max-w-[48%]"><Link to={`/invata/${chapter.slug}/${prev.slug}`}><ArrowLeft className="h-4 w-4 shrink-0" />{prev.title}</Link></Button> : <span />}
+          {next && <Button asChild variant="outline" size="sm" className="h-auto max-w-full gap-1 whitespace-normal py-2 text-left sm:max-w-[48%]"><Link to={`/invata/${chapter.slug}/${next.slug}`}>{next.title}<ArrowRight className="h-4 w-4 shrink-0" /></Link></Button>}
         </nav>
       </article>
     </WebLayout>
