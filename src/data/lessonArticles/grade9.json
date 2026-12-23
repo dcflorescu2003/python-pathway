@@ -1419,6 +1419,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/descompunerea-in-factori-primi",
+        "label": "Descompunerea în factori primi"
+      },
+      {
         "to": "/invata/prelucrari-numerice/cautarea-si-filtrarea-cifrelor",
         "label": "Căutarea și filtrarea cifrelor"
       },
@@ -1622,6 +1626,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/descompunerea-in-factori-primi",
+        "label": "Descompunerea în factori primi"
+      },
+      {
         "to": "/invata/recapitulare-fundamente/break-continue-else-la-bucle",
         "label": "break, continue și else la bucle: recapitulare"
       },
@@ -1636,6 +1644,215 @@
       {
         "to": "/pseudocod/probleme/cifrele-unui-numar",
         "label": "Probleme în pseudocod cu cifrele unui număr"
+      }
+    ]
+  },
+  {
+    "slug": "descompunerea-in-factori-primi",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Descompunerea în factori primi în Python: algoritm, puteri și aplicații",
+    "description": "Cum descompui un număr natural în factori primi cu împărțiri repetate, cum te oprești la radical și cum afli numărul divizorilor din puteri.",
+    "intro": [
+      "Orice număr natural mai mare decât 1 se poate scrie ca produs de numere prime. De exemplu, 756 = 2 · 2 · 3 · 3 · 3 · 7. Această scriere spune aproape totul despre divizorii numărului și se obține cu un algoritm scurt, bazat pe împărțiri repetate.",
+      "Construim algoritmul pas cu pas, explicăm de ce găsește numai factori primi, deși nu verifică nicăieri acest lucru, apoi îl facem mult mai rapid. La final folosim puterile factorilor pentru a număra divizorii și a recunoaște pătratele perfecte."
+    ],
+    "sections": [
+      {
+        "title": "Ce este descompunerea în factori primi",
+        "paragraphs": [
+          "Un factor prim al lui n este un divizor al lui n care este număr prim. Descompunerea îl scrie pe n ca produs de factori primi, fiecare de câte ori este nevoie. Grupând factorii egali, obținem puteri: 756 = 2² · 3³ · 7. Exponenții sunt 2, 3 și 1.",
+          "Dacă nu ținem seama de ordinea factorilor, descompunerea este unică. Orice metodă corectă am folosi, 756 are întotdeauna doi factori egali cu 2, trei egali cu 3 și unul egal cu 7.",
+          "Dacă n este prim, descompunerea conține numai numărul însuși. Numărul 1 nu are niciun factor prim, de aceea algoritmii din această lecție pornesc de la n > 1."
+        ],
+        "code": "print(2 * 2 * 3 * 3 * 3 * 7)\nprint(2**2 * 3**3 * 7)",
+        "output": "756\n756"
+      },
+      {
+        "title": "Algoritmul împărțirilor repetate",
+        "paragraphs": [
+          "Pe hârtie, împărțim numărul la cel mai mic factor prim posibil, scriem câtul dedesubt și continuăm cu el până ajungem la 1. Figura 1 arată acest procedeu pentru 756.",
+          "În program, d este divizorul încercat, pornind de la 2. Dacă d îl împarte pe n, îl afișăm și îl înlocuim pe n cu n // d. Dacă nu îl împarte, trecem la d + 1. Bucla se oprește când n devine 1.",
+          "După o împărțire reușită nu îl creștem pe d, deoarece același factor poate apărea din nou. De aceea creșterea lui d stă pe ramura else. La fiecare pas, produsul dintre factorii deja afișați și valoarea curentă a lui n este chiar numărul inițial."
+        ],
+        "figure": {
+          "src": "/images/lectii/factori-primi-coloana.svg",
+          "alt": "Descompunerea lui 756 pe coloană: 756 împărțit la 2 dă 378, apoi la 2 dă 189, la 3 dă 63, la 3 dă 21, la 3 dă 7, la 7 dă 1.",
+          "caption": "Figura 1. În stânga liniei sunt valorile succesive ale lui n, iar în dreapta factorii primi găsiți.",
+          "width": 720,
+          "height": 420
+        },
+        "code": "n = 756\nd = 2\nwhile n > 1:\n    if n % d == 0:\n        print(d, end=\" \")\n        n //= d\n    else:\n        d += 1",
+        "output": "2 2 3 3 3 7"
+      },
+      {
+        "title": "Factorii primi și puterile lor",
+        "paragraphs": [
+          "Pentru a afișa fiecare factor o singură dată, împreună cu puterea lui, folosim două bucle. Pentru fiecare d, bucla interioară împarte de câte ori se poate și numără împărțirile în p. Dacă p este nenul, d este factor prim, iar p este puterea lui.",
+          "Figura 2 urmărește execuția pentru 756. Pentru 4, 5 și 6, bucla interioară nu se execută, p rămâne 0 și nu se afișează nimic. La d = 7, n devine 1, iar bucla exterioară se oprește.",
+          "Contorul p trebuie pus pe 0 pentru fiecare d, în interiorul buclei exterioare. Dacă îl inițializăm o singură dată, la început, puterea fiecărui factor se adună la cele dinainte."
+        ],
+        "figure": {
+          "src": "/images/lectii/factori-primi-tabel-urmarire.svg",
+          "alt": "Tabel de urmărire pentru 756: la d egal cu 2 puterea este 2, la 3 puterea este 3, la 4, 5 și 6 puterea este 0, iar la 7 puterea este 1 și n devine 1.",
+          "caption": "Figura 2. Fiecare linie corespunde unei valori a lui d. Se afișează numai perechile cu p nenul.",
+          "width": 720,
+          "height": 500
+        },
+        "code": "n = 756\nd = 2\nwhile n > 1:\n    p = 0\n    while n % d == 0:\n        p += 1\n        n //= d\n    if p > 0:\n        print(d, p)\n    d += 1",
+        "output": "2 2\n3 3\n7 1"
+      },
+      {
+        "title": "De ce sunt primi toți factorii găsiți",
+        "paragraphs": [
+          "Programul îl încearcă pe d = 6, deși 6 nu este prim, și totuși nu îl poate afișa niciodată. Când ajungem la 6, toți factorii 2 și 3 au fost deja eliminați din n. Un număr care nu se mai împarte la 2 nu se poate împărți nici la 6.",
+          "Argumentul este valabil pentru orice d compus: d are un factor prim mai mic decât el, iar acel factor a fost eliminat complet din n la un pas anterior. Prin urmare, dacă n % d == 0, atunci d este sigur prim, fără nicio verificare suplimentară.",
+          "Programul de mai jos verifică acest lucru pentru 756. Numărul inițial se împarte la 6, dar după eliminarea tuturor factorilor 2 și 3 rămâne 7, care nu se mai împarte la 6."
+        ],
+        "code": "n = 756\nprint(n % 6 == 0)\nwhile n % 2 == 0:\n    n //= 2\nwhile n % 3 == 0:\n    n //= 3\nprint(n, n % 6 == 0)",
+        "output": "True\n7 False"
+      },
+      {
+        "title": "Greșeala de evitat: o singură împărțire la fiecare d",
+        "paragraphs": [
+          "Programul din această secțiune este greșit. Singura diferență față de varianta corectă este că folosește if în loc de while atunci când împarte la d, deci fiecare factor este eliminat o singură dată.",
+          "Pentru 756, după o împărțire la 2 rămâne 378, iar după una la 3 rămâne 126. Numărul 126 încă are un factor 2 și factori 3, deci se împarte la 6. Programul îl afișează pe 6, care nu este prim, și se oprește cu un rest nedescompus, 3.",
+          "Varianta corectă înlocuiește if cu while: împărțim la d cât timp se poate și abia apoi trecem la d + 1. Rezultatul corect pentru 756 este 2, 2, 3, 3, 3, 7."
+        ],
+        "warning": "Program greșit. Nu îl folosi! Afișează 6, care nu este număr prim, și nu termină descompunerea.",
+        "code": "# PROGRAM GREȘIT\nn = 756\nd = 2\nwhile d <= n:\n    if n % d == 0:    # GREȘIT: aici trebuie while\n        print(d, end=\" \")\n        n //= d\n    d += 1\nprint(\"rest:\", n)",
+        "output": "2 3 6 7 rest: 3"
+      },
+      {
+        "title": "Oprirea la radical",
+        "paragraphs": [
+          "Pentru 1999966 = 2 · 999983, după împărțirea la 2 rămâne n = 999983, care este prim. Varianta anterioară încearcă toate valorile lui d până la 999983. Putem să ne oprim mult mai devreme.",
+          "Dacă d * d > n, valoarea rămasă nu mai are niciun divizor între 2 și radicalul ei, deoarece factorii mai mici decât d au fost eliminați. Prin urmare, n este fie 1, fie un număr prim. Continuăm deci cât timp d * d <= n, iar la final, dacă n > 1, îl afișăm și pe n, cu puterea 1.",
+          "Condiția folosește valoarea curentă a lui n, care scade după fiecare factor găsit. Limita se micșorează și ea. În exemplu, d ajunge numai la 1000, față de 999983 în varianta simplă."
+        ],
+        "code": "n = 1999966\nd = 2\nwhile d * d <= n:\n    p = 0\n    while n % d == 0:\n        p += 1\n        n //= d\n    if p > 0:\n        print(d, p)\n    d += 1\nif n > 1:\n    print(n, 1)\nprint(\"d final:\", d)",
+        "output": "2 1\n999983 1\nd final: 1000"
+      },
+      {
+        "title": "Afișarea sub formă de produs",
+        "paragraphs": [
+          "Pentru a afișa 2^2 * 3^3 * 7, trebuie rezolvate două detalii: semnul * apare numai între factori, iar puterea 1 nu se scrie. Folosim variabila sep, care conține la început un șir vid, iar după primul factor conține \" * \".",
+          "Înaintea fiecărui factor afișăm sep, apoi factorul. Astfel nu rămâne niciun semn * în plus la început sau la sfârșit. Aceeași tehnică este utilă ori de câte ori afișăm valori cu un separator și nu știm dinainte câte vor fi."
+        ],
+        "code": "n = 756\nsep = \"\"\nd = 2\nwhile n > 1:\n    p = 0\n    while n % d == 0:\n        p += 1\n        n //= d\n    if p == 1:\n        print(sep, d, sep=\"\", end=\"\")\n        sep = \" * \"\n    elif p > 1:\n        print(sep, d, \"^\", p, sep=\"\", end=\"\")\n        sep = \" * \"\n    d += 1\nprint()",
+        "output": "2^2 * 3^3 * 7"
+      },
+      {
+        "title": "Numărul divizorilor din puterile factorilor",
+        "paragraphs": [
+          "Un divizor al lui 756 = 2² · 3³ · 7 se obține alegând puterea fiecărui factor: 2 la puterea 0, 1 sau 2, adică 3 variante; 3 la puterea 0, 1, 2 sau 3, adică 4 variante; 7 la puterea 0 sau 1, adică 2 variante. În total sunt 3 · 4 · 2 = 24 de divizori.",
+          "Regula generală: înmulțim toate valorile p + 1, unde p sunt puterile din descompunere. Produsul pornește de la 1. Când p este 0, factorul p + 1 este 1 și nu schimbă produsul, deci nu avem nevoie de nicio condiție.",
+          "În varianta cu oprire la radical, dacă la final rămâne n > 1, acesta este un factor prim cu puterea 1, deci înmulțim rezultatul cu 2."
+        ],
+        "code": "n = 756\nnr = 1\nd = 2\nwhile d * d <= n:\n    p = 0\n    while n % d == 0:\n        p += 1\n        n //= d\n    nr *= p + 1\n    d += 1\nif n > 1:\n    nr *= 2\nprint(nr)",
+        "output": "24"
+      },
+      {
+        "title": "Pătrate perfecte și puteri pare",
+        "paragraphs": [
+          "Un număr natural nenul este pătrat perfect dacă și numai dacă toate puterile din descompunerea lui sunt pare. De exemplu, 900 = 2² · 3² · 5² este pătratul lui 30, iar 756 nu este pătrat perfect, deoarece 3 și 7 au puteri impare.",
+          "Este o problemă de tipul „toate au proprietatea”, deci căutăm o abatere. La prima putere impară ieșim cu break, iar dacă bucla se încheie normal, else confirmă că numărul este pătrat perfect.",
+          "Tot din puteri aflăm cu ce trebuie înmulțit un număr ca să devină pătrat perfect: cu produsul factorilor care au putere impară. Pentru 756, acesta este 3 · 7 = 21, iar 756 · 21 = 15876 = 126²."
+        ],
+        "code": "for n in 900, 756, 1:\n    x = n\n    d = 2\n    while x > 1:\n        p = 0\n        while x % d == 0:\n            p += 1\n            x //= d\n        if p % 2 == 1:\n            print(n, \"NU\")\n            break\n        d += 1\n    else:\n        print(n, \"DA\")",
+        "output": "900 DA\n756 NU\n1 DA"
+      },
+      {
+        "title": "Câte zerouri are n! la final",
+        "paragraphs": [
+          "Factorialul lui n, notat n!, este produsul 1 · 2 · ... · n. Un zero la finalul unui număr înseamnă un factor 10 = 2 · 5. În n!, factorii 2 sunt cel puțin la fel de mulți ca factorii 5, deci numărul zerourilor de la final este puterea lui 5 din descompunerea lui n!.",
+          "Nu calculăm factorialul. Numerele de la 1 la 25 care se împart la 5 sunt 25 // 5 = 5. Dintre ele, cele care se împart și la 25 conțin încă un factor 5: 25 // 25 = 1. În total, 5 + 1 = 6, deci 25! se termină cu 6 zerouri.",
+          "În program, n se împarte repetat la 5, iar câturile se adună: 5, apoi 1. Metoda funcționează și pentru valori mari ale lui n, pentru care factorialul ar avea milioane de cifre."
+        ],
+        "code": "n = 25\nz = 0\nwhile n > 0:\n    n //= 5\n    z += n\nprint(z)",
+        "output": "6"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru fiecare d care îl împarte pe n, programul îl adună o singură dată la s, apoi elimină toate aparițiile lui. Se afișează deci suma factorilor primi distincți. Pentru 1400 = 2³ · 5² · 7, rezultatul este 2 + 5 + 7 = 14.",
+          "O întrebare înrudită: care este cel mai mic număr natural pentru care programul afișează 14? Căutăm numere prime distincte cu suma 14. Variantele sunt 3 + 11 și 2 + 5 + 7. Produsele lor sunt 33 și 70. Orice altă putere ar mări numărul, deci răspunsul este 33."
+        ],
+        "code": "n = 1400\ns = 0\nd = 2\nwhile n > 1:\n    if n % d == 0:\n        s += d\n        while n % d == 0:\n            n //= d\n    d += 1\nprint(s)",
+        "output": "14"
+      }
+    ],
+    "pitfalls": [
+      "Împarți o singură dată la d, folosind if în loc de while: rămân factori neeliminați, iar programul poate afișa factori compuși, precum 6.",
+      "Inițializezi p înainte de bucla exterioară: puterile se cumulează de la un factor la altul.",
+      "La varianta cu d * d <= n uiți testul final n > 1 și pierzi cel mai mare factor prim.",
+      "Afișezi numărul inițial după descompunere, deși n a ajuns la 1. Păstrează o copie.",
+      "Pornești cu d = 1: n % 1 este mereu 0, iar împărțirea la 1 nu îl micșorează pe n, deci bucla nu se oprește.",
+      "La numărul divizorilor înmulțești puterile p în loc de p + 1."
+    ],
+    "exercises": [
+      {
+        "q": "Descompune 1260 în factori primi și află câți divizori are.",
+        "a": "1260 = 2² · 3² · 5 · 7. Numărul divizorilor este 3 · 3 · 2 · 2 = 36."
+      },
+      {
+        "q": "Programul care afișează perechi factor și putere a scris 2 4, apoi 3 1. Care era numărul și câți divizori are?",
+        "a": "2⁴ · 3 = 48. Are 5 · 2 = 10 divizori."
+      },
+      {
+        "q": "Scrie un program care afișează cel mai mare factor prim al unui număr natural n > 1.",
+        "a": "n = int(input())\nd = 2\nwhile d * d <= n:\n    if n % d == 0:\n        n //= d\n    else:\n        d += 1\nprint(n)\n\nPentru n = 756 se afișează 7. Valoarea rămasă la final este cel mai mare factor prim."
+      },
+      {
+        "q": "Ce afișează varianta cu oprire la radical pentru n = 97 și până la ce valoare a lui d se verifică împărțirea?",
+        "a": "97 1. Se verifică d de la 2 la 9, fără niciun divizor găsit. Pentru d = 10, d * d depășește 97, bucla se oprește, iar 97 este afișat la final."
+      },
+      {
+        "q": "Cu câte zerouri se termină 100! ?",
+        "a": "100 // 5 = 20 și 20 // 5 = 4, iar 4 // 5 = 0. În total, 20 + 4 = 24 de zerouri."
+      },
+      {
+        "q": "Care este cel mai mic număr natural nenul cu care trebuie înmulțit 360 ca să obținem un pătrat perfect?",
+        "a": "360 = 2³ · 3² · 5. Puterile impare sunt ale lui 2 și 5, deci înmulțim cu 10: 3600 = 60²."
+      },
+      {
+        "q": "Un număr natural are descompunerea p · q, cu p și q numere prime diferite. Câți divizori are?",
+        "a": "Patru: 1, p, q și p · q. Formula dă (1 + 1) · (1 + 1) = 4."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Trebuie să verific dacă d este prim înainte să împart?",
+        "a": "Nu. Dacă elimini toate aparițiile fiecărui factor înainte să treci la următorul, un d compus nu îl mai poate împărți pe n."
+      },
+      {
+        "q": "Ce afișează programul pentru n = 1?",
+        "a": "Nimic. Numărul 1 nu are factori primi. Dacă enunțul permite n = 1, tratează cazul separat, după cerință."
+      },
+      {
+        "q": "Pot trece direct de la 2 la 3, 5, 7, 9?",
+        "a": "Da. După ce elimini toți factorii 2, poți încerca numai valorile impare, crescându-l pe d cu 2. Numărul de încercări scade aproximativ la jumătate, iar rezultatul rămâne corect."
+      },
+      {
+        "q": "La ce ajută descompunerea în factori primi?",
+        "a": "La numărarea divizorilor, la recunoașterea pătratelor perfecte și la calculul celui mai mare divizor comun și al celui mai mic multiplu comun. Pentru ultimele două există și o metodă mai rapidă, algoritmul lui Euclid, prezentat în lecția următoare."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr în Python"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cautarea-si-filtrarea-cifrelor",
+        "label": "Căutarea și filtrarea cifrelor"
+      },
+      {
+        "to": "/pseudocod/lectii/numar-prim-si-numar-perfect",
+        "label": "Număr prim și număr perfect în pseudocod"
+      },
+      {
+        "to": "/pseudocod/probleme/divizori-si-numere-prime",
+        "label": "Probleme în pseudocod cu divizori și numere prime"
       }
     ]
   }

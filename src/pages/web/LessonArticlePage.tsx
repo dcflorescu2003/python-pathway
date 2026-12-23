@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight } from "lucide-react";
 import WebLayout from "@/components/web/WebLayout";
 import { Button } from "@/components/ui/button";
 import { useSeoHead } from "@/hooks/useSeoHead";
@@ -81,12 +81,21 @@ const LessonArticlePage = () => {
                   )}
                 </figure>
               )}
+              {s.warning && (
+                <div role="note" className="mt-5 flex items-start gap-3 rounded-xl border-2 border-destructive bg-destructive/15 p-4">
+                  <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-destructive" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-sm tracking-wider text-red-300"><strong className="font-extrabold">EXEMPLU GREȘIT</strong></p>
+                    <p className="mt-1 leading-relaxed text-foreground">{s.warning}</p>
+                  </div>
+                </div>
+              )}
               {s.code && (
-                <pre className="mt-4 overflow-x-auto rounded-xl border border-border/60 bg-muted/40 p-4 font-mono text-sm leading-relaxed"><code>{s.code}</code></pre>
+                <pre className={`mt-4 overflow-x-auto rounded-xl bg-muted/40 p-4 font-mono text-sm leading-relaxed ${s.warning ? "border-2 border-destructive" : "border border-border/60"}`}><code>{s.code}</code></pre>
               )}
               {s.output && (
-                <div className="mt-2 rounded-xl border border-primary/30 bg-muted/20 p-3">
-                  <p className="text-xs font-mono uppercase text-primary">Se afișează</p>
+                <div className={`mt-2 rounded-xl bg-muted/20 p-3 ${s.warning ? "border-2 border-destructive" : "border border-primary/30"}`}>
+                  <p className={`text-xs font-mono uppercase ${s.warning ? "font-bold text-red-300" : "text-primary"}`}>{s.warning ? "Se afișează (rezultat greșit)" : "Se afișează"}</p>
                   <pre className="mt-1 overflow-x-auto font-mono text-sm"><code>{s.output}</code></pre>
                 </div>
               )}

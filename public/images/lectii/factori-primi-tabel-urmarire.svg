@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img">
+  <title>Tabel de urmărire: descompunerea lui 756</title>
+  <desc>d = 2: p = 2, n = 189. d = 3: p = 3, n = 7. d = 4, 5, 6: p = 0. d = 7: p = 1, n = 1.</desc>
+  <rect x="0" y="0" width="720" height="500" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="40" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">Stare inițială: n = 756, d = 2</text>
+  <rect x="30" y="58" width="660" height="48" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="75" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">d</text>
+  <text x="185" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">n (înainte)</text>
+  <text x="345" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">împărțiri</text>
+  <text x="475" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">p</text>
+  <text x="600" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">n (după)</text>
+  <rect x="30" y="112" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="75" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">2</text>
+  <text x="185" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">756</text>
+  <text x="345" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">378 → 189</text>
+  <text x="475" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">2</text>
+  <text x="600" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">189</text>
+  <rect x="30" y="162" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="75" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">3</text>
+  <text x="185" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">189</text>
+  <text x="345" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">63 → 21 → 7</text>
+  <text x="475" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">3</text>
+  <text x="600" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">7</text>
+  <rect x="30" y="212" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="75" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">4</text>
+  <text x="185" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7</text>
+  <text x="345" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#7f869e" text-anchor="middle">niciuna</text>
+  <text x="475" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">0</text>
+  <text x="600" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">7</text>
+  <rect x="30" y="262" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="75" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">5</text>
+  <text x="185" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7</text>
+  <text x="345" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#7f869e" text-anchor="middle">niciuna</text>
+  <text x="475" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">0</text>
+  <text x="600" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">7</text>
+  <rect x="30" y="312" width="660" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="75" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">6</text>
+  <text x="185" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7</text>
+  <text x="345" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#7f869e" text-anchor="middle">niciuna</text>
+  <text x="475" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">0</text>
+  <text x="600" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">7</text>
+  <rect x="30" y="362" width="660" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="75" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">7</text>
+  <text x="185" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7</text>
+  <text x="345" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="475" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="600" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">1</text>
+  <text x="40" y="444" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">n a devenit 1, deci bucla exterioară se oprește.</text>
+  <text x="40" y="470" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">Se afișează perechile cu p nenul: <tspan fill="#00e5a0" font-weight="700">2 2, 3 3, 7 1</tspan>.</text>
+</svg>

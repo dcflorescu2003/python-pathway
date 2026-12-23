@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Descompunerea lui 756 în factori primi</title>
+  <desc>756, 378, 189, 63, 21, 7, 1, cu factorii 2, 2, 3, 3, 3, 7.</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="170" y="38" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">n</text>
+  <text x="270" y="38" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">factor</text>
+  <line x1="220" y1="50" x2="220" y2="390" stroke="#3a4058" stroke-width="2"/>
+  <text x="170" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#eef0f6" text-anchor="middle">756</text>
+  <text x="270" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#00e5a0" text-anchor="middle">2</text>
+  <text x="170" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#eef0f6" text-anchor="middle">378</text>
+  <text x="270" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#00e5a0" text-anchor="middle">2</text>
+  <text x="170" y="178" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#eef0f6" text-anchor="middle">189</text>
+  <text x="270" y="178" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#ffb84d" text-anchor="middle">3</text>
+  <text x="170" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#eef0f6" text-anchor="middle">63</text>
+  <text x="270" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#ffb84d" text-anchor="middle">3</text>
+  <text x="170" y="278" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#eef0f6" text-anchor="middle">21</text>
+  <text x="270" y="278" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#ffb84d" text-anchor="middle">3</text>
+  <text x="170" y="328" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#eef0f6" text-anchor="middle">7</text>
+  <text x="270" y="328" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#7cc4ff" text-anchor="middle">7</text>
+  <text x="170" y="378" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <path d="M306 56 H318 V136 H306" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="336" y="104" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#00e5a0" text-anchor="start">2²</text>
+  <text x="390" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#aeb4c8" text-anchor="start">doi factori 2</text>
+  <path d="M306 156 H318 V286 H306" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="336" y="229" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#ffb84d" text-anchor="start">3³</text>
+  <text x="390" y="227" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#aeb4c8" text-anchor="start">trei factori 3</text>
+  <path d="M306 306 H318 V336 H306" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="336" y="329" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#7cc4ff" text-anchor="start">7</text>
+  <text x="390" y="327" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#aeb4c8" text-anchor="start">un factor 7</text>
+  <rect x="500" y="150" width="190" height="100" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="595" y="184" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">756 =</text>
+  <text x="595" y="222" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#00e5a0" text-anchor="middle">2² · 3³ · 7</text>
+</svg>

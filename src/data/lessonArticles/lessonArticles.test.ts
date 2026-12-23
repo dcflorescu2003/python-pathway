@@ -41,6 +41,20 @@ describe("lesson articles", () => {
     expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
   });
 
+  it("places the prime factorisation article directly after the search-and-filter article with both figures", () => {
+    const i = lessonArticles.findIndex((a) => a.slug === "cautarea-si-filtrarea-cifrelor");
+    expect(i).toBeGreaterThanOrEqual(0);
+    const a = lessonArticles[i + 1];
+    expect(a.slug).toBe("descompunerea-in-factori-primi");
+    expect(a.chapterSlug).toBe("prelucrari-numerice");
+    expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
+  });
+
+  it("marks only the intentionally wrong program as a wrong example", () => {
+    const flagged = lessonArticles.flatMap((a) => a.sections.filter((s) => s.warning).map((s) => `${a.slug} · ${s.title}`));
+    expect(flagged).toEqual(["descompunerea-in-factori-primi · Greșeala de evitat: o singură împărțire la fiecare d"]);
+  });
+
   const related = lessonArticles.flatMap((a) =>
     (a.related ?? []).map((link) => ({ id: `${a.slug} → ${link.to}`, link })),
   );

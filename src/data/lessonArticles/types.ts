@@ -9,6 +9,8 @@ export interface LessonArticle {
     title: string;
     paragraphs: string[];
     figure?: { src: string; alt: string; caption?: string; width: number; height: number };
+    /** Marchează exemplul din secțiune ca fiind intenționat greșit. */
+    warning?: string;
     code?: string;
     output?: string;
   }[];
