@@ -1725,7 +1725,7 @@
       {
         "title": "Oprirea la radical",
         "paragraphs": [
-          "Pentru 1999966 = 2 · 999983, după împărțirea la 2 rămâne n = 999983, care este prim. Varianta anterioară încearcă toate valorile lui d până la 999983. Putem să ne oprim mult mai devreme.",
+          "Pentru 1999966 = 2 · 999983, după împărțirea la 2 rămâne n = 999983, care este prim. Programul corect cu două bucle, din secțiunea 3, încearcă toate valorile lui d până la 999983. Putem să ne oprim mult mai devreme.",
           "Dacă d * d > n, valoarea rămasă nu mai are niciun divizor între 2 și radicalul ei, deoarece factorii mai mici decât d au fost eliminați. Prin urmare, n este fie 1, fie un număr prim. Continuăm deci cât timp d * d <= n, iar la final, dacă n > 1, îl afișăm și pe n, cu puterea 1.",
           "Condiția folosește valoarea curentă a lui n, care scade după fiecare factor găsit. Limita se micșorează și ea. În exemplu, d ajunge numai la 1000, față de 999983 în varianta simplă."
         ],
