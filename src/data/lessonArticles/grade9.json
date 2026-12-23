@@ -850,6 +850,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/baze-de-numeratie-conversii",
+        "label": "Baze de numerație și conversii"
+      },
+      {
         "to": "/invata/prelucrari-numerice/construirea-numerelor-adaugare-la-dreapta",
         "label": "Construirea numerelor și oglinditul"
       },
@@ -1419,6 +1423,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+        "label": "Cmmdc și cmmmc: algoritmul lui Euclid"
+      },
+      {
         "to": "/invata/prelucrari-numerice/descompunerea-in-factori-primi",
         "label": "Descompunerea în factori primi"
       },
@@ -1839,6 +1847,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+        "label": "Cmmdc și cmmmc: algoritmul lui Euclid"
+      },
+      {
         "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
         "label": "Divizorii unui număr în Python"
       },
@@ -1853,6 +1865,424 @@
       {
         "to": "/pseudocod/probleme/divizori-si-numere-prime",
         "label": "Probleme în pseudocod cu divizori și numere prime"
+      }
+    ]
+  },
+  {
+    "slug": "cmmdc-cmmmc-algoritmul-lui-euclid",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Cmmdc și cmmmc în Python: algoritmul lui Euclid",
+    "description": "Cum calculezi cel mai mare divizor comun prin scăderi și prin împărțiri repetate, cum obții cmmmc și cum simplifici o fracție în Python.",
+    "intro": [
+      "Cel mai mare divizor comun a două numere apare când simplificăm o fracție, când împărțim obiecte în grupe egale sau când verificăm dacă două numere sunt prime între ele. Îl putem căuta încercând divizori, dar există o metodă mult mai rapidă, algoritmul lui Euclid.",
+      "Pornim de la varianta cu scăderi, ușor de înțeles, și ajungem la varianta cu împărțiri, cea folosită în practică. Apoi calculăm cel mai mic multiplu comun, simplificăm fracții și extindem metoda la mai multe numere. Peste tot folosim aceleași valori, 252 și 180, ca să poți compara metodele."
+    ],
+    "sections": [
+      {
+        "title": "Cel mai mare divizor comun",
+        "paragraphs": [
+          "Cel mai mare divizor comun a două numere naturale nenule a și b, notat cmmdc(a, b), este cel mai mare număr natural care le împarte exact pe amândouă. Pentru 252 și 180, acesta este 36.",
+          "Dacă cmmdc(a, b) = 1, numerele se numesc prime între ele. Nu este nevoie ca vreunul dintre ele să fie prim: 8 și 15 sunt prime între ele, deși niciunul nu este număr prim.",
+          "Metoda directă pornește de la cel mai mic dintre numere și coboară până găsește un divizor comun. Bucla se oprește sigur, cel târziu la d = 1. Metoda este corectă, dar lentă: dacă numerele sunt mari și prime între ele, încearcă toate valorile."
+        ],
+        "code": "a = 252\nb = 180\nd = min(a, b)\nwhile a % d != 0 or b % d != 0:\n    d -= 1\nprint(d)",
+        "output": "36"
+      },
+      {
+        "title": "Algoritmul lui Euclid prin scăderi repetate",
+        "paragraphs": [
+          "Dacă d împarte exact două numere, atunci împarte exact și diferența lor. Invers, dacă d îl împarte pe b și pe a - b, îl împarte și pe a, care este suma lor. Prin urmare, pentru a > b, perechile (a, b) și (a - b, b) au exact aceiași divizori comuni, deci și același cmmdc.",
+          "Scădem deci repetat numărul mai mic din cel mai mare. Valorile scad la fiecare pas și rămân nenule, așa că la un moment dat devin egale. Cel mai mare divizor comun al unui număr cu el însuși este chiar acel număr.",
+          "Metoda cere ca ambele numere să fie nenule. Dacă unul dintre ele este 0, scăderea lui 0 nu schimbă nimic, iar bucla nu se oprește."
+        ],
+        "code": "a = 252\nb = 180\nwhile a != b:\n    if a > b:\n        a -= b\n    else:\n        b -= a\n    print(a, b)\nprint(\"cmmdc:\", a)",
+        "output": "72 180\n72 108\n72 36\n36 36\ncmmdc: 36"
+      },
+      {
+        "title": "Algoritmul lui Euclid prin împărțiri repetate",
+        "paragraphs": [
+          "Dacă scădem numărul b din a de câte ori se poate, rămâne restul împărțirii lui a la b. Putem înlocui deci toate aceste scăderi cu o singură operație: perechea (a, b) devine (b, a % b). Când b ajunge la 0, rezultatul este a.",
+          "Atribuirea a, b = b, a % b calculează întâi ambele valori din dreapta, apoi le atribuie. Nu avem nevoie de o variabilă auxiliară. Dacă am scrie separat a = b și apoi b = a % b, al doilea calcul ar folosi valoarea nouă a lui a și rezultatul ar fi greșit.",
+          "Nu contează care număr este mai mare. Dacă a < b, atunci a % b este a, iar primul pas doar le schimbă între ele. Figura 1 compară cele două variante."
+        ],
+        "figure": {
+          "src": "/images/lectii/euclid-scaderi-impartiri.svg",
+          "alt": "Calculul cmmdc pentru 252 și 180: patru pași prin scăderi, 72 și 180, 72 și 108, 72 și 36, 36 și 36, față de trei pași prin împărțiri, 180 și 72, 72 și 36, 36 și 0.",
+          "caption": "Figura 1. Aceleași numere, două variante. La scăderi ne oprim când numerele sunt egale, la împărțiri când al doilea devine 0.",
+          "width": 720,
+          "height": 440
+        },
+        "code": "a = 252\nb = 180\nwhile b != 0:\n    a, b = b, a % b\n    print(a, b)\nprint(\"cmmdc:\", a)",
+        "output": "180 72\n72 36\n36 0\ncmmdc: 36"
+      },
+      {
+        "title": "Ce înseamnă cmmdc geometric",
+        "paragraphs": [
+          "Avem o podea dreptunghiulară de 252 pe 180 cm și vrem să o acoperim cu plăci pătrate egale, cât mai mari, fără să tăiem niciuna. Latura plăcii trebuie să împartă exact ambele dimensiuni, deci cea mai mare latură posibilă este cmmdc(252, 180) = 36 cm.",
+          "Figura 2 arată algoritmul lui Euclid pe acest dreptunghi. Tăiem cel mai mare pătrat posibil, de latură 180. Rămâne o fâșie de 72 pe 180, din care tăiem două pătrate de latură 72. Rămâne o bucată de 72 pe 36, acoperită exact de două pătrate de latură 36. Ultimul pătrat dă răspunsul.",
+          "Programul afișează la fiecare pas câte pătrate tăiem și ce latură au. Numărul lor este câtul împărțirii, a // b, iar fâșia rămasă are lățimea a % b."
+        ],
+        "figure": {
+          "src": "/images/lectii/euclid-dreptunghi-patrate.svg",
+          "alt": "Un dreptunghi de 252 pe 180 împărțit într-un pătrat de latură 180, două pătrate de latură 72 și două pătrate de latură 36.",
+          "caption": "Figura 2. Algoritmul lui Euclid ca tăiere în pătrate. Latura celor mai mici pătrate este cmmdc(252, 180) = 36.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "a = 252\nb = 180\nwhile b != 0:\n    print(a // b, \"x latura\", b)\n    a, b = b, a % b",
+        "output": "1 x latura 180\n2 x latura 72\n2 x latura 36"
+      },
+      {
+        "title": "De ce preferăm împărțirile",
+        "paragraphs": [
+          "Cele două variante dau același rezultat, dar numărul de pași poate fi foarte diferit. Pentru 1000000 și 2, varianta cu scăderi face 499999 de pași, iar cea cu împărțiri unul singur.",
+          "Varianta cu împărțiri este rapidă și pentru numere foarte mari. Când a > b, restul a % b este mai mic decât jumătate din a, iar după doi pași el devine primul număr al perechii. Valorile se înjumătățesc deci repede. Un alt avantaj este că funcționează și când unul dintre numere este 0: cmmdc(a, 0) = a, pentru a nenul."
+        ],
+        "code": "a, b = 1000000, 2\nscaderi = 0\nwhile a != b:\n    if a > b:\n        a -= b\n    else:\n        b -= a\n    scaderi += 1\na, b = 1000000, 2\nimpartiri = 0\nwhile b != 0:\n    a, b = b, a % b\n    impartiri += 1\nprint(scaderi, impartiri)",
+        "output": "499999 1"
+      },
+      {
+        "title": "Cel mai mic multiplu comun",
+        "paragraphs": [
+          "Cel mai mic multiplu comun a două numere naturale nenule, notat cmmmc(a, b), este cel mai mic număr natural nenul care se împarte exact la amândouă. Între cele două mărimi există relația cmmdc(a, b) · cmmmc(a, b) = a · b, deci cmmmc = a * b // cmmdc.",
+          "Algoritmul lui Euclid modifică numerele, iar formula are nevoie de valorile inițiale. De aceea lucrăm pe copiile x și y. Pentru 252 și 180 obținem 252 · 180 / 36 = 1260.",
+          "Putem scrie și a // x * b, împărțind înainte de înmulțire. Rezultatul este același, deoarece x îl împarte exact pe a, iar valorile intermediare rămân mai mici."
+        ],
+        "code": "a = 252\nb = 180\nx, y = a, b\nwhile y != 0:\n    x, y = y, x % y\nprint(\"cmmdc:\", x)\nprint(\"cmmmc:\", a * b // x)\nprint(a // x * b)",
+        "output": "cmmdc: 36\ncmmmc: 1260\n1260"
+      },
+      {
+        "title": "Legătura cu factorii primi",
+        "paragraphs": [
+          "Descompunerile sunt 252 = 2² · 3² · 7 și 180 = 2² · 3² · 5. Un divizor comun poate folosi numai factori prezenți în ambele numere, fiecare la cea mai mică dintre cele două puteri: cmmdc = 2² · 3² = 36.",
+          "Un multiplu comun trebuie să conțină toți factorii, fiecare la cea mai mare dintre puteri: cmmmc = 2² · 3² · 5 · 7 = 1260.",
+          "Metoda este utilă pe hârtie și explică relația dintre cele două mărimi. În programe folosim algoritmul lui Euclid, deoarece descompunerea unui număr mare poate dura mult."
+        ],
+        "code": "print(2**2 * 3**2)\nprint(2**2 * 3**2 * 5 * 7)\nprint(36 * 1260 == 252 * 180)",
+        "output": "36\n1260\nTrue"
+      },
+      {
+        "title": "Fracții: simplificare și adunare",
+        "paragraphs": [
+          "O fracție este ireductibilă dacă numărătorul și numitorul sunt prime între ele. Pentru a simplifica o fracție, împărțim ambele numere la cmmdc-ul lor.",
+          "Calculăm 5/12 + 7/18. Aducem la același numitor prin înmulțire: numărătorul este 5 · 18 + 7 · 12 = 174, iar numitorul 12 · 18 = 216. Apoi simplificăm prin cmmdc(174, 216) = 6 și obținem 29/36.",
+          "Folosim // și nu /, ca să păstrăm numere întregi. Împărțirea este exactă, deci nu pierdem nimic."
+        ],
+        "code": "m = 5 * 18 + 7 * 12\nn = 12 * 18\nx, y = m, n\nwhile y != 0:\n    x, y = y, x % y\nprint(m, n, \"cmmdc:\", x)\nprint(m // x, \"/\", n // x)",
+        "output": "174 216 cmmdc: 6\n29 / 36"
+      },
+      {
+        "title": "Cmmdc pentru mai multe numere",
+        "paragraphs": [
+          "Cel mai mare divizor comun a trei numere se obține în doi pași: cmmdc(a, b, c) = cmmdc(cmmdc(a, b), c). La fel procedăm pentru oricâte numere, păstrând în d cel mai mare divizor comun al celor prelucrate până acum.",
+          "Pornim cu d = 0. La primul număr x, algoritmul calculează cmmdc(0, x) = x, exact ce ne trebuie, fără un caz special.",
+          "Pentru 84, 126 și 210, valorile lui d sunt 84, 42 și 42. Dacă d ajunge la 1, rămâne 1 orice numere ar urma."
+        ],
+        "code": "d = 0\nfor x in 84, 126, 210:\n    while x != 0:\n        d, x = x, d % x\n    print(d)",
+        "output": "84\n42\n42"
+      },
+      {
+        "title": "Multiplii unui număr dintr-un interval",
+        "paragraphs": [
+          "Multiplii lui n sunt 0, n, 2 · n, 3 · n și așa mai departe. Pentru a-i afișa pe cei din intervalul [a, b] nu este nevoie să verificăm fiecare număr. Găsim primul multiplu mai mare sau egal cu a, apoi adunăm repetat n.",
+          "Primul multiplu este (a + n - 1) // n * n. Pentru n = 7 și a = 50, obținem 56 // 7 * 7 = 56. Dacă a este deja multiplu de n, formula îl dă chiar pe a.",
+          "Multiplii comuni a două numere sunt exact multiplii celui mai mic multiplu comun al lor. De aceea, aceeași metodă, aplicată cu cmmmc în locul lui n, găsește multiplii comuni dintr-un interval."
+        ],
+        "code": "n = 7\na = 50\nb = 80\nm = (a + n - 1) // n * n\nwhile m <= b:\n    print(m, end=\" \")\n    m += n",
+        "output": "56 63 70 77"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru fiecare i de la 1 la n, programul calculează cmmdc(i, n) și numără valorile egale cu 1. Afișează deci câte numere de la 1 la n sunt prime cu n. Pentru n = 12, acestea sunt 1, 5, 7 și 11, deci se afișează 4.",
+          "O întrebare înrudită: ce se afișează dacă n este număr prim? Toate numerele de la 1 la n - 1 sunt prime cu n, iar n nu este prim cu el însuși, deci rezultatul este n - 1. Pentru n = 13 se afișează 12."
+        ],
+        "code": "for n in 12, 13:\n    nr = 0\n    for i in range(1, n + 1):\n        x, y = i, n\n        while y != 0:\n            x, y = y, x % y\n        if x == 1:\n            nr += 1\n    print(nr)",
+        "output": "4\n12"
+      }
+    ],
+    "pitfalls": [
+      "Scrii pe rând a = b și b = a % b: al doilea calcul folosește valoarea deja modificată. Folosește a, b = b, a % b sau o variabilă pentru rest.",
+      "Afișezi b la finalul variantei cu împărțiri: b este 0, iar rezultatul se află în a.",
+      "Calculezi cmmmc cu valorile modificate de algoritm. Păstrează copii ale numerelor inițiale.",
+      "Folosești varianta cu scăderi când unul dintre numere poate fi 0: bucla nu se oprește.",
+      "Crezi că două numere prime între ele trebuie să fie ambele prime. Numerele 8 și 15 sunt un contraexemplu.",
+      "Simplifici fracția cu / în loc de // și obții valori de tip float."
+    ],
+    "exercises": [
+      {
+        "q": "Calculează cmmdc(198, 84) prin împărțiri repetate și scrie perechile obținute.",
+        "a": "(198, 84), (84, 30), (30, 24), (24, 6), (6, 0). Rezultatul este 6."
+      },
+      {
+        "q": "Cât este cmmmc(198, 84)?",
+        "a": "198 · 84 / 6 = 2772."
+      },
+      {
+        "q": "Scrie un program care citește două numere naturale nenule și afișează DA dacă sunt prime între ele sau NU în caz contrar.",
+        "a": "a = int(input())\nb = int(input())\nwhile b != 0:\n    a, b = b, a % b\nif a == 1:\n    print(\"DA\")\nelse:\n    print(\"NU\")\n\nPentru 8 și 15 se afișează DA, iar pentru 14 și 21 se afișează NU."
+      },
+      {
+        "q": "Două autobuze pleacă simultan la ora 7:00. Primul pleacă din 24 în 24 de minute, al doilea din 36 în 36. La ce oră pleacă din nou simultan?",
+        "a": "cmmmc(24, 36) = 72 de minute, deci la ora 8:12."
+      },
+      {
+        "q": "Avem 84 de creioane și 126 de caiete. Care este numărul maxim de pachete identice care se pot forma, fără să rămână nimic, și ce conține fiecare?",
+        "a": "cmmdc(84, 126) = 42 de pachete, fiecare cu 2 creioane și 3 caiete."
+      },
+      {
+        "q": "Două numere naturale au cmmdc 6 și produsul 432. Cât este cmmmc?",
+        "a": "432 / 6 = 72. De exemplu, numerele 18 și 24 respectă aceste condiții."
+      },
+      {
+        "q": "Ce se întâmplă la primul pas al variantei cu împărțiri dacă a = 30 și b = 84?",
+        "a": "30 % 84 este 30, deci perechea devine (84, 30). Numerele își schimbă locul, iar algoritmul continuă normal."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Există o funcție Python pentru cmmdc?",
+        "a": "Da. După from math import gcd, gcd(252, 180) dă 36. Începând cu Python 3.9 există și lcm, pentru cel mai mic multiplu comun. La clasă și la examene se cere de obicei algoritmul."
+      },
+      {
+        "q": "Cât este cmmdc(a, 0)?",
+        "a": "Pentru a nenul, este a, deoarece orice număr nenul îl împarte exact pe 0. Varianta cu împărțiri dă direct acest rezultat."
+      },
+      {
+        "q": "Pot calcula cmmmc fără cmmdc?",
+        "a": "Da, verificând pe rând multiplii lui a până găsești unul care se împarte la b. Metoda este corectă, dar poate cere până la b încercări. Formula cu cmmdc este mult mai rapidă."
+      },
+      {
+        "q": "De ce algoritmul lui Euclid se oprește întotdeauna?",
+        "a": "La varianta cu împărțiri, noul b este restul împărțirii la vechiul b, deci este strict mai mic. Un număr natural nu poate scădea la nesfârșit, așa că b ajunge la 0."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/prelucrari-numerice/baze-de-numeratie-conversii",
+        "label": "Baze de numerație și conversii"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/descompunerea-in-factori-primi",
+        "label": "Descompunerea în factori primi"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr în Python"
+      },
+      {
+        "to": "/pseudocod/lectii/cmmdc-si-cmmmc",
+        "label": "Cmmdc și cmmmc în pseudocod"
+      }
+    ]
+  },
+  {
+    "slug": "baze-de-numeratie-conversii",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Baze de numerație în Python: conversii între bazele 2, 8, 10 și 16",
+    "description": "Cum transformi un număr din baza 10 în baza 2, 8 sau 16 și invers, cu împărțiri repetate, puteri ale bazei și grupări de cifre binare.",
+    "intro": [
+      "Scriem numerele cu zece cifre, dar calculatorul le memorează folosind numai 0 și 1. Același număr poate fi scris în mai multe feluri: 53 în baza 10 și 110101 în baza 2 reprezintă aceeași cantitate. Se schimbă numai scrierea, nu și valoarea.",
+      "Conversiile folosesc exact tehnicile din acest capitol: extragerea cifrelor cu rest și cât, apoi construirea unui număr prin adăugarea cifrelor la stânga. Singura noutate este că împărțim la baza b în loc de 10. Pentru baza 16 folosim șiruri de caractere, deoarece apar și litere."
+    ],
+    "sections": [
+      {
+        "title": "Ce este o bază de numerație",
+        "paragraphs": [
+          "Într-o bază b folosim cifrele de la 0 la b - 1, iar poziția fiecărei cifre corespunde unei puteri a bazei. Baza 2 are cifrele 0 și 1, baza 8 are cifrele de la 0 la 7, iar baza 16 are nevoie de șase simboluri în plus: A = 10, B = 11, C = 12, D = 13, E = 14 și F = 15.",
+          "Notăm baza în paranteză, după număr: 110101(2) înseamnă 110101 scris în baza 2. Valoarea lui este 1 · 32 + 1 · 16 + 0 · 8 + 1 · 4 + 0 · 2 + 1 · 1 = 53, adică 53(10).",
+          "În baza b, scrierea 10 înseamnă întotdeauna b: 10(2) = 2, 10(8) = 8, 10(16) = 16. De aceea baza trebuie precizată ori de câte ori există un dubiu."
+        ],
+        "code": "print(1 * 32 + 1 * 16 + 0 * 8 + 1 * 4 + 0 * 2 + 1 * 1)\nprint(2**5 + 2**4 + 2**2 + 2**0)",
+        "output": "53\n53"
+      },
+      {
+        "title": "Din baza 10 în baza 2",
+        "paragraphs": [
+          "Restul împărțirii la 2 este ultima cifră binară, iar câtul conține restul cifrelor. Este același raționament ca la n % 10 și n // 10, cu 2 în loc de 10. Împărțim repetat la 2 până când câtul devine 0.",
+          "Prima cifră obținută este cea a unităților, deci resturile se citesc în ordine inversă. În program, le așezăm direct la locul lor, prin adăugare la stânga: rez = c * p + rez, apoi p crește de 10 ori. Când restul este 0, rez nu se schimbă, dar p crește, deci cifra următoare ajunge la locul ei. Figura 1 urmărește conversia lui 53.",
+          "Atenție la semnificația lui rez: este un număr întreg obișnuit, 110101, adică o sută zece mii o sută unu în baza 10. Doar cifrele lui arată ca scrierea binară a lui 53. Nu putem face calcule corecte în baza 2 direct cu această valoare."
+        ],
+        "figure": {
+          "src": "/images/lectii/baza-10-in-baza-2-tabel.svg",
+          "alt": "Conversia lui 53 în baza 2: resturile împărțirilor repetate la 2 sunt 1, 0, 1, 0, 1, 1, iar citite de jos în sus dau 110101.",
+          "caption": "Figura 1. Resturile se obțin de la cifra unităților spre stânga, de aceea se citesc de jos în sus.",
+          "width": 720,
+          "height": 500
+        },
+        "code": "n = 53\nrez = 0\np = 1\nwhile n > 0:\n    c = n % 2\n    rez = c * p + rez\n    p *= 10\n    n //= 2\nprint(rez)",
+        "output": "110101"
+      },
+      {
+        "title": "Din baza 2 în baza 10",
+        "paragraphs": [
+          "Pentru conversia inversă, parcurgem cifrele cu % 10 și // 10, deoarece n este memorat ca număr zecimal cu cifre 0 și 1. Fiecare cifră se înmulțește cu puterea lui 2 a poziției ei, iar rezultatele se adună.",
+          "Variabila put pornește de la 1, adică 2 la puterea 0, și se înmulțește cu 2 la fiecare pas. Comparăm cele două conversii: la trecerea în baza 2 împărțim la 2 și construim cu puteri ale lui 10; la trecerea în baza 10 împărțim la 10 și construim cu puteri ale lui 2.",
+          "Cea mai frecventă greșeală este inversarea acestor roluri. O verificare rapidă: numărul scris în baza 2 are, de regulă, mult mai multe cifre decât în baza 10."
+        ],
+        "code": "n = 110101\nval = 0\nput = 1\nwhile n > 0:\n    c = n % 10\n    val += c * put\n    put *= 2\n    n //= 10\nprint(val)",
+        "output": "53"
+      },
+      {
+        "title": "Din baza 10 în orice bază de la 2 la 9",
+        "paragraphs": [
+          "Înlocuim 2 cu o variabilă b și obținem programul general. El funcționează pentru orice bază de la 2 la 9, deoarece resturile sunt cifre obișnuite, mai mici decât b.",
+          "Pentru 202 obținem 11001010 în baza 2, 1302 în baza 5 și 312 în baza 8. Cu cât baza este mai mare, cu atât scrierea este mai scurtă.",
+          "Verificare pentru baza 8: 3 · 64 + 1 · 8 + 2 = 202. Pentru baze mai mari decât 10, un rest precum 12 nu mai este o singură cifră și programul nu mai este corect."
+        ],
+        "code": "for b in 2, 5, 8:\n    n = 202\n    rez = 0\n    p = 1\n    while n > 0:\n        rez = n % b * p + rez\n        p *= 10\n        n //= b\n    print(\"baza\", b, \"->\", rez)",
+        "output": "baza 2 -> 11001010\nbaza 5 -> 1302\nbaza 8 -> 312"
+      },
+      {
+        "title": "Din baza a în baza b",
+        "paragraphs": [
+          "Conversia între două baze oarecare se face în doi pași: din baza a în baza 10, apoi din baza 10 în baza b. Programul reunește cele două bucle deja cunoscute. Aici a și b sunt cel mult 9, iar cifrele numărului inițial trebuie să fie mai mici decât a.",
+          "Pentru 312(8), primul pas dă 202, iar al doilea dă 11001010(2). Valoarea intermediară val este numărul propriu-zis, independent de scrierea lui.",
+          "Fiecare buclă folosește o altă pereche de operații: prima ia cifrele în baza 10 și înmulțește cu puteri ale lui a, a doua ia resturi la b și construiește cu puteri ale lui 10."
+        ],
+        "code": "x = 312\na = 8\nb = 2\nval = 0\nput = 1\nwhile x > 0:\n    val += x % 10 * put\n    put *= a\n    x //= 10\nrez = 0\np = 1\nn = val\nwhile n > 0:\n    rez = n % b * p + rez\n    p *= 10\n    n //= b\nprint(val, rez)",
+        "output": "202 11001010"
+      },
+      {
+        "title": "Din baza 10 în baza 16",
+        "paragraphs": [
+          "În baza 16, resturile de la 10 la 15 se scriu cu litere, deci rezultatul nu mai poate fi un număr întreg. Construim un șir de caractere. Șirul cifre conține toate simbolurile în ordine, iar cifre[r] este simbolul pentru valoarea r: cifre[12] este C.",
+          "Adăugarea la stânga devine o simplă lipire: rez = cifre[n % 16] + rez. Nu mai avem nevoie de puteri ale lui 10. Aceeași variantă funcționează pentru orice bază de la 2 la 16, dacă înlocuim 16 cu b.",
+          "Pentru n = 0, bucla nu se execută și rezultatul ar rămâne șirul vid. De aceea, după buclă, verificăm cazul și scriem 0."
+        ],
+        "code": "cifre = \"0123456789ABCDEF\"\nfor n in 202, 255, 0:\n    x = n\n    rez = \"\"\n    while x > 0:\n        rez = cifre[x % 16] + rez\n        x //= 16\n    if rez == \"\":\n        rez = \"0\"\n    print(n, \"->\", rez)",
+        "output": "202 -> CA\n255 -> FF\n0 -> 0"
+      },
+      {
+        "title": "Din baza 16 în baza 10",
+        "paragraphs": [
+          "Citim cifrele de la stânga la dreapta. Pentru fiecare simbol, valoarea de până atunci se înmulțește cu 16, apoi se adună valoarea simbolului. Este formula de adăugare la dreapta, val = val * 10 + c, cu 16 în loc de 10.",
+          "Valoarea unui simbol este poziția lui în șirul cifre, obținută cu cifre.index(s). Pentru CA: C are valoarea 12, deci val = 12, apoi A are valoarea 10, deci val = 12 · 16 + 10 = 202.",
+          "Dacă textul poate conține litere mici, îl transformăm întâi cu t.upper(). Un simbol care nu apare în cifre produce eroarea ValueError."
+        ],
+        "code": "cifre = \"0123456789ABCDEF\"\nt = \"CA\"\nval = 0\nfor s in t:\n    val = val * 16 + cifre.index(s)\n    print(s, val)",
+        "output": "C 12\nA 202"
+      },
+      {
+        "title": "Conversii rapide prin grupare",
+        "paragraphs": [
+          "Deoarece 8 = 2³ și 16 = 2⁴, o cifră în baza 8 corespunde exact la trei cifre binare, iar o cifră în baza 16 la patru. Conversia se face pe grupe, fără să trecem prin baza 10.",
+          "Grupăm de la dreapta la stânga, iar dacă prima grupă este incompletă o completăm cu zerouri la stânga. Figura 2 arată cum 11001010(2) devine 312(8) și CA(16). Invers, înlocuim fiecare cifră cu grupa ei de cifre binare.",
+          "În program, grupa de trei cifre binare din dreapta se obține cu n % 8, deoarece n este memorat ca valoare, nu ca scriere. Pentru 202, resturile la 8 sunt 2, 1, 3, iar scrierile lor binare sunt 010, 001 și 011."
+        ],
+        "figure": {
+          "src": "/images/lectii/grupare-binar-octal-hexa.svg",
+          "alt": "Numărul binar 11001010 grupat câte trei cifre dă 011, 001, 010, adică 312 în baza 8, iar grupat câte patru dă 1100, 1010, adică CA în baza 16.",
+          "caption": "Figura 2. Grupe de trei cifre pentru baza 8, grupe de patru pentru baza 16, începând din dreapta.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "n = 202\nwhile n > 0:\n    c = n % 8\n    print(c, \"=\", c // 4, c // 2 % 2, c % 2)\n    n //= 8",
+        "output": "2 = 0 1 0\n1 = 0 0 1\n3 = 0 1 1"
+      },
+      {
+        "title": "Funcțiile predefinite din Python",
+        "paragraphs": [
+          "Python are funcții pentru conversii uzuale: bin(n), oct(n) și hex(n) întorc șiruri de caractere cu prefixele 0b, 0o și 0x. Pentru conversia inversă folosim int(t, b), unde t este un șir, iar b este baza în care este scris.",
+          "Dacă nu vrem prefixul, folosim un f-string cu un format: b pentru baza 2, o pentru baza 8 și X pentru baza 16 cu litere mari.",
+          "Funcțiile sunt utile la verificarea rezultatelor. În exerciții se cere de obicei algoritmul, iar pentru baze precum 5 sau 7 nu există o funcție predefinită care să facă trecerea din baza 10."
+        ],
+        "code": "n = 202\nprint(bin(n), oct(n), hex(n))\nprint(f\"{n:b} {n:o} {n:X}\")\nprint(int(\"11001010\", 2), int(\"312\", 8), int(\"CA\", 16))",
+        "output": "0b11001010 0o312 0xca\n11001010 312 CA\n202 202 202"
+      },
+      {
+        "title": "Cea mai mică bază posibilă",
+        "paragraphs": [
+          "O scriere este validă în baza b numai dacă toate cifrele ei sunt mai mici decât b. De exemplu, 3120 nu poate fi scris în baza 3, deoarece conține cifra 3, dar este valid în baza 4 și în orice bază mai mare.",
+          "Cea mai mică bază posibilă este deci cifra maximă plus 1. Singura excepție este numărul 0, pentru care regula ar da 1. Cea mai mică bază a scrierii poziționale este 2, de aceea cmax pornește de la 1.",
+          "Problema se reduce la cifra maximă a unui număr, algoritm din prima lecție a capitolului."
+        ],
+        "code": "for n in 3120, 237, 1011, 0:\n    x = n\n    cmax = 1\n    while x > 0:\n        cmax = max(cmax, x % 10)\n        x //= 10\n    print(n, \"baza minimă:\", cmax + 1)",
+        "output": "3120 baza minimă: 4\n237 baza minimă: 8\n1011 baza minimă: 2\n0 baza minimă: 2"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Programul adună resturile împărțirilor repetate la 2, adică cifrele scrierii în baza 2. Cum acestea sunt numai 0 și 1, suma lor este numărul cifrelor 1. Pentru 53 = 110101(2) se afișează 4.",
+          "Pentru 64 se afișează 1: puterile lui 2 au în baza 2 o singură cifră 1, urmată de zerouri. Pentru 63 = 111111(2) se afișează 6.",
+          "O întrebare înrudită: care este cel mai mic număr natural pentru care programul afișează 4? Avem nevoie de patru cifre 1, cât mai la dreapta, deci numărul este 1111(2) = 15."
+        ],
+        "code": "for n in 53, 64, 63:\n    s = 0\n    while n > 0:\n        s += n % 2\n        n //= 2\n    print(s)",
+        "output": "4\n1\n6"
+      }
+    ],
+    "pitfalls": [
+      "Citești resturile în ordinea în care le obții. Primul rest este cifra unităților, deci se află în dreapta.",
+      "Inversezi rolurile lui 10 și b: la trecerea în baza b împarți la b, iar la trecerea în baza 10 împarți la 10.",
+      "Faci calcule cu numărul rez ca și cum ar fi în baza 2: în Python, 101 + 1 este 102, nu 110.",
+      "Folosești varianta cu numere întregi pentru baza 16: restul 12 ocupă două poziții, iar rezultatul este greșit.",
+      "Accepți cifre nepermise: 128 nu poate fi un număr scris în baza 8.",
+      "Grupezi cifrele binare de la stânga la dreapta. Gruparea începe întotdeauna din dreapta."
+    ],
+    "exercises": [
+      {
+        "q": "Scrie 77 în bazele 2, 8 și 16.",
+        "a": "77 = 1001101(2) = 115(8) = 4D(16). Verificare: 64 + 8 + 4 + 1 = 77."
+      },
+      {
+        "q": "Ce valoare în baza 10 are 1011011(2)?",
+        "a": "64 + 16 + 8 + 2 + 1 = 91."
+      },
+      {
+        "q": "Transformă 2F(16) în baza 2, prin grupare.",
+        "a": "2 = 0010 și F = 1111, deci 2F(16) = 101111(2), adică 47 în baza 10."
+      },
+      {
+        "q": "Scrie un program care afișează DA dacă scrierea în baza 2 a unui număr natural nenul este palindrom și NU în caz contrar.",
+        "a": "n = int(input())\nx = n\nr = 0\nwhile x > 0:\n    r = r * 2 + x % 2\n    x //= 2\nif r == n:\n    print(\"DA\")\nelse:\n    print(\"NU\")\n\nPentru 9 = 1001(2) se afișează DA, iar pentru 10 = 1010(2) se afișează NU. Oglinditul este calculat direct în baza 2."
+      },
+      {
+        "q": "Care este cea mai mare valoare care se poate scrie cu 8 cifre în baza 2?",
+        "a": "11111111(2) = 2⁸ - 1 = 255."
+      },
+      {
+        "q": "Cum recunoști, din scrierea în baza 2, un număr par? Dar un multiplu de 4?",
+        "a": "Un număr este par dacă ultima cifră binară este 0. Este multiplu de 4 dacă ultimele două cifre binare sunt 0 sau dacă numărul este chiar 0."
+      },
+      {
+        "q": "În ce bază b este adevărată egalitatea 23(b) = 15(10)?",
+        "a": "2 · b + 3 = 15, deci b = 6. Cifrele 2 și 3 sunt mai mici decât 6, deci scrierea este validă."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cum transform un număr din baza 10 în baza 2?",
+        "a": "Îl împarți repetat la 2 până când câtul devine 0 și citești resturile de la ultimul la primul. Pentru 53, resturile sunt 1, 0, 1, 0, 1, 1, deci scrierea este 110101."
+      },
+      {
+        "q": "De ce se folosește baza 16 în informatică?",
+        "a": "O cifră în baza 16 înlocuiește exact patru cifre binare. Numerele binare lungi devin astfel mult mai scurte și mai ușor de citit, de exemplu în codurile de culori precum #FF8800."
+      },
+      {
+        "q": "De ce programul cu rez = c * p + rez nu merge pentru baza 16?",
+        "a": "Resturile pot ajunge la 15 și nu mai încap pe o singură poziție zecimală. Se folosește un șir de caractere, în care valorile de la 10 la 15 devin litere."
+      },
+      {
+        "q": "Câte cifre are un număr în baza 2?",
+        "a": "Un număr natural nenul n are k cifre binare dacă 2 la puterea k - 1 este cel mult n, iar 2 la puterea k este mai mare decât n. Pentru 53, 32 ≤ 53 < 64, deci are 6 cifre."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+        "label": "Cifrele unui număr în Python"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/adaugarea-cifrelor-la-stanga",
+        "label": "Adăugarea cifrelor la stânga"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+        "label": "Cmmdc și cmmmc: algoritmul lui Euclid"
+      },
+      {
+        "to": "/pseudocod/probleme/cifrele-unui-numar",
+        "label": "Probleme în pseudocod cu cifrele unui număr"
       }
     ]
   }

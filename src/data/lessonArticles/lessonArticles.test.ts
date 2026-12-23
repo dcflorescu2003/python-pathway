@@ -50,6 +50,19 @@ describe("lesson articles", () => {
     expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
   });
 
+  it("places the gcd and number-base articles after prime factorisation with both figures", () => {
+    const i = lessonArticles.findIndex((a) => a.slug === "descompunerea-in-factori-primi");
+    expect(i).toBeGreaterThanOrEqual(0);
+    const euclid = lessonArticles[i + 1];
+    const bases = lessonArticles[i + 2];
+    expect(euclid.slug).toBe("cmmdc-cmmmc-algoritmul-lui-euclid");
+    expect(euclid.chapterSlug).toBe("prelucrari-numerice");
+    expect(euclid.sections.filter((s) => s.figure)).toHaveLength(2);
+    expect(bases.slug).toBe("baze-de-numeratie-conversii");
+    expect(bases.chapterSlug).toBe("prelucrari-numerice");
+    expect(bases.sections.filter((s) => s.figure)).toHaveLength(2);
+  });
+
   it("marks only the intentionally wrong program as a wrong example", () => {
     const flagged = lessonArticles.flatMap((a) => a.sections.filter((s) => s.warning).map((s) => `${a.slug} · ${s.title}`));
     expect(flagged).toEqual(["descompunerea-in-factori-primi · Greșeala de evitat: o singură împărțire la fiecare d"]);

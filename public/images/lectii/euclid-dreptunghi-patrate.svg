@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>Dreptunghiul 252 pe 180 împărțit în pătrate</title>
+  <desc>Un pătrat de latură 180, două de latură 72 și două de latură 36.</desc>
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="249" y="44" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#aeb4c8" text-anchor="middle">252</text>
+  <text x="34" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#aeb4c8" text-anchor="middle">180</text>
+  <rect x="60" y="64" width="270" height="270" rx="0" fill="#1c2030" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="195" y="207" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="34" font-weight="700" fill="#7cc4ff" text-anchor="middle">180</text>
+  <rect x="330" y="64" width="108" height="108" rx="0" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="384" y="126" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#ffb84d" text-anchor="middle">72</text>
+  <rect x="330" y="172" width="108" height="108" rx="0" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="384" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="700" fill="#ffb84d" text-anchor="middle">72</text>
+  <rect x="330" y="280" width="54" height="54" rx="0" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="357" y="315" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="700" fill="#00e5a0" text-anchor="middle">36</text>
+  <rect x="384" y="280" width="54" height="54" rx="0" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="411" y="315" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="700" fill="#00e5a0" text-anchor="middle">36</text>
+  <text x="470" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="start">252 = 1 · 180 + 72</text>
+  <text x="470" y="120" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">un pătrat de latură 180</text>
+  <text x="470" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="start">180 = 2 · 72 + 36</text>
+  <text x="470" y="200" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">două pătrate de latură 72</text>
+  <text x="470" y="256" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="start">72 = 2 · 36 + 0</text>
+  <text x="470" y="280" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">două pătrate de latură 36</text>
+  <text x="470" y="328" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="start">cmmdc = 36</text>
+</svg>

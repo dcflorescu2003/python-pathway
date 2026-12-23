@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Gruparea cifrelor binare ale lui 202</title>
+  <desc>011 001 010 dă 312 în baza 8, iar 1100 1010 dă CA în baza 16.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="360" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#eef0f6" text-anchor="middle">202(10) = 11001010(2)</text>
+  <text x="30" y="110" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="700" fill="#00e5a0" text-anchor="start">baza 8</text>
+  <rect x="162" y="72" width="34" height="56" rx="6" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="179" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#7f869e" text-anchor="middle">0</text>
+  <rect x="200" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="217" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="238" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="255" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <line x1="217" y1="132" x2="217" y2="148" stroke="#00e5a0" stroke-width="2"/>
+  <text x="217" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#00e5a0" text-anchor="middle">3</text>
+  <rect x="298" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="315" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <rect x="336" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="353" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <rect x="374" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="391" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <line x1="353" y1="132" x2="353" y2="148" stroke="#00e5a0" stroke-width="2"/>
+  <text x="353" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#00e5a0" text-anchor="middle">1</text>
+  <rect x="434" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="451" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <rect x="472" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="489" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="510" y="72" width="34" height="56" rx="6" fill="#1c2030" stroke="#00e5a0" stroke-width="2"/>
+  <text x="527" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <line x1="489" y1="132" x2="489" y2="148" stroke="#00e5a0" stroke-width="2"/>
+  <text x="489" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#00e5a0" text-anchor="middle">2</text>
+  <text x="690" y="110" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="end">312(8)</text>
+  <text x="355" y="200" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">prima grupă a fost completată cu un 0 la stânga</text>
+  <text x="30" y="274" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="700" fill="#ffb84d" text-anchor="start">baza 16</text>
+  <rect x="192" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="209" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="230" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="247" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="268" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="285" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <rect x="306" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="323" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <line x1="266" y1="296" x2="266" y2="312" stroke="#ffb84d" stroke-width="2"/>
+  <text x="266" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#ffb84d" text-anchor="middle">C</text>
+  <rect x="366" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="383" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="404" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="421" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <rect x="442" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="459" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="480" y="236" width="34" height="56" rx="6" fill="#1c2030" stroke="#ffb84d" stroke-width="2"/>
+  <text x="497" y="273" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="700" fill="#eef0f6" text-anchor="middle">0</text>
+  <line x1="440" y1="296" x2="440" y2="312" stroke="#ffb84d" stroke-width="2"/>
+  <text x="440" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#ffb84d" text-anchor="middle">A</text>
+  <text x="690" y="274" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#ffb84d" text-anchor="end">CA(16)</text>
+  <text x="355" y="364" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">1100(2) = 12 = C, iar 1010(2) = 10 = A</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img">
+  <title>Conversia lui 53 din baza 10 în baza 2</title>
+  <desc>Resturile sunt 1, 0, 1, 0, 1, 1. Citite de jos în sus: 110101.</desc>
+  <rect x="0" y="0" width="720" height="500" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="40" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">53 : 2, apoi câtul se împarte din nou la 2</text>
+  <rect x="30" y="58" width="560" height="48" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="80" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">n</text>
+  <text x="190" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">n // 2</text>
+  <text x="320" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">rest n % 2</text>
+  <text x="480" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">rez</text>
+  <rect x="30" y="112" width="560" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="80" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">53</text>
+  <text x="190" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">26</text>
+  <text x="320" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="480" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="30" y="162" width="560" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="80" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">26</text>
+  <text x="190" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">13</text>
+  <text x="320" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="480" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="30" y="212" width="560" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="80" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">13</text>
+  <text x="190" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">6</text>
+  <text x="320" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="480" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">101</text>
+  <rect x="30" y="262" width="560" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="80" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">6</text>
+  <text x="190" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">3</text>
+  <text x="320" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="480" y="291" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">101</text>
+  <rect x="30" y="312" width="560" height="46" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="80" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">3</text>
+  <text x="190" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">1</text>
+  <text x="320" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="480" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">10101</text>
+  <rect x="30" y="362" width="560" height="46" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="80" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="190" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#ffb84d" text-anchor="middle">0</text>
+  <text x="320" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="480" y="391" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">110101</text>
+  <path d="M640 400 V132 M628 146 L640 130 L652 146" fill="none" stroke="#00e5a0" stroke-width="3"/>
+  <text x="660" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">citim</text>
+  <text x="660" y="282" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">de jos</text>
+  <text x="660" y="302" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">în sus</text>
+  <text x="40" y="444" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">n a devenit 0, deci bucla se oprește.</text>
+  <text x="40" y="474" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="start">53(10) = 110101(2)</text>
+</svg>

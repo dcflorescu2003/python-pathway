@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img">
+  <title>Algoritmul lui Euclid pentru 252 și 180</title>
+  <desc>Scăderi: (72, 180), (72, 108), (72, 36), (36, 36). Împărțiri: (180, 72), (72, 36), (36, 0).</desc>
+  <rect x="0" y="0" width="720" height="440" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="186" y="38" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700" fill="#eef0f6" text-anchor="middle">scăderi repetate</text>
+  <rect x="24" y="56" width="324" height="40" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="72" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">a</text>
+  <text x="146" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">b</text>
+  <text x="256" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">operație</text>
+  <rect x="24" y="102" width="324" height="42" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="72" y="129" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">252</text>
+  <text x="146" y="129" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">180</text>
+  <text x="256" y="129" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">252 - 180</text>
+  <rect x="24" y="148" width="324" height="42" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="72" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">72</text>
+  <text x="146" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">180</text>
+  <text x="256" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">180 - 72</text>
+  <rect x="24" y="194" width="324" height="42" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="72" y="221" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">72</text>
+  <text x="146" y="221" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">108</text>
+  <text x="256" y="221" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">108 - 72</text>
+  <rect x="24" y="240" width="324" height="42" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="72" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">72</text>
+  <text x="146" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">36</text>
+  <text x="256" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">72 - 36</text>
+  <rect x="24" y="286" width="324" height="42" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="72" y="313" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">36</text>
+  <text x="146" y="313" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">36</text>
+  <text x="256" y="313" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#ffb84d" text-anchor="middle">a = b, stop</text>
+  <rect x="24" y="346" width="324" height="64" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="186" y="385" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">cmmdc = a = 36</text>
+  <text x="534" y="38" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700" fill="#eef0f6" text-anchor="middle">împărțiri repetate</text>
+  <rect x="372" y="56" width="324" height="40" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="420" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">a</text>
+  <text x="494" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">b</text>
+  <text x="604" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">operație</text>
+  <rect x="372" y="102" width="324" height="42" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="420" y="129" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">252</text>
+  <text x="494" y="129" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">180</text>
+  <text x="604" y="129" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">252 % 180</text>
+  <rect x="372" y="148" width="324" height="42" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="420" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">180</text>
+  <text x="494" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">72</text>
+  <text x="604" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">180 % 72</text>
+  <rect x="372" y="194" width="324" height="42" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="420" y="221" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">72</text>
+  <text x="494" y="221" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">36</text>
+  <text x="604" y="221" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#eef0f6" text-anchor="middle">72 % 36</text>
+  <rect x="372" y="240" width="324" height="42" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="420" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">36</text>
+  <text x="494" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">0</text>
+  <text x="604" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#ffb84d" text-anchor="middle">b = 0, stop</text>
+  <rect x="372" y="346" width="324" height="64" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="534" y="385" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">cmmdc = a = 36</text>
+</svg>
