@@ -32,6 +32,15 @@ describe("lesson articles", () => {
     expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
   });
 
+  it("places the search-and-filter article directly after the divisors article with both figures", () => {
+    const i = lessonArticles.findIndex((a) => a.slug === "divizorii-unui-numar");
+    expect(i).toBeGreaterThanOrEqual(0);
+    const a = lessonArticles[i + 1];
+    expect(a.slug).toBe("cautarea-si-filtrarea-cifrelor");
+    expect(a.chapterSlug).toBe("prelucrari-numerice");
+    expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
+  });
+
   const related = lessonArticles.flatMap((a) =>
     (a.related ?? []).map((link) => ({ id: `${a.slug} → ${link.to}`, link })),
   );

@@ -659,6 +659,12 @@
         "q": "Se execută else după break chiar dacă nu mai rămăseseră elemente?",
         "a": "Nu. Contează executarea lui break, nu numărul elementelor rămase. Chiar și un break produs la ultimul element sare peste clauza else a acelei bucle."
       }
+    ],
+    "related": [
+      {
+        "to": "/invata/prelucrari-numerice/cautarea-si-filtrarea-cifrelor",
+        "label": "Căutarea și filtrarea cifrelor"
+      }
     ]
   },
   {
@@ -1413,6 +1419,10 @@
     ],
     "related": [
       {
+        "to": "/invata/prelucrari-numerice/cautarea-si-filtrarea-cifrelor",
+        "label": "Căutarea și filtrarea cifrelor"
+      },
+      {
         "to": "/invata/prelucrari-numerice/adaugarea-cifrelor-la-stanga",
         "label": "Adăugarea cifrelor la stânga"
       },
@@ -1427,6 +1437,205 @@
       {
         "to": "/pseudocod/probleme/divizori-si-numere-prime",
         "label": "Probleme în pseudocod cu divizori și numere prime"
+      }
+    ]
+  },
+  {
+    "slug": "cautarea-si-filtrarea-cifrelor",
+    "chapterSlug": "prelucrari-numerice",
+    "title": "Căutarea și filtrarea cifrelor în Python: break, continue și else la while",
+    "description": "Cum cauți o cifră cu o anumită proprietate, cum ignori unele cifre și cum verifici dacă toate cifrele respectă o condiție, cu break, continue și else.",
+    "intro": [
+      "În lecțiile precedente am parcurs întotdeauna toate cifrele unui număr. Uneori nu este nevoie: dacă vrem să știm doar dacă numărul conține cifra 7, ne putem opri la prima cifră 7 întâlnită. Alteori parcurgem tot numărul, dar unele cifre nu ne interesează.",
+      "Folosim aici trei instrucțiuni: break oprește bucla, continue trece direct la cifra următoare, iar else, atașat buclei, se execută numai dacă bucla s-a încheiat fără break. Le aplicăm pe cifrele unui număr, unde ordinea instrucțiunilor contează mai mult decât pare."
+    ],
+    "sections": [
+      {
+        "title": "Trei moduri de a parcurge cifrele",
+        "paragraphs": [
+          "Cifrele se obțin de la dreapta la stânga, cu n % 10 și n // 10. Pentru n = 74315, ordinea este 5, 1, 3, 4, 7. Figura 1 arată ce se întâmplă cu aceste cifre în trei probleme diferite.",
+          "Dacă o căutăm pe prima cifră pară, ne oprim la 4 cu break, iar cifra 7 nu mai este analizată. Dacă adunăm numai cifrele pare, folosim continue pentru cele impare, dar parcurgem tot numărul. Dacă o căutăm pe 0, niciuna dintre cifre nu se potrivește, bucla se încheie normal și se execută else.",
+          "Vom păstra peste tot aceeași ordine: luăm cifra cu c = n % 10, o eliminăm imediat cu n //= 10, apoi luăm decizii despre c. Astfel, cifra curentă rămâne în c, iar n scade la fiecare pas, orice ramură am urma."
+        ],
+        "figure": {
+          "src": "/images/lectii/break-continue-else-cifre.svg",
+          "alt": "Cifrele lui 74315 parcurse de la dreapta la stânga în trei situații: break se oprește la cifra 4, continue sare peste cifrele impare, iar else se execută după ce toate cifrele au fost verificate.",
+          "caption": "Figura 1. Același număr, trei parcurgeri: oprire la prima potrivire, ignorarea unor cifre și încheiere fără potrivire.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "n = 74315\nwhile n > 0:\n    c = n % 10\n    n //= 10\n    print(c, n)",
+        "output": "5 7431\n1 743\n3 74\n4 7\n7 0"
+      },
+      {
+        "title": "Căutarea primei cifre potrivite: break",
+        "paragraphs": [
+          "Căutăm prima cifră pară, de la dreapta la stânga. Când o găsim, o afișăm și ieșim din buclă cu break. Pentru n = 73851, programul verifică 1, 5 și 8, apoi se oprește. Cifrele 3 și 7 nu mai sunt verificate.",
+          "Formularea „de la dreapta la stânga” este importantă. Prima cifră pară găsită astfel este ultima cifră pară din scrierea numărului. Dacă enunțul cere prima cifră pară de la stânga la dreapta, nu ne oprim la prima potrivire, ci păstrăm ultima cifră pară întâlnită până la epuizarea numărului."
+        ],
+        "code": "n = 73851\nwhile n > 0:\n    c = n % 10\n    n //= 10\n    if c % 2 == 0:\n        print(c)\n        break\nprint(n)",
+        "output": "8\n73"
+      },
+      {
+        "title": "Când nu există nicio potrivire: else",
+        "paragraphs": [
+          "Programul anterior nu afișează nicio cifră dacă numărul are numai cifre impare. Pentru a trata acest caz, adăugăm else, aliniat cu while. Blocul lui se execută când condiția n > 0 devine falsă, adică după ce toate cifrele au fost verificate fără break.",
+          "Tabelul din figura 2 urmărește ambele situații. Pentru 7395, toate cele patru cifre sunt impare, iar else afișează mesajul. Pentru 73851, bucla se oprește la cifra 8, deci else este sărit.",
+          "Else nu depinde de ultima cifră verificată, ci numai de executarea lui break. Pentru 8111, cifra pară este găsită abia la ultimul pas, când n a devenit deja 0, dar break se execută, deci else este sărit și în acest caz."
+        ],
+        "figure": {
+          "src": "/images/lectii/cautare-cifra-para-tabel-urmarire.svg",
+          "alt": "Două tabele de urmărire: pentru 73851 căutarea se oprește la cifra 8 cu break, iar pentru 7395 toate cifrele sunt impare și se execută else.",
+          "caption": "Figura 2. Căutarea primei cifre pare: în stânga, oprire cu break; în dreapta, încheiere normală și executarea lui else.",
+          "width": 720,
+          "height": 430
+        },
+        "code": "for n in 73851, 7395, 8111:\n    x = n\n    while x > 0:\n        c = x % 10\n        x //= 10\n        if c % 2 == 0:\n            print(n, \"are cifra pară\", c)\n            break\n    else:\n        print(n, \"nu are cifre pare\")",
+        "output": "73851 are cifra pară 8\n7395 nu are cifre pare\n8111 are cifra pară 8"
+      },
+      {
+        "title": "Numărul conține o cifră dată?",
+        "paragraphs": [
+          "Schema cu break și else funcționează și pentru căutarea unei cifre k. Există însă o capcană: pentru n = 0, bucla while n > 0 nu se execută, iar else ar anunța că numărul nu conține cifra 0. Răspunsul este greșit, deoarece 0 se scrie chiar cu cifra 0.",
+          "O variantă corectă în toate cazurile elimină cifre cât timp mai sunt cel puțin două și ultima nu este cea căutată. La final verificăm cifra la care ne-am oprit. Condiția x > 9 păstrează întotdeauna cel puțin o cifră, inclusiv pentru n = 0.",
+          "Observăm că nu mai avem nevoie de break: ambele motive de oprire se află în condiția buclei. Când motivele sunt puține și simple, această formă este adesea mai ușor de citit."
+        ],
+        "code": "k = 0\nfor n in 4072, 4172, 0:\n    x = n\n    while x > 9 and x % 10 != k:\n        x //= 10\n    if x % 10 == k:\n        print(n, \"conține cifra\", k)\n    else:\n        print(n, \"nu conține cifra\", k)",
+        "output": "4072 conține cifra 0\n4172 nu conține cifra 0\n0 conține cifra 0"
+      },
+      {
+        "title": "Ignorarea unor cifre: continue",
+        "paragraphs": [
+          "Calculăm produsul cifrelor nenule. O singură cifră 0 ar face produsul egal cu 0, deci cifrele 0 trebuie sărite. Când c este 0, continue abandonează restul pasului curent și revine la condiția buclei. Pentru 40302 obținem 2 · 3 · 4 = 24.",
+          "Eliminarea cifrei, n //= 10, stă înaintea lui continue. Dacă am muta-o la sfârșitul corpului, la prima cifră 0 programul ar sări și peste ea: n nu s-ar mai schimba, aceeași cifră 0 ar fi verificată la nesfârșit, iar bucla nu s-ar opri niciodată.",
+          "Dacă n = 0, produsul rămâne 1, valoarea inițială, deși numărul nu are nicio cifră nenulă. Dacă enunțul permite acest caz, el trebuie tratat separat, după cerință."
+        ],
+        "code": "n = 40302\np = 1\nwhile n > 0:\n    c = n % 10\n    n //= 10\n    if c == 0:\n        continue\n    p *= c\nprint(p)",
+        "output": "24"
+      },
+      {
+        "title": "Continue sau un if obișnuit?",
+        "paragraphs": [
+          "Orice buclă cu continue se poate scrie și fără el, negând condiția. În loc să sărim peste cifrele nedorite, prelucrăm numai cifrele dorite. Cele două programe de mai jos adună cifrele nenule cel mult egale cu 7 și dau același rezultat.",
+          "Pentru o singură condiție scurtă, varianta cu if este de obicei mai clară. Continue devine util când avem mai multe motive de a ignora o cifră și vrem să le scriem pe rând, fără să adâncim indentarea.",
+          "Când trecem de la o formă la alta, avem grijă la negare: c == 0 or c > 7 devine c != 0 and c <= 7."
+        ],
+        "code": "n = 190285\ns = 0\nx = n\nwhile x > 0:\n    c = x % 10\n    x //= 10\n    if c == 0 or c > 7:\n        continue\n    s += c\nt = 0\nx = n\nwhile x > 0:\n    c = x % 10\n    x //= 10\n    if c != 0 and c <= 7:\n        t += c\nprint(s, t)",
+        "output": "8 8"
+      },
+      {
+        "title": "Toate cifrele respectă o condiție?",
+        "paragraphs": [
+          "Pentru a verifica dacă toate cifrele sunt impare, căutăm un contraexemplu: o cifră pară. Dacă o găsim, răspunsul este NU și ne oprim. Dacă bucla se încheie fără break, nu există niciun contraexemplu, deci răspunsul este DA.",
+          "Răspunsul DA nu poate fi dat după prima cifră impară. O singură cifră bună nu spune nimic despre celelalte. Afirmația „toate” se confirmă numai la sfârșit, iar afirmația „există” se confirmă la prima potrivire.",
+          "Pentru „există”, break se execută la o potrivire. Pentru „toate”, break se execută la o abatere. În ambele cazuri, else descrie situația în care am verificat tot numărul."
+        ],
+        "code": "for n in 73951, 73851:\n    x = n\n    while x > 0:\n        c = x % 10\n        x //= 10\n        if c % 2 == 0:\n            print(n, \"NU\")\n            break\n    else:\n        print(n, \"DA\")",
+        "output": "73951 DA\n73851 NU"
+      },
+      {
+        "title": "Cifre în ordine strict crescătoare",
+        "paragraphs": [
+          "Un număr are cifrele în ordine strict crescătoare, de la stânga la dreapta, dacă fiecare cifră este mai mică decât cea din dreapta ei, de exemplu 1589. Parcurgem cifrele de la dreapta la stânga, deci fiecare cifră nouă trebuie să fie mai mică decât cea anterioară.",
+          "Păstrăm cifra anterioară în variabila ant. Pornim cu ant = 10, o valoare mai mare decât orice cifră, astfel încât prima comparație să nu oprească bucla. Dacă o cifră este mai mare sau egală cu ant, condiția nu este respectată și ieșim cu break.",
+          "Pentru 1559, cifrele alăturate 5 și 5 sunt egale, deci ordinea nu este strictă. Dacă enunțul admite cifre egale, folosim comparația c > ant în locul lui c >= ant. Un număr cu o singură cifră respectă întotdeauna condiția."
+        ],
+        "code": "for n in 1589, 1559, 951, 7:\n    x = n\n    ant = 10\n    while x > 0:\n        c = x % 10\n        x //= 10\n        if c >= ant:\n            print(n, \"NU\")\n            break\n        ant = c\n    else:\n        print(n, \"DA\")",
+        "output": "1589 DA\n1559 NU\n951 NU\n7 DA"
+      },
+      {
+        "title": "Verificarea mai multor numere",
+        "paragraphs": [
+          "Numărăm câte numere de la 1 la 100 nu conțin cifra 0. Bucla for alege pe rând numărul i, iar bucla while îi verifică cifrele. Lucrăm pe copia x, ca să nu modificăm valoarea lui i în timpul verificării.",
+          "Instrucțiunea break oprește numai bucla while, cea mai apropiată. Bucla for continuă cu numărul următor. Else aparține tot lui while: contorul crește numai pentru numerele la care nu am găsit nicio cifră 0.",
+          "Numerele cu cel puțin o cifră 0 sunt 10, 20, ..., 90 și 100, adică 10 numere. Rămân 90, exact rezultatul programului."
+        ],
+        "code": "nr = 0\nfor i in range(1, 101):\n    x = i\n    while x > 0:\n        if x % 10 == 0:\n            break\n        x //= 10\n    else:\n        nr += 1\nprint(nr)",
+        "output": "90"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru n = 610845, cifrele sunt luate în ordinea 5, 4, 8, 0. Cifra 5 este impară, deci continue o ignoră. Cifrele 4 și 8 se adună, iar s devine 12. La cifra 0 se execută break, deci cifrele 1 și 6 nu mai sunt verificate, iar else este sărit. Se afișează 12.",
+          "Pentru n = 61845, fără cifra 0, sunt verificate toate cifrele: 5, 4, 8, 1, 6. Suma cifrelor pare este 4 + 8 + 6 = 18. Bucla se încheie fără break, else adaugă 100, iar programul afișează 118.",
+          "Observăm că instrucțiunea continue nu împiedică executarea lui else. Numai break face acest lucru."
+        ],
+        "code": "for n in 610845, 61845:\n    s = 0\n    while n > 0:\n        c = n % 10\n        n //= 10\n        if c == 0:\n            break\n        if c % 2 == 1:\n            continue\n        s += c\n    else:\n        s += 100\n    print(s)",
+        "output": "12\n118"
+      }
+    ],
+    "pitfalls": [
+      "Pui n //= 10 după continue: cifra ignorată nu mai este eliminată, iar bucla nu se oprește.",
+      "Aliniezi else cu if în loc de while: mesajul „nu există” se afișează la fiecare cifră nepotrivită.",
+      "Răspunzi DA la „toate cifrele” după prima cifră bună. Răspunsul DA se dă numai după verificarea tuturor cifrelor.",
+      "Uiți că parcurgerea este de la dreapta la stânga: prima cifră găsită este ultima din scrierea numărului.",
+      "La căutarea cifrei 0 folosești while n > 0 și obții un răspuns greșit pentru n = 0.",
+      "Verifici cifrele direct pe n și apoi afișezi n, care a fost modificat de buclă. Lucrează pe o copie."
+    ],
+    "exercises": [
+      {
+        "q": "Care este prima cifră mai mare decât 5 întâlnită la parcurgerea lui 48325 de la dreapta la stânga? Câte cifre sunt verificate?",
+        "a": "Cifra 8. Sunt verificate patru cifre: 5, 2, 3 și 8."
+      },
+      {
+        "q": "Scrie un program care calculează suma cifrelor unui număr natural, ignorând cifrele egale cu 5.",
+        "a": "n = int(input())\ns = 0\nwhile n > 0:\n    c = n % 10\n    n //= 10\n    if c == 5:\n        continue\n    s += c\nprint(s)\n\nPentru n = 45253 se afișează 9, adică 3 + 2 + 4."
+      },
+      {
+        "q": "Scrie un program care afișează rangul primei cifre 9, de la dreapta la stânga, sau mesajul „nu există”. Cifra unităților are rangul 0.",
+        "a": "n = int(input())\nk = 0\nwhile n > 0:\n    if n % 10 == 9:\n        print(k)\n        break\n    n //= 10\n    k += 1\nelse:\n    print(\"nu există\")\n\nPentru n = 59214 se afișează 3."
+      },
+      {
+        "q": "Într-o căutare cu break și else, cifra căutată este găsită exact la ultima cifră verificată. Se execută else?",
+        "a": "Nu. S-a executat break, iar else este sărit, chiar dacă nu mai rămăseseră cifre de verificat."
+      },
+      {
+        "q": "Câte numere de la 1 la 99 conțin cifra 7?",
+        "a": "19. Cu cifra unităților 7 sunt 10 numere, cu cifra zecilor 7 sunt tot 10, iar 77 a fost numărat de două ori: 10 + 10 - 1 = 19."
+      },
+      {
+        "q": "Ce modifici în programul pentru ordine strict crescătoare ca să verifici ordinea strict descrescătoare, de la stânga la dreapta?",
+        "a": "Pornești cu ant = -1 și ieși cu break dacă c <= ant. De la dreapta la stânga, fiecare cifră trebuie să fie mai mare decât cea anterioară. De exemplu, 951 respectă condiția."
+      },
+      {
+        "q": "Rescrie fără continue: dacă c % 2 == 0 or c < 5, cifra este ignorată, altfel se adună la s.",
+        "a": "if c % 2 != 0 and c >= 5:\n    s += c\n\nSe adună numai cifrele 5, 7 și 9."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cum verific dacă un număr conține o anumită cifră în Python?",
+        "a": "Parcurgi cifrele cu % 10 și // 10 și te oprești la prima potrivire. Pentru verificare rapidă poți folosi și str(k) in str(n), dar în exercițiile despre cifre se cere de obicei varianta aritmetică."
+      },
+      {
+        "q": "Când se execută else la while?",
+        "a": "Când condiția buclei devine falsă fără să se fi executat break. Se execută și dacă condiția este falsă de la început."
+      },
+      {
+        "q": "Pot rezolva aceleași probleme fără break?",
+        "a": "Da. Poți folosi o variabilă logică sau poți adăuga motivul de oprire în condiția buclei, ca în exemplul cu x % 10 != k."
+      },
+      {
+        "q": "Break face programul mai rapid?",
+        "a": "Uneori. Dacă potrivirea apare devreme, restul cifrelor nu mai sunt verificate. Când nu există nicio potrivire, sunt verificate toate cifrele, ca într-o parcurgere obișnuită."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/recapitulare-fundamente/break-continue-else-la-bucle",
+        "label": "break, continue și else la bucle: recapitulare"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+        "label": "Cifrele unui număr în Python"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr în Python"
+      },
+      {
+        "to": "/pseudocod/probleme/cifrele-unui-numar",
+        "label": "Probleme în pseudocod cu cifrele unui număr"
       }
     ]
   }

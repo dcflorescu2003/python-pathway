@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img">
+  <title>Căutarea primei cifre pare în 73851 și 7395</title>
+  <desc>73851: 1 impară, 5 impară, 8 pară, break. 7395: 5, 9, 3, 7 impare, se execută else.</desc>
+  <rect x="0" y="0" width="720" height="430" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="186" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#eef0f6" text-anchor="middle">n = 73851</text>
+  <rect x="24" y="58" width="324" height="44" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="62" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">c</text>
+  <text x="134" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">x după</text>
+  <text x="242" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">c pară?</text>
+  <rect x="24" y="108" width="324" height="44" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="62" y="137" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="134" y="137" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7385</text>
+  <text x="242" y="137" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">nu</text>
+  <rect x="24" y="156" width="324" height="44" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="62" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">5</text>
+  <text x="134" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">738</text>
+  <text x="242" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">nu</text>
+  <rect x="24" y="204" width="324" height="44" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="62" y="233" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#00e5a0" text-anchor="middle">8</text>
+  <text x="134" y="233" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">73</text>
+  <text x="242" y="233" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#00e5a0" text-anchor="middle">da → break</text>
+  <rect x="24" y="316" width="324" height="84" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="186" y="350" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">else este sărit</text>
+  <text x="186" y="378" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#cfd3e0" text-anchor="middle">are cifra pară 8; 73 rămâne neverificat</text>
+  <text x="534" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="#eef0f6" text-anchor="middle">n = 7395</text>
+  <rect x="372" y="58" width="324" height="44" rx="8" fill="#232840" stroke="none" stroke-width="2"/>
+  <text x="410" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">c</text>
+  <text x="482" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">x după</text>
+  <text x="590" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#aeb4c8" text-anchor="middle">c pară?</text>
+  <rect x="372" y="108" width="324" height="44" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="410" y="137" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">5</text>
+  <text x="482" y="137" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">739</text>
+  <text x="590" y="137" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">nu</text>
+  <rect x="372" y="156" width="324" height="44" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="410" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">9</text>
+  <text x="482" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">73</text>
+  <text x="590" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">nu</text>
+  <rect x="372" y="204" width="324" height="44" rx="6" fill="#1c2030" stroke="none" stroke-width="2"/>
+  <text x="410" y="233" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">3</text>
+  <text x="482" y="233" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7</text>
+  <text x="590" y="233" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">nu</text>
+  <rect x="372" y="252" width="324" height="44" rx="6" fill="#181b29" stroke="none" stroke-width="2"/>
+  <text x="410" y="281" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">7</text>
+  <text x="482" y="281" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#eef0f6" text-anchor="middle">0</text>
+  <text x="590" y="281" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="400" fill="#7f869e" text-anchor="middle">nu</text>
+  <rect x="372" y="316" width="324" height="84" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="534" y="350" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">se execută else</text>
+  <text x="534" y="378" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#cfd3e0" text-anchor="middle">nu are cifre pare</text>
+</svg>
