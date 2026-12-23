@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Atribut și metodă</title>
+  <desc>f.numerator este un atribut, fără paranteze. x.is_integer() este o metodă, cu paranteze.</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="190" y="44" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">atribut</text>
+  <rect x="30" y="64" width="320" height="80" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="190" y="112" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">f.numerator</text>
+  <text x="190" y="176" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">o valoare a obiectului</text>
+  <text x="190" y="200" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">fără paranteze</text>
+  <text x="530" y="44" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#ffb84d" text-anchor="middle">metodă</text>
+  <rect x="370" y="64" width="320" height="80" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="530" y="112" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#ffb84d" text-anchor="middle">x.is_integer()</text>
+  <text x="530" y="176" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">o operație a obiectului</text>
+  <text x="530" y="200" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">cu paranteze</text>
+  <rect x="30" y="232" width="320" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="190" y="268" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">valoarea: 2</text>
+  <rect x="370" y="232" width="320" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="530" y="268" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">rezultatul: True</text>
+  <text x="360" y="322" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Punctul leagă obiectul de atributul sau de metoda lui.</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>Asocierea parametrilor la apel</title>
+  <desc>2 * 126 = 252 ajunge în a, 180 ajunge în b, funcția returnează 36.</desc>
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="70" y="52" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">apelul</text>
+  <text x="200" y="58" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#eef0f6" text-anchor="middle">cmmdc(</text>
+  <rect x="246" y="32" width="130" height="40" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="311" y="58" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">2 * 126</text>
+  <text x="388" y="58" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#eef0f6" text-anchor="middle">,</text>
+  <rect x="400" y="32" width="90" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="445" y="58" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">180</text>
+  <text x="502" y="58" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#eef0f6" text-anchor="middle">)</text>
+  <path d="M311 76 L311 112 M316 101 L311 112 L306 101" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="311" y="134" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#00e5a0" text-anchor="middle">252</text>
+  <path d="M311 144 L311 180 M316 169 L311 180 L306 169" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M445 76 L445 180 M450 169 L445 180 L440 169" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="70" y="204" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">antetul</text>
+  <text x="190" y="212" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#eef0f6" text-anchor="middle">def cmmdc(</text>
+  <rect x="276" y="184" width="70" height="42" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="311" y="211" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">a</text>
+  <text x="372" y="212" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#eef0f6" text-anchor="middle">,</text>
+  <rect x="410" y="184" width="70" height="42" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="445" y="211" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">b</text>
+  <text x="498" y="212" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="#eef0f6" text-anchor="middle">):</text>
+  <text x="200" y="132" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">întâi se evaluează expresia</text>
+  <path d="M360 232 L360 276 M365 265 L360 276 L355 265" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="270" y="282" width="180" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="311" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">return 36</text>
+  <text x="360" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Apelul este înlocuit cu valoarea 36.</text>
+</svg>

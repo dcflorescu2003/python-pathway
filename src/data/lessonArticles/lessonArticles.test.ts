@@ -63,9 +63,30 @@ describe("lesson articles", () => {
     expect(bases.sections.filter((s) => s.figure)).toHaveLength(2);
   });
 
-  it("marks only the intentionally wrong program as a wrong example", () => {
+  it("lists the five subprogram articles in order, each with both figures", () => {
+    const articles = lessonArticles.filter((a) => a.chapterSlug === "subprograme");
+    expect(articles.map((a) => a.slug)).toEqual([
+      "functii-def-apel-return",
+      "functii-cu-parametri",
+      "variabile-locale-si-globale",
+      "module-si-functii-predefinite",
+      "introducere-poo-clase-obiecte",
+    ]);
+    for (const a of articles) {
+      expect(a.sections.filter((s) => s.figure)).toHaveLength(2);
+      expect(a.related?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("marks only the intentionally wrong programs as wrong examples", () => {
     const flagged = lessonArticles.flatMap((a) => a.sections.filter((s) => s.warning).map((s) => `${a.slug} · ${s.title}`));
-    expect(flagged).toEqual(["descompunerea-in-factori-primi · Greșeala de evitat: o singură împărțire la fiecare d"]);
+    expect(flagged).toEqual([
+      "descompunerea-in-factori-primi · Greșeala de evitat: o singură împărțire la fiecare d",
+      "functii-def-apel-return · Greșeala de evitat: apelul înaintea definiției",
+      "functii-cu-parametri · Greșeala de evitat: număr greșit de parametri",
+      "variabile-locale-si-globale · Greșeala de evitat: folosirea unei variabile locale în afara funcției",
+      "variabile-locale-si-globale · Greșeala de evitat: UnboundLocalError",
+    ]);
   });
 
   const related = lessonArticles.flatMap((a) =>

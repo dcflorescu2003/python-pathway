@@ -2269,6 +2269,10 @@
     ],
     "related": [
       {
+        "to": "/invata/subprograme/functii-def-apel-return",
+        "label": "Funcții în Python: def, apel și return"
+      },
+      {
         "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
         "label": "Cifrele unui număr în Python"
       },
@@ -2283,6 +2287,973 @@
       {
         "to": "/pseudocod/probleme/cifrele-unui-numar",
         "label": "Probleme în pseudocod cu cifrele unui număr"
+      }
+    ]
+  },
+  {
+    "slug": "functii-def-apel-return",
+    "chapterSlug": "subprograme",
+    "title": "Funcții în Python: def, apel, return și proiectare modulară",
+    "description": "Cum definești și apelezi o funcție în Python, ce face return, prin ce diferă de print și cum împarți un program în funcții cu rol clar.",
+    "intro": [
+      "Până acum am scris programele ca un singur șir de instrucțiuni. Când programul crește, devine greu de citit, iar aceeași secvență ajunge să fie copiată în mai multe locuri. Soluția este să împărțim problema în subprobleme și să scriem pentru fiecare o funcție, adică un bloc de instrucțiuni cu nume.",
+      "În această lecție lucrăm cu funcții fără parametri, ca să vedem limpede mecanismul: definire, apel, întoarcerea în program și transmiterea rezultatului cu return. Lecția următoare adaugă parametrii."
+    ],
+    "sections": [
+      {
+        "title": "Ce este proiectarea modulară",
+        "paragraphs": [
+          "Proiectarea modulară înseamnă împărțirea unei probleme în subprobleme mai mici, fiecare rezolvată de un subprogram cu un rol precis. În Python, subprogramele se numesc funcții.",
+          "Avantajele se văd repede. O secvență scrisă o singură dată poate fi folosită de mai multe ori. O greșeală se caută și se corectează într-un singur loc. Un nume bun spune ce face secvența, fără să îi citim instrucțiunile. În plus, mai mulți programatori pot lucra la funcții diferite.",
+          "În exemplu, funcția linie desenează o linie de 20 de caractere. Dacă vrem altă lungime, modificăm o singură instrucțiune, iar toate liniile se schimbă."
+        ],
+        "code": "def linie():\n    print(\"-\" * 20)\n\nlinie()\nprint(\"Raport zilnic\")\nlinie()",
+        "output": "--------------------\nRaport zilnic\n--------------------"
+      },
+      {
+        "title": "Antet, corp și apel",
+        "paragraphs": [
+          "Definiția unei funcții are două părți. Antetul începe cu def, urmat de numele funcției, paranteze și două puncte. Corpul este blocul indentat de sub antet.",
+          "Definiția doar memorează funcția, nu o execută. Instrucțiunile din corp se execută la apel, adică atunci când scriem numele funcției urmat de paranteze: mesaj(). Fără paranteze, mesaj este doar numele funcției și nu se execută nimic.",
+          "La apel, programul se întrerupe, execută corpul funcției, apoi continuă cu instrucțiunea de după apel. Figura 1 arată această ordine: A, B, C, B, D."
+        ],
+        "figure": {
+          "src": "/images/lectii/functie-flux-apel.svg",
+          "alt": "Ordinea de executare la două apeluri ale funcției mesaj: programul afișează A, trece în funcție și afișează B, revine și afișează C, trece din nou în funcție, afișează B, apoi revine și afișează D.",
+          "caption": "Figura 1. La fiecare apel, executarea trece în funcție, apoi revine exact în locul din care a plecat.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "def mesaj():\n    print(\"B\")\n\nprint(\"A\")\nmesaj()\nprint(\"C\")\nmesaj()\nprint(\"D\")",
+        "output": "A\nB\nC\nB\nD"
+      },
+      {
+        "title": "Greșeala de evitat: apelul înaintea definiției",
+        "paragraphs": [
+          "Python execută programul de sus în jos. Dacă apelul apare înainte ca definiția să fi fost parcursă, numele funcției nu există încă, iar programul se oprește cu eroarea NameError.",
+          "Regula practică: scriem întâi toate funcțiile, apoi programul principal, adică instrucțiunile care le apelează."
+        ],
+        "warning": "Program greșit. Apelul trebuie scris după definiția funcției.",
+        "code": "# PROGRAM GREȘIT\nsalut()    # GREȘIT: funcția nu este încă definită\n\ndef salut():\n    print(\"Bună ziua!\")",
+        "output": "NameError: name 'salut' is not defined"
+      },
+      {
+        "title": "Funcții care execută o acțiune",
+        "paragraphs": [
+          "Unele funcții afișează direct rezultatul. Funcția de mai jos citește un număr natural nenul și îi afișează divizorii. Pentru că nu are parametri, își citește singură datele.",
+          "Dacă introducem 28, se afișează 1 2 4 7 14 28. Instrucțiunea print() de la final trece la rând nou.",
+          "Variabilele n și d există numai cât timp se execută funcția. Programul principal nu le poate folosi."
+        ],
+        "code": "def afiseaza_divizori():\n    n = int(input())\n    for d in range(1, n + 1):\n        if n % d == 0:\n            print(d, end=\" \")\n    print()\n\nafiseaza_divizori()",
+        "output": "1 2 4 7 14 28"
+      },
+      {
+        "title": "Funcții care returnează o valoare",
+        "paragraphs": [
+          "De multe ori nu vrem să afișăm rezultatul, ci să îl folosim mai departe. Instrucțiunea return încheie funcția și trimite o valoare în locul apelului. Acolo o putem memora, afișa sau folosi într-o expresie.",
+          "Funcția suma_cifrelor citește un număr și returnează suma cifrelor lui. Pentru 5284, apelul suma_cifrelor() devine valoarea 19, care se memorează în s.",
+          "Memorăm rezultatul dacă avem nevoie de el de mai multe ori. Un al doilea apel ar executa din nou toată funcția, deci ar cere încă un număr de la tastatură."
+        ],
+        "code": "def suma_cifrelor():\n    n = int(input())\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\ns = suma_cifrelor()\nprint(\"Suma cifrelor:\", s)\nif s % 9 == 0:\n    print(\"Numărul se împarte la 9\")\nelse:\n    print(\"Numărul nu se împarte la 9\")",
+        "output": "Suma cifrelor: 19\nNumărul nu se împarte la 9"
+      },
+      {
+        "title": "Diferența dintre print și return",
+        "paragraphs": [
+          "Instrucțiunea print arată o valoare pe ecran, dar nu o transmite programului. Instrucțiunea return transmite valoarea, dar nu afișează nimic. Figura 2 compară cele două funcții.",
+          "O funcție care se încheie fără return returnează automat valoarea specială None, care înseamnă „nicio valoare”. De aceea, după a = cu_print(), variabila a conține None, deși pe ecran a apărut 64.",
+          "Dacă am încerca să calculăm a + 1, am obține eroarea TypeError, deoarece None nu este un număr. Cu varianta care folosește return, calculul funcționează."
+        ],
+        "figure": {
+          "src": "/images/lectii/functie-print-return.svg",
+          "alt": "Comparație: funcția cu_print afișează 64 pe ecran și returnează None, iar funcția cu_return nu afișează nimic și returnează 64.",
+          "caption": "Figura 2. Valoarea afișată ajunge pe ecran, valoarea returnată ajunge în program.",
+          "width": 720,
+          "height": 360
+        },
+        "code": "def cu_print():\n    x = 8\n    print(x * x)\n\ndef cu_return():\n    x = 8\n    return x * x\n\na = cu_print()\nb = cu_return()\nprint(a)\nprint(b + 1)",
+        "output": "64\nNone\n65"
+      },
+      {
+        "title": "Return încheie imediat funcția",
+        "paragraphs": [
+          "După executarea unui return, restul corpului nu se mai execută. Funcția poate avea mai multe instrucțiuni return, dar la un apel se execută cel mult una dintre ele.",
+          "În exemplu, pentru −4 se execută primul return. Nu avem nevoie de elif sau else: dacă am ajuns la al doilea if, înseamnă că prima condiție a fost falsă.",
+          "Return fără nicio valoare încheie funcția și returnează None. Îl folosim în funcțiile care execută o acțiune, când nu mai este nimic de făcut."
+        ],
+        "code": "def semn():\n    n = int(input())\n    if n < 0:\n        return \"negativ\"\n    if n == 0:\n        return \"zero\"\n    return \"pozitiv\"\n\nprint(semn())",
+        "output": "negativ"
+      },
+      {
+        "title": "Funcții care apelează alte funcții",
+        "paragraphs": [
+          "O funcție poate folosi rezultatul altei funcții. Astfel construim programe din piese mici, fiecare ușor de verificat separat.",
+          "Funcția citeste_nenul repetă citirea până când primește un număr strict pozitiv. Funcția cmmdc o apelează de două ori, apoi aplică algoritmul lui Euclid. Ea nu trebuie să știe cum se face validarea, ci doar că primește o valoare bună.",
+          "Dacă introducem pe rând −3, 252, 0 și 180, valorile −3 și 0 sunt respinse, iar rezultatul este cmmdc(252, 180) = 36."
+        ],
+        "code": "def citeste_nenul():\n    n = int(input())\n    while n <= 0:\n        n = int(input())\n    return n\n\ndef cmmdc():\n    a = citeste_nenul()\n    b = citeste_nenul()\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nprint(cmmdc())",
+        "output": "36"
+      },
+      {
+        "title": "Cum alegem funcțiile unui program",
+        "paragraphs": [
+          "O funcție bună face un singur lucru și are un nume care spune ce face: suma_cifrelor, citeste_nenul, afiseaza_divizori. Dacă pentru a o descrie avem nevoie de „și”, probabil că trebuie împărțită în două.",
+          "O separare utilă este citire, prelucrare, afișare. Prelucrarea returnează rezultatul, iar afișarea se face în programul principal. Aceeași funcție de calcul poate fi folosită apoi și într-un program care nu afișează nimic.",
+          "Numele funcțiilor se scriu cu litere mici și liniuțe de subliniere, după aceleași reguli ca numele variabilelor. Un text între ghilimele triple, scris imediat sub antet, descrie funcția și poate fi citit cu help()."
+        ],
+        "code": "def an_curent():\n    \"\"\"Returnează anul pentru care se face raportul.\"\"\"\n    return 2026\n\ndef antet_raport():\n    \"\"\"Afișează titlul raportului.\"\"\"\n    print(\"Raport\", an_curent())\n\nantet_raport()\nprint(an_curent.__doc__)",
+        "output": "Raport 2026\nReturnează anul pentru care se face raportul."
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Se execută întâi apelul g(), deoarece print are nevoie de valoarea lui. Funcția g afișează litera g, apoi calculează f() + f(). Fiecare apel al lui f afișează litera f și returnează 3, deci suma este 6.",
+          "Valoarea 6 ajunge în programul principal, se înmulțește cu 2, iar print afișează 12. Rezultatul complet este g f f 12.",
+          "Observăm că litera f apare de două ori: fiecare apel execută din nou tot corpul funcției, inclusiv afișarea."
+        ],
+        "code": "def f():\n    print(\"f\", end=\" \")\n    return 3\n\ndef g():\n    print(\"g\", end=\" \")\n    return f() + f()\n\nprint(g() * 2)",
+        "output": "g f f 12"
+      }
+    ],
+    "pitfalls": [
+      "Uiți parantezele la apel: scrii mesaj în loc de mesaj(), iar funcția nu se execută.",
+      "Folosești print în loc de return, apoi încerci să calculezi cu rezultatul și obții o eroare, deoarece valoarea este None.",
+      "Scrii instrucțiuni după return, la același nivel de indentare. Ele nu se execută niciodată.",
+      "Indentezi return în interiorul buclei, deși trebuia scris după ea: funcția se oprește la primul pas.",
+      "Apelezi de două ori o funcție care citește date, deși ai nevoie de un singur rezultat. Memorează valoarea într-o variabilă.",
+      "Scrii print(afiseaza_divizori()) pentru o funcție care afișează singură: după divizori apare și None."
+    ],
+    "exercises": [
+      {
+        "q": "Care este antetul și care este corpul funcției linie din prima secțiune?",
+        "a": "Antetul este def linie():, iar corpul este instrucțiunea indentată print(\"-\" * 20)."
+      },
+      {
+        "q": "Ce se afișează? Funcția h afișează 5 cu print și nu are return, iar programul execută print(h()).",
+        "a": "5, apoi None, pe rânduri diferite. Întâi se execută corpul funcției, apoi se afișează valoarea returnată, care este None."
+      },
+      {
+        "q": "Scrie o funcție fără parametri care citește un număr natural și returnează oglinditul lui.",
+        "a": "def oglindit():\n    n = int(input())\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\nPentru 5072 se returnează 2705."
+      },
+      {
+        "q": "Scrie o funcție fără parametri care citește un număr natural și returnează numărul cifrelor lui. Atenție la 0.",
+        "a": "def numar_cifre():\n    n = int(input())\n    if n == 0:\n        return 1\n    nr = 0\n    while n > 0:\n        nr += 1\n        n //= 10\n    return nr\n\nPentru 5072 se returnează 4, iar pentru 0 se returnează 1."
+      },
+      {
+        "q": "O funcție are în corp trei instrucțiuni return. Câte se execută la un apel?",
+        "a": "Cel mult una. Prima întâlnită încheie funcția."
+      },
+      {
+        "q": "Ce avantaj are o funcție care returnează suma cifrelor față de una care o afișează?",
+        "a": "Rezultatul returnat poate fi afișat, comparat, memorat sau folosit în alt calcul. Cel afișat poate fi doar citit de pe ecran."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ce este None?",
+        "a": "O valoare specială care înseamnă lipsa unei valori. O returnează orice funcție care se încheie fără return sau cu return fără expresie."
+      },
+      {
+        "q": "Pot defini o funcție fără nicio instrucțiune în corp?",
+        "a": "Nu direct, deoarece corpul nu poate fi gol. Dacă vrei să o completezi mai târziu, scrie provizoriu pass, o instrucțiune care nu face nimic."
+      },
+      {
+        "q": "Ce diferență este între funcție și subprogram?",
+        "a": "Subprogram este termenul general. În Python, subprogramele se scriu ca funcții, fie că returnează o valoare utilă, fie că doar execută o acțiune."
+      },
+      {
+        "q": "Este greșit ca o funcție să afișeze?",
+        "a": "Nu. Dacă rolul ei este afișarea, este firesc. Evită însă afișarea într-o funcție care calculează, pentru că o faci mai greu de reutilizat."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/subprograme/functii-cu-parametri",
+        "label": "Funcții cu parametri în Python"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+        "label": "Cmmdc și cmmmc: algoritmul lui Euclid"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+        "label": "Cifrele unui număr în Python"
+      }
+    ]
+  },
+  {
+    "slug": "functii-cu-parametri",
+    "chapterSlug": "subprograme",
+    "title": "Funcții cu parametri în Python: apel, valori implicite și mai multe rezultate",
+    "description": "Cum transmiți date unei funcții prin parametri, cum funcționează apelul prin nume și valorile implicite și cum returnezi mai multe rezultate.",
+    "intro": [
+      "O funcție fără parametri își citește singură datele, deci poate prelucra numai ce primește de la tastatură. Cu parametri, aceeași funcție lucrează cu orice valoare: un număr scris în program, o variabilă, rezultatul unui calcul sau al altei funcții.",
+      "Vedem cum ajung valorile din apel în funcție, cum le putem transmite după nume, cum stabilim valori implicite și cum returnăm mai multe rezultate deodată. Folosim algoritmi cunoscuți din capitolul de prelucrări numerice, acum împachetați în funcții."
+    ],
+    "sections": [
+      {
+        "title": "De ce avem nevoie de parametri",
+        "paragraphs": [
+          "Un parametru este o variabilă scrisă între parantezele din antet. El primește o valoare la fiecare apel. Funcția de mai jos afișează divizorii oricărui număr natural nenul, fără să îl citească.",
+          "Aceeași funcție este apelată de două ori, cu valori diferite. Programul principal decide ce prelucrăm, iar funcția știe numai cum."
+        ],
+        "code": "def afiseaza_divizori(n):\n    print(n, \"are divizorii:\", end=\" \")\n    for d in range(1, n + 1):\n        if n % d == 0:\n            print(d, end=\" \")\n    print()\n\nafiseaza_divizori(12)\nafiseaza_divizori(35)",
+        "output": "12 are divizorii: 1 2 3 4 6 12\n35 are divizorii: 1 5 7 35"
+      },
+      {
+        "title": "Parametri formali și parametri efectivi",
+        "paragraphs": [
+          "Parametrii din antet se numesc formali, iar valorile din apel se numesc parametri efectivi sau argumente. La apel, Python evaluează întâi expresiile dintre paranteze, apoi le asociază parametrilor formali, în ordine.",
+          "În figura 1, apelul cmmdc(2 * 126, 180) evaluează expresia 2 * 126 = 252, apoi a primește 252, iar b primește 180. Valoarea returnată, 36, ia locul apelului.",
+          "Numele variabilelor din program nu trebuie să coincidă cu numele parametrilor. Contează poziția. În al doilea apel, valoarea lui x ajunge în a, iar valoarea lui y în b."
+        ],
+        "figure": {
+          "src": "/images/lectii/functie-parametri-asociere.svg",
+          "alt": "Apelul cmmdc(2 * 126, 180): expresia 2 * 126 devine 252 și este asociată parametrului a, valoarea 180 este asociată parametrului b, iar funcția returnează 36.",
+          "caption": "Figura 1. Expresiile din apel sunt evaluate, apoi asociate parametrilor formali, în ordine.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "def cmmdc(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nprint(cmmdc(2 * 126, 180))\nx = 84\ny = 126\nprint(cmmdc(x, y) + 1)",
+        "output": "36\n43"
+      },
+      {
+        "title": "Funcția nu modifică variabila din apel",
+        "paragraphs": [
+          "Bucla din suma_cifrelor îl aduce pe n la 0. Totuși, după apel, variabila nr din programul principal are aceeași valoare. Parametrul n este o variabilă a funcției, iar atribuirea n //= 10 îi schimbă numai ei valoarea.",
+          "Acesta este un avantaj important față de programele fără funcții. Nu mai avem nevoie de o copie x a numărului: funcția lucrează cu propria variabilă, iar programul principal nu este afectat.",
+          "Regula este valabilă pentru numere, valori logice și șiruri de caractere. La liste apar situații diferite, prezentate în lecțiile despre liste."
+        ],
+        "code": "def suma_cifrelor(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\nnr = 5284\nprint(suma_cifrelor(nr))\nprint(nr)",
+        "output": "19\n5284"
+      },
+      {
+        "title": "Apel pozițional și apel prin nume",
+        "paragraphs": [
+          "În apelul pozițional, ordinea valorilor contează. Funcția pret_final primește prețul și reducerea în procente. Dacă inversăm valorile, Python nu semnalează nicio eroare, dar rezultatul nu are sens: un preț negativ.",
+          "În apelul prin nume scriem parametru=valoare. Ordinea nu mai contează, iar apelul se înțelege fără să căutăm definiția funcției.",
+          "Putem combina cele două forme, dar valorile poziționale trebuie scrise primele: pret_final(200, reducere=15) este corect."
+        ],
+        "code": "def pret_final(pret, reducere):\n    return pret - pret * reducere // 100\n\nprint(pret_final(200, 15))\nprint(pret_final(reducere=15, pret=200))\nprint(pret_final(200, reducere=15))\nprint(pret_final(15, 200))",
+        "output": "170\n170\n170\n-15"
+      },
+      {
+        "title": "Parametri cu valori implicite",
+        "paragraphs": [
+          "Un parametru poate avea o valoare implicită, folosită atunci când apelul nu o precizează. Funcția numar_cifre numără cifrele lui n într-o bază b. Dacă nu spunem nimic despre bază, se folosește 10.",
+          "Pentru 202 obținem 3 cifre în baza 10, 8 cifre în baza 2 și 2 cifre în baza 16. Cazul n = 0 este tratat separat, deoarece bucla nu s-ar executa.",
+          "În antet, parametrii fără valoare implicită se scriu primii. O definiție precum def f(b=10, n): produce eroare de sintaxă."
+        ],
+        "code": "def numar_cifre(n, b=10):\n    if n == 0:\n        return 1\n    nr = 0\n    while n > 0:\n        nr += 1\n        n //= b\n    return nr\n\nprint(numar_cifre(202))\nprint(numar_cifre(202, 2))\nprint(numar_cifre(202, b=16))\nprint(numar_cifre(0))",
+        "output": "3\n8\n2\n1"
+      },
+      {
+        "title": "Funcții care returnează True sau False",
+        "paragraphs": [
+          "O funcție poate răspunde la o întrebare. Numele ei începe de obicei cu este sau are, iar rezultatul este True sau False. O putem folosi direct în if sau while: if este_prim(k) este mai clar decât if este_prim(k) == True.",
+          "La primul divizor găsit, return False încheie funcția. Nu mai avem nevoie de break sau de un contor. Dacă bucla se termină, niciun divizor nu a fost găsit, deci returnăm True.",
+          "Ultimul return stă în afara buclei. Dacă îl indentăm în buclă, funcția ar răspunde True după o singură încercare."
+        ],
+        "code": "def este_prim(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\nfor k in range(100, 130):\n    if este_prim(k):\n        print(k, end=\" \")",
+        "output": "101 103 107 109 113 127"
+      },
+      {
+        "title": "Funcții care returnează mai multe valori",
+        "paragraphs": [
+          "După return putem scrie mai multe valori, separate prin virgulă. Le preluăm printr-o atribuire multiplă, în aceeași ordine: mica, mare = cifre_extreme(582743).",
+          "Dacă le memorăm într-o singură variabilă, ea conține toate valorile împreună, sub forma unui tuplu: (2, 8). Numărul variabilelor din stânga trebuie să fie egal cu numărul valorilor returnate, altfel apare eroarea ValueError.",
+          "Pornim cu cmin = 9 și cmax = 0, valori sigure pentru orice cifre. Pentru n = 0 am obține un răspuns greșit, deci tratăm cazul separat."
+        ],
+        "code": "def cifre_extreme(n):\n    if n == 0:\n        return 0, 0\n    cmin = 9\n    cmax = 0\n    while n > 0:\n        c = n % 10\n        cmin = min(cmin, c)\n        cmax = max(cmax, c)\n        n //= 10\n    return cmin, cmax\n\nmica, mare = cifre_extreme(582743)\nprint(mica, mare)\nprint(cifre_extreme(582743))",
+        "output": "2 8\n(2, 8)"
+      },
+      {
+        "title": "Funcții construite din alte funcții",
+        "paragraphs": [
+          "Funcția aduna primește două fracții, a/b și c/d, și returnează suma lor în formă ireductibilă. Pentru simplificare apelează cmmdc, scrisă o singură dată și folosită oriunde este nevoie.",
+          "Figura 2 arată cum circulă valorile: programul principal trimite cele patru numere, aduna trimite mai departe numărătorul și numitorul, primește cmmdc-ul și returnează rezultatul final.",
+          "Fiecare funcție se poate verifica separat. Dacă rezultatul este greșit, testăm întâi cmmdc cu valori cunoscute, apoi aduna."
+        ],
+        "figure": {
+          "src": "/images/lectii/functii-compunere-fractii.svg",
+          "alt": "Programul principal apelează aduna(5, 12, 7, 18), care calculează 174 și 216 și apelează cmmdc(174, 216). Se returnează 6, apoi 29 și 36.",
+          "caption": "Figura 2. Valorile coboară prin parametri și urcă prin return.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "def cmmdc(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\ndef aduna(a, b, c, d):\n    m = a * d + c * b\n    n = b * d\n    k = cmmdc(m, n)\n    return m // k, n // k\n\nm, n = aduna(5, 12, 7, 18)\nprint(m, \"/\", n)",
+        "output": "29 / 36"
+      },
+      {
+        "title": "Greșeala de evitat: număr greșit de parametri",
+        "paragraphs": [
+          "Dacă apelul are mai puține valori decât parametrii obligatorii, programul se oprește cu eroarea TypeError. Mesajul spune ce parametru lipsește.",
+          "Aceeași eroare apare și când trimitem prea multe valori. Varianta corectă transmite câte o valoare pentru fiecare parametru fără valoare implicită: arie(5, 3)."
+        ],
+        "warning": "Program greșit. Apelul trebuie să conțină câte o valoare pentru fiecare parametru obligatoriu.",
+        "code": "# PROGRAM GREȘIT\ndef arie(lungime, latime):\n    return lungime * latime\n\nprint(arie(5))    # GREȘIT: lipsește lățimea",
+        "output": "TypeError: arie() missing 1 required positional argument: 'latime'"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru f(x), parametrul x primește 5, iar y are valoarea implicită 2. Parametrul x devine 7, iar rezultatul este 14. Pentru f(x, 3), x devine 8, iar rezultatul este 24.",
+          "În apelul f(y=1, x=4), valorile sunt transmise prin nume: x devine 5, iar rezultatul este 5 · 1 = 5.",
+          "La final, print(x) afișează 5. Variabila x din programul principal nu s-a schimbat, deși funcția are un parametru cu același nume."
+        ],
+        "code": "def f(x, y=2):\n    x += y\n    return x * y\n\nx = 5\nprint(f(x))\nprint(f(x, 3))\nprint(f(y=1, x=4))\nprint(x)",
+        "output": "14\n24\n5\n5"
+      }
+    ],
+    "pitfalls": [
+      "Citești din nou parametrul cu input() în corpul funcției și pierzi valoarea primită la apel.",
+      "Inversezi valorile la apelul pozițional. Python nu semnalează eroarea, dar rezultatul este greșit.",
+      "Pui return True în interiorul buclei: funcția răspunde după prima verificare.",
+      "Scrii un parametru obișnuit după unul cu valoare implicită. Definiția produce eroare de sintaxă.",
+      "Te aștepți ca funcția să modifice numărul din apel. Pentru a păstra noua valoare, scrie x = f(x).",
+      "Preiei două rezultate în trei variabile sau invers și obții ValueError."
+    ],
+    "exercises": [
+      {
+        "q": "În definiția def produs(a, b): și apelul produs(4, 3 + 4), care sunt parametrii formali și care sunt cei efectivi?",
+        "a": "Formali: a și b. Efectivi: 4 și 3 + 4, expresie evaluată la 7 înainte de apel."
+      },
+      {
+        "q": "Scrie funcția oglindit(n) și folosește-o în funcția este_palindrom(n).",
+        "a": "def oglindit(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\ndef este_palindrom(n):\n    return n == oglindit(n)\n\nExpresia n == oglindit(n) are deja valoarea True sau False, deci nu este nevoie de if."
+      },
+      {
+        "q": "Scrie o funcție care primește un număr natural nenul și returnează numărul și suma divizorilor lui.",
+        "a": "def divizori(n):\n    nr = 0\n    s = 0\n    for d in range(1, n + 1):\n        if n % d == 0:\n            nr += 1\n            s += d\n    return nr, s\n\nPentru 12 se returnează 6 și 28."
+      },
+      {
+        "q": "Scrie funcția putere(baza, exponent=2) și spune ce returnează putere(5) și putere(exponent=3, baza=2).",
+        "a": "def putere(baza, exponent=2):\n    return baza ** exponent\n\nRezultatele sunt 25 și 8."
+      },
+      {
+        "q": "Folosind funcția cmmdc, scrie funcția cmmmc(a, b).",
+        "a": "def cmmmc(a, b):\n    return a * b // cmmdc(a, b)\n\nParametrii a și b din cmmmc nu sunt modificați de apelul cmmdc(a, b), deci nu avem nevoie de copii."
+      },
+      {
+        "q": "Ce se afișează? def g(a, b=1): return a - b, apoi print(g(g(5)), g(5, g(3))).",
+        "a": "3 3. g(5) = 4, deci g(4) = 3. g(3) = 2, deci g(5, 2) = 3."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Care este diferența dintre parametru și argument?",
+        "a": "Parametrul este numele din antet, argumentul este valoarea transmisă la apel. În manualele românești se folosesc și termenii parametru formal și parametru efectiv."
+      },
+      {
+        "q": "Trebuie să precizez tipul parametrilor?",
+        "a": "Nu. Python acceptă orice valoare, iar o eroare apare numai dacă o operație din funcție nu este posibilă pentru acel tip."
+      },
+      {
+        "q": "Câți parametri poate avea o funcție?",
+        "a": "Oricâți, dar o funcție cu mai mult de patru sau cinci parametri este greu de folosit. De obicei este semn că face prea multe lucruri."
+      },
+      {
+        "q": "Când folosesc valori implicite?",
+        "a": "Când un parametru are aproape întotdeauna aceeași valoare, de exemplu baza 10 sau numărul de zecimale la afișare."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/subprograme/variabile-locale-si-globale",
+        "label": "Variabile locale și globale"
+      },
+      {
+        "to": "/invata/subprograme/functii-def-apel-return",
+        "label": "Funcții: def, apel și return"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr în Python"
+      },
+      {
+        "to": "/invata/recursivitate/cum-functioneaza-recursivitatea",
+        "label": "Cum funcționează recursivitatea"
+      }
+    ]
+  },
+  {
+    "slug": "variabile-locale-si-globale",
+    "chapterSlug": "subprograme",
+    "title": "Variabile locale și globale în Python. Cum se execută o funcție",
+    "description": "Unde poate fi folosită o variabilă, de ce apare UnboundLocalError, când folosești global și ce se întâmplă în memorie la apelul unei funcții.",
+    "intro": [
+      "Două funcții pot folosi fiecare câte o variabilă x fără să se încurce una pe alta. Motivul este că fiecare apel își are propriul spațiu de lucru. Regulile după care Python alege variabila potrivită sunt puține, dar ignorarea lor produce erori greu de înțeles la prima vedere.",
+      "Pornim de la variabilele locale, adăugăm variabilele globale, explicăm eroarea UnboundLocalError și instrucțiunea global, apoi urmărim pas cu pas ce se întâmplă la apelul unei funcții."
+    ],
+    "sections": [
+      {
+        "title": "Variabile locale",
+        "paragraphs": [
+          "O variabilă care primește o valoare în corpul unei funcții este locală: există numai pe durata apelului și poate fi folosită numai în acea funcție. Parametrii sunt și ei variabile locale.",
+          "Funcțiile dublu și triplu au fiecare o variabilă rez. Sunt două variabile diferite, care au întâmplător același nume. Modificarea uneia nu o afectează pe cealaltă."
+        ],
+        "code": "def dublu(n):\n    rez = 2 * n\n    return rez\n\ndef triplu(n):\n    rez = 3 * n\n    return rez\n\nprint(dublu(10), triplu(10))",
+        "output": "20 30"
+      },
+      {
+        "title": "Greșeala de evitat: folosirea unei variabile locale în afara funcției",
+        "paragraphs": [
+          "După încheierea apelului, variabilele locale dispar. Programul principal nu le poate folosi, iar încercarea produce eroarea NameError.",
+          "Varianta corectă transmite valoarea cu return: r = calcul(), apoi print(r)."
+        ],
+        "warning": "Program greșit. O variabilă locală nu poate fi folosită în afara funcției. Rezultatul se transmite cu return.",
+        "code": "# PROGRAM GREȘIT\ndef calcul():\n    total = 15 + 27\n\ncalcul()\nprint(total)    # GREȘIT: total există numai în funcție",
+        "output": "NameError: name 'total' is not defined"
+      },
+      {
+        "title": "Variabile globale",
+        "paragraphs": [
+          "O variabilă definită în afara funcțiilor este globală. Orice funcție din același fișier o poate citi. În exemplu, TVA este o valoare folosită de funcție, dar definită o singură dată, la începutul programului.",
+          "Prin convenție, valorile care nu se schimbă pe durata programului se scriu cu majuscule. Python nu împiedică modificarea lor, dar numele arată intenția.",
+          "Citirea unei valori globale constante este un obicei acceptat. Pentru valorile care se schimbă, parametrii sunt o soluție mai bună."
+        ],
+        "code": "TVA = 21\n\ndef pret_cu_tva(pret):\n    return pret + pret * TVA // 100\n\nprint(pret_cu_tva(100))\nprint(pret_cu_tva(300))",
+        "output": "121\n363"
+      },
+      {
+        "title": "Când au același nume",
+        "paragraphs": [
+          "Dacă o funcție are o variabilă locală cu același nume ca una globală, în funcție se folosește cea locală. Variabila globală rămâne neschimbată și redevine vizibilă după încheierea apelului.",
+          "În exemplu, f atribuie o valoare lui x, deci are propriul x. Funcția g doar citește x, deci îl folosește pe cel global. Figura 1 arată cele două spații.",
+          "Regula generală: Python caută numele întâi printre variabilele locale, apoi printre cele globale, apoi printre numele predefinite, precum print sau max."
+        ],
+        "figure": {
+          "src": "/images/lectii/variabile-locale-globale.svg",
+          "alt": "Spațiul global conține x egal cu 100. Funcția f are propriul x egal cu 20, iar funcția g nu are x local și îl folosește pe cel global.",
+          "caption": "Figura 1. Funcția f folosește x-ul ei, funcția g îl folosește pe cel global.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "x = 100\n\ndef f():\n    x = 20\n    print(\"în f:\", x)\n\ndef g():\n    print(\"în g:\", x)\n\nf()\ng()\nprint(\"în program:\", x)",
+        "output": "în f: 20\nîn g: 100\nîn program: 100"
+      },
+      {
+        "title": "Greșeala de evitat: UnboundLocalError",
+        "paragraphs": [
+          "Programul de mai jos pare corect: crește variabila globală x cu 1. Totuși, el se oprește cu o eroare. Python analizează întreaga funcție înainte să o execute și observă o atribuire către x, deci consideră că x este locală în toată funcția.",
+          "Când calculează x + 1, are nevoie de valoarea lui x local, care nu a primit încă nicio valoare. Faptul că există o variabilă globală x nu mai contează.",
+          "Există două soluții: transmitem valoarea prin parametru și o returnăm, varianta recomandată, sau declarăm global x, ca în secțiunea următoare."
+        ],
+        "warning": "Program greșit. O atribuire în funcție face variabila locală în tot corpul funcției.",
+        "code": "# PROGRAM GREȘIT\nx = 5\n\ndef creste():\n    x = x + 1    # GREȘIT: x este considerată locală\n    print(x)\n\ncreste()",
+        "output": "UnboundLocalError: cannot access local variable 'x' where it is not associated with a value"
+      },
+      {
+        "title": "Instrucțiunea global",
+        "paragraphs": [
+          "Declarația global apeluri spune că atribuirile din funcție se referă la variabila globală. Se scrie la începutul funcției, înaintea primei folosiri.",
+          "În exemplu numărăm de câte ori a fost apelată funcția patrat. Valoarea trebuie să se păstreze între apeluri, lucru pe care o variabilă locală nu îl poate face.",
+          "Declarația este necesară numai dacă funcția atribuie o valoare variabilei. Pentru simpla citire nu avem nevoie de ea."
+        ],
+        "code": "apeluri = 0\n\ndef patrat(n):\n    global apeluri\n    apeluri += 1\n    return n * n\n\nprint(patrat(3) + patrat(4))\nprint(\"apeluri:\", apeluri)",
+        "output": "25\napeluri: 2"
+      },
+      {
+        "title": "De ce preferăm parametrii și return",
+        "paragraphs": [
+          "O funcție care modifică variabile globale poate schimba rezultatul altor funcții. Pentru a înțelege un apel, trebuie să știm ce s-a întâmplat înainte în tot programul. Astfel de efecte ascunse sunt greu de urmărit.",
+          "Funcția adauga de mai jos nu depinde de nimic din exterior: primește valorile, returnează rezultatul, iar programul principal decide unde îl memorează. Pentru aceleași valori dă întotdeauna același răspuns.",
+          "Regula practică: datele intră prin parametri și ies prin return. Folosim global numai când avem un motiv clar."
+        ],
+        "code": "def adauga(total, valoare):\n    return total + valoare\n\nsuma = 0\nfor v in 10, 25, 7:\n    suma = adauga(suma, v)\nprint(suma)\nprint(adauga(100, 1))",
+        "output": "42\n101"
+      },
+      {
+        "title": "Variabila trebuie să existe la apel, nu la definire",
+        "paragraphs": [
+          "Corpul unei funcții se execută la apel. De aceea, o variabilă globală folosită în funcție poate fi definită și după funcție, dacă primește o valoare înainte de apel.",
+          "Funcția folosește valoarea din momentul apelului. În exemplu, cele două apeluri dau rezultate diferite, deoarece prag s-a schimbat între ele.",
+          "Exemplul arată și un dezavantaj al variabilelor globale: același apel, admis(7), dă o dată True și o dată False."
+        ],
+        "code": "def admis(nota):\n    return nota >= prag\n\nprag = 5\nprint(admis(7))\nprag = 8\nprint(admis(7))",
+        "output": "True\nFalse"
+      },
+      {
+        "title": "Ce se întâmplă la apelul unei funcții",
+        "paragraphs": [
+          "La fiecare apel, Python parcurge aceiași pași: evaluează argumentele, creează un spațiu local nou, asociază valorile parametrilor, execută corpul, iar la return transmite rezultatul și eliberează spațiul local. Apoi programul continuă din locul apelului.",
+          "Dacă o funcție apelează altă funcție, spațiile se așază unul peste altul, ca o stivă. Figura 2 surprinde momentul în care suma_patrate(3, 4) a apelat patrat(4). Se execută mereu funcția din vârf, celelalte așteaptă.",
+          "Când patrat returnează 16, spațiul ei dispare, iar suma_patrate continuă. Pe același mecanism se bazează și recursivitatea, în care o funcție se apelează pe ea însăși."
+        ],
+        "figure": {
+          "src": "/images/lectii/stiva-de-apeluri.svg",
+          "alt": "Stiva de apeluri în momentul executării lui patrat(4): jos este programul principal, deasupra suma_patrate cu a egal cu 3, b egal cu 4 și p egal cu 9, iar în vârf patrat cu x egal cu 4.",
+          "caption": "Figura 2. Stiva de apeluri. Se execută funcția din vârf, iar celelalte așteaptă rezultatul.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "def patrat(x):\n    return x * x\n\ndef suma_patrate(a, b):\n    p = patrat(a)\n    q = patrat(b)\n    return p + q\n\nprint(suma_patrate(3, 4))",
+        "output": "25"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Argumentele lui print se evaluează de la stânga la dreapta. Apelul f() îl crește pe x global la 3 și returnează 3. Apoi g(x) primește 3, calculează 30 în variabila ei locală și o returnează. Variabila globală rămâne 3. Se afișează 3 30 3.",
+          "În al doilea print, f() se execută prima, ca argument al lui g: x global devine 5, iar g(5) returnează 50. Ultima valoare afișată este x global, adică 5.",
+          "Funcția g are un parametru numit x, deci instrucțiunea x *= 10 modifică variabila locală, nu pe cea globală."
+        ],
+        "code": "x = 1\n\ndef f():\n    global x\n    x += 2\n    return x\n\ndef g(x):\n    x *= 10\n    return x\n\nprint(f(), g(x), x)\nprint(g(f()), x)",
+        "output": "3 30 3\n50 5"
+      }
+    ],
+    "pitfalls": [
+      "Încerci să folosești în program o variabilă creată într-o funcție. Returnează valoarea.",
+      "Modifici o variabilă globală fără declarația global și obții UnboundLocalError sau creezi, fără să vrei, o variabilă locală.",
+      "Scrii global pentru o variabilă pe care doar o citești. Nu este greșit, dar este inutil.",
+      "Folosești variabile globale în locul parametrilor, iar funcția nu mai poate fi reutilizată în alt program.",
+      "Dai unei variabile numele unei funcții predefinite, de exemplu max = 0. Apelul max(3, 5) nu mai funcționează după aceea.",
+      "Te aștepți ca o variabilă locală să își păstreze valoarea de la un apel la altul. La fiecare apel, ea este creată din nou."
+    ],
+    "exercises": [
+      {
+        "q": "Ce se afișează? x = 50, apoi funcția f atribuie x = 20 și afișează x, iar programul apelează f() și afișează x.",
+        "a": "20, apoi 50. Atribuirea din funcție creează o variabilă locală, iar cea globală nu se schimbă."
+      },
+      {
+        "q": "De ce programul x = 3, def f(): print(x), f() nu produce eroare, deși x nu este parametru?",
+        "a": "Funcția doar citește x, nu îi atribuie nimic. Python îl găsește printre variabilele globale."
+      },
+      {
+        "q": "Rescrie funcția greșită creste fără să folosești global.",
+        "a": "def creste(x):\n    return x + 1\n\nÎn program scriem x = creste(x)."
+      },
+      {
+        "q": "Câte variabile numite n există în timpul executării lui cmmmc(n, 18), dacă programul are o variabilă globală n, iar funcția cmmmc are parametrii a și b?",
+        "a": "Una singură, cea globală. Funcția lucrează cu a și b, care primesc valorile din apel."
+      },
+      {
+        "q": "Un contor local, nr = 0, este mărit cu 1 și returnat de o funcție. Ce returnează al cincilea apel?",
+        "a": "1. La fiecare apel, nr este creat din nou și pornește de la 0."
+      },
+      {
+        "q": "Funcția f o apelează pe g, iar g o apelează pe h. Câte spații locale există în timpul executării lui h?",
+        "a": "Trei, câte unul pentru f, g și h, pe lângă spațiul global."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Variabilele create în if sau for sunt locale?",
+        "a": "Nu separat. În Python, if, for și while nu creează un spațiu propriu. O variabilă creată acolo aparține funcției sau, în afara funcțiilor, programului."
+      },
+      {
+        "q": "Ce diferență este între NameError și UnboundLocalError?",
+        "a": "NameError apare când numele nu există nicăieri. UnboundLocalError apare când numele este o variabilă locală care nu a primit încă o valoare."
+      },
+      {
+        "q": "Pot avea doi parametri același nume în funcții diferite?",
+        "a": "Da. Fiecare funcție are propriul spațiu, deci numele nu se încurcă."
+      },
+      {
+        "q": "Este interzisă folosirea lui global?",
+        "a": "Nu, dar este recomandată numai când o funcție trebuie să modifice o valoare comună întregului program. În exerciții, parametrii și return sunt aproape întotdeauna varianta mai bună."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/subprograme/module-si-functii-predefinite",
+        "label": "Module și funcții predefinite"
+      },
+      {
+        "to": "/invata/subprograme/functii-cu-parametri",
+        "label": "Funcții cu parametri în Python"
+      },
+      {
+        "to": "/invata/recursivitate/cum-functioneaza-recursivitatea",
+        "label": "Cum funcționează recursivitatea"
+      }
+    ]
+  },
+  {
+    "slug": "module-si-functii-predefinite",
+    "chapterSlug": "subprograme",
+    "title": "Module și funcții predefinite în Python: import, math, round, __name__",
+    "description": "Cum imporți un modul, cum scrii propriul modul, la ce folosește __name__ și cum lucrezi corect cu round, int, floor, ceil și sqrt.",
+    "intro": [
+      "Nu trebuie să scriem singuri fiecare funcție. Python are funcții predefinite, disponibile oricând, precum max și round, și module, adică fișiere cu funcții care se importă la nevoie. Modulul math conține funcții matematice, dar putem scrie și module proprii.",
+      "În această lecție vedem formele instrucțiunii import, construim un modul și îl folosim într-un alt program. Apoi analizăm funcțiile de rotunjire, care par simple, dar se comportă diferit pentru numere negative și pentru jumătăți."
+    ],
+    "sections": [
+      {
+        "title": "Ce este un modul și cum îl importăm",
+        "paragraphs": [
+          "Un modul este un fișier Python care conține funcții, clase sau valori ce pot fi folosite în alte programe. Instrucțiunea import math face disponibil modulul math, iar funcțiile lui se apelează cu numele modulului și punct: math.sqrt(144).",
+          "Prefixul math. arată clar de unde vine funcția. Fără import, folosirea numelui math produce eroarea NameError.",
+          "Funcția sqrt returnează întotdeauna un număr real: math.sqrt(144) este 12.0, nu 12."
+        ],
+        "code": "import math\n\nprint(math.sqrt(144))\nprint(math.gcd(252, 180))\nprint(math.pi)",
+        "output": "12.0\n36\n3.141592653589793"
+      },
+      {
+        "title": "from ... import și redenumirea cu as",
+        "paragraphs": [
+          "Cu from math import sqrt, gcd aducem numai funcțiile de care avem nevoie și le apelăm direct, fără prefix. Cu as dăm un nume mai scurt unui modul sau unei funcții.",
+          "Dacă programul are deja o funcție proprie gcd, importul o înlocuiește, iar o definiție scrisă după import înlocuiește funcția importată. Forma cu prefix evită astfel de conflicte.",
+          "Evităm from math import *, care aduce toate numele din modul. Programul devine greu de urmărit, deoarece nu se mai vede de unde provine fiecare funcție."
+        ],
+        "code": "from math import sqrt, gcd\nimport math as m\n\nprint(sqrt(2.25))\nprint(gcd(84, 126))\nprint(m.factorial(5))",
+        "output": "1.5\n42\n120"
+      },
+      {
+        "title": "Scrierea unui modul propriu",
+        "paragraphs": [
+          "Orice fișier cu extensia .py poate fi importat. Scriem funcțiile despre cifre în fișierul cifre.py, iar în același folder scriem test.py, care le folosește. La import scriem numele fără extensie.",
+          "Funcțiile sunt scrise o singură dată și pot fi folosite în oricâte programe. Dacă îmbunătățim cifre.py, toate programele care îl importă folosesc noua variantă.",
+          "Numele fișierului trebuie să respecte regulile numelor de variabile, deci fără spații și fără cratimă. Nu îi dăm numele unui modul existent: un fișier propriu math.py sau random.py poate produce erori greu de înțeles."
+        ],
+        "code": "# fișierul cifre.py\ndef suma(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\ndef oglindit(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\n# fișierul test.py\nimport cifre\n\nprint(cifre.suma(5284))\nprint(cifre.oglindit(5284))",
+        "output": "19\n4825"
+      },
+      {
+        "title": "La ce folosește __name__",
+        "paragraphs": [
+          "La import, Python execută tot fișierul importat, inclusiv instrucțiunile din afara funcțiilor. Dacă în cifre.py am lăsat câteva teste, ele s-ar afișa și în programul care îl importă.",
+          "Variabila predefinită __name__ ne ajută să deosebim cele două situații. Când fișierul este pornit direct, ea are valoarea \"__main__\". Când este importat, conține numele modulului, aici \"patrate\".",
+          "Punem testele sub if __name__ == \"__main__\":. Ele se execută numai la pornirea directă, cum arată figura 1. Mai jos este rezultatul rulării fișierului patrate.py."
+        ],
+        "figure": {
+          "src": "/images/lectii/modul-name-main.svg",
+          "alt": "Același fișier patrate.py: pornit direct, __name__ este __main__ și testele se execută; importat din alt fișier, __name__ este patrate și testele sunt sărite.",
+          "caption": "Figura 1. Același fișier, două utilizări. Testele se execută numai la pornirea directă.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "# fișierul patrate.py\ndef patrat(n):\n    return n * n\n\nif __name__ == \"__main__\":\n    print(\"test:\", patrat(7))\n    print(__name__)",
+        "output": "test: 49\n__main__"
+      },
+      {
+        "title": "Funcții predefinite: min, max, abs, round",
+        "paragraphs": [
+          "Aceste funcții nu cer import. Funcțiile min și max primesc oricâte valori, iar abs returnează valoarea absolută.",
+          "Funcția round(x, z) rotunjește la z zecimale. Fără z, rotunjește la cel mai apropiat întreg și returnează un număr de tip int.",
+          "Atenție la jumătăți: round alege întregul par cel mai apropiat, deci round(2.5) este 2, iar round(3.5) este 4. Regula diferă de cea învățată la matematică, unde 2,5 se rotunjește la 3."
+        ],
+        "code": "print(min(8, -3, 5), max(8, -3, 5))\nprint(abs(-7.25))\nprint(round(3.14159, 2))\nprint(round(6.6))\nprint(round(2.5), round(3.5))",
+        "output": "-3 8\n7.25\n3.14\n7\n2 4"
+      },
+      {
+        "title": "int, floor, ceil și round pentru numere negative",
+        "paragraphs": [
+          "Pentru numere pozitive, int(x) și math.floor(x) dau același rezultat. Pentru numere negative, nu: int elimină partea zecimală, deci se apropie de 0, iar floor coboară la întregul mai mic sau egal cu x.",
+          "Pentru −2.7, int dă −2, iar floor dă −3. Funcția ceil urcă la întregul mai mare sau egal cu x, deci dă −2. Funcția round alege cel mai apropiat întreg, aici −3. Figura 2 le așază pe axă.",
+          "Operatorul // se comportă ca floor: −27 // 10 este −3."
+        ],
+        "figure": {
+          "src": "/images/lectii/rotunjiri-axa.svg",
+          "alt": "Axa numerelor cu −2.7 și 2.7. Pentru −2.7, floor și round dau −3, iar int și ceil dau −2. Pentru 2.7, int și floor dau 2, iar ceil și round dau 3.",
+          "caption": "Figura 2. Funcția int se apropie de 0, floor merge la stânga, ceil la dreapta.",
+          "width": 720,
+          "height": 360
+        },
+        "code": "import math\n\nfor x in 2.7, -2.7:\n    print(x, int(x), math.floor(x), math.ceil(x), round(x))\nprint(-27 // 10)",
+        "output": "2.7 2 2 3 3\n-2.7 -2 -3 -2 -3\n-3"
+      },
+      {
+        "title": "Conversii: int, float și str",
+        "paragraphs": [
+          "Funcțiile int, float și str transformă valori dintr-un tip în altul. Le folosim des la citire, deoarece input() returnează întotdeauna un șir de caractere.",
+          "Expresia int(\"123\") dă numărul 123, dar int(\"12.5\") produce eroarea ValueError. Pentru un text cu zecimale trecem întâi prin float.",
+          "Operatorul + alipește șiruri, dar adună numere. De aceea \"12\" + \"30\" este \"1230\", iar int(\"12\") + int(\"30\") este 42."
+        ],
+        "code": "print(\"12\" + \"30\")\nprint(int(\"12\") + int(\"30\"))\nprint(float(\"12.5\") + 1)\nprint(int(float(\"12.5\")))\nprint(str(2026) + \"!\")",
+        "output": "1230\n42\n13.5\n12\n2026!"
+      },
+      {
+        "title": "Este pătrat perfect? sqrt sau isqrt",
+        "paragraphs": [
+          "Pentru a verifica dacă n este pătrat perfect, varianta cunoscută compară math.sqrt(n) cu partea ei întreagă. Pentru numere mici funcționează bine. Pentru numere foarte mari, sqrt lucrează cu valori reale, care au un număr limitat de cifre exacte, iar răspunsul poate fi greșit.",
+          "Numărul 10000000200000000 nu este pătrat perfect: este cu 1 mai mic decât 100000001 la pătrat. Totuși, sqrt dă exact 100000001.0, iar testul răspunde greșit True.",
+          "Funcția math.isqrt returnează partea întreagă a radicalului folosind numai numere întregi. Testul r * r == n este exact pentru orice număr natural."
+        ],
+        "code": "import math\n\nfor n in 49, 50, 10000000200000000:\n    aproximativ = math.sqrt(n) == int(math.sqrt(n))\n    r = math.isqrt(n)\n    exact = r * r == n\n    print(n, aproximativ, exact)",
+        "output": "49 True True\n50 False False\n10000000200000000 True False"
+      },
+      {
+        "title": "O problemă rezolvată cu module",
+        "paragraphs": [
+          "Se cunosc catetele a și b ale unui triunghi dreptunghic. Calculăm ipotenuza, o rotunjim la 3 zecimale și verificăm dacă este număr întreg.",
+          "Funcția returnează două rezultate: ipotenuza rotunjită și răspunsul logic. Pentru verificare folosim numere întregi și isqrt, deci nu depindem de rotunjiri. Funcția presupune că a și b sunt naturale nenule.",
+          "Pentru 5 și 12 se obține 13.0, iar pentru 2 și 3 se obține 3.606. Rezultatul lui round pentru un număr real rămâne real, de aceea apare 13.0."
+        ],
+        "code": "import math\n\ndef ipotenuza(a, b):\n    p = a * a + b * b\n    r = math.isqrt(p)\n    return round(math.sqrt(p), 3), r * r == p\n\nprint(ipotenuza(5, 12))\nprint(ipotenuza(2, 3))",
+        "output": "(13.0, True)\n(3.606, False)"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru a: int(7.9) este 7, abs(-3) este 3, deci a = 10. Pentru b: round(7.5) este 8, deoarece 8 este par, iar max(2, 5, -9) este 5, deci b = 13.",
+          "Pentru c: floor(-7.1) este cel mai mare întreg mai mic sau egal cu −7.1, adică −8. Dacă am fi folosit int, am fi obținut −7.",
+          "Programul afișează 10 13 -8."
+        ],
+        "code": "import math\n\na = int(7.9) + abs(-3)\nb = round(7.5) + max(2, 5, -9)\nc = math.floor(-7.1)\nprint(a, b, c)",
+        "output": "10 13 -8"
+      }
+    ],
+    "pitfalls": [
+      "Apelezi sqrt(9) după import math. Forma corectă este math.sqrt(9) sau from math import sqrt.",
+      "Îți numești fișierul math.py sau random.py. Python poate importa fișierul tău în locul modulului dorit.",
+      "Lași teste în afara blocului if __name__ == \"__main__\":, iar ele se execută la fiecare import.",
+      "Te aștepți ca round(2.5) să fie 3. Rezultatul este 2.",
+      "Folosești int pentru partea întreagă a unui număr negativ. Partea întreagă din matematică este math.floor.",
+      "Scrii int(\"12.5\") și obții ValueError."
+    ],
+    "exercises": [
+      {
+        "q": "Ce valori au int(-5.2), math.floor(-5.2), math.ceil(-5.2) și round(-5.2)?",
+        "a": "−5, −6, −5 și −5."
+      },
+      {
+        "q": "Ce valori au round(4.5), round(5.5) și round(10.5)?",
+        "a": "4, 6 și 10. La jumătăți se alege întregul par."
+      },
+      {
+        "q": "Scrie două moduri de a calcula 6! cu modulul math.",
+        "a": "import math urmat de math.factorial(6) sau from math import factorial urmat de factorial(6). Rezultatul este 720."
+      },
+      {
+        "q": "Fișierul calcul.py afișează „pornit” în afara oricărei funcții, iar sub if __name__ == \"__main__\": afișează „test”. Ce se afișează când test.py execută import calcul?",
+        "a": "Numai „pornit”. La import, __name__ este \"calcul\", deci blocul de test este sărit."
+      },
+      {
+        "q": "Se citesc trei temperaturi reale. Scrie o funcție care returnează minima, maxima și media rotunjită la două zecimale.",
+        "a": "def statistici(a, b, c):\n    return min(a, b, c), max(a, b, c), round((a + b + c) / 3, 2)\n\nPentru −2.5, 3 și 1.5 se obțin −2.5, 3 și 0.67."
+      },
+      {
+        "q": "Fără să folosești ceil, scrie o expresie pentru câte cutii de câte k obiecte sunt necesare pentru n obiecte, cu n și k naturale nenule.",
+        "a": "(n + k - 1) // k. Pentru n = 25 și k = 6 se obține 5."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Care este diferența dintre modul și bibliotecă?",
+        "a": "Un modul este un fișier cu cod care poate fi importat. O bibliotecă este o colecție de module. Biblioteca standard este instalată odată cu Python."
+      },
+      {
+        "q": "Ce alte module sunt utile?",
+        "a": "random pentru valori aleatoare, datetime pentru date calendaristice și fractions pentru fracții exacte. Toate fac parte din biblioteca standard."
+      },
+      {
+        "q": "De ce 0.1 + 0.2 nu este exact 0.3?",
+        "a": "Numerele reale sunt memorate în baza 2, cu un număr limitat de cifre, iar 0.1 nu are o reprezentare exactă. Pentru afișare folosim round sau un format precum {x:.2f}."
+      },
+      {
+        "q": "Unde se scriu instrucțiunile import?",
+        "a": "La începutul fișierului, ca să se vadă imediat de ce module depinde programul."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/subprograme/introducere-poo-clase-obiecte",
+        "label": "Introducere în programarea orientată pe obiecte"
+      },
+      {
+        "to": "/invata/subprograme/variabile-locale-si-globale",
+        "label": "Variabile locale și globale"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr în Python"
+      }
+    ]
+  },
+  {
+    "slug": "introducere-poo-clase-obiecte",
+    "chapterSlug": "subprograme",
+    "title": "Introducere în POO cu Python: clasă, obiect, atribut, metodă",
+    "description": "Ce înseamnă clasă, obiect, atribut și metodă, explicat cu clase gata făcute: Fraction pentru fracții exacte și Decimal pentru sume de bani.",
+    "intro": [
+      "Un număr întreg, un șir de caractere sau o fracție nu sunt doar valori. Fiecare vine împreună cu operațiile potrivite pentru el. Această idee stă la baza programării orientate pe obiecte, prescurtat POO: datele și operațiile care le prelucrează sunt grupate împreună.",
+      "Învățăm vocabularul de bază, clasă, obiect, atribut și metodă, folosind clase care există deja în Python. Clasa Fraction este un exemplu bun, pentru că rezolvă probleme pe care le-am rezolvat deja cu funcții: simplificarea și adunarea fracțiilor."
+    ],
+    "sections": [
+      {
+        "title": "Clasă și obiect",
+        "paragraphs": [
+          "O clasă este un model care descrie ce date au obiectele de un anumit fel și ce operații pot face. Un obiect este o realizare concretă a modelului. Planul unei case este clasa, iar casele construite după el sunt obiectele. Un obiect se mai numește și instanță a clasei sale.",
+          "În Python, orice valoare este un obiect. Numărul 25 este un obiect al clasei int, iar 7.5 este un obiect al clasei float. Funcția type ne spune clasa unui obiect, iar isinstance verifică dacă un obiect aparține unei clase.",
+          "Dintr-o clasă putem crea oricâte obiecte, fiecare cu datele lui."
+        ],
+        "code": "print(type(25))\nprint(type(7.5))\nprint(type(\"Ana\"))\nprint(isinstance(25, int), isinstance(25, str))",
+        "output": "<class 'int'>\n<class 'float'>\n<class 'str'>\nTrue False"
+      },
+      {
+        "title": "Crearea unui obiect: clasa Fraction",
+        "paragraphs": [
+          "Clasa Fraction se află în modulul fractions și lucrează cu fracții exacte. Un obiect se creează scriind numele clasei urmat de paranteze, ca la apelul unei funcții: Fraction(8, 12).",
+          "La creare, fracția este simplificată automat, deci Fraction(8, 12) devine 2/3. Variabilele f și g memorează două obiecte diferite ale aceleiași clase, cum arată figura 1.",
+          "Numitorul nu poate fi 0: Fraction(1, 0) produce eroarea ZeroDivisionError."
+        ],
+        "figure": {
+          "src": "/images/lectii/clasa-si-obiecte-fraction.svg",
+          "alt": "Clasa Fraction, cu atributele numerator și denominator, este modelul după care sunt create două obiecte: f, cu valorile 2 și 3, și g, cu valorile 5 și 4.",
+          "caption": "Figura 1. O singură clasă, două obiecte. Fiecare are propriile valori ale atributelor.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "from fractions import Fraction\n\nf = Fraction(8, 12)\ng = Fraction(5, 4)\nprint(f)\nprint(g)\nprint(type(f) == type(g))",
+        "output": "2/3\n5/4\nTrue"
+      },
+      {
+        "title": "Atribute",
+        "paragraphs": [
+          "Atributele sunt datele care descriu un obiect. Un obiect Fraction are atributele numerator, numărătorul, și denominator, numitorul. Le accesăm cu operatorul punct: f.numerator.",
+          "După simplificare, atributele lui Fraction(8, 12) sunt 2 și 3, nu 8 și 12. Dacă avem nevoie de valorile inițiale, le memorăm separat.",
+          "Atributele se scriu fără paranteze, deoarece sunt valori, nu operații."
+        ],
+        "code": "from fractions import Fraction\n\nf = Fraction(8, 12)\nprint(f.numerator)\nprint(f.denominator)\nprint(f.numerator + f.denominator)\nprint(Fraction(10, 5).denominator)",
+        "output": "2\n3\n5\n1"
+      },
+      {
+        "title": "Metode",
+        "paragraphs": [
+          "Metodele sunt operațiile pe care le poate face un obiect. Se apelează tot cu operatorul punct, dar cu paranteze, pentru că sunt funcții care aparțin clasei. Figura 2 arată cele două forme.",
+          "Metoda is_integer a clasei float spune dacă un număr real nu are parte zecimală. Metoda bit_length a clasei int spune câte cifre are numărul în baza 2. Metoda limit_denominator a clasei Fraction caută fracția cea mai apropiată cu numitorul cel mult egal cu valoarea dată.",
+          "Diferența față de o funcție obișnuită este că metoda știe obiectul pentru care a fost apelată: în x.is_integer(), obiectul este x."
+        ],
+        "figure": {
+          "src": "/images/lectii/atribut-metoda-sintaxa.svg",
+          "alt": "Comparație între f.numerator, atribut scris fără paranteze, care este o valoare a obiectului, și x.is_integer(), metodă scrisă cu paranteze, care este o operație.",
+          "caption": "Figura 2. Fără paranteze pentru atribute, cu paranteze pentru metode.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "from fractions import Fraction\n\nx = 5.0\ny = 5.5\nprint(x.is_integer(), y.is_integer())\nn = 53\nprint(n.bit_length())\np = Fraction(\"3.14159\")\nprint(p.limit_denominator(10))",
+        "output": "True False\n6\n22/7"
+      },
+      {
+        "title": "Operații cu fracții exacte",
+        "paragraphs": [
+          "Obiectele Fraction pot fi adunate, scăzute, înmulțite, împărțite și comparate cu operatorii obișnuiți. Rezultatul este tot un obiect Fraction, simplificat automat.",
+          "În lecția despre funcții cu parametri am scris funcțiile cmmdc și aduna pentru a calcula 5/12 + 7/18 = 29/36. Clasa Fraction face același lucru, dar algoritmul lui Euclid este ascuns în interiorul ei.",
+          "Putem combina fracții cu numere întregi: 1 - a este tot o fracție exactă."
+        ],
+        "code": "from fractions import Fraction\n\na = Fraction(5, 12)\nb = Fraction(7, 18)\nprint(a + b)\nprint(a * b)\nprint(1 - a)\nprint(a > b, max(a, b))",
+        "output": "29/36\n35/216\n7/12\nTrue 5/12"
+      },
+      {
+        "title": "De ce nu folosim întotdeauna float",
+        "paragraphs": [
+          "Numerele de tip float au un număr limitat de cifre binare. Valoarea 0.1 nu se poate scrie exact în baza 2, așa cum 1/3 nu se poate scrie exact cu zecimale. De aceea 0.1 + 0.2 nu este egal cu 0.3.",
+          "Cu Fraction, calculul este exact, iar comparația dă rezultatul așteptat. Dezavantajul este viteza: operațiile cu fracții sunt mai lente.",
+          "Fracția se creează din întregi sau dintr-un șir de caractere. Fraction(\"0.1\") este exact 1/10, dar Fraction(0.1) preia valoarea deja aproximată."
+        ],
+        "code": "from fractions import Fraction\n\nprint(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\na = Fraction(\"0.1\")\nb = Fraction(\"0.2\")\nprint(a + b, a + b == Fraction(\"0.3\"))\nprint(Fraction(0.1) == Fraction(\"0.1\"))",
+        "output": "0.30000000000000004\nFalse\n3/10 True\nFalse"
+      },
+      {
+        "title": "Clasa Decimal pentru sume de bani",
+        "paragraphs": [
+          "Clasa Decimal din modulul decimal lucrează cu numere zecimale exact așa cum le scriem. Este potrivită pentru prețuri, unde o eroare de un ban nu este acceptabilă.",
+          "Obiectele se creează din șiruri de caractere, ca la Fraction. Zecimalele scrise se păstrează: Decimal(\"0.10\") * 3 este 0.30.",
+          "Alegem clasa după problemă: int pentru numărare, Fraction pentru rapoarte exacte, Decimal pentru bani, float pentru măsurători, unde o aproximare foarte bună este suficientă."
+        ],
+        "code": "from decimal import Decimal\n\nprint(0.1 * 3)\nprint(Decimal(\"0.10\") * 3)\npret = Decimal(\"19.99\")\ntotal = pret * 3 + Decimal(\"5.50\")\nprint(total)",
+        "output": "0.30000000000000004\n0.30\n65.47"
+      },
+      {
+        "title": "O privire spre clasele proprii",
+        "paragraphs": [
+          "Putem defini și clase proprii. Clasa Dreptunghi descrie obiecte cu două atribute, lungime și latime, și cu metoda arie. Metoda specială __init__ se execută automat la crearea obiectului și îi stabilește atributele.",
+          "Parametrul self este obiectul pentru care se execută metoda. La apelul d.arie() nu îl scriem, Python îl transmite automat.",
+          "Acesta este numai un exemplu de citit. Definirea claselor este prezentată pe larg în capitolul Clase și obiecte."
+        ],
+        "code": "class Dreptunghi:\n    def __init__(self, lungime, latime):\n        self.lungime = lungime\n        self.latime = latime\n\n    def arie(self):\n        return self.lungime * self.latime\n\nd = Dreptunghi(5, 3)\ne = Dreptunghi(10, 2)\nprint(d.lungime, d.arie())\nprint(e.lungime, e.arie())",
+        "output": "5 15\n10 20"
+      },
+      {
+        "title": "O problemă rezolvată cu fracții",
+        "paragraphs": [
+          "Un rezervor se umple prin două robinete. În prima oră se umple 3/8 din el, iar în a doua oră încă 1/6. Ce fracție este plină și cât mai rămâne?",
+          "Adunăm cele două fracții și scădem rezultatul din 1. Clasa Fraction găsește singură numitorul comun și simplifică.",
+          "Programul nu conține niciun cmmdc și nicio aducere la același numitor. Aceasta este una dintre ideile POO: folosim un obiect prin operațiile lui, fără să ne intereseze cum sunt scrise în interior."
+        ],
+        "code": "from fractions import Fraction\n\nora1 = Fraction(3, 8)\nora2 = Fraction(1, 6)\nplin = ora1 + ora2\nrest = 1 - plin\nprint(\"plin:\", plin)\nprint(\"rămas:\", rest)\nprint(\"mai mult de jumătate:\", plin > Fraction(1, 2))",
+        "output": "plin: 13/24\nrămas: 11/24\nmai mult de jumătate: True"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Programul adună pe rând fracțiile 1/(1·2), 1/(2·3), 1/(3·4) și 1/(4·5), afișând sumele parțiale. Primele două sunt 1/2 și 1/2 + 1/6 = 2/3.",
+          "Se observă o regulă: după k pași, suma este k/(k + 1). Se explică prin egalitatea 1/(k·(k + 1)) = 1/k − 1/(k + 1): la adunare, termenii intermediari se reduc.",
+          "Variabila s pornește de la Fraction(0), ca suma să fie exactă încă de la început. Cu float am vedea valori aproximative, iar regula ar fi greu de observat."
+        ],
+        "code": "from fractions import Fraction\n\ns = Fraction(0)\nfor k in range(1, 5):\n    s += Fraction(1, k * (k + 1))\n    print(s, end=\" \")",
+        "output": "1/2 2/3 3/4 4/5"
+      }
+    ],
+    "pitfalls": [
+      "Scrii paranteze la un atribut: f.numerator() produce eroarea TypeError.",
+      "Uiți parantezele la o metodă: x.is_integer nu calculează nimic, ci se referă la metoda însăși.",
+      "Confunzi clasa cu obiectul: Fraction este clasa, iar Fraction(2, 3) este un obiect.",
+      "Creezi fracții sau numere Decimal din float, de exemplu Decimal(0.1), și preiei eroarea de aproximare.",
+      "Folosești Fraction fără instrucțiunea from fractions import Fraction și obții NameError.",
+      "Te aștepți ca Fraction(8, 12) să păstreze numitorul 12. Fracția este simplificată la creare."
+    ],
+    "exercises": [
+      {
+        "q": "Care sunt clase și care sunt obiecte: int, 25, Fraction, Fraction(3, 4), float, 7.5?",
+        "a": "Clase: int, Fraction și float. Obiecte: 25, Fraction(3, 4) și 7.5."
+      },
+      {
+        "q": "Ce afișează print(Fraction(18, 24).denominator)?",
+        "a": "4, deoarece fracția se simplifică la 3/4."
+      },
+      {
+        "q": "În expresia x.is_integer(), care este obiectul și care este metoda?",
+        "a": "Obiectul este x, iar metoda este is_integer."
+      },
+      {
+        "q": "Un elev citește 6/14 dintr-o carte luni, 1/6 marți și 3/10 miercuri. Scrie programul care află cât a citit și cât mai are.",
+        "a": "from fractions import Fraction\ntotal = Fraction(6, 14) + Fraction(1, 6) + Fraction(3, 10)\nprint(total, 1 - total)\n\nSe afișează 94/105 11/105."
+      },
+      {
+        "q": "Ce clasă alegi pentru suma de plată la un magazin și de ce?",
+        "a": "Decimal, deoarece lucrează exact cu zecimalele scrise, fără aproximările tipului float."
+      },
+      {
+        "q": "Dă exemplu de două atribute și două metode pentru o clasă ContBancar.",
+        "a": "Atribute: titular și sold. Metode: depune și retrage. Atributele sunt date, metodele sunt operații."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ce înseamnă instanță?",
+        "a": "Este alt nume pentru obiect, folosit când vrem să arătăm clasa din care provine: 25 este o instanță a clasei int."
+      },
+      {
+        "q": "Care este diferența dintre funcție și metodă?",
+        "a": "Metoda este o funcție definită într-o clasă și se apelează pentru un obiect, cu operatorul punct. O funcție obișnuită se apelează direct, după nume."
+      },
+      {
+        "q": "De ce se scrie Fraction cu majusculă, iar int cu literă mică?",
+        "a": "Prin convenție, numele claselor încep cu majusculă. Clasele de bază, precum int, float și str, se scriu cu literă mică din motive istorice."
+      },
+      {
+        "q": "Trebuie să știu să definesc clase în clasa a IX-a?",
+        "a": "La început este suficient să înțelegi noțiunile și să folosești clase existente. Definirea claselor proprii este tratată separat, în capitolul Clase și obiecte."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/clase-si-obiecte",
+        "label": "Clase și obiecte: definirea claselor proprii"
+      },
+      {
+        "to": "/invata/subprograme/module-si-functii-predefinite",
+        "label": "Module și funcții predefinite"
+      },
+      {
+        "to": "/invata/subprograme/functii-cu-parametri",
+        "label": "Funcții cu parametri în Python"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+        "label": "Cmmdc și cmmmc: algoritmul lui Euclid"
       }
     ]
   }

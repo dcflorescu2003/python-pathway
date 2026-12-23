@@ -1118,6 +1118,12 @@
     "q": "Pot mări limita de recursivitate?",
     "a": "Da, cu sys.setrecursionlimit, dar adâncimile foarte mari pot bloca programul; de obicei e mai bine o variantă iterativă."
    }
+  ],
+  "related": [
+   {
+    "to": "/invata/subprograme/variabile-locale-si-globale",
+    "label": "Variabile locale și stiva de apeluri"
+   }
   ]
  },
  {

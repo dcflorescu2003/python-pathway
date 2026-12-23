@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>Variabila __name__ la pornire directă și la import</title>
+  <desc>Pornit direct: __main__, testele se execută. Importat: patrate, testele sunt sărite.</desc>
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="240" y="20" width="240" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="54" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">patrate.py</text>
+  <path d="M300 80 L190 118 M202 119 L190 118 L199 110" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M420 80 L530 118 M521 110 L530 118 L518 119" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="140" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">pornit direct</text>
+  <rect x="40" y="156" width="300" height="76" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="190" y="187" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">__name__</text>
+  <text x="190" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">"__main__"</text>
+  <path d="M190 236 L190 268 M195 257 L190 268 L185 257" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="40" y="272" width="300" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="190" y="305" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">testele se execută</text>
+  <text x="530" y="140" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">importat: import patrate</text>
+  <rect x="380" y="156" width="300" height="76" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="530" y="187" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">__name__</text>
+  <text x="530" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">"patrate"</text>
+  <path d="M530 236 L530 268 M535 257 L530 268 L525 257" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="380" y="272" width="300" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="530" y="305" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">testele sunt sărite</text>
+  <text x="360" y="358" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#cfd3e0" text-anchor="middle">if __name__ == "__main__":</text>
+</svg>

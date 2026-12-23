@@ -49,3 +49,8 @@
 - [x] Articol exact, două figuri SVG, legături noi și navigare fără derulare laterală.
 - [x] Termenul „divizori proprii” corectat numai în secțiunea indicată din teorie.
 - [x] Sitemap cu 126 de adrese unice, prerender 126/126, 269 de teste și verificări în browser la 360/700/1280 px.
+
+# Capitolul Subprograme: cinci lecții
+- [x] Cinci articole exacte, zece figuri SVG, legături noi din „Baze de numerație” și „Cum funcționează recursivitatea”.
+- [x] Sitemap cu 135 de adrese unice; verificare în browser pe desktop și telefon (figuri, canonical, „Vezi și”, patru marcaje roșii, anterior/următor).
+- [x] Prerender regenerat (135/135) și toate testele trecute.

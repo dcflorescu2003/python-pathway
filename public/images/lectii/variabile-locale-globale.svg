@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>Variabile locale și globale cu același nume</title>
+  <desc>x global este 100, f are x local 20, g folosește x global.</desc>
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="20" y="20" width="680" height="300" rx="10" fill="none" stroke="#3a4058" stroke-width="2"/>
+  <text x="40" y="48" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#aeb4c8" text-anchor="start">spațiul global</text>
+  <rect x="290" y="60" width="140" height="56" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">x = 100</text>
+  <rect x="60" y="150" width="260" height="140" rx="10" fill="#181b29" stroke="#00e5a0" stroke-width="2"/>
+  <text x="80" y="178" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700" fill="#00e5a0" text-anchor="start">f()</text>
+  <rect x="120" y="200" width="140" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="190" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">x = 20</text>
+  <rect x="400" y="150" width="260" height="140" rx="10" fill="#181b29" stroke="#ffb84d" stroke-width="2"/>
+  <text x="420" y="178" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700" fill="#ffb84d" text-anchor="start">g()</text>
+  <text x="530" y="234" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#7f869e" text-anchor="middle">fără x local</text>
+  <path d="M500 146 L416 120 M425 128 L416 120 L428 118" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="278" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">folosește x-ul ei</text>
+  <text x="530" y="278" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">îl folosește pe cel global</text>
+  <text x="360" y="352" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Căutarea numelui: întâi local, apoi global, apoi printre numele predefinite.</text>
+</svg>

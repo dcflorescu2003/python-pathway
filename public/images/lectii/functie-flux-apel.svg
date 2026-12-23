@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Ordinea de executare la apelul unei funcții</title>
+  <desc>A, apoi mesaj() afișează B, C, din nou mesaj() afișează B, D.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="170" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">programul principal</text>
+  <text x="530" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">funcția mesaj</text>
+  <rect x="60" y="56" width="220" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="170" y="83" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">print("A")</text>
+  <rect x="60" y="114" width="220" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="170" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">mesaj()</text>
+  <rect x="60" y="172" width="220" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="170" y="199" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">print("C")</text>
+  <rect x="60" y="230" width="220" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="170" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">mesaj()</text>
+  <rect x="60" y="288" width="220" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="170" y="315" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">print("D")</text>
+  <rect x="420" y="114" width="220" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="530" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">print("B")</text>
+  <rect x="420" y="230" width="220" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="530" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">print("B")</text>
+  <path d="M284 128 L414 128 M403 123 L414 128 L403 133" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M414 148 L284 148 M295 153 L284 148 L295 143" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <path d="M284 244 L414 244 M403 239 L414 244 L403 249" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M414 264 L284 264 M295 269 L284 264 L295 259" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="349" y="120" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">apel</text>
+  <text x="349" y="166" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">revenire</text>
+  <text x="349" y="236" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">apel</text>
+  <text x="349" y="282" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">revenire</text>
+  <text x="360" y="380" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#cfd3e0" text-anchor="middle">Se afișează, pe rânduri: A B C B D</text>
+</svg>

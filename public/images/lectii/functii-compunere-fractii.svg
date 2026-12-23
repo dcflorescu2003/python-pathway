@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Compunerea funcțiilor aduna și cmmdc</title>
+  <desc>Programul apelează aduna(5, 12, 7, 18), care apelează cmmdc(174, 216) = 6 și returnează 29, 36.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="220" y="28" width="280" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="64" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">programul principal</text>
+  <rect x="220" y="158" width="280" height="76" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="189" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">aduna</text>
+  <text x="360" y="216" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">m = 174, n = 216</text>
+  <rect x="220" y="288" width="280" height="76" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="332" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">cmmdc(174, 216)</text>
+  <path d="M290 92 L290 152 M295 141 L290 152 L285 141" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="270" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#00e5a0" text-anchor="end">5, 12, 7, 18</text>
+  <path d="M430 152 L430 92 M425 103 L430 92 L435 103" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="450" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#7cc4ff" text-anchor="start">29, 36</text>
+  <path d="M290 238 L290 282 M295 271 L290 282 L285 271" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="270" y="266" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#ffb84d" text-anchor="end">174, 216</text>
+  <path d="M430 282 L430 238 M425 249 L430 238 L435 249" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="450" y="266" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#7cc4ff" text-anchor="start">6</text>
+  <text x="110" y="384" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">parametrii coboară</text>
+  <text x="600" y="384" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">rezultatele urcă</text>
+</svg>
