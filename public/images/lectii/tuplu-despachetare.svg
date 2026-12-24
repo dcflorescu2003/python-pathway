@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>Despachetarea unui tuplu</title>
+  <desc>nume, clasa, media = elev; primul, *restul.</desc>
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="190" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">nume, clasa, media = elev</text>
+  <rect x="24" y="56" width="104" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="76" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">"Ana"</text>
+  <path d="M76 112 L76 150 M81 139 L76 150 L71 139" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="24" y="156" width="104" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="76" y="188" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">nume</text>
+  <rect x="136" y="56" width="104" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="188" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">10</text>
+  <path d="M188 112 L188 150 M193 139 L188 150 L183 139" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="136" y="156" width="104" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="188" y="188" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">clasa</text>
+  <rect x="248" y="56" width="104" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="300" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">9.5</text>
+  <path d="M300 112 L300 150 M305 139 L300 150 L295 139" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="248" y="156" width="104" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="300" y="188" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">media</text>
+  <text x="540" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">primul, *restul = t</text>
+  <rect x="388" y="56" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="423" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">7</text>
+  <rect x="466" y="56" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="501" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">8</text>
+  <rect x="544" y="56" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="579" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">9</text>
+  <rect x="622" y="56" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="657" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">10</text>
+  <path d="M423 112 L423 150 M428 139 L423 150 L418 139" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="378" y="156" width="90" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="423" y="187" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">primul</text>
+  <path d="M466 116 L692 116" stroke="#ffb84d" stroke-width="3"/>
+  <path d="M579 118 L579 150 M584 139 L579 150 L574 139" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="484" y="156" width="190" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="579" y="187" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">restul</text>
+  <text x="423" y="240" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">7</text>
+  <text x="579" y="240" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">[8, 9, 10]</text>
+  <text x="188" y="240" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">câte o variabilă pentru fiecare element</text>
+  <rect x="180" y="280" width="360" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="309" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">a, b = b, a</text>
+  <text x="360" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Aceeași idee permite interschimbarea a două variabile.</text>
+</svg>

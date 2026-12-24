@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>Modelul cheie-valoare</title>
+  <desc>Ana: 10, Dan: 8, Mia: 10.</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="200" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">chei</text>
+  <text x="520" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">valori</text>
+  <rect x="120" y="62" width="160" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="200" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">"Ana"</text>
+  <path d="M288 90 L432 90 M421 85 L432 90 L421 95" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="440" y="62" width="160" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="520" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">10</text>
+  <rect x="120" y="138" width="160" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="200" y="172" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">"Dan"</text>
+  <path d="M288 166 L432 166 M421 161 L432 166 L421 171" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="440" y="138" width="160" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="520" y="172" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">8</text>
+  <rect x="120" y="214" width="160" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="200" y="248" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">"Mia"</text>
+  <path d="M288 242 L432 242 M421 237 L432 242 L421 247" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="440" y="214" width="160" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="520" y="248" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">10</text>
+  <text x="200" y="306" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">distincte</text>
+  <text x="520" y="306" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">se pot repeta</text>
+  <text x="360" y="334" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">note["Dan"] este 8</text>
+</svg>

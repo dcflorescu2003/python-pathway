@@ -99,7 +99,7 @@ export const learnChapters: LearnChapter[] = [
     grade: 10,
     title: "Tupluri și dicționare",
     description:
-      "Structuri de date Python: tupluri și despachetare, dicționare cheie-valoare, frecvențe cu dict și Counter și eficiența căutării după cheie.",
+      "Structuri de date Python: tupluri și despachetare, dicționare cheie-valoare, frecvențe și grupări, metodele clasei dict, combinarea dicționarelor și alegerea structurii potrivite.",
   },
   {
     slug: "matrice",

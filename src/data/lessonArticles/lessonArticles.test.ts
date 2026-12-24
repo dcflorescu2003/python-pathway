@@ -163,6 +163,14 @@ describe("lesson articles", () => {
       "criptarea-textelor · Greșeala de evitat: contorul care avansează la spații",
       "analiza-unui-text · Greșeala de evitat: punctuația ștearsă",
       "probleme-rezolvate-siruri · Greșeala de evitat: ultimul număr pierdut",
+      "tupluri-in-python · Greșeala de evitat: tuplul cu un singur element",
+      "tupluri-in-python · Greșeala de evitat: modificarea unui element",
+      "dictionare-in-python · Greșeala de evitat: cheia care lipsește",
+      "dictionare-in-python · Greșeala de evitat: ștergerea în timpul parcurgerii",
+      "metodele-dictionarelor · Greșeala de evitat: fromkeys cu o listă",
+      "frecvente-si-grupari · Greșeala de evitat: += pentru o cheie nouă",
+      "frecvente-si-grupari · Greșeala de evitat: lista înlocuită la fiecare pas",
+      "dictionare-aplicatii · Greșeala de evitat: apelul în locul funcției",
     ]);
   });
 

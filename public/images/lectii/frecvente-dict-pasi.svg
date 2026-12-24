@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Dicționarul de frecvențe, pas cu pas</title>
+  <desc>da nu da poate da nu</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="110" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">cuvântul</text>
+  <text x="300" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">f[da]</text>
+  <text x="450" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">f[nu]</text>
+  <text x="600" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">f[poate]</text>
+  <rect x="40" y="50" width="140" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="110" y="79" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">da</text>
+  <rect x="240" y="50" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="300" y="79" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <rect x="390" y="50" width="120" height="46" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="450" y="79" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7f869e" text-anchor="middle">-</text>
+  <rect x="540" y="50" width="120" height="46" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="600" y="79" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7f869e" text-anchor="middle">-</text>
+  <rect x="40" y="106" width="140" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="110" y="135" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">nu</text>
+  <rect x="240" y="106" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="300" y="135" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="390" y="106" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="450" y="135" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <rect x="540" y="106" width="120" height="46" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="600" y="135" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7f869e" text-anchor="middle">-</text>
+  <rect x="40" y="162" width="140" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="110" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">da</text>
+  <rect x="240" y="162" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="300" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">2</text>
+  <rect x="390" y="162" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="450" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="540" y="162" width="120" height="46" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="600" y="191" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7f869e" text-anchor="middle">-</text>
+  <rect x="40" y="218" width="140" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="110" y="247" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">poate</text>
+  <rect x="240" y="218" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="300" y="247" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <rect x="390" y="218" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="450" y="247" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="540" y="218" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="600" y="247" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <rect x="40" y="274" width="140" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="110" y="303" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">da</text>
+  <rect x="240" y="274" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="300" y="303" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">3</text>
+  <rect x="390" y="274" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="450" y="303" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="540" y="274" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="600" y="303" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="40" y="330" width="140" height="46" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="110" y="359" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">nu</text>
+  <rect x="240" y="330" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="300" y="359" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <rect x="390" y="330" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="450" y="359" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">2</text>
+  <rect x="540" y="330" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="600" y="359" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="360" y="408" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Verde: valoarea modificată la pasul curent. Liniuță: cheia nu există încă.</text>
+</svg>
