@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Metodele care modifică o mulțime</title>
+  <desc>add, update, remove, discard, pop, clear.</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="95" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">metoda</text>
+  <text x="306" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">ce face</text>
+  <text x="571" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">situația-limită</text>
+  <rect x="20" y="48" width="150" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="95" y="77" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">add(x)</text>
+  <rect x="178" y="48" width="256" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="306" y="77" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">adaugă un element</text>
+  <rect x="442" y="48" width="258" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="571" y="77" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">există: nicio schimbare</text>
+  <rect x="20" y="104" width="150" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="95" y="133" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">update(C)</text>
+  <rect x="178" y="104" width="256" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="306" y="133" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">adaugă elementele lui C</text>
+  <rect x="442" y="104" width="258" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="571" y="133" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">există: nicio schimbare</text>
+  <rect x="20" y="160" width="150" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="95" y="189" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">remove(x)</text>
+  <rect x="178" y="160" width="256" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="306" y="189" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">șterge x</text>
+  <rect x="442" y="160" width="258" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="571" y="189" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">lipsește: KeyError</text>
+  <rect x="20" y="216" width="150" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="95" y="245" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">discard(x)</text>
+  <rect x="178" y="216" width="256" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="306" y="245" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">șterge x</text>
+  <rect x="442" y="216" width="258" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="571" y="245" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">lipsește: nicio eroare</text>
+  <rect x="20" y="272" width="150" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="95" y="301" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">pop()</text>
+  <rect x="178" y="272" width="256" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="306" y="301" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">șterge și returnează unul</text>
+  <rect x="442" y="272" width="258" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="571" y="301" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">mulțime vidă: KeyError</text>
+  <rect x="20" y="328" width="150" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="95" y="357" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">clear()</text>
+  <rect x="178" y="328" width="256" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="306" y="357" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">șterge tot</text>
+  <rect x="442" y="328" width="258" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="571" y="357" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">rămâne set()</text>
+  <text x="360" y="404" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Portocaliu: situația produce o eroare.</text>
+</svg>

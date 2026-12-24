@@ -17,13 +17,13 @@ describe("grade learning catalogue", () => {
     for (const s of simulators) expect(urls).toContain(`/simulatoare/${s.slug}`);
     for (const c of learnChapters) expect(urls).toContain(`/invata/${c.slug}`);
   });
-  it("numbers the public chapters by their position, from 1 to 17", () => {
-    expect(learnChapters).toHaveLength(17);
+  it("numbers the public chapters by their position, from 1 to 19", () => {
+    expect(learnChapters).toHaveLength(19);
     expect(learnChapters.map((c) => c.number)).toEqual(learnChapters.map((_, i) => i + 1));
     expect(learnChapters.map((c) => c.slug)).toEqual([
       "recapitulare-fundamente", "prelucrari-numerice", "subprograme", "fisiere-interfete", "liste-organizare", "generare-sortare",
-      "siruri-de-caractere", "tupluri-dictionare-multimi", "matrice", "recursivitate", "eficienta-si-sume-partiale",
-      "greedy-divide-et-impera", "backtracking-programare-dinamica", "programare-dinamica-probleme-clasice", "grafuri", "clase-si-obiecte", "arbori",
+      "liste-ordonate", "multimi", "siruri-de-caractere", "tupluri-dictionare-multimi", "matrice", "recursivitate", "greedy-divide-et-impera", "eficienta-si-sume-partiale",
+      "backtracking-programare-dinamica", "programare-dinamica-probleme-clasice", "grafuri", "clase-si-obiecte", "arbori",
     ]);
   });
   it("keeps every chapter bound to its original theory id", () => {

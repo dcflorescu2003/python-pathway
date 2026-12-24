@@ -66,9 +66,27 @@ export const learnChapters: LearnChapter[] = [
       "Generarea sistematică a secvențelor (Fibonacci, factorial), sortare prin selecție, metoda bulelor, sortarea cu liste de frecvență și compararea metodelor.",
   },
   {
+    slug: "liste-ordonate",
+    chapterId: "x0",
+    number: 7,
+    grade: 10,
+    title: "Liste ordonate: căutare și interclasare",
+    description:
+      "Căutarea secvențială și căutarea binară în Python, prima apariție și numărarea valorilor, interclasarea a două liste ordonate și tehnica celor doi indici.",
+  },
+  {
+    slug: "multimi",
+    chapterId: "x6",
+    number: 8,
+    grade: 10,
+    title: "Mulțimi",
+    description:
+      "Clasa set în Python: creare, apartenență, metode de adăugare și ștergere, reuniune, intersecție, diferență, incluziune și alegerea între mulțimi și liste.",
+  },
+  {
     slug: "siruri-de-caractere",
     chapterId: "x1",
-    number: 7,
+    number: 9,
     grade: 10,
     title: "Șiruri de caractere",
     description:
@@ -77,16 +95,16 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "tupluri-dictionare-multimi",
     chapterId: "x3",
-    number: 8,
+    number: 10,
     grade: 10,
-    title: "Tupluri, dicționare și mulțimi",
+    title: "Tupluri și dicționare",
     description:
-      "Structuri de date Python: tupluri și despachetare, dicționare cheie-valoare, frecvențe cu dict și Counter, operații cu mulțimi și eficiența căutării.",
+      "Structuri de date Python: tupluri și despachetare, dicționare cheie-valoare, frecvențe cu dict și Counter și eficiența căutării după cheie.",
   },
   {
     slug: "matrice",
     chapterId: "x2",
-    number: 9,
+    number: 11,
     grade: 10,
     title: "Matrice (tablouri bidimensionale)",
     description:
@@ -95,34 +113,34 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "recursivitate",
     chapterId: "x4",
-    number: 10,
+    number: 12,
     grade: 10,
     title: "Recursivitate",
     description:
       "Funcții recursive în Python: cazul de bază, stiva de apeluri, exemple pe numere, liste și șiruri, memoizare pentru Fibonacci și alegerea între recursiv și iterativ.",
   },
   {
+    slug: "greedy-divide-et-impera",
+    chapterId: "xi1",
+    number: 13,
+    grade: 10,
+    title: "Divide et Impera și Greedy",
+    description:
+      "Tehnici de programare: Divide et Impera, căutarea binară, sortarea prin interclasare (Merge Sort) și metoda Greedy, cu exemple și contraexemple în Python.",
+  },
+  {
     slug: "eficienta-si-sume-partiale",
     chapterId: "x5",
-    number: 11,
+    number: 14,
     grade: 10,
     title: "Eficiența algoritmilor și sume parțiale",
     description:
       "Complexitate timp și memorie, notația O, prelucrare din zbor pentru Bacalaureat, vectori de frecvență, sume parțiale, algoritmul lui Kadane și ridicarea la putere rapidă în Python.",
   },
   {
-    slug: "greedy-divide-et-impera",
-    chapterId: "xi1",
-    number: 12,
-    grade: 11,
-    title: "Greedy și Divide et Impera",
-    description:
-      "Tehnici de programare: metoda Greedy cu exemple și contraexemple, Divide et Impera, căutarea binară și sortarea prin interclasare (Merge Sort) în Python.",
-  },
-  {
     slug: "backtracking-programare-dinamica",
     chapterId: "xi2",
-    number: 13,
+    number: 15,
     grade: 11,
     title: "Backtracking și programare dinamică",
     description:
@@ -131,7 +149,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "programare-dinamica-probleme-clasice",
     chapterId: "xi6",
-    number: 14,
+    number: 16,
     grade: 11,
     title: "Programare dinamică: probleme clasice",
     description:
@@ -140,7 +158,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "grafuri",
     chapterId: "xi3",
-    number: 15,
+    number: 17,
     grade: 11,
     title: "Grafuri: reprezentare și proprietăți",
     description:
@@ -149,7 +167,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "clase-si-obiecte",
     chapterId: "xi5",
-    number: 16,
+    number: 18,
     grade: 11,
     title: "Clase și obiecte (POO)",
     description:
@@ -158,7 +176,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "arbori",
     chapterId: "xi4",
-    number: 17,
+    number: 19,
     grade: 11,
     title: "Arbori cu rădăcină și arbori binari",
     description:

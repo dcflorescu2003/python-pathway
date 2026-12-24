@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { AlertTriangle, ArrowLeft, ArrowRight } from "lucide-react";
 import WebLayout from "@/components/web/WebLayout";
@@ -19,6 +19,11 @@ const LessonArticlePage = () => {
     noindex: !a,
     ogType: "article",
   });
+
+  // Adresă veche: mulțimile au acum capitolul lor.
+  if (slug === "tupluri-dictionare-multimi" && article === "multimi-in-python") {
+    return <Navigate to="/invata/multimi/multimi-in-python" replace />;
+  }
 
   if (!chapter || !a) {
     return (

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>Decizii pentru intersecție, reuniune și diferență</title>
+  <desc>A[i] mai mic, B[j] mai mic, valori egale.</desc>
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="312" y="44" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">intersecție</text>
+  <text x="468" y="44" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">reuniune</text>
+  <text x="624" y="44" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">A − B</text>
+  <rect x="24" y="64" width="200" height="62" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="124" y="101" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">A[i] &lt; B[j]</text>
+  <rect x="240" y="64" width="144" height="62" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="312" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">–</text>
+  <rect x="396" y="64" width="144" height="62" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="468" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">scrie A[i]</text>
+  <rect x="552" y="64" width="144" height="62" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="624" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">scrie A[i]</text>
+  <rect x="24" y="140" width="200" height="62" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="124" y="177" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">A[i] &gt; B[j]</text>
+  <rect x="240" y="140" width="144" height="62" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="312" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">–</text>
+  <rect x="396" y="140" width="144" height="62" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="468" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">scrie B[j]</text>
+  <rect x="552" y="140" width="144" height="62" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="624" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">–</text>
+  <rect x="24" y="216" width="200" height="62" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="124" y="253" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">A[i] = B[j]</text>
+  <rect x="240" y="216" width="144" height="62" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="312" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">scrie A[i]</text>
+  <rect x="396" y="216" width="144" height="62" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="468" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">scrie A[i]</text>
+  <rect x="552" y="216" width="144" height="62" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="624" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">–</text>
+  <text x="360" y="318" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Avansează indicele valorii mai mici. La egalitate avansează ambii,</text>
+  <text x="360" y="340" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">iar la diferență numai i, ca să fie eliminate și repetările din A.</text>
+</svg>

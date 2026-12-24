@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img">
+  <title>Reuniune, intersecție, diferență, diferență simetrică</title>
+  <desc>A = {1, 2, 3, 4}, B = {3, 4, 5}.</desc>
+  <rect x="0" y="0" width="720" height="520" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <circle cx="145" cy="140" r="75" fill="#0f5a43" stroke="none" stroke-width="2.5"/>
+  <circle cx="235" cy="140" r="75" fill="#0f5a43" stroke="none" stroke-width="2.5"/>
+  <circle cx="235" cy="140" r="75" fill="#0f5a43" stroke="none" stroke-width="2.5"/>
+  <path d="M190 80 A75 75 0 0 1 190 200 A75 75 0 0 1 190 80 Z" fill="#0f5a43"/>
+  <circle cx="145" cy="140" r="75" fill="none" stroke="#7cc4ff" stroke-width="2.5"/>
+  <circle cx="235" cy="140" r="75" fill="none" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="111" y="126" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="111" y="166" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <text x="190" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <text x="190" y="168" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">4</text>
+  <text x="269" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <text x="190" y="48" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">A | B</text>
+  <text x="73" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">A</text>
+  <text x="307" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">B</text>
+  <circle cx="485" cy="140" r="75" fill="#131622" stroke="none" stroke-width="2.5"/>
+  <circle cx="575" cy="140" r="75" fill="#131622" stroke="none" stroke-width="2.5"/>
+  <path d="M530 80 A75 75 0 0 1 530 200 A75 75 0 0 1 530 80 Z" fill="#0f5a43"/>
+  <circle cx="485" cy="140" r="75" fill="none" stroke="#7cc4ff" stroke-width="2.5"/>
+  <circle cx="575" cy="140" r="75" fill="none" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="451" y="126" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">1</text>
+  <text x="451" y="166" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">2</text>
+  <text x="530" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <text x="530" y="168" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">4</text>
+  <text x="609" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">5</text>
+  <text x="530" y="48" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">A &amp; B</text>
+  <text x="413" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">A</text>
+  <text x="647" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">B</text>
+  <circle cx="145" cy="380" r="75" fill="#0f5a43" stroke="none" stroke-width="2.5"/>
+  <circle cx="235" cy="380" r="75" fill="#131622" stroke="none" stroke-width="2.5"/>
+  <path d="M190 320 A75 75 0 0 1 190 440 A75 75 0 0 1 190 320 Z" fill="#131622"/>
+  <circle cx="145" cy="380" r="75" fill="none" stroke="#7cc4ff" stroke-width="2.5"/>
+  <circle cx="235" cy="380" r="75" fill="none" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="111" y="366" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="111" y="406" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <text x="190" y="368" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">3</text>
+  <text x="190" y="408" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">4</text>
+  <text x="269" y="386" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">5</text>
+  <text x="190" y="288" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">A - B</text>
+  <text x="73" y="322" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">A</text>
+  <text x="307" y="322" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">B</text>
+  <circle cx="485" cy="380" r="75" fill="#0f5a43" stroke="none" stroke-width="2.5"/>
+  <circle cx="575" cy="380" r="75" fill="#0f5a43" stroke="none" stroke-width="2.5"/>
+  <circle cx="575" cy="380" r="75" fill="#0f5a43" stroke="none" stroke-width="2.5"/>
+  <path d="M530 320 A75 75 0 0 1 530 440 A75 75 0 0 1 530 320 Z" fill="#131622"/>
+  <circle cx="485" cy="380" r="75" fill="none" stroke="#7cc4ff" stroke-width="2.5"/>
+  <circle cx="575" cy="380" r="75" fill="none" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="451" y="366" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <text x="451" y="406" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <text x="530" y="368" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">3</text>
+  <text x="530" y="408" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">4</text>
+  <text x="609" y="386" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <text x="530" y="288" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">A ^ B</text>
+  <text x="413" y="322" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">A</text>
+  <text x="647" y="322" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">B</text>
+  <text x="360" y="496" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Reuniune, intersecție, diferență și diferență simetrică</text>
+</svg>

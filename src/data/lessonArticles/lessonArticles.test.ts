@@ -95,6 +95,7 @@ describe("lesson articles", () => {
       "metoda-bulelor",
       "sortarea-cu-lista-de-frecvente",
       "eficienta-algoritmilor",
+      "complexitatea-algoritmilor-notatia-o",
     ]);
     for (const a of lessonArticles.filter((x) => ["liste-organizare", "generare-sortare"].includes(x.chapterSlug)))
       expect(a.related?.length, a.slug).toBeGreaterThan(0);
@@ -132,6 +133,20 @@ describe("lesson articles", () => {
       "sortarea-prin-selectia-minimului · Greșeala de evitat: compararea cu poziția",
       "metoda-bulelor · Greșeala de evitat: comparația depășește lista",
       "sortarea-cu-lista-de-frecvente · Greșeala de evitat: fiecare valoare o singură dată",
+      "complexitatea-algoritmilor-notatia-o · Greșeala de evitat: lista copiată la fiecare pas",
+      "cautarea-secventiala-si-binara · Greșeala de evitat: lista neordonată",
+      "cautarea-secventiala-si-binara · Greșeala de evitat: porțiunea nu se micșorează",
+      "cautarea-binara-aplicatii · Greșeala de evitat: amestecul celor două variante",
+      "interclasarea-listelor-ordonate · Greșeala de evitat: elementele rămase",
+      "interclasarea-listelor-ordonate · Greșeala de evitat: condiția cu or",
+      "aplicatii-interclasare · Greșeala de evitat: listele cu valori repetate",
+      "multimi-in-python · Greșeala de evitat: mulțimea vidă scrisă {}",
+      "multimi-in-python · Greșeala de evitat: indicii",
+      "metodele-multimilor · Greșeala de evitat: update cu un șir",
+      "metodele-multimilor · Greșeala de evitat: ștergerea în timpul parcurgerii",
+      "operatii-cu-multimi · Greșeala de evitat: operator cu o listă",
+      "operatii-cu-multimi · Greșeala de evitat: A <= B nu compară mărimea",
+      "multimi-aplicatii · Greșeala de evitat: mulțimea construită în buclă",
     ]);
   });
 

@@ -45,6 +45,20 @@ export const chapterExercises: Record<string, ProposedExercise[]> = {
     { q: "Ce instrucțiune pornește fereastra în Tkinter?", a: "root.mainloop() — bucla de evenimente care ține fereastra deschisă." },
     { q: "Cum legi o funcție de un buton Tkinter?", a: "Button(root, text='OK', command=functie) — fără paranteze după numele funcției." },
   ],
+  "liste-ordonate": [
+    { q: "Ce condiție trebuie să îndeplinească lista pentru căutarea binară?", a: "Să fie ordonată după criteriul folosit la comparare." },
+    { q: "Câte elemente verifică cel mult căutarea binară într-o listă cu 100 de elemente?", a: "7, deoarece ⌊log₂100⌋ + 1 = 7." },
+    { q: "Interclasează [2, 5, 9] cu [1, 5, 6].", a: "[1, 2, 5, 5, 6, 9]" },
+    { q: "Câte comparații face cel mult interclasarea a două liste cu n și m elemente?", a: "n + m - 1: după fiecare comparație se scrie un element, iar ultimul se scrie fără comparație." },
+    { q: "Ce lipsește dacă după interclasare rezultatul are mai puțin de n + m elemente?", a: "Copierea elementelor rămase în lista care nu s-a terminat." },
+  ],
+  "multimi": [
+    { q: "Cum scrii mulțimea vidă?", a: "set(), deoarece {} este un dicționar vid." },
+    { q: "Ce afișează len({3, 1, 3, 2, 1})?", a: "3" },
+    { q: "Ce afișează print({1, 2, 3} & {2, 3, 4} == {3, 2})?", a: "True: intersecția este {2, 3}, iar ordinea nu contează." },
+    { q: "Care este diferența dintre remove și discard?", a: "Dacă elementul lipsește, remove produce KeyError, iar discard nu face nimic." },
+    { q: "Cum verifici dacă o listă L are valori care se repetă?", a: "len(set(L)) != len(L)" },
+  ],
   "siruri-de-caractere": [
     { q: "Ce afișează 'informatica'[2:6]?", a: "'form' — caracterele de la indicele 2 până la 5." },
     { q: "Cum numeri vocalele dintr-un șir s?", a: "sum(1 for c in s.lower() if c in 'aeiouăâî')" },
@@ -62,8 +76,8 @@ export const chapterExercises: Record<string, ProposedExercise[]> = {
   "tupluri-dictionare-multimi": [
     { q: "Cum interschimbi a și b folosind tupluri?", a: "a, b = b, a" },
     { q: "Construiește frecvența cuvintelor dintr-o listă cu dict.", a: "f = {}\nfor w in cuvinte:\n    f[w] = f.get(w, 0) + 1" },
-    { q: "Ce afișează {1, 2, 3} & {2, 3, 4}?", a: "{2, 3} — intersecția mulțimilor." },
-    { q: "De ce căutarea x in set este mai rapidă decât x in list?", a: "Mulțimea folosește tabelă de dispersie: căutare în medie O(1), față de O(n) la listă." },
+    { q: "Ce returnează d.get('x', 0) dacă d nu are cheia 'x'?", a: "0, fără eroare. d['x'] ar produce KeyError." },
+    { q: "De ce căutarea unei chei în dicționar este mai rapidă decât căutarea într-o listă?", a: "Dicționarul folosește o tabelă de dispersie: căutarea este în medie O(1), față de O(n) la listă." },
     { q: "Poate fi o listă cheie într-un dicționar?", a: "Nu, listele sunt mutabile și nu au hash. Folosește un tuplu." },
   ],
   "recursivitate": [

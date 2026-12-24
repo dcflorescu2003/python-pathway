@@ -7172,5 +7172,199 @@
         "label": "Divizorii unui număr și numere prime"
       }
     ]
+  },
+  {
+    "slug": "complexitatea-algoritmilor-notatia-o",
+    "chapterSlug": "generare-sortare",
+    "title": "Complexitatea algoritmilor pentru clasa a IX-a: cum o calculezi pas cu pas",
+    "description": "Reguli simple pentru a afla complexitatea unui program: bucle succesive, imbricate, dublări, două dimensiuni, limite de timp și memorie.",
+    "intro": [
+      "În lecția despre eficiență am numărat operațiile unor programe și am folosit notațiile O(1), O(n) și O(n²). Acum învățăm să aflăm complexitatea citind codul, fără să numărăm fiecare pas.",
+      "Avem nevoie de câteva reguli și de atenție la două întrebări: de câte ori se execută fiecare buclă și cât costă instrucțiunile din interiorul ei."
+    ],
+    "sections": [
+      {
+        "title": "Ce înseamnă, de fapt, O(n)",
+        "paragraphs": [
+          "Notăm cu T(n) numărul de operații pentru date de dimensiune n. Spunem că T(n) este O(n) dacă, de la un n încolo, T(n) nu depășește n înmulțit cu o constantă.",
+          "De exemplu, T(n) = 3n + 5 este O(n), deoarece 3n + 5 ≤ 4n pentru orice n ≥ 5. Constanta este 4. Pentru n² + 10n avem n² + 10n ≤ 2n² pentru n ≥ 10, deci este O(n²).",
+          "În practică păstrăm termenul care crește cel mai repede și eliminăm constanta din fața lui. Alegem mereu cea mai mică limită potrivită: 3n + 5 este și O(n²), dar informația ar fi prea slabă."
+        ],
+        "code": "print(all(3 * n + 5 <= 4 * n for n in range(5, 10000)))\nprint(3 * 4 + 5 <= 4 * 4)\nprint(all(n * n + 10 * n <= 2 * n * n for n in range(10, 10000)))",
+        "output": "True\nFalse\nTrue"
+      },
+      {
+        "title": "Regulile de calcul",
+        "paragraphs": [
+          "Instrucțiuni una după alta: complexitățile se adună, iar în final rămâne cea mai mare. O(n) urmat de O(n²) înseamnă O(n²).",
+          "Bucle imbricate: numărul de repetări se înmulțește cu costul corpului. Pentru if luăm ramura cea mai costisitoare, deoarece ne interesează cazul nefavorabil.",
+          "Apelul unei funcții costă cât funcția apelată. Dacă o funcție O(n) este apelată de n ori, rezultă O(n²), chiar dacă în program se vede o singură buclă."
+        ],
+        "code": "pasi = 0\n\ndef suma(L):\n    global pasi\n    s = 0\n    for x in L:\n        pasi += 1\n        s += x\n    return s\n\nL = [2, 5, 1, 4]\nfor x in L:             # n repetări\n    if x == suma(L):    # fiecare apel face n pași\n        print(x)\nprint(\"pași:\", pasi)",
+        "output": "pași: 16"
+      },
+      {
+        "title": "Clasele de complexitate întâlnite des",
+        "paragraphs": [
+          "Figura 1 ordonează clasele de la cea mai rapidă la cea mai lentă și arată aproximativ câți pași înseamnă fiecare pentru n = 1000.",
+          "O(log n) apare când problema se înjumătățește, O(√n) la căutarea divizorilor, O(n log n) la sortările rapide, precum cea folosită de sorted. O(2ⁿ) apare când încercăm toate submulțimile unei mulțimi cu n elemente.",
+          "Pentru n = 1000, 2ⁿ are 302 cifre. Un astfel de program nu se termină niciodată în practică."
+        ],
+        "figure": {
+          "src": "/images/lectii/complexitate-clase.svg",
+          "alt": "Clasele de complexitate pentru n egal cu 1000: O(1) un pas, O(log n) 10, O(radical din n) 32, O(n) 1000, O(n log n) aproximativ 10000, O(n²) un milion, O(2 la n) un număr cu 302 cifre.",
+          "caption": "Figura 1. Numărul aproximativ de pași pentru n = 1000.",
+          "width": 720,
+          "height": 470
+        },
+        "code": "import math\nn = 1000\nprint(round(math.log2(n)), round(math.sqrt(n)), n, round(n * math.log2(n)), n * n)\nprint(\"2 la n are\", len(str(2 ** n)), \"cifre\")",
+        "output": "10 32 1000 9966 1000000\n2 la n are 302 cifre"
+      },
+      {
+        "title": "Când contorul se dublează",
+        "paragraphs": [
+          "Dacă i crește cu 1, bucla face n pași. Dacă i se înmulțește cu 2, valorile sunt 1, 2, 4, 8 și ajung repede la n. Numărul de pași este aproximativ log₂ n, adică exponentul la care ridicăm 2 pentru a obține n.",
+          "La fel se întâmplă la împărțirea repetată cu 2 sau cu 10. Baza logaritmului nu contează în notația O, deoarece schimbarea ei înseamnă înmulțirea cu o constantă.",
+          "Când o astfel de buclă se află în interiorul uneia cu n pași, obținem O(n log n)."
+        ],
+        "code": "def dublari(n):\n    pasi = 0\n    i = 1\n    while i < n:\n        i *= 2\n        pasi += 1\n    return pasi\n\nfor n in 16, 1000, 1000000:\n    print(n, dublari(n), n * dublari(n))",
+        "output": "16 4 64\n1000 10 10000\n1000000 20 20000000"
+      },
+      {
+        "title": "Două bucle imbricate nu înseamnă mereu O(n²)",
+        "paragraphs": [
+          "Contează câți pași se fac în total. Dacă bucla interioară are mereu 10 pași, totalul este 10n, adică O(n).",
+          "În al doilea exemplu căutăm lungimea celei mai lungi secvențe de valori egale. Bucla interioară mută același indice i, care nu se întoarce niciodată. Fiecare element este parcurs o singură dată, deci programul este O(n).",
+          "Regula înmulțirii se aplică atunci când bucla interioară pornește de la capăt la fiecare pas."
+        ],
+        "code": "def secventa_maxima(L):\n    pasi = 0\n    i = 0\n    maxim = 0\n    while i < len(L):\n        start = i\n        while i < len(L) and L[i] == L[start]:\n            i += 1\n            pasi += 1\n        maxim = max(maxim, i - start)\n    return maxim, pasi\n\nL = [4, 4, 7, 7, 7, 1, 4, 4]\nprint(len(L), secventa_maxima(L))",
+        "output": "8 (3, 8)"
+      },
+      {
+        "title": "Greșeala de evitat: lista copiată la fiecare pas",
+        "paragraphs": [
+          "Instrucțiunea L = L + [x] construiește o listă nouă și copiază toate elementele vechi. Dacă o repetăm de n ori, se copiază 0 + 1 + 2 + ... + (n − 1) = n(n − 1)/2 elemente, deci programul devine O(n²).",
+          "Metoda append adaugă elementul în lista existentă. În medie, costul nu depinde de lungimea listei, deci construirea întregii liste este O(n)."
+        ],
+        "warning": "Rezultat corect, program ineficient. Folosește L.append(x), care nu copiază lista la fiecare adăugare.",
+        "code": "# PROGRAM INEFICIENT\nn = 1000\nL = []\ncopiate = 0\nfor x in range(n):\n    copiate += len(L)\n    L = L + [x]    # GREȘIT: copiază toată lista la fiecare pas\nprint(len(L), copiate, n * (n - 1) // 2)",
+        "output": "1000 499500 499500"
+      },
+      {
+        "title": "Când sunt două dimensiuni",
+        "paragraphs": [
+          "Dacă datele au două dimensiuni diferite, le păstrăm pe amândouă. Căutarea secvențială a fiecărui element dintr-o listă cu n valori într-o listă cu m valori este O(n · m).",
+          "Dacă parcurgem întâi o listă, apoi pe cealaltă, avem O(n + m).",
+          "La sortarea cu listă de frecvențe parcurgem cele n elemente și cele V valori posibile, deci avem O(n + V). Când V este mult mai mare decât n, metoda nu mai este potrivită."
+        ],
+        "code": "def comune(A, B):\n    pasi = nr = 0\n    for x in A:\n        for y in B:\n            pasi += 1\n            if x == y:\n                nr += 1\n    return nr, pasi\n\nA = list(range(0, 60, 2))\nB = list(range(0, 60, 3))\nprint(len(A), len(B), comune(A, B))",
+        "output": "30 20 (10, 600)"
+      },
+      {
+        "title": "Dimensiunea datelor: valoarea sau numărul de cifre",
+        "paragraphs": [
+          "La prelucrarea cifrelor, n este chiar numărul dat. Bucla cu n //= 10 face atâția pași câte cifre are n, deci este O(log n).",
+          "Un program care încearcă toți divizorii de la 1 la n este O(n), iar cel care se oprește la radical este O(√n).",
+          "Pentru n = 1000000007, cele trei fac 10, aproximativ un miliard, respectiv aproximativ 31622 de pași. Diferența decide dacă programul răspunde imediat sau după minute întregi."
+        ],
+        "code": "import math\nn = 1000000007\ncifre = 0\nm = n\nwhile m > 0:\n    cifre += 1\n    m //= 10\nprint(\"cifre:\", cifre)\nprint(\"divizori până la radical:\", math.isqrt(n))\nprint(\"toți divizorii:\", n)",
+        "output": "cifre: 10\ndivizori până la radical: 31622\ntoți divizorii: 1000000007"
+      },
+      {
+        "title": "Cum alegi algoritmul după limitele problemei",
+        "paragraphs": [
+          "Problemele de concurs precizează cât de mare poate fi n și cât timp are programul. Pentru o estimare grosieră, considerăm că Python execută în jur de 10 milioane de pași simpli pe secundă. Valoarea reală depinde de calculator și de instrucțiuni.",
+          "Calculăm numărul de pași pentru cel mai mare n și îl comparăm cu această limită. Pentru n = 100000, un algoritm O(n²) ar face 10 miliarde de pași, adică peste un sfert de oră. Unul O(n log n) face sub 2 milioane.",
+          "Dacă n este cel mult 1000, și un algoritm O(n²) este acceptabil. Nu complicăm programul fără motiv."
+        ],
+        "code": "import math\nviteza = 10 ** 7    # pași pe secundă, estimare\nfor n in 1000, 100000:\n    patrat = n * n / viteza\n    nlogn = n * math.log2(n) / viteza\n    print(f\"n = {n}: O(n²) {patrat:.1f} s, O(n log n) {nlogn:.3f} s\")",
+        "output": "n = 1000: O(n²) 0.1 s, O(n log n) 0.001 s\nn = 100000: O(n²) 1000.0 s, O(n log n) 0.166 s"
+      },
+      {
+        "title": "O problemă rezolvată: suma maximă a k zile consecutive",
+        "paragraphs": [
+          "Avem încasările din n zile și vrem cea mai mare sumă a k zile consecutive. Varianta directă adună câte k valori pentru fiecare început posibil: k(n − k + 1) adunări, adică O(n · k).",
+          "Observăm că două grupe vecine diferă prin două elemente: unul iese, altul intră. Actualizăm suma cu o adunare și o scădere, deci algoritmul este O(n).",
+          "Pentru n = 1000 și k = 100, prima variantă face 90100 de adunări, a doua 1900 de operații."
+        ],
+        "code": "def direct(L, k):\n    pasi = 0\n    maxim = None\n    for i in range(len(L) - k + 1):\n        s = 0\n        for j in range(i, i + k):\n            s += L[j]\n            pasi += 1\n        if maxim is None or s > maxim:\n            maxim = s\n    return maxim, pasi\n\ndef rapid(L, k):\n    s = 0\n    for j in range(k):\n        s += L[j]\n    pasi = k\n    maxim = s\n    for i in range(k, len(L)):\n        s += L[i] - L[i - k]\n        pasi += 2\n        maxim = max(maxim, s)\n    return maxim, pasi\n\nL = [(i * 37) % 101 for i in range(1000)]\nprint(direct(L, 100)[0] == rapid(L, 100)[0])\nprint(direct(L, 100)[1], rapid(L, 100)[1])\nprint(rapid([5, 2, 8, 1, 9, 3], 3))",
+        "output": "True\n90100 1900\n(18, 9)"
+      },
+      {
+        "title": "Exemplu rezolvat: ce complexitate are fiecare fragment?",
+        "paragraphs": [
+          "Fragmentul A are contorul i care crește cu 3: face aproximativ n/3 pași, deci O(n). Fragmentul B are bucla interioară de la 0 la i: totalul este n(n − 1)/2, deci O(n²).",
+          "Fragmentul C pornește de la n și împarte la 3: O(log n). Verificăm rezultatele pentru n = 90."
+        ],
+        "code": "n = 90\na = b = c = 0\nfor i in range(0, n, 3):    # A\n    a += 1\nfor i in range(n):          # B\n    for j in range(i):\n        b += 1\ni = n                       # C\nwhile i > 0:\n    i //= 3\n    c += 1\nprint(a, b, c)",
+        "output": "30 4005 5"
+      }
+    ],
+    "pitfalls": [
+      "Numeri rândurile programului în loc de repetări.",
+      "Declari O(n²) orice program cu două bucle imbricate.",
+      "Ignori costul funcțiilor și al metodelor apelate în buclă.",
+      "Păstrezi constantele: O(2n) se scrie O(n).",
+      "Confunzi O(log n) cu O(√n). Pentru un milion, primul înseamnă 20 de pași, al doilea 1000.",
+      "Alegi un algoritm complicat pentru date foarte mici, unde diferența nu se simte."
+    ],
+    "exercises": [
+      {
+        "q": "Ce complexitate are T(n) = 5n² + 100n + 7?",
+        "a": "O(n²). Păstrăm termenul care crește cel mai repede, fără constantă."
+      },
+      {
+        "q": "Ce complexitate are fragmentul: for i in range(n): for j in range(n): for k in range(5): s += 1?",
+        "a": "O(n²). Bucla cu 5 pași este o constantă."
+      },
+      {
+        "q": "O listă L are n elemente. Ce complexitate are: for x in L: if L.count(x) > 1: nr += 1?",
+        "a": "O(n²), deoarece count parcurge toată lista la fiecare dintre cei n pași."
+      },
+      {
+        "q": "Câți pași face bucla: i = 1; while i <= 100: i *= 3?",
+        "a": "5 pași: i ia valorile 1, 3, 9, 27, 81, apoi devine 243 și bucla se oprește."
+      },
+      {
+        "q": "n este cel mult 500000, iar limita este de o secundă. Potrivești un algoritm O(n²) sau unul O(n)?",
+        "a": "O(n). Pentru O(n²) ar fi 2,5 · 10¹¹ pași, adică multe ore."
+      },
+      {
+        "q": "Scrie un algoritm O(n) care verifică dacă o listă de cifre conține toate cifrele de la 0 la 9.",
+        "a": "f = [0] * 10\nfor x in L:\n    f[x] = 1\nprint(sum(f) == 10)"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Prin ce diferă eficiența de complexitate?",
+        "a": "Eficiența este calitatea unui algoritm de a folosi puține resurse. Complexitatea este măsura: felul în care cresc timpul și memoria odată cu n."
+      },
+      {
+        "q": "Cum calculez complexitatea memoriei?",
+        "a": "Numeri câte valori sunt păstrate simultan, în plus față de datele de intrare. Câteva variabile înseamnă O(1), o listă auxiliară cu n elemente înseamnă O(n)."
+      },
+      {
+        "q": "Trebuie să demonstrez cu constante la test?",
+        "a": "De obicei este suficient să explici de câte ori se execută instrucțiunea din interiorul buclelor."
+      },
+      {
+        "q": "Poate un algoritm O(n²) să fie mai rapid decât unul O(n)?",
+        "a": "Da, pentru date mici, dacă al doilea are o constantă mare. De la un n încolo, cel O(n) câștigă."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/generare-sortare/eficienta-algoritmilor",
+        "label": "Eficiența algoritmilor: numărarea operațiilor"
+      },
+      {
+        "to": "/invata/generare-sortare/sortarea-cu-lista-de-frecvente",
+        "label": "Sortarea cu listă de frecvențe"
+      },
+      {
+        "to": "/invata/liste-ordonate/cautarea-secventiala-si-binara",
+        "label": "Clasa a X-a: căutarea binară"
+      }
+    ]
   }
 ]

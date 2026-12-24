@@ -6,6 +6,61 @@ import { extraTheories } from "./extraTheory";
 
 export const advancedTheories: ChapterTheory[] = [
   {
+    chapterId: "x0",
+    sections: [
+      {
+        title: "Două feluri de a căuta",
+        content:
+          "Căutarea secvențială verifică elementele pe rând și merge pentru orice listă. Căutarea binară cere o listă ordonată, dar elimină la fiecare pas cel puțin jumătate dintre elementele rămase.\n\nPentru un milion de elemente, prima poate face un milion de pași, a doua cel mult 20.",
+      },
+      {
+        title: "Căutarea binară",
+        content:
+          "Comparăm valoarea căutată cu elementul din mijloc. Dacă elementul este prea mic, continuăm la dreapta lui. Dacă este prea mare, continuăm la stânga. Ne oprim când găsim valoarea sau când porțiunea rămasă este goală.",
+        code: "def cauta(L, x):\n    st, dr = 0, len(L) - 1\n    while st <= dr:\n        m = (st + dr) // 2\n        if L[m] == x:\n            return m\n        if L[m] < x:\n            st = m + 1\n        else:\n            dr = m - 1\n    return -1\n\nprint(cauta([3, 8, 12, 19, 25], 19))   # 3",
+      },
+      {
+        title: "Interclasarea",
+        content:
+          "Interclasarea combină două liste ordonate într-una singură, tot ordonată. Comparăm primele elemente rămase și îl scriem pe cel mai mic. Când o listă se termină, copiem restul celeilalte.\n\nFiecare element este scris o singură dată, deci numărul de pași este proporțional cu suma lungimilor.",
+        code: "A, B = [3, 9, 14], [5, 7, 20]\nC, i, j = [], 0, 0\nwhile i < len(A) and j < len(B):\n    if A[i] <= B[j]:\n        C.append(A[i])\n        i += 1\n    else:\n        C.append(B[j])\n        j += 1\nC += A[i:] + B[j:]\nprint(C)   # [3, 5, 7, 9, 14, 20]",
+      },
+      {
+        title: "Ce urmează în capitol",
+        content:
+          "Lecțiile de mai jos explică pe larg fiecare algoritm: urmărirea pas cu pas, greșelile frecvente, prima apariție a unei valori, căutarea binară a unui răspuns, intersecția și reuniunea listelor ordonate.",
+      },
+    ],
+  },
+  {
+    chapterId: "x6",
+    sections: [
+      {
+        title: "Ce este o mulțime",
+        content:
+          "O mulțime conține valori distincte, fără ordine și fără indici. În Python este implementată de clasa set. O folosim pentru valori unice și pentru verificarea rapidă a apartenenței.\n\nMulțimea vidă se scrie set(), deoarece {} creează un dicționar.",
+        code: "A = {4, 7, 4, 9}\nprint(len(A))        # 3\nprint(7 in A)        # True\nprint(sorted(A))     # [4, 7, 9]",
+      },
+      {
+        title: "Adăugare și ștergere",
+        content:
+          "Metoda add adaugă un element, iar update adaugă elementele unei colecții. Metoda remove produce KeyError dacă elementul lipsește, iar discard nu face nimic în acest caz.",
+        code: "A = {1, 2}\nA.add(3)\nA.update([3, 4, 5])\nA.discard(100)\nA.remove(1)\nprint(sorted(A))   # [2, 3, 4, 5]",
+      },
+      {
+        title: "Operații cu mulțimi",
+        content:
+          "• A | B: reuniunea\n• A & B: intersecția\n• A - B: diferența\n• A ^ B: elementele aflate în exact una dintre mulțimi\n• A <= B: A este inclusă în B",
+        code: "robotica = {'Ana', 'Radu', 'Ioana'}\nsah = {'Radu', 'Maria'}\nprint(robotica & sah)          # {'Radu'}\nprint(sorted(robotica - sah))  # ['Ana', 'Ioana']\nprint(len(robotica | sah))     # 4",
+      },
+      {
+        title: "Mulțime sau listă?",
+        content:
+          "Alegem o listă dacă ordinea sau repetările contează. Alegem o mulțime dacă ne interesează numai ce valori există și căutăm des.\n\nVerificarea x in A durează O(n) pentru o listă și, în medie, O(1) pentru o mulțime.",
+      },
+    ],
+  },
+  {
     chapterId: "x1",
     sections: [
       {
@@ -122,12 +177,6 @@ export const advancedTheories: ChapterTheory[] = [
         content:
           "În clasa a IX-a ai numărat frecvențe cu un vector de tipul f[x] += 1. Metoda merge doar pentru valori mici, pozitive. Dicționarul rezolvă problema pentru orice fel de valori: cuvinte, numere uriașe, numere negative.\n\nModulul collections conține clasa Counter, care face exact acest lucru într-o singură linie și are și metoda most_common().",
         code: "text = 'mere pere mere prune mere pere'\nfrecv = {}\nfor cuv in text.split():\n    frecv[cuv] = frecv.get(cuv, 0) + 1\nprint(frecv)   # {'mere': 3, 'pere': 2, 'prune': 1}\n\nfrom collections import Counter\nprint(Counter(text.split()).most_common(1))   # [('mere', 3)]",
-      },
-      {
-        title: "Mulțimi și operații cu mulțimi",
-        content:
-          "Un set păstrează fiecare element o singură dată. Transformarea set(lista) elimină instant duplicatele.\n\nOperațiile matematice cunoscute au operatori dedicați:\n• a | b — reuniunea\n• a & b — intersecția\n• a - b — diferența\n• a ^ b — elementele care apar în exact una dintre mulțimi\n\nAtenție: mulțimea vidă se scrie set(), nu {} — acoladele goale creează un dicționar.",
-        code: "club_robotica = {'Ana', 'Radu', 'Ioana', 'Vlad'}\nclub_sah = {'Radu', 'Maria', 'Vlad'}\n\nprint(club_robotica & club_sah)   # la ambele cluburi\nprint(club_robotica - club_sah)   # doar la robotică\nprint(len(club_robotica | club_sah), 'elevi în total')",
       },
       {
         title: "Eficiența: de ce contează alegerea",

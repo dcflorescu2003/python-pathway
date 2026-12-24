@@ -221,7 +221,7 @@ const LandingPage = () => {
         <p className="mt-2 max-w-3xl text-muted-foreground">
           Curriculum-ul acoperă programa de informatică pentru clasele IX–XI: pseudocod și Python
           de la zero în clasa a IX-a, șiruri, matrice, recursivitate și eficiență în clasa a X-a,
-          apoi grafuri, backtracking, Greedy și programare dinamică în clasa a XI-a — cu{" "}
+          apoi grafuri, backtracking și programare dinamică în clasa a XI-a — cu{" "}
           <Link to="/simulatoare" className="text-primary underline-offset-4 hover:underline">simulatoare de algoritmi</Link> și{" "}
           <Link to="/pseudocod" className="text-primary underline-offset-4 hover:underline">lecții de pseudocod</Link>.
         </p>

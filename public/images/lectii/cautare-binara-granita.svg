@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+  <title>Granița dintre valorile mai mici și restul</title>
+  <desc>x=7: poziția 1; x=8: poziția 4.</desc>
+  <rect x="0" y="0" width="720" height="320" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="70" y="74" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">x = 7</text>
+  <rect x="140" y="40" width="72" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="176" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <rect x="220" y="40" width="72" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="256" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">7</text>
+  <rect x="300" y="40" width="72" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="336" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">7</text>
+  <rect x="380" y="40" width="72" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="416" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">7</text>
+  <rect x="460" y="40" width="72" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="496" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">10</text>
+  <rect x="540" y="40" width="72" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="576" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">15</text>
+  <path d="M216 26 L216 106" stroke="#ffb84d" stroke-width="4"/>
+  <text x="216" y="124" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">p = 1</text>
+  <text x="70" y="194" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">x = 8</text>
+  <rect x="140" y="160" width="72" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="176" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <rect x="220" y="160" width="72" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="256" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <rect x="300" y="160" width="72" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="336" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <rect x="380" y="160" width="72" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="416" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <rect x="460" y="160" width="72" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="496" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">10</text>
+  <rect x="540" y="160" width="72" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="576" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">15</text>
+  <path d="M456 146 L456 226" stroke="#ffb84d" stroke-width="4"/>
+  <text x="456" y="244" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">p = 4</text>
+  <text x="360" y="276" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Albastru: valori mai mici decât x. Verde: valori cel puțin egale cu x.</text>
+  <text x="360" y="300" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Funcția returnează prima poziție verde.</text>
+</svg>

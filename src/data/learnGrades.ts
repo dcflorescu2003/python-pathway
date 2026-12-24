@@ -7,8 +7,8 @@ import { simulators, type SimGroup } from "./simulators";
 export type Grade = 9 | 10 | 11;
 export const learnGrades: { grade: Grade; label: string; description: string }[] = [
   { grade: 9, label: "Clasa a IX-a", description: "De la algoritmi și pseudocod la Python: operatori, decizii, bucle, funcții, fișiere și liste." },
-  { grade: 10, label: "Clasa a X-a", description: "Șiruri de caractere, colecții, matrice, recursivitate și eficiența algoritmilor." },
-  { grade: 11, label: "Clasa a XI-a", description: "Greedy, Divide et Impera, backtracking, programare dinamică, grafuri, obiecte și arbori." },
+  { grade: 10, label: "Clasa a X-a", description: "Liste ordonate, mulțimi, șiruri de caractere, dicționare, matrice, recursivitate, Divide et Impera și Greedy." },
+  { grade: 11, label: "Clasa a XI-a", description: "Backtracking, programare dinamică, grafuri, obiecte și arbori." },
 ];
 
 export interface LearningResource {
@@ -47,19 +47,18 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
       ...articlesOf(c.slug).map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
     ]) },
   ];
+  // Ordinea capitolelor din manualul de clasa a X-a.
   if (grade === 10) return [
-    { id: "structuri-date", title: "Șiruri de caractere și structuri de date", resources: [
-      ...chapters("siruri-de-caractere"),
-      ...articlesOf("siruri-de-caractere").map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
-      ...chapters("tupluri-dictionare-multimi"), ...articleResources("tupluri-dictionare-multimi"),
-      ...chapters("matrice"), ...articleResources("matrice"),
-    ] },
+    { id: "liste-ordonate", title: "Liste ordonate", resources: [...chapters("liste-ordonate"), ...articleResources("liste-ordonate")] },
+    { id: "multimi", title: "Mulțimi", resources: [...chapters("multimi"), ...articleResources("multimi")] },
+    { id: "siruri", title: "Șiruri de caractere", resources: [...chapters("siruri-de-caractere"), ...articleResources("siruri-de-caractere")] },
+    { id: "dictionare", title: "Tupluri și dicționare", resources: [...chapters("tupluri-dictionare-multimi"), ...articleResources("tupluri-dictionare-multimi")] },
+    { id: "matrice", title: "Matrice", resources: [...chapters("matrice"), ...articleResources("matrice")] },
     { id: "recursivitate", title: "Recursivitate", resources: [...chapters("recursivitate"), ...articleResources("recursivitate"), ...simulationResources("Recursivitate")] },
+    { id: "divide", title: "Divide et Impera și Greedy", resources: [...chapters("greedy-divide-et-impera"), ...articleResources("greedy-divide-et-impera"), ...simulationResources("Divide et Impera"), ...simulationResources("Greedy")] },
     { id: "eficienta", title: "Eficiența algoritmilor și sume parțiale", resources: [...chapters("eficienta-si-sume-partiale"), ...articleResources("eficienta-si-sume-partiale")] },
   ];
   return [
-    { id: "greedy", title: "Metoda Greedy", resources: [...chapters("greedy-divide-et-impera"), ...simulationResources("Greedy")] },
-    { id: "divide", title: "Divide et Impera", resources: simulationResources("Divide et Impera") },
     { id: "backtracking", title: "Backtracking", resources: [...chapters("backtracking-programare-dinamica"), ...simulationResources("Backtracking")] },
     { id: "dinamica", title: "Programare dinamică", resources: [...chapters("programare-dinamica-probleme-clasice"), ...simulationResources("Programare dinamică")] },
     { id: "grafuri", title: "Grafuri", resources: [...chapters("grafuri"), ...simulationResources("Grafuri")] },
