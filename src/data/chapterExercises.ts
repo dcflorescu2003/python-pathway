@@ -118,9 +118,16 @@ export const chapterExercises: Record<string, ProposedExercise[]> = {
   "grafuri": [
     { q: "Un graf neorientat are gradele 2, 3, 3, 2. Câte muchii are?", a: "(2+3+3+2)/2 = 5 muchii." },
     { q: "Câte muchii are graful complet cu 5 noduri?", a: "5·4/2 = 10." },
-    { q: "Ce structură de date folosește BFS?", a: "O coadă (de exemplu collections.deque)." },
-    { q: "Cum afli numărul de componente conexe?", a: "Pornești câte un DFS/BFS din fiecare nod nevizitat și numeri câte porniri ai făcut." },
     { q: "Ce memorie ocupă matricea de adiacență pentru n noduri?", a: "O(n²), indiferent de numărul de muchii; listele de adiacență ocupă O(n + m)." },
+    { q: "Câte grafuri parțiale are un graf cu 4 muchii?", a: "2^4 = 16: fiecare muchie rămâne sau dispare." },
+    { q: "Cât este suma gradelor exterioare într-un graf orientat cu 8 arce?", a: "8, câte 1 pentru fiecare arc." },
+  ],
+  "algoritmi-pe-grafuri": [
+    { q: "Ce structură de date folosește BFS?", a: "O coadă, de exemplu collections.deque." },
+    { q: "Cum afli numărul de componente conexe?", a: "Pornești câte o parcurgere din fiecare nod nevizitat și numeri pornirile." },
+    { q: "De ce nu folosim Dijkstra pentru costuri negative?", a: "Un nod finalizat ar putea primi mai târziu un cost mai mic, iar algoritmul nu îl mai modifică." },
+    { q: "Câte muchii are arborele parțial de cost minim al unui graf conex cu 12 noduri?", a: "11." },
+    { q: "Care este ordinea buclelor la Roy-Floyd?", a: "k, i, j: nodul intermediar este în bucla exterioară." },
   ],
   "arbori": [
     { q: "Câte muchii are un arbore cu 10 noduri?", a: "9 muchii (n - 1)." },

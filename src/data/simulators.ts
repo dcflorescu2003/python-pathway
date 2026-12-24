@@ -12,7 +12,7 @@ export interface Simulator {
   query: string; // parametrii pentru iframe
 }
 
-const G = (key: string, slug: string, title: string): Simulator => ({ slug, key, title, group: "Grafuri", chapters: ["grafuri"], query: `m=${encodeURIComponent(key)}` });
+const G = (key: string, slug: string, title: string): Simulator => ({ slug, key, title, group: "Grafuri", chapters: ["algoritmi-pe-grafuri"], query: `m=${encodeURIComponent(key)}` });
 const X = (group: SimGroup, key: string, slug: string, title: string, chapters: string[]): Simulator => ({ slug, key, title, group, chapters, query: `g=${encodeURIComponent(group)}&t=${key}` });
 
 const RC = ["recursivitate"];

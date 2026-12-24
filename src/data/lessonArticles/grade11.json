@@ -1997,5 +1997,1479 @@
     "label": "Simulator: BFS și DFS"
    }
   ]
+ },
+ {
+  "slug": "parcurgerea-in-latime-bfs",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Parcurgerea în lățime (BFS) în Python și distanța minimă",
+  "description": "Cum funcționează BFS cu o coadă, de ce găsește drumul cu cele mai puține muchii, cum reconstruiești drumul și cum rezolvi un labirint.",
+  "intro": [
+   "Arunci o piatră în apă. Cercurile se extind treptat: întâi ajung la punctele apropiate, apoi la cele mai îndepărtate. Parcurgerea în lățime vizitează la fel nodurile unui graf.",
+   "Numele vine din engleză: breadth-first search, prescurtat BFS. Metoda răspunde și la o întrebare practică: care este drumul cu cele mai puține muchii?"
+  ],
+  "sections": [
+   {
+    "title": "Ideea",
+    "paragraphs": [
+     "Pornim dintr-un nod de start. Vizităm întâi toți vecinii lui, apoi vecinii nevizitați ai acestora și așa mai departe.",
+     "Nodurile descoperite așteaptă într-o coadă. Primul intrat este primul prelucrat, deci nodurile de la distanța 1 sunt prelucrate înaintea celor de la distanța 2.",
+     "Fiecare nod intră în coadă o singură dată. Îl marcăm ca vizitat chiar în momentul în care îl adăugăm."
+    ],
+    "figure": {
+     "src": "/images/lectii/bfs-niveluri.svg",
+     "alt": "Graf cu 7 noduri așezat pe niveluri: 1; 2 și 3; 4 și 5; 6. Nodul 7 nu este atins.",
+     "caption": "Figura 1. Nivelurile parcurgerii BFS din nodul 1. Muchiile verzi sunt cele prin care au fost descoperite nodurile.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Programul",
+    "paragraphs": [
+     "Pentru coadă folosim deque din modulul collections. Metoda popleft elimină primul element în timp constant. La o listă, pop(0) mută toate elementele rămase.",
+     "Vecinii sunt sortați, deci la alegere intră primul nodul cu numărul mai mic."
+    ],
+    "code": "from collections import deque\n\ndef liste(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    for l in v:\n        l.sort()\n    return v\n\ndef bfs(v, start):\n    vizitat = [False] * len(v)\n    vizitat[start] = True\n    coada = deque([start])\n    ordine = []\n    while coada:\n        x = coada.popleft()\n        ordine.append(x)\n        for y in v[x]:\n            if not vizitat[y]:\n                vizitat[y] = True\n                coada.append(y)\n    return ordine\n\nv = liste(7, [(1, 2), (1, 3), (2, 3), (2, 4), (3, 5), (4, 6), (5, 6)])\nprint(bfs(v, 1))\nprint(bfs(v, 4))",
+    "output": "[1, 2, 3, 4, 5, 6]\n[4, 2, 6, 1, 3, 5]"
+   },
+   {
+    "title": "Pașii pentru nodul 1",
+    "paragraphs": [
+     "Afișăm nodul prelucrat și conținutul cozii după adăugarea vecinilor noi. Nodul 3 este vecin și cu 2, dar nu intră din nou în coadă, deoarece este deja vizitat."
+    ],
+    "code": "from collections import deque\n\nv = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\nvizitat = {1}\ncoada = deque([1])\nwhile coada:\n    x = coada.popleft()\n    for y in v[x]:\n        if y not in vizitat:\n            vizitat.add(y)\n            coada.append(y)\n    print(\"prelucrez\", x, \"coada\", list(coada))",
+    "output": "prelucrez 1 coada [2, 3]\nprelucrez 2 coada [3, 4]\nprelucrez 3 coada [4, 5]\nprelucrez 4 coada [5, 6]\nprelucrez 5 coada [6]\nprelucrez 6 coada []"
+   },
+   {
+    "title": "Greșeala de evitat: marcarea la ieșirea din coadă",
+    "paragraphs": [
+     "Dacă marcăm nodul numai când îl scoatem, el poate fi adăugat de mai mulți vecini înainte să fie prelucrat. Aici, 3 este adăugat și de 1, și de 2. Repetările se propagă apoi la 5 și la 6."
+    ],
+    "warning": "Rezultat greșit: unele noduri apar de mai multe ori. Marchează nodul când îl adaugi în coadă.",
+    "code": "# PROGRAM GREȘIT\nfrom collections import deque\n\nv = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\nvizitat = set()\ncoada = deque([1])\nordine = []\nwhile coada:\n    x = coada.popleft()\n    vizitat.add(x)    # GREȘIT: marcat prea târziu\n    ordine.append(x)\n    for y in v[x]:\n        if y not in vizitat:\n            coada.append(y)\nprint(ordine)",
+    "output": "[1, 2, 3, 3, 4, 5, 5, 6, 6, 6]"
+   },
+   {
+    "title": "Distanța minimă",
+    "paragraphs": [
+     "Distanța dintre două noduri este lungimea celui mai scurt lanț dintre ele, măsurată în muchii.",
+     "Când descoperim nodul y din x, distanța lui y este distanța lui x plus 1. Nodurile ies din coadă în ordinea crescătoare a distanței, deci prima descoperire este și cea mai scurtă.",
+     "Valoarea -1 înseamnă că nodul nu poate fi atins. Vectorul distanțelor înlocuiește și marcajele."
+    ],
+    "code": "from collections import deque\n\ndef distante(v, start):\n    d = [-1] * len(v)\n    d[start] = 0\n    coada = deque([start])\n    while coada:\n        x = coada.popleft()\n        for y in v[x]:\n            if d[y] == -1:\n                d[y] = d[x] + 1\n                coada.append(y)\n    return d\n\nv = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\nprint(distante(v, 1)[1:])",
+    "output": "[0, 1, 1, 2, 2, 3, -1]"
+   },
+   {
+    "title": "Reconstituirea drumului",
+    "paragraphs": [
+     "Pentru fiecare nod păstrăm nodul din care a fost descoperit, numit tată. Pornim de la destinație, mergem din tată în tată până la start, apoi inversăm lista.",
+     "Pot exista mai multe drumuri minime. Programul găsește unul dintre ele."
+    ],
+    "code": "from collections import deque\n\ndef drum_minim(v, start, final):\n    tata = {start: None}\n    coada = deque([start])\n    while coada:\n        x = coada.popleft()\n        if x == final:\n            drum = []\n            while x is not None:\n                drum.append(x)\n                x = tata[x]\n            return drum[::-1]\n        for y in v[x]:\n            if y not in tata:\n                tata[y] = x\n                coada.append(y)\n    return None\n\nv = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\nprint(drum_minim(v, 1, 6))\nprint(drum_minim(v, 1, 7))",
+    "output": "[1, 2, 4, 6]\nNone"
+   },
+   {
+    "title": "Grafuri orientate",
+    "paragraphs": [
+     "Programul rămâne același. Schimbăm numai listele: pentru arcul (x, y) adăugăm y la succesorii lui x, dar nu și invers.",
+     "Distanța de la x la y poate fi diferită de distanța de la y la x."
+    ],
+    "code": "from collections import deque\n\narce = [(1, 2), (2, 3), (3, 4), (4, 1)]\nsucc = [[] for _ in range(5)]\nfor x, y in arce:\n    succ[x].append(y)\n\ndef distanta(start, final):\n    d = {start: 0}\n    coada = deque([start])\n    while coada:\n        x = coada.popleft()\n        for y in succ[x]:\n            if y not in d:\n                d[y] = d[x] + 1\n                coada.append(y)\n    return d.get(final)\n\nprint(distanta(1, 4), distanta(4, 1))",
+    "output": "3 1"
+   },
+   {
+    "title": "Complexitatea",
+    "paragraphs": [
+     "Cu liste de adiacență, fiecare nod este prelucrat o singură dată, iar fiecare listă de vecini este parcursă o singură dată. Timpul este O(n + m).",
+     "Cu matrice de adiacență, pentru fiecare nod parcurgem o linie întreagă, deci timpul este O(n²)."
+    ]
+   },
+   {
+    "title": "O problemă rezolvată: labirintul",
+    "paragraphs": [
+     "Într-un labirint, celulele libere sunt noduri, iar celulele libere vecine sunt legate prin muchii. Nu construim graful: calculăm vecinii direct din matrice.",
+     "Găsim numărul minim de mutări dintre colțurile opuse. Spre deosebire de backtracking, fiecare celulă este vizitată cel mult o dată."
+    ],
+    "code": "from collections import deque\n\ndef mutari(a):\n    n, m = len(a), len(a[0])\n    d = [[-1] * m for _ in range(n)]\n    d[0][0] = 0\n    coada = deque([(0, 0)])\n    while coada:\n        i, j = coada.popleft()\n        for p, q in (i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1):\n            if 0 <= p < n and 0 <= q < m and a[p][q] == 0 and d[p][q] == -1:\n                d[p][q] = d[i][j] + 1\n                coada.append((p, q))\n    return d[n - 1][m - 1]\n\nprint(mutari([[0, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0], [1, 0, 1, 0]]))\nprint(mutari([[0, 1], [1, 0]]))",
+    "output": "6\n-1"
+   },
+   {
+    "title": "Exemplu rezolvat: de câte operații avem nevoie?",
+    "paragraphs": [
+     "Pornim de la 1. La fiecare pas putem înmulți cu 2 sau aduna 3. Câți pași sunt necesari pentru a obține 11?",
+     "Numerele sunt nodurile, iar operațiile sunt arcele. Distanța minimă de la 1 la 11 este răspunsul: 1, 4, 8, 11, adică 3 pași. Oprim căutarea la valori mai mari decât ținta, deoarece operațiile numai cresc numărul. Numărul 3 nu poate fi obținut, deci funcția returnează None."
+    ],
+    "code": "from collections import deque\n\ndef pasi(tinta):\n    d = {1: 0}\n    coada = deque([1])\n    while coada:\n        x = coada.popleft()\n        for y in (2 * x, x + 3):\n            if y <= tinta and y not in d:\n                d[y] = d[x] + 1\n                coada.append(y)\n    return d.get(tinta)\n\nprint(pasi(11), pasi(100), pasi(3))",
+    "output": "3 7 None"
+   }
+  ],
+  "pitfalls": [
+   "Marchezi nodul la ieșirea din coadă, nu la intrare.",
+   "Folosești pop() în loc de popleft(). Coada devine stivă și distanțele nu mai sunt minime.",
+   "Folosești BFS pentru costuri diferite pe muchii. Pentru costuri nenegative folosește Dijkstra.",
+   "Uiți că nodurile din altă componentă nu sunt vizitate.",
+   "Nu inversezi drumul reconstituit.",
+   "Nu sortezi vecinii când problema cere ordinea crescătoare."
+  ],
+  "exercises": [
+   {
+    "q": "Muchiile sunt [1, 4], [1, 2], [2, 3], [4, 3], [3, 5]. Care este ordinea BFS din 1, cu vecinii în ordine crescătoare?",
+    "a": "1, 2, 4, 3, 5"
+   },
+   {
+    "q": "Care este distanța de la 1 la 5 în graful anterior?",
+    "a": "3"
+   },
+   {
+    "q": "În ce ordine ies din coadă distanțele?",
+    "a": "În ordine crescătoare, nu neapărat strictă."
+   },
+   {
+    "q": "Scrie o funcție care returnează nodurile aflate la distanța k de start, folosind vectorul distanțelor.",
+    "a": "def la_distanta(d, k):\n    return [x for x in range(1, len(d)) if d[x] == k]"
+   },
+   {
+    "q": "Câte noduri vizitează BFS într-un graf conex cu 12 noduri?",
+    "a": "12"
+   },
+   {
+    "q": "Ce modificare permite pornirea din mai multe noduri simultan?",
+    "a": "Le punem pe toate în coadă de la început, cu distanța 0."
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce nu folosesc o listă în loc de deque?",
+    "a": "Se poate, dar pop(0) este lent pentru liste mari."
+   },
+   {
+    "q": "BFS găsește toate drumurile minime?",
+    "a": "Nu. Găsește distanța și un drum minim. Pentru toate, păstrăm pentru fiecare nod toți tații posibili."
+   },
+   {
+    "q": "Pot opri parcurgerea mai devreme?",
+    "a": "Da, când scoți destinația din coadă sau chiar când o descoperi."
+   },
+   {
+    "q": "Ce formează muchiile de descoperire?",
+    "a": "Un arbore cu rădăcina în nodul de start, numit arborele parcurgerii."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/parcurgerea-in-adancime-dfs",
+    "label": "Parcurgerea în adâncime (DFS)"
+   },
+   {
+    "to": "/simulatoare/bfs-parcurgere-in-latime",
+    "label": "Simulator: BFS"
+   },
+   {
+    "to": "/invata/grafuri/reprezentarea-grafurilor",
+    "label": "Reprezentarea grafurilor"
+   }
+  ]
+ },
+ {
+  "slug": "parcurgerea-in-adancime-dfs",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Parcurgerea în adâncime (DFS) în Python, recursiv și cu stivă",
+  "description": "Cum funcționează DFS, varianta recursivă și cea cu stivă, cum detectezi un ciclu și cum eviți depășirea limitei de recursivitate.",
+  "intro": [
+   "Explorezi o peșteră. La fiecare bifurcație alegi un coridor și mergi cât poți de departe. Când te blochezi, revii la ultima bifurcație cu un coridor neexplorat.",
+   "Aceasta este parcurgerea în adâncime, în engleză depth-first search, prescurtat DFS."
+  ],
+  "sections": [
+   {
+    "title": "Ideea",
+    "paragraphs": [
+     "Vizităm un nod, apoi primul lui vecin nevizitat, apoi primul vecin nevizitat al acestuia. Când nu mai există vecini nevizitați, ne întoarcem la nodul precedent.",
+     "Recursivitatea păstrează singură drumul de întoarcere: fiecare apel așteaptă terminarea apelului pentru vecin.",
+     "Spre deosebire de backtracking, nodul vizitat rămâne marcat și după revenire. Scopul este să vizităm fiecare nod o dată, nu să găsim toate drumurile."
+    ],
+    "figure": {
+     "src": "/images/lectii/dfs-ordine.svg",
+     "alt": "Graf cu 6 noduri și ordinea vizitării DFS din nodul 1: 1, 2, 3, 5, 6, 4.",
+     "caption": "Figura 1. Ordinea vizitării DFS din nodul 1. Muchiile verzi sunt cele folosite la avans.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Programul recursiv",
+    "paragraphs": [
+     "Graful este același ca în lecția despre BFS. Comparați ordinea: BFS vizitează 1, 2, 3, 4, 5, 6, iar DFS merge în adâncime."
+    ],
+    "code": "v = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\n\ndef dfs(x, vizitat, ordine):\n    vizitat[x] = True\n    ordine.append(x)\n    for y in v[x]:\n        if not vizitat[y]:\n            dfs(y, vizitat, ordine)\n\nordine = []\ndfs(1, [False] * len(v), ordine)\nprint(ordine)",
+    "output": "[1, 2, 3, 5, 6, 4]"
+   },
+   {
+    "title": "Avans și revenire",
+    "paragraphs": [
+     "Afișăm intrarea în fiecare nod și ieșirea din el. Nodul 4 este primul terminat, iar 1 este ultimul.",
+     "Ordinea terminării este utilă la componentele tare conexe și la ordonarea activităților."
+    ],
+    "code": "v = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\nvizitat = set()\n\ndef dfs(x, nivel):\n    vizitat.add(x)\n    print(\"  \" * nivel + f\"intru {x}\")\n    for y in v[x]:\n        if y not in vizitat:\n            dfs(y, nivel + 1)\n    print(\"  \" * nivel + f\"ies {x}\")\n\ndfs(1, 0)",
+    "output": "intru 1\n  intru 2\n    intru 3\n      intru 5\n        intru 6\n          intru 4\n          ies 4\n        ies 6\n      ies 5\n    ies 3\n  ies 2\nies 1"
+   },
+   {
+    "title": "Greșeala de evitat: lipsa marcajului",
+    "paragraphs": [
+     "Dacă nu marcăm nodurile, din 1 mergem în 2, din 2 înapoi în 1 și tot așa. Apelurile nu se mai opresc."
+    ],
+    "warning": "Program greșit. Marchează nodul la intrare și apelează funcția numai pentru vecinii nevizitați.",
+    "code": "# PROGRAM GREȘIT\nv = [[], [2], [1]]\n\ndef dfs(x):\n    for y in v[x]:    # GREȘIT: nu verifică dacă y a fost vizitat\n        dfs(y)\n\ndfs(1)",
+    "output": "RecursionError: maximum recursion depth exceeded"
+   },
+   {
+    "title": "Varianta cu stivă",
+    "paragraphs": [
+     "Pentru un lanț lung, DFS recursiv poate depăși limita implicită de aproximativ 1000 de apeluri. Varianta cu stivă nu are această problemă.",
+     "Pentru a păstra aceeași ordine ca în varianta recursivă, ținem în stivă, pentru fiecare nod, un iterator peste vecinii rămași.",
+     "Testăm un lanț cu 100 000 de noduri."
+    ],
+    "code": "def dfs(v, start):\n    vizitat = [False] * len(v)\n    vizitat[start] = True\n    ordine = [start]\n    stiva = [iter(v[start])]\n    while stiva:\n        for y in stiva[-1]:\n            if not vizitat[y]:\n                vizitat[y] = True\n                ordine.append(y)\n                stiva.append(iter(v[y]))\n                break\n        else:\n            stiva.pop()\n    return ordine\n\nv = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\nprint(dfs(v, 1))\n\nn = 100_000\nlant = [[]] + [[y for y in (x - 1, x + 1) if 1 <= y <= n] for x in range(1, n + 1)]\nprint(len(dfs(lant, 1)))",
+    "output": "[1, 2, 3, 5, 6, 4]\n100000"
+   },
+   {
+    "title": "Un nod este accesibil?",
+    "paragraphs": [
+     "Nodurile vizitate din start sunt exact cele la care se poate ajunge. Pentru un graf neorientat ele formează componenta conexă a nodului de start."
+    ],
+    "code": "def accesibile(v, x, vizitat=None):\n    if vizitat is None:\n        vizitat = set()\n    vizitat.add(x)\n    for y in v[x]:\n        if y not in vizitat:\n            accesibile(v, y, vizitat)\n    return vizitat\n\nv = [[], [2, 3], [1, 3, 4], [1, 2, 5], [2, 6], [3, 6], [4, 5], []]\nprint(6 in accesibile(v, 1), 7 in accesibile(v, 1))",
+    "output": "True False"
+   },
+   {
+    "title": "Are graful neorientat un ciclu?",
+    "paragraphs": [
+     "În timpul DFS verificăm vecinii nodului curent. Dacă un vecin este deja vizitat și nu este nodul din care am venit, am găsit un ciclu.",
+     "Trebuie să pornim din fiecare nod nevizitat, deoarece ciclul poate fi în altă componentă."
+    ],
+    "code": "def are_ciclu(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    vizitat = [False] * (n + 1)\n\n    def dfs(x, tata):\n        vizitat[x] = True\n        for y in v[x]:\n            if not vizitat[y]:\n                if dfs(y, x):\n                    return True\n            elif y != tata:\n                return True\n        return False\n\n    return any(dfs(x, 0) for x in range(1, n + 1) if not vizitat[x])\n\nprint(are_ciclu(5, [(1, 2), (2, 3), (4, 5)]))\nprint(are_ciclu(5, [(1, 2), (3, 4), (4, 5), (5, 3)]))",
+    "output": "False\nTrue"
+   },
+   {
+    "title": "Circuite într-un graf orientat",
+    "paragraphs": [
+     "La grafuri orientate, un succesor vizitat nu înseamnă neapărat circuit: putem ajunge în același nod pe două drumuri diferite. Există circuit numai dacă succesorul se află pe drumul curent.",
+     "Folosim trei stări: 0, nevizitat; 1, pe drumul curent; 2, terminat."
+    ],
+    "code": "def are_circuit(n, arce):\n    s = [[] for _ in range(n + 1)]\n    for x, y in arce:\n        s[x].append(y)\n    stare = [0] * (n + 1)\n\n    def dfs(x):\n        stare[x] = 1\n        for y in s[x]:\n            if stare[y] == 1 or stare[y] == 0 and dfs(y):\n                return True\n        stare[x] = 2\n        return False\n\n    return any(dfs(x) for x in range(1, n + 1) if stare[x] == 0)\n\nprint(are_circuit(4, [(1, 2), (1, 3), (2, 4), (3, 4)]))\nprint(are_circuit(4, [(1, 2), (2, 3), (3, 1), (3, 4)]))",
+    "output": "False\nTrue"
+   },
+   {
+    "title": "O problemă rezolvată: ordinea activităților",
+    "paragraphs": [
+     "Arcul (x, y) înseamnă că x trebuie făcută înaintea lui y. Căutăm o ordine care respectă toate condițiile, numită sortare topologică. Ea există numai dacă graful nu are circuite.",
+     "După ce terminăm toate activitățile care depind de x, îl adăugăm pe x în listă. La final inversăm lista."
+    ],
+    "code": "def ordine(conditii):\n    s = {}\n    for x, y in conditii:\n        s.setdefault(x, []).append(y)\n        s.setdefault(y, [])\n    vizitat, rezultat = set(), []\n\n    def dfs(x):\n        vizitat.add(x)\n        for y in s[x]:\n            if y not in vizitat:\n                dfs(y)\n        rezultat.append(x)\n\n    for x in s:\n        if x not in vizitat:\n            dfs(x)\n    return rezultat[::-1]\n\nc = [(\"algoritm\", \"program\"), (\"date\", \"testare\"), (\"program\", \"testare\"), (\"testare\", \"publicare\")]\no = ordine(c)\nprint(o)\nprint(all(o.index(x) < o.index(y) for x, y in c))",
+    "output": "['date', 'algoritm', 'program', 'testare', 'publicare']\nTrue"
+   },
+   {
+    "title": "BFS sau DFS?",
+    "paragraphs": [
+     "Ambele au timpul O(n + m) cu liste de adiacență și vizitează aceleași noduri.",
+     "Alegem BFS pentru distanța minimă în muchii. Alegem DFS pentru cicluri, sortare topologică, ciclul eulerian sau când soluția se scrie natural recursiv. Pentru componente conexe este potrivită oricare."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Demarchezi nodurile la revenire, ca la backtracking.",
+   "Folosești DFS pentru drumul cel mai scurt.",
+   "La grafuri orientate, consideri circuit orice succesor vizitat.",
+   "Folosești DFS recursiv pentru un lanț cu zeci de mii de noduri.",
+   "Uiți să pornești din toate componentele.",
+   "Folosești o listă ca parametru implicit; păstrează valoarea între apeluri."
+  ],
+  "exercises": [
+   {
+    "q": "Muchiile sunt [1, 4], [1, 2], [2, 3], [4, 3], [3, 5]. Care este ordinea DFS din 1, cu vecinii în ordine crescătoare?",
+    "a": "1, 2, 3, 4, 5"
+   },
+   {
+    "q": "Care nod se termină ultimul la DFS pornit din 1?",
+    "a": "Nodul 1."
+   },
+   {
+    "q": "Un graf neorientat conex cu 8 noduri nu are cicluri. Câte muchii are?",
+    "a": "7"
+   },
+   {
+    "q": "Scrie o funcție recursivă care numără nodurile accesibile din x, folosind o mulțime vidă primită ca parametru.",
+    "a": "def numar(v, x, vizitat):\n    vizitat.add(x)\n    total = 1\n    for y in v[x]:\n        if y not in vizitat:\n            total += numar(v, y, vizitat)\n    return total"
+   },
+   {
+    "q": "Arcele sunt (1, 2), (1, 3), (3, 2). Graful are circuit?",
+    "a": "Nu, deși nodul 2 poate fi atins pe două drumuri."
+   },
+   {
+    "q": "Pentru arcele (1, 2), (3, 2), (2, 4), dă o ordine topologică.",
+    "a": "1, 3, 2, 4 sau 3, 1, 2, 4."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Pot mări limita de recursivitate?",
+    "a": "Există sys.setrecursionlimit, dar valorile prea mari pot opri programul. Varianta cu stivă este mai sigură."
+   },
+   {
+    "q": "Ordinea DFS este unică?",
+    "a": "Nu. Depinde de ordinea vecinilor. Dacă îi luăm mereu crescător, este unică."
+   },
+   {
+    "q": "DFS cu stivă în care pun toți vecinii este corect?",
+    "a": "Da, vizitează aceleași noduri, dar ordinea poate diferi de varianta recursivă."
+   },
+   {
+    "q": "Care este legătura cu backtracking?",
+    "a": "Backtracking este o parcurgere în adâncime a arborelui soluțiilor, cu demarcare la revenire."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/parcurgerea-in-latime-bfs",
+    "label": "Parcurgerea în lățime (BFS)"
+   },
+   {
+    "to": "/simulatoare/dfs-parcurgere-in-adancime",
+    "label": "Simulator: DFS"
+   },
+   {
+    "to": "/simulatoare/bfs-vs-dfs",
+    "label": "Simulator: BFS și DFS"
+   }
+  ]
+ },
+ {
+  "slug": "componente-conexe",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Componente conexe în Python: numărare, etichetare și muchii necesare",
+  "description": "Cum verifici dacă un graf este conex, cum găsești componentele conexe, cum le etichetezi și câte muchii trebuie adăugate pentru conexitate.",
+  "intro": [
+   "După o furtună, unele drumuri sunt închise. Vrem să știm care localități mai pot comunica între ele. Fiecare grup de localități legate între ele este o componentă conexă."
+  ],
+  "sections": [
+   {
+    "title": "Definiția",
+    "paragraphs": [
+     "O componentă conexă este un subgraf conex maximal. Maximal înseamnă că nu mai putem adăuga niciun nod fără să pierdem conexitatea.",
+     "Fiecare nod aparține unei singure componente. Între noduri din componente diferite nu există lanț. Un nod izolat formează singur o componentă.",
+     "Graful este conex dacă are exact o componentă conexă."
+    ],
+    "figure": {
+     "src": "/images/lectii/componente-conexe.svg",
+     "alt": "Graf cu 8 noduri și trei componente: {1,2,3,4}, {5,6,7} și {8}.",
+     "caption": "Figura 1. Trei componente conexe. Nodul izolat 8 este și el o componentă.",
+     "width": 720,
+     "height": 330
+    }
+   },
+   {
+    "title": "Găsirea componentelor",
+    "paragraphs": [
+     "Parcurgem nodurile în ordine. Dacă un nod nu este vizitat, el începe o componentă nouă, iar parcurgerea din el găsește toate celelalte noduri ale componentei.",
+     "Folosim o stivă. Ordinea vizitării nu contează, deci sortăm componenta înainte de afișare."
+    ],
+    "code": "def componente(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    vizitat = [False] * (n + 1)\n    rezultat = []\n    for start in range(1, n + 1):\n        if vizitat[start]:\n            continue\n        vizitat[start] = True\n        comp, stiva = [], [start]\n        while stiva:\n            x = stiva.pop()\n            comp.append(x)\n            for y in v[x]:\n                if not vizitat[y]:\n                    vizitat[y] = True\n                    stiva.append(y)\n        rezultat.append(sorted(comp))\n    return rezultat\n\nc = componente(8, [(1, 2), (2, 3), (3, 1), (3, 4), (5, 6), (6, 7)])\nprint(len(c), c)",
+    "output": "3 [[1, 2, 3, 4], [5, 6, 7], [8]]"
+   },
+   {
+    "title": "Greșeala de evitat: marcaje șterse la fiecare pornire",
+    "paragraphs": [
+     "Marcajele trebuie să rămână de la o parcurgere la alta. Dacă le recreăm pentru fiecare nod, aceeași componentă este numărată de mai multe ori."
+    ],
+    "warning": "Rezultat greșit: sunt 2 componente, {1, 2, 3} și {4, 5}. Creează mulțimea o singură dată, înaintea buclei.",
+    "code": "# PROGRAM GREȘIT\nv = [[], [2], [1, 3], [2], [5], [4]]\nnr = 0\nfor start in range(1, 6):\n    vizitat = set()    # GREȘIT: șterge marcajele anterioare\n    if start not in vizitat:\n        nr += 1\n        stiva = [start]\n        while stiva:\n            x = stiva.pop()\n            vizitat.add(x)\n            stiva += [y for y in v[x] if y not in vizitat]\nprint(nr)",
+    "output": "5"
+   },
+   {
+    "title": "Etichetarea nodurilor",
+    "paragraphs": [
+     "Pentru fiecare nod reținem numărul componentei. Apoi răspundem imediat la întrebarea „există lanț între x și y?”: comparăm două etichete.",
+     "Metoda este utilă când avem multe întrebări. O parcurgere separată pentru fiecare întrebare ar fi mult mai lentă."
+    ],
+    "code": "def etichete(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    c = [0] * (n + 1)\n    nr = 0\n    for start in range(1, n + 1):\n        if c[start] == 0:\n            nr += 1\n            c[start] = nr\n            stiva = [start]\n            while stiva:\n                for y in v[stiva.pop()]:\n                    if c[y] == 0:\n                        c[y] = nr\n                        stiva.append(y)\n    return nr, c\n\nnr, c = etichete(8, [(1, 2), (2, 3), (3, 1), (3, 4), (5, 6), (6, 7)])\nprint(nr, c[1:])\nfor x, y in (1, 4), (4, 5), (5, 7):\n    print(x, y, \"da\" if c[x] == c[y] else \"nu\")",
+    "output": "3 [1, 1, 1, 1, 2, 2, 2, 3]\n1 4 da\n4 5 nu\n5 7 da"
+   },
+   {
+    "title": "Câte muchii trebuie adăugate?",
+    "paragraphs": [
+     "O muchie nouă poate uni cel mult două componente. Pentru c componente sunt necesare cel puțin c - 1 muchii.",
+     "Sunt și suficiente: alegem câte un nod din fiecare componentă și le legăm în ordine."
+    ],
+    "code": "comp = [[1, 2, 3, 4], [5, 6, 7], [8]]\nnoi = [(comp[i][0], comp[i + 1][0]) for i in range(len(comp) - 1)]\nprint(len(noi), noi)",
+    "output": "2 [(1, 5), (5, 8)]"
+   },
+   {
+    "title": "Relații între n, m și numărul componentelor",
+    "paragraphs": [
+     "Pentru un graf cu n noduri, m muchii și c componente, m este cel puțin n - c. Pornim cu n componente, iar fiecare muchie adăugată scade numărul lor cu cel mult 1.",
+     "Egalitatea m = n - c apare exact când graful nu are cicluri.",
+     "Numărul maxim de muchii pentru c componente se obține când c - 1 noduri sunt izolate, iar celelalte n - c + 1 formează un graf complet.",
+     "Pentru 6 noduri și 2 componente, maximul este 10: un K5 și un nod izolat. Programul îl confirmă verificând toate dimensiunile posibile."
+    ],
+    "code": "def k(n):\n    return n * (n - 1) // 2\n\nn = 6\nprint([(a, n - a, k(a) + k(n - a)) for a in range(1, n // 2 + 1)])\nprint(max(k(a) + k(n - a) for a in range(1, n)))",
+    "output": "[(1, 5, 10), (2, 4, 7), (3, 3, 6)]\n10"
+   },
+   {
+    "title": "Ce muchii sunt esențiale?",
+    "paragraphs": [
+     "O muchie a cărei eliminare crește numărul componentelor se numește muchie critică sau punte. În rețeaua de drumuri, blocarea ei izolează localități.",
+     "Soluția directă elimină pe rând fiecare muchie și renumără componentele. Timpul este O(m · (n + m)), acceptabil pentru grafuri mici."
+    ],
+    "code": "def nr_componente(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    vizitat, nr = set(), 0\n    for start in range(1, n + 1):\n        if start not in vizitat:\n            nr += 1\n            vizitat.add(start)\n            stiva = [start]\n            while stiva:\n                for y in v[stiva.pop()]:\n                    if y not in vizitat:\n                        vizitat.add(y)\n                        stiva.append(y)\n    return nr\n\nm = [(1, 2), (2, 3), (3, 1), (3, 4), (4, 5)]\nbaza = nr_componente(5, m)\nprint([e for e in m if nr_componente(5, [f for f in m if f != e]) > baza])",
+    "output": "[(3, 4), (4, 5)]"
+   },
+   {
+    "title": "O problemă rezolvată: insulele",
+    "paragraphs": [
+     "O matrice conține 1 pentru uscat și 0 pentru apă. O insulă este formată din celule de uscat vecine pe orizontală sau verticală. Câte insule sunt și ce suprafață are cea mai mare?",
+     "Celulele cu 1 sunt noduri, iar insulele sunt componente conexe."
+    ],
+    "code": "def insule(a):\n    n, m = len(a), len(a[0])\n    vizitat = set()\n    arii = []\n    for i in range(n):\n        for j in range(m):\n            if a[i][j] == 1 and (i, j) not in vizitat:\n                vizitat.add((i, j))\n                stiva, arie = [(i, j)], 0\n                while stiva:\n                    p, q = stiva.pop()\n                    arie += 1\n                    for x, y in (p - 1, q), (p + 1, q), (p, q - 1), (p, q + 1):\n                        if 0 <= x < n and 0 <= y < m and a[x][y] == 1 and (x, y) not in vizitat:\n                            vizitat.add((x, y))\n                            stiva.append((x, y))\n                arii.append(arie)\n    return arii\n\nr = insule([[1, 1, 0, 0], [0, 1, 0, 1], [0, 0, 0, 1], [1, 0, 1, 1]])\nprint(len(r), max(r), r)",
+    "output": "3 4 [3, 4, 1]"
+   },
+   {
+    "title": "Exemplu rezolvat: fără program",
+    "paragraphs": [
+     "Un graf are 10 noduri, 6 muchii și niciun ciclu. Câte componente conexe are?",
+     "Folosim relația m = n - c, valabilă pentru grafuri fără cicluri: 6 = 10 - c, deci c = 4."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Uiți componentele formate dintr-un nod izolat.",
+   "Reiei marcajele la fiecare pornire.",
+   "Confunzi componenta conexă cu un subgraf conex oarecare. Componenta trebuie să fie maximală.",
+   "Pornești parcurgerea numai din nodul 1.",
+   "Aplici m = n - c unui graf cu cicluri.",
+   "Folosești algoritmul la grafuri orientate și îi spui tare conexitate."
+  ],
+  "exercises": [
+   {
+    "q": "Un graf are 9 noduri și nicio muchie. Câte componente are?",
+    "a": "9"
+   },
+   {
+    "q": "Câte muchii sunt necesare cel puțin pentru a face conex un graf cu 5 componente?",
+    "a": "4"
+   },
+   {
+    "q": "Un graf fără cicluri are 12 noduri și 3 componente. Câte muchii are?",
+    "a": "9"
+   },
+   {
+    "q": "Care este numărul maxim de muchii pentru 7 noduri și 3 componente?",
+    "a": "10: un K5 și două noduri izolate."
+   },
+   {
+    "q": "Scrie o funcție care primește lista etichetelor, cu poziția 0 nefolosită, și returnează mărimea celei mai mari componente.",
+    "a": "def cea_mai_mare(c):\n    return max(c[1:].count(e) for e in set(c[1:]))"
+   },
+   {
+    "q": "Etichetele sunt 1, 1, 2, 1, 2 pentru nodurile 1-5. Există lanț între 3 și 5?",
+    "a": "Da, ambele au eticheta 2."
+   }
+  ],
+  "faq": [
+   {
+    "q": "BFS sau DFS pentru componente?",
+    "a": "Oricare. Ambele găsesc aceleași componente."
+   },
+   {
+    "q": "De ce funcționează stiva fără recursivitate?",
+    "a": "Pentru componente contează numai ce noduri sunt atinse, nu ordinea."
+   },
+   {
+    "q": "Există un algoritm mai rapid pentru punți?",
+    "a": "Da, unul cu o singură parcurgere DFS. Varianta directă este suficientă pentru grafuri mici."
+   },
+   {
+    "q": "Ce fac dacă muchiile sosesc pe rând?",
+    "a": "Folosești mulțimi disjuncte, prezentate la algoritmul lui Kruskal."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/parcurgerea-in-latime-bfs",
+    "label": "Parcurgerea în lățime (BFS)"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/matricea-drumurilor-roy-warshall",
+    "label": "Matricea drumurilor"
+   },
+   {
+    "to": "/invata/grafuri/tipuri-de-grafuri",
+    "label": "Tipuri de grafuri"
+   }
+  ]
+ },
+ {
+  "slug": "matricea-drumurilor-roy-warshall",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Matricea drumurilor în Python: Roy-Warshall și tare conexitate",
+  "description": "Cum construiești matricea drumurilor cu algoritmul Roy-Warshall și cum găsești componentele tare conexe ale unui graf orientat.",
+  "intro": [
+   "Într-un oraș cu străzi cu sens unic, putem ajunge din gară la muzeu, dar nu și înapoi pe aceleași străzi. Vrem să știm, pentru fiecare pereche de locuri, dacă există un drum."
+  ],
+  "sections": [
+   {
+    "title": "Matricea drumurilor",
+    "paragraphs": [
+     "Matricea drumurilor d are d[i][j] = 1 dacă există cel puțin un drum, cu cel puțin un arc, de la i la j. Altfel, d[i][j] = 0.",
+     "Matricea de adiacență arată numai drumurile formate dintr-un arc. Matricea drumurilor le arată pe toate.",
+     "Elementul d[i][i] este 1 dacă nodul i se află pe un circuit."
+    ],
+    "figure": {
+     "src": "/images/lectii/matricea-drumurilor.svg",
+     "alt": "Graf orientat cu arcele (1,2), (2,3), (3,1), (3,4), (4,5), matricea de adiacență și matricea drumurilor.",
+     "caption": "Figura 1. Portocaliu: drumurile care nu sunt arce.",
+     "width": 720,
+     "height": 380
+    }
+   },
+   {
+    "title": "Ideea lui Roy-Warshall",
+    "paragraphs": [
+     "Luăm fiecare nod k drept posibil nod intermediar. Dacă există drum de la i la k și drum de la k la j, atunci există drum de la i la j.",
+     "După ce am prelucrat nodurile 1, 2, ..., k, matricea arată corect drumurile ale căror noduri intermediare sunt numai dintre acestea. După k = n, toate nodurile sunt permise.",
+     "Trei bucle imbricate dau timpul O(n³)."
+    ],
+    "code": "def drumuri(n, arce):\n    d = [[0] * (n + 1) for _ in range(n + 1)]\n    for x, y in arce:\n        d[x][y] = 1\n    for k in range(1, n + 1):\n        for i in range(1, n + 1):\n            for j in range(1, n + 1):\n                if d[i][k] and d[k][j]:\n                    d[i][j] = 1\n    return d\n\nd = drumuri(5, [(1, 2), (2, 3), (3, 1), (3, 4), (4, 5)])\nfor i in range(1, 6):\n    print(*d[i][1:])",
+    "output": "1 1 1 1 1\n1 1 1 1 1\n1 1 1 1 1\n0 0 0 0 1\n0 0 0 0 0"
+   },
+   {
+    "title": "Greșeala de evitat: k în bucla interioară",
+    "paragraphs": [
+     "Bucla după k trebuie să fie prima. Dacă este ultima, decidem despre perechea (i, j) înainte ca drumurile parțiale să fie complete.",
+     "Pentru arcele (1, 3), (3, 4), (4, 2) există drumul 1, 3, 4, 2, dar varianta greșită nu îl găsește."
+    ],
+    "warning": "Rezultat greșit: drumul 1, 3, 4, 2 există. Ordinea corectă este k, i, j.",
+    "code": "# PROGRAM GREȘIT\nn = 4\nd = [[0] * (n + 1) for _ in range(n + 1)]\nfor x, y in [(1, 3), (3, 4), (4, 2)]:\n    d[x][y] = 1\nfor i in range(1, n + 1):\n    for j in range(1, n + 1):\n        for k in range(1, n + 1):    # GREȘIT: k trebuie să fie bucla exterioară\n            if d[i][k] and d[k][j]:\n                d[i][j] = 1\nprint(d[1][2])",
+    "output": "0"
+   },
+   {
+    "title": "Verificare cu parcurgeri",
+    "paragraphs": [
+     "Aceeași matrice se obține dacă pornim câte o parcurgere din fiecare nod. Comparăm metodele pe 200 de grafuri aleatoare.",
+     "Nu marcăm nodul de start de la început: d[i][i] trebuie să fie 1 numai dacă ne putem întoarce în el printr-un circuit."
+    ],
+    "code": "import random\n\ndef warshall(n, arce):\n    d = [[0] * (n + 1) for _ in range(n + 1)]\n    for x, y in arce:\n        d[x][y] = 1\n    for k in range(1, n + 1):\n        for i in range(1, n + 1):\n            if d[i][k]:\n                for j in range(1, n + 1):\n                    if d[k][j]:\n                        d[i][j] = 1\n    return d\n\ndef parcurgeri(n, arce):\n    s = [[] for _ in range(n + 1)]\n    for x, y in arce:\n        s[x].append(y)\n    d = [[0] * (n + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        stiva = [i]\n        while stiva:\n            for y in s[stiva.pop()]:\n                if d[i][y] == 0:\n                    d[i][y] = 1\n                    stiva.append(y)\n    return d\n\nrandom.seed(5)\nok = True\nfor _ in range(200):\n    n = random.randint(2, 8)\n    arce = [(x, y) for x in range(1, n + 1) for y in range(1, n + 1)\n            if x != y and random.random() < 0.25]\n    ok = ok and warshall(n, arce) == parcurgeri(n, arce)\nprint(ok)",
+    "output": "True"
+   },
+   {
+    "title": "Tare conexitate",
+    "paragraphs": [
+     "Un graf orientat este tare conex dacă matricea drumurilor are 1 pentru orice pereche de noduri distincte.",
+     "Pentru cel puțin două noduri, atunci și diagonala conține numai 1: din x mergem în alt nod și ne întoarcem."
+    ],
+    "code": "def tare_conex(d):\n    n = len(d) - 1\n    return all(d[i][j] for i in range(1, n + 1) for j in range(1, n + 1) if i != j)\n\ndef drumuri(n, arce):\n    d = [[0] * (n + 1) for _ in range(n + 1)]\n    for x, y in arce:\n        d[x][y] = 1\n    for k in range(1, n + 1):\n        for i in range(1, n + 1):\n            for j in range(1, n + 1):\n                if d[i][k] and d[k][j]:\n                    d[i][j] = 1\n    return d\n\nprint(tare_conex(drumuri(3, [(1, 2), (2, 3), (3, 1)])))\nprint(tare_conex(drumuri(3, [(1, 2), (2, 3)])))",
+    "output": "True\nFalse"
+   },
+   {
+    "title": "Componentele tare conexe",
+    "paragraphs": [
+     "O componentă tare conexă este un subgraf tare conex maximal. Nodurile distincte i și j sunt în aceeași componentă dacă există drum în ambele sensuri: d[i][j] = 1 și d[j][i] = 1.",
+     "Fiecare nod aparține unei singure componente. Un nod poate forma singur o componentă, chiar dacă are arce cu alte noduri."
+    ],
+    "code": "def componente(n, arce):\n    d = [[0] * (n + 1) for _ in range(n + 1)]\n    for x, y in arce:\n        d[x][y] = 1\n    for k in range(1, n + 1):\n        for i in range(1, n + 1):\n            for j in range(1, n + 1):\n                if d[i][k] and d[k][j]:\n                    d[i][j] = 1\n    gasit = [False] * (n + 1)\n    rezultat = []\n    for i in range(1, n + 1):\n        if not gasit[i]:\n            comp = [j for j in range(1, n + 1) if j == i or d[i][j] and d[j][i]]\n            for j in comp:\n                gasit[j] = True\n            rezultat.append(comp)\n    return rezultat\n\nprint(componente(5, [(1, 2), (2, 3), (3, 1), (3, 4), (4, 5)]))",
+    "output": "[[1, 2, 3], [4], [5]]"
+   },
+   {
+    "title": "Varianta cu două parcurgeri",
+    "paragraphs": [
+     "Pentru componenta unui singur nod nu avem nevoie de toată matricea. Găsim nodurile accesibile din x în graful dat și în graful transpus. Intersecția celor două mulțimi este componenta lui x.",
+     "Primele sunt nodurile la care ajungem din x, iar celelalte sunt nodurile din care se ajunge în x."
+    ],
+    "code": "def accesibile(arce, x):\n    s = {}\n    for a, b in arce:\n        s.setdefault(a, []).append(b)\n    gasite, stiva = {x}, [x]\n    while stiva:\n        for y in s.get(stiva.pop(), []):\n            if y not in gasite:\n                gasite.add(y)\n                stiva.append(y)\n    return gasite\n\narce = [(1, 2), (2, 3), (3, 1), (3, 4), (4, 5)]\ntranspus = [(y, x) for x, y in arce]\nprint(sorted(accesibile(arce, 2) & accesibile(transpus, 2)))",
+    "output": "[1, 2, 3]"
+   },
+   {
+    "title": "O problemă rezolvată: orașe fără întoarcere",
+    "paragraphs": [
+     "Străzile au sens unic. Găsim perechile (i, j) pentru care se poate merge de la i la j, dar nu și înapoi."
+    ],
+    "code": "n = 4\nd = [[0] * (n + 1) for _ in range(n + 1)]\nfor x, y in [(1, 2), (2, 1), (2, 3), (4, 3)]:\n    d[x][y] = 1\nfor k in range(1, n + 1):\n    for i in range(1, n + 1):\n        for j in range(1, n + 1):\n            if d[i][k] and d[k][j]:\n                d[i][j] = 1\nprint([(i, j) for i in range(1, n + 1) for j in range(1, n + 1) if d[i][j] and not d[j][i]])",
+    "output": "[(1, 3), (2, 3), (4, 3)]"
+   },
+   {
+    "title": "Exemplu rezolvat: componentele fără program",
+    "paragraphs": [
+     "Arcele sunt (1, 2), (2, 1), (2, 3), (3, 4), (4, 3). Din 1 și 2 se ajunge peste tot, dar din 3 și 4 nu ne mai putem întoarce.",
+     "Componentele tare conexe sunt {1, 2} și {3, 4}. Pentru ca graful să devină tare conex este suficient un arc, de exemplu (4, 1)."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Pui bucla după k în interior.",
+   "Confunzi matricea de adiacență cu matricea drumurilor.",
+   "Verifici numai drumul de la i la j, nu și pe cel de la j la i.",
+   "Pui automat 1 pe diagonala matricei drumurilor.",
+   "Folosești componente conexe la un graf orientat, deși se cere tare conexitate.",
+   "Folosești O(n³) pentru mii de noduri. Acolo folosește parcurgeri cu liste."
+  ],
+  "exercises": [
+   {
+    "q": "Arcele sunt (1, 2), (2, 3). Care este linia 1 din matricea drumurilor?",
+    "a": "0 1 1"
+   },
+   {
+    "q": "Când este d[i][i] = 1?",
+    "a": "Când nodul i se află pe un circuit."
+   },
+   {
+    "q": "Câte componente tare conexe are un graf orientat cu 6 noduri, fără circuite?",
+    "a": "6"
+   },
+   {
+    "q": "De câte ori se execută condiția interioară pentru n = 10?",
+    "a": "1000"
+   },
+   {
+    "q": "Scrie o funcție care numără perechile de noduri distincte între care nu există drum de la primul la al doilea.",
+    "a": "def fara_drum(d):\n    n = len(d) - 1\n    nr = 0\n    for i in range(1, n + 1):\n        for j in range(1, n + 1):\n            if i != j and d[i][j] == 0:\n                nr += 1\n    return nr"
+   },
+   {
+    "q": "Adăugăm un arc între două noduri ale aceleiași componente tare conexe. Se schimbă componentele?",
+    "a": "Nu. Drumurile dintre toate perechile existau deja."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Algoritmul merge și la grafuri neorientate?",
+    "a": "Da, dacă pui 1 în ambele sensuri. Atunci matricea arată conexitatea."
+   },
+   {
+    "q": "Se numește Roy-Warshall sau Warshall?",
+    "a": "Ambele denumiri sunt folosite. Bernard Roy și Stephen Warshall au publicat independent metoda."
+   },
+   {
+    "q": "De ce pot modifica matricea pe loc?",
+    "a": "La pasul k, linia k și coloana k nu se schimbă, deci valorile citite sunt cele corecte."
+   },
+   {
+    "q": "Există algoritmi liniari pentru componentele tare conexe?",
+    "a": "Da, algoritmii Kosaraju și Tarjan, cu timpul O(n + m)."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/componente-conexe",
+    "label": "Componente conexe"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-roy-floyd",
+    "label": "Algoritmul Roy-Floyd"
+   },
+   {
+    "to": "/invata/grafuri/grafuri-orientate",
+    "label": "Grafuri orientate"
+   }
+  ]
+ },
+ {
+  "slug": "algoritmul-lui-dijkstra",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Algoritmul lui Dijkstra în Python: drumuri de cost minim",
+  "description": "Cum găsești costul minim de la un nod la toate celelalte, varianta cu heapq, reconstituirea drumului și de ce costurile nu pot fi negative.",
+  "intro": [
+   "Navigația nu caută drumul cu cele mai puține intersecții, ci drumul cel mai scurt în kilometri sau în minute. Muchiile au costuri diferite, deci BFS nu mai este suficient.",
+   "Algoritmul lui Dijkstra găsește costurile minime de la un nod de start la toate celelalte, dacă niciun cost nu este negativ."
+  ],
+  "sections": [
+   {
+    "title": "Problema",
+    "paragraphs": [
+     "Costul unui drum este suma costurilor arcelor lui. Căutăm, pentru fiecare nod, costul minim al unui drum care începe în nodul de start.",
+     "La un graf neorientat, fiecare muchie poate fi parcursă în ambele sensuri, cu același cost.",
+     "Un drum cu mai multe muchii poate fi mai ieftin. În figura 1, muchia directă [1, 2] costă 4, dar drumul 1, 3, 2 costă 3."
+    ],
+    "figure": {
+     "src": "/images/lectii/dijkstra-graf.svg",
+     "alt": "Graf ponderat cu 5 noduri și muchiile [1,2] cost 4, [1,3] cost 1, [2,3] cost 2, [2,4] cost 5, [3,4] cost 8, [4,5] cost 3.",
+     "caption": "Figura 1. Costurile minime din nodul 1. Verde: muchiile folosite de drumurile minime.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Ideea algoritmului",
+    "paragraphs": [
+     "Păstrăm pentru fiecare nod cel mai mic cost cunoscut, d. La început, d[start] = 0, iar celelalte valori sunt infinit.",
+     "La fiecare pas alegem nodul nefinalizat cu d minim și îl declarăm finalizat. Apoi încercăm să îmbunătățim vecinii: dacă d[x] + cost(x, y) este mai mic decât d[y], actualizăm d[y].",
+     "Alegerea este corectă deoarece costurile nu sunt negative. Orice alt drum către nodul ales ar trebui să treacă printr-un nod nefinalizat, al cărui cost este deja cel puțin la fel de mare.",
+     "Este o strategie Greedy: alegerea făcută nu mai este schimbată."
+    ]
+   },
+   {
+    "title": "Varianta simplă",
+    "paragraphs": [
+     "Căutăm minimul printr-o parcurgere a tuturor nodurilor. Timpul este O(n²), potrivit pentru grafuri mici sau dense.",
+     "Pentru fiecare nod păstrăm o listă de perechi (vecin, cost)."
+    ],
+    "code": "def liste(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y, c in muchii:\n        v[x].append((y, c))\n        v[y].append((x, c))\n    return v\n\ndef dijkstra(v, start):\n    n = len(v) - 1\n    d = [float(\"inf\")] * (n + 1)\n    d[start] = 0\n    final = [False] * (n + 1)\n    for _ in range(n):\n        x = 0\n        for i in range(1, n + 1):\n            if not final[i] and (x == 0 or d[i] < d[x]):\n                x = i\n        if d[x] == float(\"inf\"):\n            break\n        final[x] = True\n        for y, c in v[x]:\n            if d[x] + c < d[y]:\n                d[y] = d[x] + c\n    return d\n\nv = liste(5, [(1, 2, 4), (1, 3, 1), (2, 3, 2), (2, 4, 5), (3, 4, 8), (4, 5, 3)])\nprint(dijkstra(v, 1)[1:])",
+    "output": "[0, 3, 1, 8, 11]"
+   },
+   {
+    "title": "Tabelul pașilor",
+    "paragraphs": [
+     "Afișăm nodul ales și vectorul d după actualizări. Nodul 2 trece de la 4 la 3, iar nodul 4 de la 9 la 8."
+    ],
+    "code": "inf = float(\"inf\")\nv = {1: [(2, 4), (3, 1)], 2: [(1, 4), (3, 2), (4, 5)], 3: [(1, 1), (2, 2), (4, 8)],\n     4: [(2, 5), (3, 8), (5, 3)], 5: [(4, 3)]}\nd = {x: inf for x in v}\nd[1] = 0\nramase = set(v)\nwhile ramase:\n    x = min(ramase, key=lambda i: (d[i], i))\n    ramase.remove(x)\n    for y, c in v[x]:\n        d[y] = min(d[y], d[x] + c)\n    print(\"aleg\", x, list(d.values()))",
+    "output": "aleg 1 [0, 4, 1, inf, inf]\naleg 3 [0, 3, 1, 9, inf]\naleg 2 [0, 3, 1, 8, inf]\naleg 4 [0, 3, 1, 8, 11]\naleg 5 [0, 3, 1, 8, 11]"
+   },
+   {
+    "title": "Varianta cu heapq",
+    "paragraphs": [
+     "Modulul heapq extrage rapid cea mai mică pereche (cost, nod). Când găsim un cost mai bun, adăugăm o pereche nouă. Cea veche rămâne în heap și este ignorată când o extragem.",
+     "Timpul este O((n + m) · log n) pentru un graf simplu. Este varianta potrivită pentru grafuri mari cu puține muchii."
+    ],
+    "code": "import heapq\n\ndef dijkstra(v, start):\n    d = [float(\"inf\")] * len(v)\n    d[start] = 0\n    h = [(0, start)]\n    while h:\n        cost, x = heapq.heappop(h)\n        if cost > d[x]:\n            continue\n        for y, c in v[x]:\n            if cost + c < d[y]:\n                d[y] = cost + c\n                heapq.heappush(h, (d[y], y))\n    return d\n\nv = [[], [(2, 4), (3, 1)], [(1, 4), (3, 2), (4, 5)], [(1, 1), (2, 2), (4, 8)],\n     [(2, 5), (3, 8), (5, 3)], [(4, 3)]]\nprint(dijkstra(v, 1)[1:])\nprint(dijkstra(v, 5)[1:])",
+    "output": "[0, 3, 1, 8, 11]\n[11, 8, 10, 3, 0]"
+   },
+   {
+    "title": "Reconstituirea drumului",
+    "paragraphs": [
+     "Când îmbunătățim costul lui y prin x, reținem x ca tată al lui y. La final mergem din tată în tată, de la destinație la start."
+    ],
+    "code": "import heapq\n\ndef drum(v, start, final):\n    d = [float(\"inf\")] * len(v)\n    tata = [0] * len(v)\n    d[start] = 0\n    h = [(0, start)]\n    while h:\n        cost, x = heapq.heappop(h)\n        if cost > d[x]:\n            continue\n        for y, c in v[x]:\n            if cost + c < d[y]:\n                d[y] = cost + c\n                tata[y] = x\n                heapq.heappush(h, (d[y], y))\n    if d[final] == float(\"inf\"):\n        return None\n    r = [final]\n    while r[-1] != start:\n        r.append(tata[r[-1]])\n    return d[final], r[::-1]\n\nv = [[], [(2, 4), (3, 1)], [(1, 4), (3, 2), (4, 5)], [(1, 1), (2, 2), (4, 8)],\n     [(2, 5), (3, 8), (5, 3)], [(4, 3)], []]\nprint(drum(v, 1, 5))\nprint(drum(v, 1, 6))",
+    "output": "(11, [1, 3, 2, 4, 5])\nNone"
+   },
+   {
+    "title": "Greșeala de evitat: costuri negative",
+    "paragraphs": [
+     "Cu un arc de cost negativ, un nod deja finalizat ar putea fi atins mai târziu cu un cost mai mic, iar alegerea Greedy nu mai este corectă.",
+     "Arcele sunt (1, 2) cu costul 2, (1, 3) cu costul 5, (3, 2) cu costul -4 și (2, 4) cu costul 1. Drumul 1, 3, 2, 4 costă 2, dar algoritmul finalizează nodul 4 cu costul 3."
+    ],
+    "warning": "Rezultat greșit: costurile minime sunt 1 pentru nodul 2 și 2 pentru nodul 4. Dijkstra cere costuri nenegative.",
+    "code": "# PROGRAM GREȘIT\ns = {1: [(2, 2), (3, 5)], 2: [(4, 1)], 3: [(2, -4)], 4: []}    # GREȘIT: cost negativ\nd = {x: float(\"inf\") for x in s}\nd[1] = 0\nramase = set(s)\nwhile ramase:\n    x = min(ramase, key=lambda i: d[i])\n    ramase.remove(x)\n    for y, c in s[x]:\n        if y in ramase:\n            d[y] = min(d[y], d[x] + c)\nprint(d)",
+    "output": "{1: 0, 2: 2, 3: 5, 4: 3}"
+   },
+   {
+    "title": "O problemă rezolvată: cel mai apropiat spital",
+    "paragraphs": [
+     "Pentru fiecare localitate vrem distanța până la cel mai apropiat spital. În loc să pornim câte un algoritm din fiecare localitate, punem toate spitalele în heap de la început, cu costul 0."
+    ],
+    "code": "import heapq\n\ndrumuri = [(\"A\", \"B\", 7), (\"B\", \"C\", 4), (\"C\", \"D\", 6), (\"D\", \"E\", 3), (\"A\", \"E\", 12)]\nspitale = [\"A\", \"D\"]\nv = {}\nfor x, y, c in drumuri:\n    v.setdefault(x, []).append((y, c))\n    v.setdefault(y, []).append((x, c))\n\nd = {x: float(\"inf\") for x in v}\nh = []\nfor s in spitale:\n    d[s] = 0\n    h.append((0, s))\nheapq.heapify(h)\nwhile h:\n    cost, x = heapq.heappop(h)\n    if cost > d[x]:\n        continue\n    for y, c in v[x]:\n        if cost + c < d[y]:\n            d[y] = cost + c\n            heapq.heappush(h, (d[y], y))\nprint(dict(sorted(d.items())))",
+    "output": "{'A': 0, 'B': 7, 'C': 6, 'D': 0, 'E': 3}"
+   },
+   {
+    "title": "Exemplu rezolvat: o muchie nouă",
+    "paragraphs": [
+     "În graful lecției, costul minim de la 1 la 5 este 11. Adăugăm muchia [3, 5] cu costul 9.",
+     "Prin muchia nouă obținem 1 + 9 = 10, mai puțin decât 11. Noul cost minim este 10. Pentru nodul 4 rămâne 8, deoarece 10 + 3 = 13 este mai mare."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Folosești costuri negative.",
+   "Folosești BFS când muchiile au costuri diferite.",
+   "Pui în heap (nod, cost) în loc de (cost, nod).",
+   "Nu ignori perechile vechi extrase din heap.",
+   "Folosești 0 în loc de infinit pentru nodurile neatinse.",
+   "Adaugi muchia într-un singur sens la un graf neorientat."
+  ],
+  "exercises": [
+   {
+    "q": "Care este costul minim de la 2 la 3 în graful lecției?",
+    "a": "2"
+   },
+   {
+    "q": "Care este costul minim de la 3 la 5?",
+    "a": "10: drumul 3, 2, 4, 5 costă 2 + 5 + 3."
+   },
+   {
+    "q": "Dacă toate costurile sunt 1, ce algoritm mai simplu este suficient?",
+    "a": "BFS"
+   },
+   {
+    "q": "Dublăm toate costurile. Se schimbă drumurile minime?",
+    "a": "Nu. Se dublează costul fiecărui drum, deci ordinea lor rămâne aceeași."
+   },
+   {
+    "q": "Adunăm 10 la costul fiecărei muchii. Drumurile minime rămân aceleași?",
+    "a": "Nu neapărat. Drumurile cu mai multe muchii se scumpesc mai mult."
+   },
+   {
+    "q": "Scrie o funcție care primește vectorul costurilor, cu poziția 0 nefolosită, și returnează cel mai îndepărtat nod accesibil.",
+    "a": "def departat(d):\n    noduri = [x for x in range(1, len(d)) if d[x] != float(\"inf\")]\n    return max(noduri, key=lambda x: d[x])"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Costul 0 este permis?",
+    "a": "Da. Condiția este ca niciun cost să nu fie negativ."
+   },
+   {
+    "q": "Ce folosesc pentru costuri negative?",
+    "a": "Algoritmul Bellman-Ford sau Roy-Floyd, dacă nu există circuite de cost negativ."
+   },
+   {
+    "q": "Dijkstra este Greedy?",
+    "a": "Da. La fiecare pas alege nodul nefinalizat cu cel mai mic cost."
+   },
+   {
+    "q": "Pot opri algoritmul când ajung la destinație?",
+    "a": "Da, când destinația este extrasă din heap, nu când este doar descoperită."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/parcurgerea-in-latime-bfs",
+    "label": "Parcurgerea în lățime (BFS)"
+   },
+   {
+    "to": "/simulatoare/dijkstra-drum-minim",
+    "label": "Simulator: Dijkstra"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-roy-floyd",
+    "label": "Algoritmul Roy-Floyd"
+   }
+  ]
+ },
+ {
+  "slug": "algoritmul-roy-floyd",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Algoritmul Roy-Floyd în Python: drumuri minime între toate nodurile",
+  "description": "Cum calculezi matricea costurilor minime între toate perechile de noduri, cum reconstitui drumurile și cum recunoști un circuit de cost negativ.",
+  "intro": [
+   "O firmă de curierat vrea un tabel cu distanțele minime dintre oricare două depozite. Putem rula Dijkstra din fiecare depozit sau putem completa direct tabelul.",
+   "Algoritmul Roy-Floyd, numit și Floyd-Warshall, are aceeași structură ca Roy-Warshall, dar calculează costuri în loc de valori 0 și 1."
+  ],
+  "sections": [
+   {
+    "title": "Matricea costurilor",
+    "paragraphs": [
+     "Pornim de la o matrice în care a[i][j] este costul arcului (i, j), 0 pe diagonală și infinit unde nu există arc.",
+     "Infinitul arată că încă nu cunoaștem niciun drum. În Python folosim float(\"inf\"). Suma dintre infinit și un număr rămâne infinit."
+    ]
+   },
+   {
+    "title": "Relația",
+    "paragraphs": [
+     "Pentru fiecare nod intermediar k verificăm dacă drumul de la i la j prin k este mai ieftin decât cel cunoscut: a[i][k] + a[k][j] < a[i][j].",
+     "După prelucrarea nodurilor 1, 2, ..., k, matricea conține costurile minime ale drumurilor care au ca intermediare numai aceste noduri. Este o recurență de programare dinamică.",
+     "Ordinea buclelor este k, i, j. Timpul este O(n³)."
+    ],
+    "figure": {
+     "src": "/images/lectii/roy-floyd-matrice.svg",
+     "alt": "Matricea costurilor inițiale și matricea costurilor minime pentru un graf orientat cu 4 noduri.",
+     "caption": "Figura 1. Înainte și după algoritm. Verde: valorile îmbunătățite.",
+     "width": 720,
+     "height": 360
+    },
+    "code": "inf = float(\"inf\")\n\ndef roy_floyd(n, arce):\n    a = [[inf] * (n + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        a[i][i] = 0\n    for x, y, c in arce:\n        a[x][y] = min(a[x][y], c)\n    for k in range(1, n + 1):\n        for i in range(1, n + 1):\n            for j in range(1, n + 1):\n                if a[i][k] + a[k][j] < a[i][j]:\n                    a[i][j] = a[i][k] + a[k][j]\n    return a\n\na = roy_floyd(4, [(1, 2, 3), (2, 3, 2), (1, 3, 8), (3, 4, 1), (4, 1, 4)])\nfor i in range(1, 5):\n    print(*a[i][1:])",
+    "output": "0 3 5 6\n7 0 2 3\n5 8 0 1\n4 7 9 0"
+   },
+   {
+    "title": "Greșeala de evitat: infinit prea mic",
+    "paragraphs": [
+     "Dacă folosim 100 drept infinit, un cost real mai mare decât 100 este respins. Aici, singurul drum de la 1 la 3 costă 120, dar programul păstrează 100."
+    ],
+    "warning": "Rezultat greșit: costul drumului este 120. Folosește float(\"inf\").",
+    "code": "# PROGRAM GREȘIT\ninf = 100    # GREȘIT: costurile reale pot depăși această valoare\na = [[0, 60, inf],\n     [inf, 0, 60],\n     [inf, inf, 0]]\nfor k in range(3):\n    for i in range(3):\n        for j in range(3):\n            a[i][j] = min(a[i][j], a[i][k] + a[k][j])\nprint(a[0][2])",
+    "output": "100"
+   },
+   {
+    "title": "Reconstituirea drumurilor",
+    "paragraphs": [
+     "Matricea urm păstrează primul nod în care mergem de la i spre j. Pentru un arc, el este chiar j. Când drumul prin k este mai bun, primul pas spre j devine primul pas spre k."
+    ],
+    "code": "inf = float(\"inf\")\nn = 4\na = [[inf] * (n + 1) for _ in range(n + 1)]\nurm = [[0] * (n + 1) for _ in range(n + 1)]\nfor i in range(1, n + 1):\n    a[i][i] = 0\nfor x, y, c in [(1, 2, 3), (2, 3, 2), (1, 3, 8), (3, 4, 1), (4, 1, 4)]:\n    a[x][y], urm[x][y] = c, y\nfor k in range(1, n + 1):\n    for i in range(1, n + 1):\n        for j in range(1, n + 1):\n            if a[i][k] + a[k][j] < a[i][j]:\n                a[i][j] = a[i][k] + a[k][j]\n                urm[i][j] = urm[i][k]\n\ndef drum(i, j):\n    if a[i][j] == inf:\n        return None\n    r = [i]\n    while i != j:\n        i = urm[i][j]\n        r.append(i)\n    return r\n\nprint(drum(1, 4), a[1][4])\nprint(drum(4, 3), a[4][3])",
+    "output": "[1, 2, 3, 4] 6\n[4, 1, 2, 3] 9"
+   },
+   {
+    "title": "Costuri negative",
+    "paragraphs": [
+     "Algoritmul acceptă arce cu cost negativ dacă nu există circuite de cost negativ. Un astfel de circuit ar putea fi parcurs la nesfârșit, iar costul ar scădea mereu, deci nu ar exista un minim.",
+     "După algoritm, o valoare negativă pe diagonală arată că există un circuit de cost negativ."
+    ],
+    "code": "inf = float(\"inf\")\n\ndef roy_floyd(a):\n    n = len(a)\n    a = [l[:] for l in a]\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                a[i][j] = min(a[i][j], a[i][k] + a[k][j])\n    return a\n\nbun = roy_floyd([[0, 2, 5], [inf, 0, inf], [inf, -4, 0]])\nprint(bun[0][1], any(bun[i][i] < 0 for i in range(3)))\nrau = roy_floyd([[0, 1, inf], [inf, 0, -3], [1, inf, 0]])\nprint(any(rau[i][i] < 0 for i in range(3)))",
+    "output": "1 False\nTrue"
+   },
+   {
+    "title": "Roy-Floyd sau Dijkstra?",
+    "paragraphs": [
+     "Pentru un singur nod de start și costuri nenegative, Dijkstra este mai rapid. Pentru toate perechile într-un graf mic, Roy-Floyd este mai scurt și mai ușor de scris.",
+     "Pentru un graf mare cu puține muchii, n rulări ale lui Dijkstra cu heap sunt mai rapide decât n³ operații.",
+     "Verificăm pe 100 de grafuri aleatoare că metodele dau aceleași costuri."
+    ],
+    "code": "import random, heapq\n\ninf = float(\"inf\")\nrandom.seed(8)\n\ndef dijkstra(s, start):\n    d = [inf] * len(s)\n    d[start] = 0\n    h = [(0, start)]\n    while h:\n        cost, x = heapq.heappop(h)\n        if cost > d[x]:\n            continue\n        for y, c in s[x]:\n            if cost + c < d[y]:\n                d[y] = cost + c\n                heapq.heappush(h, (d[y], y))\n    return d\n\nok = True\nfor _ in range(100):\n    n = random.randint(2, 9)\n    a = [[0 if i == j else random.randint(1, 20) if random.random() < 0.4 else inf\n          for j in range(n)] for i in range(n)]\n    s = [[(j, a[i][j]) for j in range(n) if j != i and a[i][j] < inf] for i in range(n)]\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                a[i][j] = min(a[i][j], a[i][k] + a[k][j])\n    ok = ok and a == [dijkstra(s, i) for i in range(n)]\nprint(ok)",
+    "output": "True"
+   },
+   {
+    "title": "O problemă rezolvată: unde construim depozitul?",
+    "paragraphs": [
+     "Alegem localitatea pentru care distanța până la cea mai îndepărtată altă localitate este minimă. Graful este neorientat.",
+     "Calculăm toate distanțele, apoi maximul fiecărei linii. Răspunsul este linia cu cel mai mic maxim."
+    ],
+    "code": "inf = float(\"inf\")\nnume = [\"Arad\", \"Deva\", \"Alba\", \"Cluj\"]\ndrumuri = [(0, 1, 150), (1, 2, 70), (2, 3, 100), (0, 3, 270)]\nn = len(nume)\na = [[0 if i == j else inf for j in range(n)] for i in range(n)]\nfor x, y, c in drumuri:\n    a[x][y] = a[y][x] = c\nfor k in range(n):\n    for i in range(n):\n        for j in range(n):\n            a[i][j] = min(a[i][j], a[i][k] + a[k][j])\nmaxime = [max(l) for l in a]\nprint(maxime)\nprint(nume[maxime.index(min(maxime))])",
+    "output": "[270, 170, 220, 270]\nDeva"
+   },
+   {
+    "title": "Exemplu rezolvat: un pas făcut manual",
+    "paragraphs": [
+     "Știm a[2][1] = 9, a[2][3] = 4 și a[3][1] = 3. Pentru k = 3 comparăm 9 cu 4 + 3 = 7, deci a[2][1] devine 7.",
+     "Dacă a[3][1] ar fi infinit, suma ar fi infinit și nu am schimba nimic."
+    ],
+    "code": "inf = float(\"inf\")\nprint(min(9, 4 + 3), min(9, 4 + inf))",
+    "output": "7 9"
+   }
+  ],
+  "pitfalls": [
+   "Pui bucla după k în interior.",
+   "Alegi un număr mic drept infinit.",
+   "Uiți valorile 0 de pe diagonală.",
+   "La un graf neorientat completezi numai a[x][y].",
+   "Interpretezi rezultatele când există un circuit de cost negativ.",
+   "Folosești algoritmul pentru 10 000 de noduri: ar însemna o mie de miliarde de pași."
+  ],
+  "exercises": [
+   {
+    "q": "Ce valoare are inițial a[i][j] dacă nu există arcul (i, j), cu i diferit de j?",
+    "a": "Infinit."
+   },
+   {
+    "q": "a[1][3] = 12, a[1][2] = 5 și a[2][3] = 6. Ce valoare are a[1][3] după pasul k = 2?",
+    "a": "11"
+   },
+   {
+    "q": "Câte verificări se fac pentru 20 de noduri?",
+    "a": "8000"
+   },
+   {
+    "q": "Ce arată o valoare negativă pe diagonală?",
+    "a": "Există un circuit de cost negativ care trece prin acel nod."
+   },
+   {
+    "q": "Scrie o funcție care returnează cel mai mare cost minim finit din matrice.",
+    "a": "def diametru(a):\n    return max(x for linie in a for x in linie if x != float(\"inf\"))"
+   },
+   {
+    "q": "Ce schimbi pentru a obține algoritmul Roy-Warshall?",
+    "a": "Înlocuiești suma cu operatorul and, iar minimul cu or."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Este același algoritm cu Floyd-Warshall?",
+    "a": "Da. În manualele românești apare de obicei numele Roy-Floyd."
+   },
+   {
+    "q": "Pot opri algoritmul mai devreme?",
+    "a": "Nu. Trebuie încercate toate nodurile intermediare."
+   },
+   {
+    "q": "Funcționează pentru grafuri neorientate?",
+    "a": "Da, dacă matricea este simetrică și costurile nu sunt negative. O muchie negativă ar putea fi parcursă dus-întors la nesfârșit."
+   },
+   {
+    "q": "De ce este programare dinamică?",
+    "a": "Soluția pentru nodurile intermediare 1, ..., k se construiește din soluția pentru 1, ..., k - 1."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/matricea-drumurilor-roy-warshall",
+    "label": "Matricea drumurilor"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-lui-dijkstra",
+    "label": "Algoritmul lui Dijkstra"
+   },
+   {
+    "to": "/simulatoare/dijkstra-drum-minim",
+    "label": "Simulator: Dijkstra"
+   }
+  ]
+ },
+ {
+  "slug": "ciclul-eulerian",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Ciclul eulerian în Python: construire cu DFS adaptat",
+  "description": "Când poți desena o figură dintr-o singură linie, cum verifici condiția lui Euler și cum construiești ciclul eulerian într-un graf neorientat.",
+  "intro": [
+   "Poți desena o casă din plic fără să ridici creionul și fără să trasezi de două ori aceeași linie? Un poștaș poate parcurge fiecare stradă o singură dată și să se întoarcă la oficiu?",
+   "Ambele întrebări cer parcurgerea fiecărei muchii exact o dată."
+  ],
+  "sections": [
+   {
+    "title": "Condiția",
+    "paragraphs": [
+     "Un ciclu eulerian conține fiecare muchie exact o dată. Un graf fără noduri izolate, cu cel puțin o muchie, are un ciclu eulerian dacă și numai dacă este conex și toate gradele sunt pare.",
+     "Gradele pare sunt necesare: de câte ori intrăm într-un nod printr-o muchie, ieșim prin alta. Conexitatea este necesară deoarece ciclul trebuie să ajungă la toate muchiile.",
+     "Condițiile sunt și suficiente, iar algoritmul din lecție arată cum construim ciclul."
+    ],
+    "figure": {
+     "src": "/images/lectii/ciclu-eulerian.svg",
+     "alt": "Două triunghiuri cu nodul comun 3. Muchiile sunt numerotate în ordinea parcurgerii ciclului 1, 2, 3, 4, 5, 3, 1.",
+     "caption": "Figura 1. Ciclul eulerian 1, 2, 3, 4, 5, 3, 1. Numerele arată ordinea muchiilor.",
+     "width": 720,
+     "height": 340
+    }
+   },
+   {
+    "title": "Ideea construcției",
+    "paragraphs": [
+     "Pornim dintr-un nod și mergem pe muchii nefolosite, eliminându-le. Toate gradele fiind pare, ne putem bloca numai în nodul de start: din orice alt nod în care am intrat există și o ieșire.",
+     "Ciclul obținut poate să nu conțină toate muchiile. Atunci, dintr-un nod al lui pleacă muchii nefolosite. Construim din acel nod alt ciclu și îl inserăm.",
+     "DFS face inserarea automat: adăugăm nodul în rezultat numai când din el nu mai pleacă nicio muchie nefolosită."
+    ]
+   },
+   {
+    "title": "Programul recursiv",
+    "paragraphs": [
+     "Diferența față de DFS obișnuit: marcăm muchii, nu noduri. Același nod poate fi vizitat de mai multe ori.",
+     "Muchia [x, y] este eliminată din ambele mulțimi de vecini înainte de apel."
+    ],
+    "code": "def ciclu_eulerian(n, muchii, start=1):\n    v = [set() for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].add(y)\n        v[y].add(x)\n    rezultat = []\n\n    def dfs(x):\n        while v[x]:\n            y = min(v[x])\n            v[x].remove(y)\n            v[y].remove(x)\n            dfs(y)\n        rezultat.append(x)\n\n    dfs(start)\n    return rezultat[::-1]\n\nprint(ciclu_eulerian(5, [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]))",
+    "output": "[1, 2, 3, 4, 5, 3, 1]"
+   },
+   {
+    "title": "Greșeala de evitat: nodul adăugat la intrare",
+    "paragraphs": [
+     "Dacă adăugăm nodul când intrăm în el, ca la DFS, rezultatul poate conține salturi între noduri neadiacente. Aici, primul drum revine în 1, iar triunghiul 2, 6, 7 este găsit abia la revenire.",
+     "Graful are muchiile [1, 2], [2, 5], [1, 5], [2, 6], [2, 7], [6, 7]. Pornim din 1."
+    ],
+    "warning": "Rezultat greșit: 1 și 6 apar consecutiv, dar nu sunt adiacente. Adaugă nodul după terminarea buclei.",
+    "code": "# PROGRAM GREȘIT\nv = {1: {2, 5}, 2: {1, 5, 6, 7}, 5: {1, 2}, 6: {2, 7}, 7: {2, 6}}\nrezultat = []\n\ndef dfs(x):\n    rezultat.append(x)    # GREȘIT: trebuie adăugat după buclă\n    while v[x]:\n        y = min(v[x])\n        v[x].remove(y)\n        v[y].remove(x)\n        dfs(y)\n\ndfs(1)\nprint(rezultat)",
+    "output": "[1, 2, 5, 1, 6, 7, 2]"
+   },
+   {
+    "title": "Verificarea condiției",
+    "paragraphs": [
+     "Verificăm întâi gradele, apoi conexitatea. Dacă sărim peste verificare, programul de construcție poate returna un rezultat care nu este ciclu sau care nu conține toate muchiile."
+    ],
+    "code": "def eulerian(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    if not muchii or any(len(v[x]) == 0 or len(v[x]) % 2 for x in range(1, n + 1)):\n        return False\n    gasite, stiva = {1}, [1]\n    while stiva:\n        for y in v[stiva.pop()]:\n            if y not in gasite:\n                gasite.add(y)\n                stiva.append(y)\n    return len(gasite) == n\n\nprint(eulerian(5, [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]))\nprint(eulerian(3, [(1, 2), (2, 3)]))\nprint(eulerian(6, [(1, 2), (2, 3), (1, 3), (4, 5), (5, 6), (4, 6)]))",
+    "output": "True\nFalse\nFalse"
+   },
+   {
+    "title": "Varianta cu stivă",
+    "paragraphs": [
+     "Adâncimea recursivității poate ajunge la numărul muchiilor. Pentru grafuri mari folosim o stivă: cât timp nodul din vârf are muchii nefolosite, avansăm; altfel îl mutăm în rezultat.",
+     "Testăm graful complet cu 101 noduri: are 5050 de muchii, iar toate gradele sunt 100."
+    ],
+    "code": "def ciclu_eulerian(n, muchii, start=1):\n    v = [set() for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].add(y)\n        v[y].add(x)\n    stiva, rezultat = [start], []\n    while stiva:\n        x = stiva[-1]\n        if v[x]:\n            y = v[x].pop()\n            v[y].remove(x)\n            stiva.append(y)\n        else:\n            rezultat.append(stiva.pop())\n    return rezultat\n\ndef corect(muchii, c):\n    folosite = sorted((min(x, y), max(x, y)) for x, y in zip(c, c[1:]))\n    return c[0] == c[-1] and folosite == sorted(muchii)\n\nm = [(x, y) for x in range(1, 102) for y in range(x + 1, 102)]\nc = ciclu_eulerian(101, m)\nprint(len(m), len(c), corect(m, c))",
+    "output": "5050 5051 True"
+   },
+   {
+    "title": "Lanțul eulerian",
+    "paragraphs": [
+     "Un lanț eulerian conține fiecare muchie exact o dată, dar poate începe și se poate termina în noduri diferite.",
+     "Un graf conex, cu cel puțin o muchie, are un lanț eulerian cu capete diferite dacă și numai dacă exact două noduri au grad impar. Acestea sunt capetele lanțului, deci construcția pornește din unul dintre ele."
+    ],
+    "code": "def lant_eulerian(n, muchii):\n    v = [set() for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].add(y)\n        v[y].add(x)\n    impare = [x for x in range(1, n + 1) if len(v[x]) % 2]\n    if len(impare) != 2:\n        return None\n    stiva, r = [impare[0]], []\n    while stiva:\n        x = stiva[-1]\n        if v[x]:\n            y = min(v[x])\n            v[x].remove(y)\n            v[y].remove(x)\n            stiva.append(y)\n        else:\n            r.append(stiva.pop())\n    return r[::-1] if len(r) == len(muchii) + 1 else None\n\ncasa = [(1, 2), (2, 3), (3, 4), (4, 1), (1, 3), (2, 4), (3, 5), (4, 5)]\nprint(lant_eulerian(5, casa))",
+    "output": "[1, 2, 3, 1, 4, 3, 5, 4, 2]"
+   },
+   {
+    "title": "O problemă rezolvată: casa dintr-o singură linie",
+    "paragraphs": [
+     "Casa are pătratul 1, 2, 3, 4, diagonalele și acoperișul 5. Gradele sunt 3, 3, 4, 4, 2.",
+     "Nodurile 1 și 2, colțurile de jos, au grad impar. Desenul este posibil numai dacă pornim dintr-un colț de jos și terminăm în celălalt. Programul anterior a construit o soluție.",
+     "Nu există ciclu eulerian, deci nu putem termina în punctul din care am plecat."
+    ]
+   },
+   {
+    "title": "Exemplu rezolvat: ce muchie adăugăm?",
+    "paragraphs": [
+     "Un graf conex are gradele 2, 3, 3, 4, 2. Dacă nodurile cu gradul 3 nu sunt adiacente, adăugăm muchia dintre ele. Toate gradele devin pare, iar graful devine eulerian.",
+     "Dacă sunt deja adiacente, muchia nu mai poate fi adăugată într-un graf simplu."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Marchezi noduri în loc de muchii.",
+   "Elimini muchia numai din lista unui capăt.",
+   "Adaugi nodul în rezultat la intrare.",
+   "Verifici gradele, dar uiți conexitatea.",
+   "Aștepți m elemente în rezultat. Ciclul are m + 1 noduri, deoarece primul se repetă.",
+   "Confunzi ciclul eulerian cu cel hamiltonian."
+  ],
+  "exercises": [
+   {
+    "q": "Un graf are 10 muchii și un ciclu eulerian. Câte noduri conține scrierea ciclului, cu repetări?",
+    "a": "11"
+   },
+   {
+    "q": "K6 are ciclu eulerian?",
+    "a": "Nu. Toate gradele sunt 5."
+   },
+   {
+    "q": "Un graf conex are gradele 1, 2, 2, 3. Are lanț eulerian?",
+    "a": "Da, între nodurile cu gradele 1 și 3."
+   },
+   {
+    "q": "Câte muchii trebuie adăugate cel puțin unui graf conex cu 4 noduri de grad impar, pentru a avea ciclu eulerian?",
+    "a": "Cel puțin 2, deoarece o muchie schimbă paritatea a două noduri."
+   },
+   {
+    "q": "Scrie o funcție care numără nodurile de grad impar.",
+    "a": "def impare(n, muchii):\n    g = [0] * (n + 1)\n    for x, y in muchii:\n        g[x] += 1\n        g[y] += 1\n    return sum(1 for x in g if x % 2 == 1)"
+   },
+   {
+    "q": "Poate un graf conex să aibă exact un nod de grad impar?",
+    "a": "Nu. Numărul nodurilor cu grad impar este par."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Cum se numește algoritmul?",
+    "a": "Algoritmul lui Hierholzer."
+   },
+   {
+    "q": "Contează nodul de start?",
+    "a": "Pentru ciclu, nu. Pentru lanțul cu capete diferite trebuie să pornim dintr-un nod de grad impar."
+   },
+   {
+    "q": "Ce condiție au grafurile orientate?",
+    "a": "Fără noduri izolate, cu cel puțin un arc: graful este conex dacă ignorăm sensurile, iar în fiecare nod gradul interior este egal cu cel exterior."
+   },
+   {
+    "q": "Care este complexitatea?",
+    "a": "Cu mulțimi și pop, timpul mediu este O(n + m), deoarece fiecare muchie este eliminată o singură dată. Varianta cu min este mai lentă."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/grafuri/tipuri-de-grafuri",
+    "label": "Tipuri de grafuri"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/parcurgerea-in-adancime-dfs",
+    "label": "Parcurgerea în adâncime (DFS)"
+   },
+   {
+    "to": "/simulatoare/dfs-parcurgere-in-adancime",
+    "label": "Simulator: DFS"
+   }
+  ]
+ },
+ {
+  "slug": "algoritmul-lui-prim",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Algoritmul lui Prim în Python: arborele parțial de cost minim",
+  "description": "Ce este un arbore parțial de cost minim, cum îl construiește algoritmul lui Prim, varianta cu heapq și verificarea cu toate soluțiile.",
+  "intro": [
+   "Vrem să conectăm mai multe case la internet cu cât mai puțin cablu. Nu avem nevoie de toate legăturile posibile. Este suficient ca din orice casă să există un traseu către oricare alta.",
+   "Soluția este un arbore parțial de cost minim."
+  ],
+  "sections": [
+   {
+    "title": "Arbore parțial de cost minim",
+    "paragraphs": [
+     "Un arbore este un graf neorientat conex și fără cicluri. Un arbore cu n noduri are n - 1 muchii.",
+     "Un arbore parțial al unui graf conex este un graf parțial care este arbore: conține toate nodurile și exact n - 1 muchii.",
+     "Costul lui este suma costurilor muchiilor. Căutăm arborele parțial cu cel mai mic cost, prescurtat APM."
+    ],
+    "figure": {
+     "src": "/images/lectii/apm-prim.svg",
+     "alt": "Graful ponderat cu 5 noduri și arborele parțial minim: [1,3] cost 1, [2,3] cost 2, [2,4] cost 5, [4,5] cost 3.",
+     "caption": "Figura 1. Arborele parțial de cost minim, cu costul 11. Între paranteze: ordinea alegerii în algoritmul lui Prim.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Ideea",
+    "paragraphs": [
+     "Pornim cu un singur nod. La fiecare pas alegem muchia de cost minim care leagă un nod din arbore de un nod din afara lui. Adăugăm muchia și nodul nou.",
+     "După n - 1 pași, toate nodurile sunt în arbore. Nu poate apărea niciun ciclu, deoarece fiecare muchie aduce un nod nou.",
+     "Alegerea Greedy este corectă. Dacă un APM nu ar conține muchia aleasă, am adăuga-o și ar apărea un ciclu. Pe ciclu există altă muchie care trece din arborele construit în afara lui, cu un cost cel puțin la fel de mare. O eliminăm, iar costul nu crește."
+    ]
+   },
+   {
+    "title": "Varianta directă",
+    "paragraphs": [
+     "La fiecare pas verificăm toate muchiile. Una este bună dacă exact unul dintre capete se află în arbore. Timpul este O(n · m), acceptabil pentru grafuri mici.",
+     "Operatorul != între două valori logice este adevărat când exact una este True."
+    ],
+    "code": "def prim(n, muchii, start=1):\n    arbore = {start}\n    alese, total = [], 0\n    while len(arbore) < n:\n        posibile = [(c, x, y) for x, y, c in muchii if (x in arbore) != (y in arbore)]\n        if not posibile:\n            return None\n        c, x, y = min(posibile)\n        arbore |= {x, y}\n        alese.append((x, y, c))\n        total += c\n    return total, alese\n\nm = [(1, 2, 4), (1, 3, 1), (2, 3, 2), (2, 4, 5), (3, 4, 8), (4, 5, 3)]\nprint(prim(5, m))\nprint(prim(5, m[:5]))",
+    "output": "(11, [(1, 3, 1), (2, 3, 2), (2, 4, 5), (4, 5, 3)])\nNone"
+   },
+   {
+    "title": "Greșeala de evitat: cea mai ieftină muchie rămasă",
+    "paragraphs": [
+     "Dacă alegem cea mai ieftină muchie care atinge arborele, fără să verificăm celălalt capăt, putem alege o muchie cu ambele capete în arbore. Apare un ciclu, iar unele noduri rămân neconectate."
+    ],
+    "warning": "Rezultat greșit: 1, 2, 3 formează un ciclu, iar nodul 5 lipsește. Exact un capăt trebuie să fie în arbore.",
+    "code": "# PROGRAM GREȘIT\nm = [(1, 2, 4), (1, 3, 1), (2, 3, 2), (2, 4, 5), (3, 4, 8), (4, 5, 3)]\narbore = {1}\nalese = []\nfor _ in range(4):\n    posibile = [(c, x, y) for x, y, c in m if (x in arbore or y in arbore) and (x, y) not in alese]\n    c, x, y = min(posibile)    # GREȘIT: ambele capete pot fi deja în arbore\n    arbore |= {x, y}\n    alese.append((x, y))\nprint(alese, sorted(arbore))",
+    "output": "[(1, 3), (2, 3), (1, 2), (2, 4)] [1, 2, 3, 4]"
+   },
+   {
+    "title": "Varianta cu heapq",
+    "paragraphs": [
+     "Păstrăm într-un heap muchiile care pleacă din arbore. Extragem cea mai ieftină. Dacă nodul din celălalt capăt este deja în arbore, o ignorăm.",
+     "Timpul este O(m · log m)."
+    ],
+    "code": "import heapq\n\ndef prim(v, start):\n    in_arbore = {start}\n    h = [(c, start, y) for y, c in v[start]]\n    heapq.heapify(h)\n    total, alese = 0, []\n    while h and len(in_arbore) < len(v):\n        c, x, y = heapq.heappop(h)\n        if y in in_arbore:\n            continue\n        in_arbore.add(y)\n        total += c\n        alese.append((x, y))\n        for z, cost in v[y]:\n            if z not in in_arbore:\n                heapq.heappush(h, (cost, y, z))\n    return (total, alese) if len(in_arbore) == len(v) else None\n\nv = {1: [(2, 4), (3, 1)], 2: [(1, 4), (3, 2), (4, 5)], 3: [(1, 1), (2, 2), (4, 8)],\n     4: [(2, 5), (3, 8), (5, 3)], 5: [(4, 3)]}\nprint(prim(v, 1))\nprint(prim(v, 5))",
+    "output": "(11, [(1, 3), (3, 2), (2, 4), (4, 5)])\n(11, [(5, 4), (4, 2), (2, 3), (3, 1)])"
+   },
+   {
+    "title": "Prim nu este Dijkstra",
+    "paragraphs": [
+     "Programele seamănă, dar criteriile diferă. Dijkstra compară costul total de la start: d[x] + cost. Prim compară numai costul muchiei.",
+     "Arborele drumurilor minime poate avea un cost total mai mare decât APM. În exemplul următor, drumurile minime din 1 folosesc muchiile de cost 3 și 3, cu totalul 6, iar APM are costul 5."
+    ],
+    "code": "muchii = {(1, 2): 3, (1, 3): 3, (2, 3): 2}\nprint(\"drumuri minime din 1:\", muchii[1, 2] + muchii[1, 3])\nprint(\"APM:\", min(sum(muchii.values()) - c for c in muchii.values()))",
+    "output": "drumuri minime din 1: 6\nAPM: 5"
+   },
+   {
+    "title": "Verificare cu forță brută",
+    "paragraphs": [
+     "Pentru grafuri mici putem încerca toate alegerile de n - 1 muchii și le păstrăm pe cele conexe. Comparăm minimul cu rezultatul lui Prim pe 200 de grafuri complete."
+    ],
+    "code": "import random\nfrom itertools import combinations\n\ndef conex(n, muchii):\n    gasite = {1}\n    schimbat = True\n    while schimbat:\n        schimbat = False\n        for x, y, _ in muchii:\n            if (x in gasite) != (y in gasite):\n                gasite |= {x, y}\n                schimbat = True\n    return len(gasite) == n\n\ndef prim(n, muchii):\n    arbore, total = {1}, 0\n    while len(arbore) < n:\n        c, x, y = min((c, x, y) for x, y, c in muchii if (x in arbore) != (y in arbore))\n        arbore |= {x, y}\n        total += c\n    return total\n\nrandom.seed(3)\nok = True\nfor _ in range(200):\n    n = random.randint(2, 5)\n    m = [(x, y, random.randint(1, 9)) for x, y in combinations(range(1, n + 1), 2)]\n    brut = min(sum(e[2] for e in a) for a in combinations(m, n - 1) if conex(n, a))\n    ok = ok and brut == prim(n, m)\nprint(ok)",
+    "output": "True"
+   },
+   {
+    "title": "O problemă rezolvată: cablul dintre case",
+    "paragraphs": [
+     "Casele sunt date prin coordonate. Costul legăturii dintre două case este distanța dintre ele. Graful este complet, deci folosim varianta O(n²): păstrăm pentru fiecare casă distanța până la cea mai apropiată casă conectată."
+    ],
+    "code": "from math import dist\n\ncase = [(0, 0), (0, 3), (4, 3), (4, 0), (8, 3)]\nn = len(case)\nconectat = [False] * n\ncost = [float(\"inf\")] * n\ncost[0] = 0\ntotal = 0\nfor _ in range(n):\n    x = min((i for i in range(n) if not conectat[i]), key=lambda i: cost[i])\n    conectat[x] = True\n    total += cost[x]\n    for y in range(n):\n        if not conectat[y]:\n            cost[y] = min(cost[y], dist(case[x], case[y]))\nprint(total)",
+    "output": "14.0"
+   },
+   {
+    "title": "Exemplu rezolvat: o muchie devine mai ieftină",
+    "paragraphs": [
+     "În graful din figura 1, muchia [3, 4] scade de la 8 la 4. Pentru a ajunge la nodul 4 alegem acum [3, 4], cu costul 4, în loc de [2, 4], cu costul 5.",
+     "Noul cost este 1 + 2 + 4 + 3 = 10."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Alegi o muchie cu ambele capete în arbore.",
+   "Aduni costul de la start, ca la Dijkstra.",
+   "Aplici algoritmul la un graf neconex fără să verifici rezultatul.",
+   "Crezi că APM conține drumurile minime dintre noduri.",
+   "Aștepți n muchii. Un arbore cu n noduri are n - 1.",
+   "Aplici algoritmul la un graf orientat."
+  ],
+  "exercises": [
+   {
+    "q": "Câte muchii are un arbore parțial al unui graf conex cu 15 noduri și 40 de muchii?",
+    "a": "14"
+   },
+   {
+    "q": "Un graf are muchiile [1,2] cost 5, [1,3] cost 6, [2,3] cost 2. Care este costul APM?",
+    "a": "7"
+   },
+   {
+    "q": "Se adună 3 la costul fiecărei muchii. Se schimbă APM?",
+    "a": "Muchiile alese pot rămâne aceleași, deoarece orice arbore parțial are n - 1 muchii. Costul crește cu 3 · (n - 1)."
+   },
+   {
+    "q": "Care muchie se află sigur într-un APM, dacă toate costurile sunt distincte?",
+    "a": "Muchia cu cel mai mic cost."
+   },
+   {
+    "q": "Câte muchii trebuie eliminate dintr-un graf conex cu 8 noduri și 13 muchii pentru a rămâne un arbore parțial?",
+    "a": "6"
+   },
+   {
+    "q": "Scrie o funcție care calculează costul total al unei liste de muchii (x, y, cost).",
+    "a": "def cost_total(muchii):\n    return sum(c for x, y, c in muchii)"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Arborele parțial minim este unic?",
+    "a": "Nu întotdeauna. Dacă toate costurile sunt distincte, este unic. Costul minim este mereu același."
+   },
+   {
+    "q": "Costurile pot fi negative?",
+    "a": "Da. Prim rămâne corect, spre deosebire de Dijkstra."
+   },
+   {
+    "q": "Contează nodul de start?",
+    "a": "Costul total nu depinde de el. La costuri egale, muchiile alese pot fi diferite."
+   },
+   {
+    "q": "Prim sau Kruskal?",
+    "a": "Prim este potrivit pentru grafuri dense, iar Kruskal pentru grafuri date prin lista muchiilor, cu puține muchii."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-lui-kruskal",
+    "label": "Algoritmul lui Kruskal"
+   },
+   {
+    "to": "/simulatoare/prim-arbore-partial-minim",
+    "label": "Simulator: Prim"
+   },
+   {
+    "to": "/simulatoare/kruskal-vs-prim",
+    "label": "Simulator: Kruskal și Prim"
+   }
+  ]
+ },
+ {
+  "slug": "algoritmul-lui-kruskal",
+  "chapterSlug": "algoritmi-pe-grafuri",
+  "title": "Algoritmul lui Kruskal în Python și mulțimi disjuncte",
+  "description": "Cum construiești arborele parțial de cost minim sortând muchiile și cum verifici rapid apariția unui ciclu cu mulțimi disjuncte.",
+  "intro": [
+   "Algoritmul lui Prim extinde un singur arbore. Kruskal lucrează altfel: ia muchiile de la cea mai ieftină la cea mai scumpă și le păstrează pe cele utile. La început există multe bucăți, care se unesc treptat."
+  ],
+  "sections": [
+   {
+    "title": "Ideea",
+    "paragraphs": [
+     "Sortăm muchiile crescător după cost. Le parcurgem în ordine. Păstrăm muchia dacă leagă două componente diferite și o respingem dacă are ambele capete în aceeași componentă, deoarece ar forma un ciclu.",
+     "Ne oprim după n - 1 muchii alese. Dacă lista se termină mai devreme, graful nu este conex.",
+     "Pentru graful din lecția precedentă ordinea este 1, 2, 3, 4, 5, 8. Muchia de cost 4 este respinsă, deoarece 1 și 2 sunt deja legate prin 3."
+    ],
+    "figure": {
+     "src": "/images/lectii/kruskal-pasi.svg",
+     "alt": "Tabelul muchiilor sortate: [1,3] cost 1 aleasă, [2,3] cost 2 aleasă, [4,5] cost 3 aleasă, [1,2] cost 4 respinsă, [2,4] cost 5 aleasă.",
+     "caption": "Figura 1. Muchiile în ordinea costului și componentele după fiecare pas.",
+     "width": 720,
+     "height": 370
+    }
+   },
+   {
+    "title": "Varianta cu etichete",
+    "paragraphs": [
+     "Fiecare nod are eticheta componentei lui. La început, etichetele sunt diferite. Când alegem o muchie, unim componentele: toate nodurile cu o etichetă o primesc pe cealaltă.",
+     "Fiecare unire parcurge toate nodurile, deci unirile costă în total O(n²)."
+    ],
+    "code": "def kruskal(n, muchii):\n    eticheta = list(range(n + 1))\n    alese, total = [], 0\n    for x, y, c in sorted(muchii, key=lambda m: m[2]):\n        if eticheta[x] != eticheta[y]:\n            alese.append((x, y))\n            total += c\n            veche, noua = eticheta[y], eticheta[x]\n            for i in range(1, n + 1):\n                if eticheta[i] == veche:\n                    eticheta[i] = noua\n    return (total, alese) if len(alese) == n - 1 else None\n\nm = [(1, 2, 4), (1, 3, 1), (2, 3, 2), (2, 4, 5), (3, 4, 8), (4, 5, 3)]\nprint(kruskal(5, m))\nprint(kruskal(4, [(1, 2, 7), (3, 4, 1)]))",
+    "output": "(11, [(1, 3), (2, 3), (4, 5), (2, 4)])\nNone"
+   },
+   {
+    "title": "Greșeala de evitat: schimbarea unei singure etichete",
+    "paragraphs": [
+     "Dacă schimbăm numai eticheta lui y, celelalte noduri din componenta lui rămân cu eticheta veche. Programul acceptă apoi o muchie care formează un ciclu."
+    ],
+    "warning": "Rezultat greșit: cele 4 muchii formează un ciclu. Schimbă eticheta tuturor nodurilor din componentă.",
+    "code": "# PROGRAM GREȘIT\nm = [(1, 2, 1), (3, 4, 2), (1, 3, 3), (2, 4, 4)]\neticheta = [0, 1, 2, 3, 4]\nalese = []\nfor x, y, c in sorted(m, key=lambda e: e[2]):\n    if eticheta[x] != eticheta[y]:\n        alese.append((x, y))\n        eticheta[y] = eticheta[x]    # GREȘIT: schimbă numai un nod\nprint(alese)",
+    "output": "[(1, 2), (3, 4), (1, 3), (2, 4)]"
+   },
+   {
+    "title": "Mulțimi disjuncte",
+    "paragraphs": [
+     "O structură mai rapidă păstrează fiecare componentă ca pe un arbore cu rădăcină. Fiecare nod își reține tatăl, iar rădăcina este propriul tată. Două noduri sunt în aceeași componentă dacă au aceeași rădăcină.",
+     "Operația cauta urcă până la rădăcină. Operația uneste leagă o rădăcină de cealaltă.",
+     "Două îmbunătățiri mențin arborii scunzi. La unire, componenta mai mică se leagă de cea mai mare. La căutare, scurtăm drumul legând nodurile de bunici."
+    ],
+    "code": "class Disjuncte:\n    def __init__(self, n):\n        self.tata = list(range(n + 1))\n        self.marime = [1] * (n + 1)\n\n    def cauta(self, x):\n        while self.tata[x] != x:\n            self.tata[x] = self.tata[self.tata[x]]\n            x = self.tata[x]\n        return x\n\n    def uneste(self, x, y):\n        x, y = self.cauta(x), self.cauta(y)\n        if x == y:\n            return False\n        if self.marime[x] < self.marime[y]:\n            x, y = y, x\n        self.tata[y] = x\n        self.marime[x] += self.marime[y]\n        return True\n\nd = Disjuncte(5)\nprint(d.uneste(1, 2), d.uneste(3, 4), d.uneste(2, 1))\nprint(d.cauta(1) == d.cauta(2), d.cauta(1) == d.cauta(3))",
+    "output": "True True False\nTrue False"
+   },
+   {
+    "title": "Fără clase: numai vectorul taților",
+    "paragraphs": [
+     "Dacă nu ai studiat încă clasele, poți păstra numai vectorul taților. Programul este mai scurt. Fără unirea după mărime poate fi mai lent, dar este corect."
+    ],
+    "code": "def kruskal(n, muchii):\n    tata = list(range(n + 1))\n\n    def cauta(x):\n        while tata[x] != x:\n            tata[x] = tata[tata[x]]\n            x = tata[x]\n        return x\n\n    total, alese = 0, []\n    for c, x, y in sorted((c, x, y) for x, y, c in muchii):\n        rx, ry = cauta(x), cauta(y)\n        if rx != ry:\n            tata[ry] = rx\n            total += c\n            alese.append((x, y))\n    return total, alese\n\nprint(kruskal(5, [(1, 2, 4), (1, 3, 1), (2, 3, 2), (2, 4, 5), (3, 4, 8), (4, 5, 3)]))",
+    "output": "(11, [(1, 3), (2, 3), (4, 5), (2, 4)])"
+   },
+   {
+    "title": "De ce este corect",
+    "paragraphs": [
+     "Când alegem muchia de cost minim dintre două componente, orice altă muchie care iese din una dintre ele spre restul nodurilor și nu a fost încă examinată are un cost cel puțin la fel de mare.",
+     "Dacă un APM nu ar conține muchia aleasă, o putem schimba cu o muchie cel puțin la fel de scumpă de pe ciclul format. Costul nu crește, deci alegerea este sigură."
+    ]
+   },
+   {
+    "title": "Complexitatea",
+    "paragraphs": [
+     "Sortarea costă O(m · log m). Cu mulțimi disjuncte, verificările și unirile costă aproape liniar, deci sortarea domină.",
+     "Kruskal pornește direct de la lista muchiilor. Nu are nevoie de liste de adiacență."
+    ]
+   },
+   {
+    "title": "Toate muchiile acceptate și respinse",
+    "paragraphs": [
+     "Pentru a înțelege algoritmul, afișăm decizia pentru fiecare muchie."
+    ],
+    "code": "tata = list(range(6))\n\ndef cauta(x):\n    while tata[x] != x:\n        x = tata[x]\n    return x\n\nm = [(1, 2, 4), (1, 3, 1), (2, 3, 2), (2, 4, 5), (3, 4, 8), (4, 5, 3)]\nfor c, x, y in sorted((c, x, y) for x, y, c in m):\n    rx, ry = cauta(x), cauta(y)\n    if rx != ry:\n        tata[ry] = rx\n        print(f\"[{x}, {y}] cost {c}: aleasă\")\n    else:\n        print(f\"[{x}, {y}] cost {c}: respinsă\")",
+    "output": "[1, 3] cost 1: aleasă\n[2, 3] cost 2: aleasă\n[4, 5] cost 3: aleasă\n[1, 2] cost 4: respinsă\n[2, 4] cost 5: aleasă\n[3, 4] cost 8: respinsă"
+   },
+   {
+    "title": "O problemă rezolvată: când devine rețeaua conexă?",
+    "paragraphs": [
+     "Legăturile sunt construite pe rând. Aflăm după a câta legătură pot comunica toate calculatoarele.",
+     "Pornim cu n componente. Fiecare unire reușită scade numărul lor cu 1. Ne oprim când rămâne una."
+    ],
+    "code": "def moment(n, legaturi):\n    tata = list(range(n + 1))\n\n    def cauta(x):\n        while tata[x] != x:\n            tata[x] = tata[tata[x]]\n            x = tata[x]\n        return x\n\n    comp = n\n    for i, (x, y) in enumerate(legaturi, 1):\n        rx, ry = cauta(x), cauta(y)\n        if rx != ry:\n            tata[ry] = rx\n            comp -= 1\n            if comp == 1:\n                return i\n    return None\n\nprint(moment(4, [(1, 2), (3, 4), (2, 1), (2, 3), (1, 4)]))\nprint(moment(4, [(1, 2), (2, 3)]))",
+    "output": "4\nNone"
+   },
+   {
+    "title": "Exemplu rezolvat: împărțirea în grupuri",
+    "paragraphs": [
+     "Vrem să împărțim cele 5 noduri din graful lecției în 2 grupuri, cu legături interne cât mai ieftine. Oprim Kruskal când rămân 2 componente.",
+     "După muchiile de cost 1, 2 și 3, grupurile sunt {1, 2, 3} și {4, 5}. Muchia de cost 4 este respinsă, iar cea de cost 5 ar uni grupurile."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Nu sortezi muchiile după cost.",
+   "Sortezi tuplurile (x, y, cost) fără key, deci după noduri.",
+   "Schimbi o singură etichetă la unire.",
+   "Legi nodurile între ele, nu rădăcinile lor.",
+   "Nu verifici dacă s-au ales n - 1 muchii.",
+   "Te oprești la prima muchie respinsă."
+  ],
+  "exercises": [
+   {
+    "q": "Muchiile au costurile 7, 2, 9, 4. Care este verificată prima?",
+    "a": "Cea cu costul 2."
+   },
+   {
+    "q": "Câte componente rămân după 3 uniri reușite, dacă pornim cu 8 noduri?",
+    "a": "5"
+   },
+   {
+    "q": "Vectorul taților este [0, 1, 1, 2, 4, 4]. Sunt 3 și 5 în aceeași componentă?",
+    "a": "Nu. Rădăcina lui 3 este 1, iar rădăcina lui 5 este 4."
+   },
+   {
+    "q": "Un graf are 10 noduri. Câte muchii alege Kruskal dacă graful are 3 componente?",
+    "a": "7"
+   },
+   {
+    "q": "Cum obții arborele parțial de cost maxim?",
+    "a": "Sortezi muchiile descrescător după cost."
+   },
+   {
+    "q": "Scrie o funcție care numără componentele folosind vectorul taților.",
+    "a": "def nr_componente(tata):\n    return sum(1 for x in range(1, len(tata)) if tata[x] == x)"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Prim și Kruskal dau același arbore?",
+    "a": "Același cost minim. Arborele este același dacă toate costurile sunt distincte."
+   },
+   {
+    "q": "Kruskal merge cu costuri negative?",
+    "a": "Da."
+   },
+   {
+    "q": "Cum se mai numesc mulțimile disjuncte?",
+    "a": "Union-find sau disjoint-set union, prescurtat DSU."
+   },
+   {
+    "q": "Pot verifica ciclul cu o parcurgere?",
+    "a": "Da, dar o parcurgere pentru fiecare muchie este mult mai lentă."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-lui-prim",
+    "label": "Algoritmul lui Prim"
+   },
+   {
+    "to": "/simulatoare/kruskal-arbore-partial-minim",
+    "label": "Simulator: Kruskal"
+   },
+   {
+    "to": "/simulatoare/kruskal-vs-prim",
+    "label": "Simulator: Kruskal și Prim"
+   }
+  ]
  }
 ]

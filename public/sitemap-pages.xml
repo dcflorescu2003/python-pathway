@@ -166,6 +166,9 @@
     <loc>https://pyroskill.info/invata/grafuri</loc>
   </url>
   <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri</loc>
+  </url>
+  <url>
     <loc>https://pyroskill.info/invata/arbori</loc>
   </url>
   <url>
@@ -599,5 +602,32 @@
   </url>
   <url>
     <loc>https://pyroskill.info/invata/grafuri/tipuri-de-grafuri</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/parcurgerea-in-latime-bfs</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/parcurgerea-in-adancime-dfs</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/componente-conexe</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/matricea-drumurilor-roy-warshall</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/algoritmul-lui-dijkstra</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/algoritmul-roy-floyd</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/ciclul-eulerian</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/algoritmul-lui-prim</loc>
+  </url>
+  <url>
+    <loc>https://pyroskill.info/invata/algoritmi-pe-grafuri/algoritmul-lui-kruskal</loc>
   </url>
 </urlset>

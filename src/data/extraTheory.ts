@@ -55,6 +55,45 @@ export const extraTheories: ChapterTheory[] = [
     ],
   },
   {
+    chapterId: "xi3b",
+    sections: [
+      {
+        title: "Parcurgerea în lățime (BFS)",
+        content:
+          "Parcurgerea în lățime (Breadth-First Search) pornește dintr-un vârf de start și vizitează mai întâi toți vecinii lui, apoi vecinii vecinilor și așa mai departe — „în valuri”, ca cercurile de pe apă.\n\nFolosim o coadă: scoatem vârful din față și adăugăm la final vecinii nevizitați. În Python, collections.deque face ambele operații în timp constant (lista obișnuită cu pop(0) este lentă).\n\nProprietate importantă: într-un graf neorientat fără costuri pe muchii, BFS găsește distanța minimă (numărul minim de muchii) de la start la fiecare vârf.\n\nComplexitatea, cu liste de adiacență, este O(n + m).",
+        code: "from collections import deque\n\nn = 7\nmuchii = [(1, 2), (1, 3), (2, 4), (3, 4), (4, 5), (6, 7)]\nvecini = [[] for _ in range(n + 1)]\nfor x, y in muchii:\n    vecini[x].append(y)\n    vecini[y].append(x)\n\ndef bfs(start):\n    dist = [-1] * (n + 1)      # -1 = nevizitat\n    dist[start] = 0\n    coada = deque([start])\n    ordine = []\n    while coada:\n        x = coada.popleft()\n        ordine.append(x)\n        for y in vecini[x]:\n            if dist[y] == -1:\n                dist[y] = dist[x] + 1\n                coada.append(y)\n    return ordine, dist\n\nordine, dist = bfs(1)\nprint('Ordinea vizitării:', ordine)   # [1, 2, 3, 4, 5]\nprint('Distanța de la 1 la 5:', dist[5])  # 3\nprint('Se ajunge din 1 în 6?', dist[6] != -1)  # False",
+      },
+      {
+        title: "Parcurgerea în adâncime (DFS) și componentele conexe",
+        content:
+          "Parcurgerea în adâncime (Depth-First Search) merge cât mai departe pe un drum, iar când nu mai are vecini nevizitați se întoarce la vârful anterior. Se scrie natural recursiv; stiva apelurilor ține minte drumul de întoarcere.\n\nComplexitatea este tot O(n + m).\n\nAplicație clasică: numărarea componentelor conexe. Pornim un DFS din fiecare vârf încă nevizitat; fiecare pornire nouă descoperă o componentă nouă. Graful este conex dacă și numai dacă obținem exact o componentă.\n\nAtenție: pentru grafuri foarte mari, recursivitatea poate depăși limita implicită din Python (aproximativ 1000 de apeluri). În astfel de cazuri se folosește o stivă explicită sau BFS.",
+        code: "n = 7\nmuchii = [(1, 2), (1, 3), (2, 4), (3, 4), (4, 5), (6, 7)]\nvecini = [[] for _ in range(n + 1)]\nfor x, y in muchii:\n    vecini[x].append(y)\n    vecini[y].append(x)\n\nvizitat = [False] * (n + 1)\n\ndef dfs(x, componenta):\n    vizitat[x] = True\n    componenta.append(x)\n    for y in vecini[x]:\n        if not vizitat[y]:\n            dfs(y, componenta)\n\ncomponente = []\nfor v in range(1, n + 1):\n    if not vizitat[v]:\n        comp = []\n        dfs(v, comp)\n        componente.append(comp)\n\nprint('Componente conexe:', componente)  # [[1, 2, 4, 3, 5], [6, 7]]\nprint('Graful este conex?', len(componente) == 1)  # False",
+      },
+      {
+        title: "Drumuri de cost minim: algoritmul lui Dijkstra",
+        content:
+          "Când muchiile au costuri diferite, drumul cu cele mai puține muchii nu este neapărat cel mai ieftin. Algoritmul lui Dijkstra finalizează la fiecare pas nodul cu cel mai mic cost cunoscut și încearcă să îmbunătățească vecinii lui.\n\nMetoda este corectă numai dacă niciun cost nu este negativ. Cu modulul heapq, timpul este O((n + m) · log n) pentru un graf simplu.",
+        code: "import heapq\n\nv = {1: [(2, 4), (3, 1)], 2: [(1, 4), (3, 2), (4, 5)], 3: [(1, 1), (2, 2), (4, 8)], 4: [(2, 5), (3, 8)]}\nd = {x: float(\"inf\") for x in v}\nd[1] = 0\nh = [(0, 1)]\nwhile h:\n    cost, x = heapq.heappop(h)\n    if cost > d[x]:\n        continue\n    for y, c in v[x]:\n        if cost + c < d[y]:\n            d[y] = cost + c\n            heapq.heappush(h, (d[y], y))\nprint(d)  # {1: 0, 2: 3, 3: 1, 4: 8}",
+      },
+      {
+        title: "Arborele parțial de cost minim: Kruskal și Prim",
+        content:
+          "Un arbore parțial conține toate nodurile unui graf conex și n − 1 muchii, fără cicluri. Cel de cost minim leagă toate nodurile cu cheltuiala totală cea mai mică.\n\nKruskal sortează muchiile și le păstrează pe cele care unesc două componente diferite. Prim pornește dintr-un nod și adaugă mereu cea mai ieftină muchie care iese din arborele construit. Ambele sunt algoritmi Greedy și obțin același cost minim.",
+        code: "muchii = [(4, 1, 2), (1, 1, 3), (2, 2, 3), (5, 2, 4), (8, 3, 4)]  # (cost, x, y)\neticheta = [0, 1, 2, 3, 4]\ntotal = 0\nfor c, x, y in sorted(muchii):\n    if eticheta[x] != eticheta[y]:\n        total += c\n        veche, noua = eticheta[y], eticheta[x]\n        eticheta = [noua if e == veche else e for e in eticheta]\nprint(total)  # 8",
+      },
+      {
+        title: "Ce algoritm alegi",
+        content:
+          "• Cele mai puține muchii între două noduri: BFS.\n• Componente conexe: BFS sau DFS.\n• Cicluri, ordinea activităților, ciclul eulerian: DFS adaptat.\n• Existența drumurilor între toate perechile: Roy-Warshall, O(n³).\n• Cost minim de la un nod, cu costuri nenegative: Dijkstra.\n• Cost minim între toate perechile: Roy-Floyd, O(n³).\n• Legarea tuturor nodurilor cu cost minim: Kruskal sau Prim.",
+      },
+      {
+        title: "Capcane la algoritmi",
+        content:
+          "• În BFS marchează nodul când îl adaugi în coadă, nu când îl scoți.\n• Ordinea vizitării depinde de ordinea vecinilor. La examen se folosește de obicei ordinea crescătoare.\n• La Roy-Warshall și Roy-Floyd, nodul intermediar k este în bucla exterioară.\n• Nu folosi Dijkstra pentru costuri negative.\n• Dijkstra compară costul total de la start, iar Prim compară numai costul muchiei.",
+      },
+    ],
+  },
+  {
     chapterId: "xi6",
     sections: [
       {

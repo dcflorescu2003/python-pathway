@@ -162,12 +162,21 @@ export const learnChapters: LearnChapter[] = [
     grade: 11,
     title: "Grafuri: reprezentare și proprietăți",
     description:
-      "Grafuri neorientate și orientate în Python: grade, matrice și liste de adiacență, lanțuri, cicluri, conexitate, parcurgerile BFS și DFS.",
+      "Grafuri neorientate și orientate în Python: grade, matrice și liste de adiacență, lanțuri, cicluri, subgraf, graf parțial, tipuri de grafuri.",
+  },
+  {
+    slug: "algoritmi-pe-grafuri",
+    chapterId: "xi3b",
+    number: 18,
+    grade: 11,
+    title: "Algoritmi pe grafuri",
+    description:
+      "Algoritmi pe grafuri în Python: BFS, DFS, componente conexe, Roy-Warshall, Dijkstra, Roy-Floyd, ciclul eulerian, Prim și Kruskal, explicate pas cu pas.",
   },
   {
     slug: "arbori",
     chapterId: "xi4",
-    number: 18,
+    number: 19,
     grade: 11,
     title: "Arbori cu rădăcină și arbori binari",
     description:
@@ -176,7 +185,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "clase-si-obiecte",
     chapterId: "xi5",
-    number: 19,
+    number: 20,
     grade: 11,
     title: "Clase și obiecte (POO)",
     description:
@@ -185,7 +194,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "programare-dinamica-probleme-clasice",
     chapterId: "xi6",
-    number: 20,
+    number: 21,
     grade: 11,
     title: "Programare dinamică",
     description:

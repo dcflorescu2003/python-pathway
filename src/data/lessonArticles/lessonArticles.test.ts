@@ -222,6 +222,15 @@ describe("lesson articles", () => {
       "reprezentarea-grafurilor · Greșeala de evitat: linii care sunt aceeași listă",
       "lanturi-cicluri-subgraf-graf-partial · Greșeala de evitat: dus-întors pe aceeași muchie",
       "tipuri-de-grafuri · Greșeala de evitat: numai numărul muchiilor",
+      "parcurgerea-in-latime-bfs · Greșeala de evitat: marcarea la ieșirea din coadă",
+      "parcurgerea-in-adancime-dfs · Greșeala de evitat: lipsa marcajului",
+      "componente-conexe · Greșeala de evitat: marcaje șterse la fiecare pornire",
+      "matricea-drumurilor-roy-warshall · Greșeala de evitat: k în bucla interioară",
+      "algoritmul-lui-dijkstra · Greșeala de evitat: costuri negative",
+      "algoritmul-roy-floyd · Greșeala de evitat: infinit prea mic",
+      "ciclul-eulerian · Greșeala de evitat: nodul adăugat la intrare",
+      "algoritmul-lui-prim · Greșeala de evitat: cea mai ieftină muchie rămasă",
+      "algoritmul-lui-kruskal · Greșeala de evitat: schimbarea unei singure etichete",
     ]);
   });
 
