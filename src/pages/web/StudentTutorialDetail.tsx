@@ -1,17 +1,11 @@
-import WebLayout from "@/components/web/WebLayout";
-import TutorialArticleView from "@/components/web/TutorialArticleView";
-import { studentTutorials } from "@/data/tutorials/students";
+import { Navigate, useParams } from "react-router-dom";
+import { studentGuide } from "@/data/tutorials/students";
 
+/** Adresele vechi ale tutorialelor scurte duc la secțiunea potrivită din ghid. */
 const StudentTutorialDetail = () => {
-  return (
-    <WebLayout>
-      <TutorialArticleView
-        articles={studentTutorials}
-        basePath="/tutoriale/elevi"
-        audience="Elevi"
-      />
-    </WebLayout>
-  );
+  const { slug } = useParams<{ slug: string }>();
+  const known = studentGuide.sections.some((s) => s.id === slug);
+  return <Navigate to={`/tutoriale/elevi${known ? `#${slug}` : ""}`} replace />;
 };
 
 export default StudentTutorialDetail;

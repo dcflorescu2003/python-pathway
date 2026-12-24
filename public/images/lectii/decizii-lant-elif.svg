@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370" role="img">
+  <title>Lanțul if, elif, else</title>
+  <desc>nota 9</desc>
+  <rect x="0" y="0" width="720" height="370" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="90" y="46" width="220" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="200" y="75" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">nota nevalidă ?</text>
+  <rect x="450" y="46" width="200" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="550" y="75" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">notă invalidă</text>
+  <path d="M314 70 L444 70 M433 65 L444 70 L433 75" fill="none" stroke="#3a4058" stroke-width="2"/>
+  <path d="M200 96 L200 119 M205 108 L200 119 L195 108" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="90" y="122" width="220" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="200" y="151" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">nota ≥ 9 ?</text>
+  <rect x="450" y="122" width="200" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="550" y="151" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">foarte bine</text>
+  <path d="M314 146 L444 146 M433 141 L444 146 L433 151" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="378" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">DA</text>
+  <path d="M200 172 L200 195 M205 184 L200 195 L195 184" fill="none" stroke="#3a4058" stroke-width="2"/>
+  <rect x="90" y="198" width="220" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="200" y="227" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">nota ≥ 5 ?</text>
+  <rect x="450" y="198" width="200" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="550" y="227" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">promovat</text>
+  <path d="M314 222 L444 222 M433 217 L444 222 L433 227" fill="none" stroke="#3a4058" stroke-width="2"/>
+  <path d="M200 248 L200 271 M205 260 L200 271 L195 260" fill="none" stroke="#3a4058" stroke-width="2"/>
+  <rect x="90" y="274" width="220" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="200" y="303" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">altfel</text>
+  <rect x="450" y="274" width="200" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="550" y="303" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">nepromovat</text>
+  <path d="M314 298 L444 298 M433 293 L444 298 L433 303" fill="none" stroke="#3a4058" stroke-width="2"/>
+  <text x="226" y="116" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#ffb84d" text-anchor="start">NU</text>
+  <text x="360" y="358" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Prima condiție adevărată decide. Celelalte nu mai sunt verificate.</text>
+</svg>

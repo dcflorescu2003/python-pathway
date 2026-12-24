@@ -19,7 +19,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Cum funcționează sistemul de vieți?",
-    a: "Ai 5 vieți. Pierzi o viață la fiecare răspuns greșit într-o lecție nouă. Viețile se regenerează automat (1 viață la fiecare 30 de minute). Utilizatorii Premium au vieți nelimitate.",
+    a: "Ai 5 inimi. Pierzi una la fiecare răspuns greșit dintr-o lecție. Când rămâi fără inimi în aplicația mobilă, toate cele 5 se refac după 30 de minute sau mai repede, dacă urmărești o reclamă. Pe web se refac, de regulă, imediat. Utilizatorii Premium au inimi nelimitate.",
   },
   {
     q: "Ce primesc cu abonamentul Premium?",

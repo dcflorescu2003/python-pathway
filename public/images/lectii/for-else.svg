@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>for și else</title>
+  <desc>când se execută else</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="260" y="44" width="200" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="71" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">caută în listă</text>
+  <path d="M360 90 L360 116 M365 105 L360 116 L355 105" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M360 118 L490 164 L360 210 L230 164 Z" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="170" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">găsit ?</text>
+  <path d="M230 164 L150 164" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M150 164 L150 216 M155 205 L150 216 L145 205" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M490 164 L570 164" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M570 164 L570 216 M575 205 L570 216 L565 205" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="152" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">DA</text>
+  <text x="605" y="152" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">NU, până la final</text>
+  <rect x="60" y="220" width="180" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="150" y="254" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#00e5a0" text-anchor="middle">break</text>
+  <rect x="480" y="220" width="180" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="570" y="254" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">else: absent</text>
+  <text x="150" y="300" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">blocul else este sărit</text>
+  <text x="570" y="300" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">blocul else se execută</text>
+  <text x="360" y="336" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Clauza else aparține buclei for, nu instrucțiunii if.</text>
+</svg>

@@ -1,299 +1,240 @@
-import type { TutorialArticle } from "./types";
+import type { Guide } from "./types";
 import teacherVerificationAsset from "@/assets/teacher-verification-form.png.asset.json";
 import classManagerAsset from "@/assets/class-manager.png.asset.json";
-import testBuilderAsset from "@/assets/test-builder.png.asset.json";
 import challengeAssignerAsset from "@/assets/challenge-assigner.png.asset.json";
 import testResultsAsset from "@/assets/test-results.png.asset.json";
-import classAnalyticsAsset from "@/assets/class-analytics.png.asset.json";
-import studentCompetencyAsset from "@/assets/student-competency-view.png.asset.json";
-import teacherPremiumDialogAsset from "@/assets/teacher-premium-dialog.png.asset.json";
 
-export const teacherTutorials: TutorialArticle[] = [
-  {
-    slug: "profesor-verificat",
-    title: "Cum devii profesor verificat",
-    excerpt: "4 metode de validare ca să ai acces la funcțiile de profesor.",
-    durationMin: 4,
-    sections: [
-      {
-        heading: "De ce verificare?",
-        body: [
-          "Funcțiile de profesor (clase, teste, analitice) sunt rezervate cadrelor didactice reale, ca să protejăm elevii.",
-          "După verificare, contul tău primește rol „profesor” și ai acces la toate uneltele.",
+export const teacherGuide: Guide = {
+  audience: "Profesori",
+  path: "/tutoriale/profesori",
+  title: "Ghidul profesorului: PyRo la ora de informatică",
+  metaTitle: "Ghidul profesorului: PyRo la ora de informatică | PyRo",
+  description: "Pas cu pas pentru profesori: verificarea contului, clase și co-profesori, provocări, teste cu măsuri anti-fraudă, corectare, competențe, rapoarte și planuri.",
+  intro: [
+    "Ghidul urmează ordinea firească a lucrului cu o clasă: îți activezi contul, aduci elevii, dai o temă, dai un test, publici notele și citești rezultatele.",
+    "Pentru prima oră nu ai nevoie de tot. Sunt suficiente trei lucruri: un cont de profesor, o clasă și o provocare scurtă.",
+  ],
+  sections: [
+    {
+      id: "flux",
+      title: "Drumul complet, pe scurt",
+      body: ["Schema arată etapele. Fiecare este explicată în secțiunile următoare."],
+      image: { src: "/images/ghid/flux-profesor.svg", alt: "Etapele: cont, clasă, provocare, test, publicarea notelor, raport" },
+    },
+    {
+      id: "profesor-verificat",
+      title: "Contul de profesor și verificarea",
+      body: [
+        "Activezi modul profesor din Cont: alegi liceul și completezi numele. Din acel moment poți crea clase, provocări și teste cu exerciții.",
+        "Verificarea confirmă că ești cadru didactic. Deblochează testele predefinite, mărește limita de teste salvate și îți oferă 2 coduri de invitație pentru colegi.",
+      ],
+      table: {
+        head: ["Metoda", "Ce trimiți", "Când se aprobă"],
+        rows: [
+          ["Cod de invitație", "codul primit de la școală sau de la administrator", "imediat, dacă este valid"],
+          ["Cod de la un profesor", "codul unui coleg verificat", "imediat, dacă este valid"],
+          ["Link public", "o pagină în care apari ca profesor, de exemplu site-ul școlii", "după verificare manuală"],
+          ["Document", "legitimație sau adeverință", "după verificare manuală"],
         ],
       },
-      {
-        heading: "Cod de invitație, Link public, Document și Cod de la un profesor",
-        body: [
-          "Alege metoda care ți se potrivește pentru a-ți verifica calitatea de profesor. Odată verificat, contul primește rol „profesor” și acces la clase, teste, provocări și analitice.",
-          "Cod de invitație — ai primit un cod de la școală sau de la administrator. Introdu codul în formular și contul devine profesor verificat instant, fără așteptare manuală.",
-          "Link public — trimite un link unde apari ca profesor: pagina catedrei de pe site-ul școlii, un articol în catalogul profesorilor, orice sursă publică care confirmă relația ta cu liceul. Echipa PyRo verifică manual legătura.",
-          "Document — încarcă o poză sau un PDF cu legitimația/adeverința de la școală. Poți ascunde date sensibile (CNP, serie, număr document) — ne interesează doar numele, școala și calitatea de profesor.",
-          "Cod de la un profesor — un coleg deja verificat din aceeași școală îți poate genera un cod de recomandare. Introdu codul primit și devii profesor verificat fără verificare suplimentară.",
-        ],
-        image: { src: teacherVerificationAsset.url, alt: "Ecranul „Verificare profesor” cu cele 4 metode: Cod de invitație, Link public, Document și Cod de la un profesor" },
-        tip: "Pentru link public și document, răspundem în 24-48h în zilele lucrătoare. Celelalte două metode sunt active imediat dacă codul este valid.",
-      },
-    ],
-  },
-  {
-    slug: "creeaza-clasa",
-    title: "Cum creezi o clasă și adaugi elevi",
-    excerpt: "Generezi un cod de clasă și-l împărtășești cu elevii tăi.",
-    durationMin: 3,
-    sections: [
-      {
-        heading: "Creare clasă",
-        body: [
-          "Mergi în Cont → Clase → „Adaugă clasă nouă”. Dă-i un nume (ex: „9A — Liceul X 2025-2026”).",
-          "Sistemul generează un cod scurt (ex: ABC123). Trimite codul elevilor — îl folosesc ca să se alăture.",
-        ],
-        image: { src: classManagerAsset.url, alt: "Manager de clase: ecranul de creare cu numele clasei și butonul Creează" },
-      },
-      {
-        heading: "Roster",
-        body: [
-          "După ce elevii se alătură, îi vezi în roster cu numele lor real. Poți să elimini elevi care s-au înscris greșit.",
-          "Un elev poate fi într-o singură clasă activă la un moment dat.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "construieste-test",
-    title: "Cum construiești un test",
-    excerpt: "Eval Bank predefinit sau test custom cu exercițiile tale.",
-    durationMin: 5,
-    sections: [
-      {
-        heading: "Două surse",
-        body: [
-          "Eval Bank — bibliotecă de exerciții predefinite pe capitole și competențe. Alegi de acolo.",
-          "Test custom — îți construiești propriile exerciții: quiz, true/false, fill-in, completare cod, problemă cu cod real.",
-        ],
-        image: { src: testBuilderAsset.url, alt: "Ecranul de creare test cu setări: puncte din oficiu, limită de timp, variante, anti-fraudă, bancă de testare și butonul Creează test" },
-      },
-      {
-        heading: "Setări test",
-        body: [
-          "Setezi: limita de timp, dacă elevii pot rula codul în sandbox Pyodide, dacă afișezi imediat scorul.",
-          "Poți crea două variante (A și B) cu reordonare automată ca să eviți copiatul.",
-        ],
-        tip: "Limita de teste salvate depinde de plan: 20 (Free), 40 (Premium), 60 (AI Teacher).",
-      },
-    ],
-  },
-  {
-    slug: "cum-functioneaza-testele",
-    title: "Cum funcționează testele",
-    excerpt: "Ce se întâmplă de la pornirea testului până la publicarea notelor: variante, anti-fraudă, întreruperi și dispozitive.",
-    durationMin: 6,
-    sections: [
-      {
-        heading: "Atribuirea testului",
-        body: [
-          "După ce ai creat testul, îl atribui unei clase. Elevii îl văd în contul lor și îl pot începe doar cât timp este activ.",
-          "Fiecare elev primește automat un număr și o variantă (A sau B), după ordinea alfabetică din clasă, ca doi colegi alăturați să nu aibă aceleași cerințe.",
+      image: { src: teacherVerificationAsset.url, alt: "Formularul de verificare, cu cele patru metode" },
+      after: ["Dacă încarci un document, acoperă CNP-ul, seria și celelalte date care nu sunt necesare. Contează numai numele, școala și calitatea de profesor. În timpul verificării poți răspunde la întrebări direct în conversația din cont."],
+      tip: "Revenirea la un cont de elev șterge definitiv clasele, testele și provocările create. Nu folosi această opțiune doar ca să vezi aplicația ca elev: creează un al doilea cont.",
+    },
+    {
+      id: "creeaza-clasa",
+      title: "Creezi o clasă și aduci elevii",
+      body: ["O clasă se face în mai puțin de un minut."],
+      steps: [
+        "Deschide contul, tabul „Clase”, și apasă „Creează clasă nouă”.",
+        "Dă-i un nume ușor de recunoscut, de exemplu „IX B, 2026–2027”.",
+        "Afișează codul de 6 caractere pe tablă sau trimite-l în grupul clasei.",
+        "Elevii îl introduc în pagina Cont și își scriu numele și prenumele din catalog.",
+      ],
+      image: { src: classManagerAsset.url, alt: "Crearea unei clase noi, din tabul Clase" },
+      after: [
+        "Numele reale sunt vizibile numai pentru profesorii clasei. În clasamente, elevii apar cu nickname-ul.",
+        "Un elev poate fi într-o singură clasă. Dacă îl elimini, progresul lui rămâne, dar nu mai vede testele și provocările clasei.",
+      ],
+      tip: "Rezervă cinci minute din prima oră pentru înscriere și verifică lista pe loc. Numele greșite se corectează mai ușor atunci decât înaintea unui test.",
+    },
+    {
+      id: "co-profesori",
+      title: "Lucrezi cu un coleg la aceeași clasă",
+      body: [
+        "La orele pe grupe, poți invita un co-profesor printr-un cod special. El vede elevii și progresul lor, poate da provocări și poate nota testele clasei. Nu poate șterge clasa și nu poate elimina elevi.",
+        "Cu un co-profesor poți partaja și teste. Colegul le previzualizează și le copiază în contul lui, iar pentru fiecare test aveți o discuție comună.",
+      ],
+    },
+    {
+      id: "trimite-provocare",
+      title: "Dai o temă: provocările",
+      body: ["O provocare este o selecție de lecții și probleme. Elevii o lucrează în ritmul lor și pot relua fiecare element. Este potrivită pentru temă, recapitulare și recuperare."],
+      steps: [
+        "Deschide clasa și apasă „Atribuie”.",
+        "Alege elemente din fila „Lecții” sau „Probleme”.",
+        "Dă-i un nume, de exemplu „Tema 3: cifrele unui număr”.",
+        "Opțional, stabilește data publicării și termenul limită.",
+        "Publică sau salvează ca draft. Draftul este vizibil numai profesorilor clasei.",
+      ],
+      image: { src: challengeAssignerAsset.url, alt: "Alegerea lecțiilor pentru o provocare" },
+      after: [
+        "Pentru fiecare elev vezi ce a terminat, cel mai bun scor și dacă a deschis rezolvarea unei probleme. Termenul expiră la sfârșitul zilei, ora României. Cine termină mai târziu apare cu mențiunea neutră „După termen”.",
+      ],
+      tip: "Trei sau patru elemente sunt suficiente pentru o temă. Pune întâi o lecție, apoi două probleme de dificultate crescătoare.",
+    },
+    {
+      id: "tandem",
+      title: "Programare în perechi: tandemul",
+      body: [
+        "Cu planul Profesor AI poți activa „Rezolvare în tandem” pentru problemele dintr-o provocare. Doi elevi scriu același program, în timp real, fiecare din contul lui. Dacă testele trec, amândoi primesc XP.",
+        "Echipele se pot forma aleator sau le stabilești tu. La număr impar, o echipă are trei elevi. După ce o echipă a rezolvat problema, componența nu se mai schimbă.",
+        "Tandemul merge bine la probleme cu funcții: fiecare elev scrie câte o funcție, apoi testează împreună programul.",
+      ],
+    },
+    {
+      id: "construieste-test",
+      title: "Construiești un test",
+      body: ["Un test poate combina trei surse: banca de testare, conținutul public al aplicației și întrebările tale. Testele predefinite întregi sunt disponibile după verificarea contului."],
+      image: { src: "/images/ghid/creare-test.png", alt: "Setările testului: puncte din oficiu, timp, variante și nivelul anti-fraudă" },
+      table: {
+        head: ["Tip de item", "Corectare"],
+        rows: [
+          ["Quiz, adevărat/fals", "automată"],
+          ["Completare de spații", "automată; poți accepta mai multe variante"],
+          ["Ordonarea liniilor de cod", "automată"],
+          ["Problemă cu program", "automată, prin teste; punctaj parțial cu AI, opțional"],
+          ["Răspuns deschis", "manuală sau cu AI"],
         ],
       },
-      {
-        heading: "În timpul testului",
-        body: [
-          "Cronometrul pornește când elevul deschide testul și continuă să curgă chiar dacă elevul iese din test.",
-          "Răspunsurile se salvează pe server pe parcurs, așa că nu se pierd dacă se închide aplicația sau cade internetul.",
-          "Dacă ai permis rularea codului, elevii își pot testa programele înainte de a trimite.",
+      steps: [
+        "Scrie titlul și stabilește punctele din oficiu.",
+        "Alege limita de timp. Pentru 45 de minute de oră, lasă 5 minute pentru intrare și explicații.",
+        "Alege variantele: aceleași întrebări în ordine aleatorie sau două seturi făcute de tine, A și B.",
+        "Adaugă itemii și punctajele. Urmărește totalul afișat.",
+        "Previzualizează testul și rezolvă-l o dată, ca un elev.",
+        "Distribuie-l unei clase și stabilește, dacă vrei, cât timp este disponibil.",
+      ],
+      tip: "Cronometrează-te când rezolvi testul. Elevii au nevoie de mult mai mult timp decât tine, mai ales la problemele cu program.",
+    },
+    {
+      id: "cum-functioneaza-testele",
+      title: "În timpul testului",
+      body: [
+        "Elevii primesc numere în ordine alfabetică, iar variantele A și B alternează. Cronometrul pornește la deschiderea testului și nu se oprește dacă elevul iese. Răspunsurile se salvează pe parcurs, inclusiv când internetul se întrerupe pentru scurt timp.",
+        "Copierea enunțului și lipirea de text sunt blocate. Alegi și cât de strictă este reacția când elevul părăsește ecranul.",
+      ],
+      table: {
+        head: ["Modul", "Ce se întâmplă la ieșirea din test", "Când îl folosești"],
+        rows: [
+          ["Strict", "se trimite automat după 1 secundă", "evaluare în laborator, pe calculatoare pregătite"],
+          ["Normal", "se trimite automat după 3 secunde", "majoritatea testelor"],
+          ["Relaxat", "după 5 secunde este salvat și marcat „Întrerupt”", "pe telefoane sau cu internet instabil"],
         ],
       },
-      {
-        heading: "Modurile anti-fraudă",
-        body: [
-          "Strict — dacă elevul părăsește ecranul testului mai mult de 1 secundă, testul se trimite automat.",
-          "Normal — testul se trimite automat după 3 secunde în afara ecranului.",
-          "Relaxat — după 5 secunde testul nu se trimite, ci este marcat „Întrerupt”, iar răspunsurile rămân salvate.",
-          "Indiferent de mod, vezi în rezultate de câte ori a ieșit fiecare elev din test.",
+      after: [
+        "Testul merge pe un singur dispozitiv pentru fiecare elev. Dacă altcineva încearcă să îl deschidă de pe alt aparat, accesul este blocat, iar tu vezi încercarea în rezultate.",
+      ],
+    },
+    {
+      id: "probleme-tehnice",
+      title: "Când apare o problemă tehnică",
+      body: ["Toate butoanele de mai jos se află în pagina de rezultate a testului, lângă numele elevului."],
+      table: {
+        head: ["Situația", "Ce apeși", "Efectul"],
+        rows: [
+          ["Test întrerupt sau timp expirat din cauza conexiunii", "Permite continuarea", "elevul revine, cu răspunsurile păstrate"],
+          ["S-a descărcat telefonul", "Permite dispozitiv nou", "continuă de pe alt aparat; schimbarea rămâne notată"],
+          ["Vrei ca elevul să dea testul din nou", "Permite reluarea", "răspunsurile vechi sunt șterse definitiv"],
         ],
       },
-      {
-        heading: "Un singur dispozitiv per elev",
-        body: [
-          "Testul poate fi dat de pe un singur dispozitiv. Dacă cineva îl deschide cu datele elevului de pe alt telefon sau calculator, este blocat și nu vede întrebările.",
-          "În pagina de rezultate vezi lângă fiecare elev dispozitivul folosit (de exemplu „Android · Aplicație” sau „Windows · Chrome”) și un semn roșu dacă cineva a încercat să intre din alt loc.",
-          "Dacă elevului i s-a descărcat telefonul sau trebuie să schimbe calculatorul, apasă „Permite dispozitiv nou”. Elevul continuă de unde a rămas, iar schimbarea rămâne notată în rezultate.",
-        ],
-        tip: "Dacă elevul lucrează pe telefon în bancă, dar în rezultate apare un calculator, merită verificat cine rezolvă de fapt testul.",
-      },
-      {
-        heading: "Întreruperi și reluări",
-        body: [
-          "„Permite continuarea” — pentru un test întrerupt: elevul revine cu răspunsurile păstrate.",
-          "„Permite reluarea” — pentru un test trimis automat din cauza ieșirii din ecran, când consideri că a fost o problemă tehnică.",
-        ],
-      },
-      {
-        heading: "Corectare și publicarea rezultatelor",
-        body: [
-          "Itemii cu răspuns fix se corectează automat. Problemele de cod pot fi evaluate cu AI, iar tu poți modifica orice punctaj.",
-          "Elevii nu văd nota, răspunsurile sau baremul până nu publici tu rezultatele. Astfel poți verifica totul în liniște.",
-        ],
-        image: { src: testResultsAsset.url, alt: "Pagina de rezultate ale testului cu lista elevilor și punctajele" },
-      },
-    ],
-  },
-  {
-    slug: "trimite-provocare",
-    title: "Cum trimiți o provocare",
-    excerpt: "Trimite exerciții și probleme unei clase; elevii le rezolvă în ritmul lor.",
-    durationMin: 2,
-    sections: [
-      {
-        heading: "Provocări pentru clasă",
-        body: [
-          "O provocare este o selecție de exerciții și probleme pe care o trimiți unei clase. Elevii le primesc pe toate și le rezolvă în ritmul lor, fără timer sau presiune.",
-          "Poți alege din lecții (quiz, true/false, fill-in, ordonare, cod) sau din probleme cu evaluator Python.",
-          "Elevii văd provocarea în pagina Acasă sau Cont și pot relua orice item până îl termină corect.",
-        ],
-        image: { src: challengeAssignerAsset.url, alt: "Ecranul de atribuire provocări cu lista de capitole, butoanele Lectii/Probleme și acțiunea Atribuie" },
-        tip: "Folosește provocările pentru teme suplimentare, recapitulare sau exerciții pe puncte slabe — fără deadline strict.",
-      },
-      {
-        heading: "Rezolvare în tandem (Profesor AI)",
-        body: [
-          "Cu planul Profesor AI poți activa „Rezolvare în tandem” când atribui o problemă: elevii scriu împreună același cod, în timp real, fiecare din contul lui.",
-          "Alegi cum se formează echipele: elevii își aleg singuri partenerul prin invitație, distribuire aleatorie sau alocare manuală de către tine.",
-          "Echipele sunt de câte doi elevi; dacă numărul este impar, o echipă poate avea trei. Când testele trec, toți membrii echipei primesc XP.",
-          "Tu poți urmări echipele și codul lor comun din pagina provocării.",
-        ],
-        tip: "Tandemul merge foarte bine la probleme cu funcții: un elev definește o funcție, colegul pe următoarea.",
-      },
-    ],
-  },
-  {
-    slug: "notare-ai",
-    title: "Cum funcționează statisticile pentru clasă",
-    excerpt: "Notare automată și cu AI, rezultate publicate de tine, provocări cu termen și marcaj „După termen”.",
-    durationMin: 5,
-    sections: [
-      {
-        heading: "Notare automată",
-        body: [
-          "Quiz, adevărat/fals, completare, ordonare — se notează instant, pe baza răspunsului corect setat de tine.",
-          "La completare poți accepta mai multe variante corecte; răspunsurile care conțin caractere precum |, virgulă sau punct și virgulă sunt recunoscute corect.",
+      tip: "Nu confunda „Permite continuarea” cu „Permite reluarea”. A doua șterge tot ce a lucrat elevul.",
+    },
+    {
+      id: "notare-ai",
+      title: "Corectezi și publici notele",
+      body: [
+        "Itemii cu răspuns fix sunt corectați imediat. Programele sunt rulate pe teste. Poți modifica orice punctaj și poți adăuga un comentariu pentru elev.",
+        "Corectarea cu AI este disponibilă profesorilor verificați care au planul Profesor AI. Alegi cel mult 4 itemi pe test: probleme sau răspunsuri deschise. AI-ul propune un punctaj și un feedback, iar decizia finală este a ta.",
+        "Elevii văd „Rezultat în așteptare” până când apeși „Publică notele”. După publicare văd scorul, răspunsurile lor și pe cele corecte. Dacă o altă grupă dă același test mai târziu, publică notele numai după ce termină toți.",
+      ],
+      image: { src: testResultsAsset.url, alt: "Un program trimis de elev, cu feedback și punctaj care poate fi modificat" },
+      tip: "Citește întotdeauna feedbackul propus de AI înainte de publicare, mai ales la soluții corecte scrise altfel decât te aștepți.",
+    },
+    {
+      id: "profil-competente",
+      title: "Profilul de competențe",
+      body: [
+        "Exercițiile, problemele și itemii de test sunt legați de competențele din programă: competențe generale, competențe specifice și microcompetențe. Aplicația adună rezultatele și afișează un nivel pentru fiecare.",
+        "Procentul arată cât de corect lucrează elevul. Nivelul ține cont și de cât a parcurs, deci 100% la două exerciții nu înseamnă „Avansat”.",
+      ],
+      image: { src: "/images/ghid/niveluri-competente.svg", alt: "Pragurile nivelurilor: de bază, consolidat, avansat" },
+      table: {
+        head: ["Nivelul", "Corectitudine", "Lecții parcurse", "Probleme rezolvate"],
+        rows: [
+          ["Avansat", "cel puțin 85%", "cel puțin 90%", "cel puțin 30%"],
+          ["Consolidat", "cel puțin 70%", "cel puțin 50%", "-"],
+          ["De bază", "cel puțin 50%", "cel puțin 25%", "-"],
+          ["În curs de dobândire", "sub pragurile de mai sus", "", ""],
         ],
       },
-      {
-        heading: "Notare cu AI (Gemini)",
-        body: [
-          "Pentru exercițiile cu cod scris liber, AI-ul evaluează soluția în funcție de cerință și îți dă scor + feedback.",
-          "Cu planul Premium AI poți include până la 3 itemi evaluați de AI pe test.",
-        ],
-        image: { src: testResultsAsset.url, alt: "Rezultat test cu cod trimis de elev, feedback AI și nota 10/10, cu posibilitatea de a suprascrie scorul" },
-        tip: "Tu rămâi profesorul: poți suprascrie manual orice scor dat de AI.",
-      },
-      {
-        heading: "Publicarea rezultatelor",
-        body: [
-          "Elevii văd „Rezultat în așteptare” până când publici tu notele. Scorurile, răspunsurile și baremul rămân ascunse până atunci.",
-          "Eliberarea se face în două etape (întâi scorul, apoi răspunsurile corecte), ca să eviți schimbul de răspunsuri între elevi.",
-        ],
-      },
-      {
-        heading: "Provocări în statistici",
-        body: [
-          "Pentru fiecare provocare vezi cine a terminat, scorul obținut și dacă elevul a apelat la „Vezi rezolvarea”.",
-          "Dacă ai setat termen, elevii care finalizează după termen sunt marcați neutru cu „După termen” (gri, nu roșu), iar sumarul arată câți au întârziat. Termenul expiră la sfârșitul zilei, ora României.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "analitice-rapoarte",
-    title: "Cum vezi analitice și exporți rapoarte",
-    excerpt: "Grafice pe clasă, fișa completă a elevului, raport complet și rapoarte dedicate părinților.",
-    durationMin: 4,
-    sections: [
-      {
-        heading: "Analitice pe clasă",
-        body: [
-          "În detaliul clasei vezi: media pe test, performanța per elev, evoluția în timp și distribuția scorurilor.",
-        ],
-        image: { src: classAnalyticsAsset.url, alt: "Tabel rezultate test pentru clasă cu elevii, variante, scoruri, maxim și procente, plus detaliu per item cu tip, punctaj și feedback" },
-      },
-      {
-        heading: "Fișa completă a elevului",
-        body: [
-          "Conține XP, streak, lecții, medii la teste, problemele rezolvate pe capitole (cele la care a cerut rezolvarea sunt marcate distinct) și o secțiune „Provocări” cu termen, status și scor.",
-          "Tabelul de competențe arată: Grad de stăpânire, Lecții parcurse, Probleme rezolvate și Itemi parcurși.",
-          "„Itemi parcurși” = câte exerciții/itemi legați de acea competență a lucrat elevul. Nu înseamnă reluări sau greșeli, de aceea numărul poate fi mare.",
+      after: ["Poți vedea separat rezultatele numai din teste. Diferența dintre ele și activitatea generală este utilă: un elev bun acasă și slab la test are, poate, nevoie de exercițiu cu timp limitat."],
+    },
+    {
+      id: "analitice-rapoarte",
+      title: "Statistici și rapoarte",
+      body: [
+        "Fișa fiecărui elev cuprinde XP-ul, seria zilnică, lecțiile, problemele, testele și provocările. Problemele rezolvate după deschiderea soluției sunt marcate distinct. O poți descărca în PDF, în varianta pentru profesor sau într-o variantă simplă, pentru părinți.",
+        "Rezultatele unui test se exportă în CSV sau PDF.",
+        "Cu Profesor AI, clasa are și fila „Statistici”: elevi activi, medii, elevi cu risc, competențe de consolidat, itemii cu cel mai mic punctaj și evoluția pe 30 de zile. De aici descarci raportul complet și raportul pentru părinți.",
+      ],
+      tip: "Înaintea ședinței cu părinții, folosește varianta pentru părinți. Prima pagină conține numai date generale despre clasă, fără numele elevilor.",
+    },
+    {
+      id: "premium-profesor",
+      title: "Ce primești la fiecare nivel de cont",
+      body: ["Prețul curent al planului Profesor AI apare în aplicație, înainte de plată. Abonamentul este lunar și se poate opri oricând din cont."],
+      table: {
+        head: ["", "Neverificat", "Verificat", "Profesor AI"],
+        rows: [
+          ["Teste salvate", "20", "40", "60"],
+          ["Clase, provocări, teste proprii", "da", "da", "da"],
+          ["Teste predefinite", "nu", "da", "da, dacă ești verificat"],
+          ["Corectare cu AI", "nu", "nu", "până la 4 itemi pe test, dacă ești verificat"],
+          ["Statistici pe clasă", "nu", "nu", "da"],
+          ["Tandem", "nu", "nu", "da"],
         ],
       },
-      {
-        heading: "Export pentru profesori și pentru părinți",
-        body: [
-          "Raport complet (statistici) și fișa elevului se pot exporta în CSV sau PDF, util pentru catalog sau conducerea școlii.",
-          "Raport părinți — din fișa elevului: rezumat în limbaj simplu, fără coduri CG/CS, cu explicații pe înțelesul oricui.",
-          "Raport părinți — din statistici: prima pagină are date generale despre clasă fără numele copiilor, urmată de câte o fișă simplificată pentru fiecare elev.",
-        ],
-        tip: "Exportul PDF e disponibil pe Premium și AI Teacher.",
-      },
-    ],
-  },
-  {
-    slug: "profil-competente",
-    title: "Profilul de competențe (CG/CS/M)",
-    excerpt: "Ce înseamnă competențele și cum se calculează nivelul: corectitudine + lecții + probleme.",
-    durationMin: 4,
-    sections: [
-      {
-        heading: "Ierarhia CG → CS → M",
-        body: [
-          "Competențe Generale (CG): direcții mari din programă (ex: rezolvare de probleme, modelare).",
-          "Competențe Specifice (CS): obiective concrete sub fiecare CG.",
-          "Microcompetențe (M): unități fine, asociate fiecărui exercițiu, problemă sau item de test.",
+    },
+    {
+      id: "scenariu-ora",
+      title: "Un scenariu pentru o oră de laborator",
+      body: ["Exemplul este pentru o lecție despre cifrele unui număr, la clasa a IX-a. Îl poți adapta oricărei teme."],
+      table: {
+        head: ["Minute", "Activitatea", "În PyRo"],
+        rows: [
+          ["0–5", "întrebare de început: ce rămâne din 352 după împărțirea la 10?", "-"],
+          ["5–15", "explicație pe tablă, cu tabel de urmărire", "lecția „Cifrele unui număr”, proiectată"],
+          ["15–30", "elevii rezolvă individual sau în perechi", "o provocare cu două probleme"],
+          ["30–40", "discutați două soluții diferite și o greșeală frecventă", "rezultatele provocării"],
+          ["40–50", "bilet de ieșire", "un test de 3 itemi, cu 5 minute"],
         ],
       },
-      {
-        heading: "Cum se calculează nivelul",
-        body: [
-          "Procentul afișat arată corectitudinea răspunsurilor. Nivelul ține cont și de cât din materie a fost parcursă:",
-          "Avansat — cel puțin 85% răspunsuri corecte, 90% din lecțiile legate de competență și 30% din problemele legate de ea.",
-          "Consolidat — cel puțin 70% corectitudine și 50% din lecții.",
-          "De bază — cel puțin 50% corectitudine și 25% din lecții.",
-          "În curs de dobândire — sub aceste praguri (marcat neutru, nu ca eșec).",
-        ],
-        tip: "Un elev cu 100% corectitudine, dar puține lecții parcurse, nu ajunge direct la Avansat — trebuie să acopere și materia.",
-      },
-      {
-        heading: "Toate datele sau doar teste",
-        body: [
-          "Fila „Toate” include lecții, probleme și teste. Fila „Doar teste” arată doar itemii din testele date la clasă, inclusiv cei preluați din banca de exerciții și probleme.",
-        ],
-      },
-      {
-        heading: "Cum vezi profilul",
-        body: [
-          "Pentru fiecare elev vezi sub fiecare competență „Lecții X/Y · Probleme A/B”. Elevul vede același calcul, dar doar CG + CS, fără detaliul M.",
-          "Poți să-ți creezi propriile microcompetențe pentru exercițiile tale custom.",
-        ],
-        image: { src: studentCompetencyAsset.url, alt: "Profil de competențe elev: competențe generale (CG) cu procente, bare de progres și niveluri" },
-      },
-    ],
-  },
-  {
-    slug: "premium-profesor",
-    title: "Premium Profesor: ce primești în plus",
-    excerpt: "Mai multe teste, AI grading extins, rezolvare în tandem, export PDF, vieți infinite.",
-    durationMin: 2,
-    sections: [
-      {
-        heading: "Planuri",
-        body: [
-          "Free: până la 20 teste salvate, fără AI grading.",
-          "Premium: 40 teste, 3 exerciții AI per test, export PDF.",
-          "AI Teacher: 60 teste, limită AI mai generoasă, rezolvarea provocărilor în tandem, prioritate la suport.",
-          "Rezolvare în tandem: elevii lucrează în perechi pe același cod, în timp real, fiecare din contul lui — de exemplu unul scrie o funcție, colegul pe următoarea.",
-        ],
-        image: { src: teacherPremiumDialogAsset.url, alt: "Dialog Premium Profesor AI: 60 teste salvate, 4 itemi AI per test, feedback automat, statistici avansate, corectură AI și vieți nelimitate" },
-      },
-    ],
-  },
-];
+      after: ["Lecțiile de pe site pot fi proiectate direct. Au figuri, exemple cu rezultatul afișat și exemple greșite marcate clar, bune pentru discuție."],
+    },
+  ],
+  faq: [
+    { q: "Trebuie să fiu verificat ca să încep?", a: "Nu. Poți crea clase, provocări și teste și fără verificare. Verificarea deblochează testele predefinite și o limită mai mare de teste." },
+    { q: "Elevii au nevoie de abonament?", a: "Nu. Pot intra în clasă, pot da teste și pot rezolva provocări cu un cont gratuit." },
+    { q: "Merge pe calculatoarele din laborator?", a: "Da, într-un browser actual. Programele Python rulează în browser, fără instalare. Este nevoie de internet." },
+    { q: "Pot folosi testul altui coleg?", a: "Da, dacă sunteți co-profesori la o clasă și testul a fost partajat. Îl copiezi și îl modifici în contul tău." },
+    { q: "Am atins limita de teste. Ce fac?", a: "Șterge teste vechi de care nu mai ai nevoie, verifică-ți contul sau treci la Profesor AI. Exportă întâi rezultatele pe care vrei să le păstrezi." },
+    { q: "AI-ul poate da note singur?", a: "Propune punctaje pentru itemii aleși de tine. Elevii le văd numai după ce publici notele, iar tu poți modifica orice punctaj." },
+  ],
+  links: [
+    { to: "/invata", label: "Lecții de proiectat la clasă, pentru clasele IX–XI" },
+    { to: "/pseudocod/simulator", label: "Simulatorul de pseudocod, pas cu pas" },
+    { to: "/simulatoare", label: "Simulatoare pentru grafuri, recursivitate și programare dinamică" },
+    { to: "/support", label: "Ajutor și contact" },
+  ],
+};

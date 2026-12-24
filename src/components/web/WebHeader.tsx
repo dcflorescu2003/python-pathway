@@ -10,8 +10,8 @@ const learningLinks = [{ to: "/invata", label: "Prezentare generală" }, ...lear
 
 const navItems = [
   { to: "/about", label: "Despre" },
-  { to: "/tutoriale/elevi", label: "Tutoriale Elevi" },
-  { to: "/tutoriale/profesori", label: "Tutoriale Profesori" },
+  { to: "/tutoriale/elevi", label: "Ghid elevi" },
+  { to: "/tutoriale/profesori", label: "Ghid profesori" },
   { to: "/pseudocod", label: "Pseudocod" },
 ];
 

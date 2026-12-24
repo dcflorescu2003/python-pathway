@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+  <title>Câtul și restul la numere negative</title>
+  <desc>-7 împărțit la 3</desc>
+  <rect x="0" y="0" width="720" height="300" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M60 140 L60 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="60" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-10</text>
+  <path d="M114 140 L114 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="114" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">-9</text>
+  <path d="M168 140 L168 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="168" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-8</text>
+  <path d="M222 140 L222 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="222" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">-7</text>
+  <path d="M276 140 L276 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="276" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-6</text>
+  <path d="M330 140 L330 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="330" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-5</text>
+  <path d="M384 140 L384 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="384" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-4</text>
+  <path d="M438 140 L438 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="438" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-3</text>
+  <path d="M492 140 L492 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="492" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-2</text>
+  <path d="M546 140 L546 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="546" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-1</text>
+  <path d="M600 140 L600 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="600" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">0</text>
+  <path d="M654 140 L654 152" stroke="#7a84a8" stroke-width="2"/>
+  <text x="654" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">1</text>
+  <path d="M40 146 L680 146" stroke="#7a84a8" stroke-width="2"/>
+  <circle cx="114" cy="146" r="9" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="114" y="152" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle"></text>
+  <circle cx="222" cy="146" r="9" fill="#2a2214" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="222" y="152" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle"></text>
+  <path d="M114 112 L216 112 M205 107 L216 112 L205 117" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="168" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">rest 2</text>
+  <text x="114" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">-9 = 3 · (-3)</text>
+  <text x="360" y="250" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">-7 // 3 = -3, deoarece câtul se rotunjește în jos.</text>
+  <text x="360" y="276" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">-7 % 3 = 2, distanța de la -9 la -7.</text>
+</svg>

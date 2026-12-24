@@ -197,7 +197,7 @@ print(salut("PyRo"))
             </div>
             <Button asChild variant="outline">
               <Link to="/tutoriale/elevi" className="gap-2">
-                Tutoriale elevi <ArrowRight className="h-4 w-4" />
+                Ghidul elevului <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -219,7 +219,7 @@ print(salut("PyRo"))
             </div>
             <Button asChild variant="outline">
               <Link to="/tutoriale/profesori" className="gap-2">
-                Tutoriale profesori <ArrowRight className="h-4 w-4" />
+                Ghidul profesorului <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>

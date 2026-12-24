@@ -1,14 +1,24 @@
-export interface TutorialSection {
-  heading?: string;
+export interface GuideSection {
+  /** Ancora secțiunii; adresele vechi /tutoriale/:rol/:id duc aici. */
+  id: string;
+  title: string;
   body: string[];
-  image?: { src?: string; alt: string; placeholder?: string };
+  /** Pași în ordine, afișați ca listă numerotată. */
+  steps?: string[];
+  table?: { head: string[]; rows: string[][] };
+  image?: { src: string; alt: string };
+  after?: string[];
   tip?: string;
 }
 
-export interface TutorialArticle {
-  slug: string;
+export interface Guide {
+  audience: "Elevi" | "Profesori";
+  path: "/tutoriale/elevi" | "/tutoriale/profesori";
   title: string;
-  excerpt: string;
-  durationMin: number;
-  sections: TutorialSection[];
+  metaTitle: string;
+  description: string;
+  intro: string[];
+  sections: GuideSection[];
+  faq: { q: string; a: string }[];
+  links: { to: string; label: string }[];
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+  <title>Valori false și adevărate</title>
+  <desc>context logic</desc>
+  <rect x="0" y="0" width="720" height="300" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="190" y="54" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">tratate ca False</text>
+  <text x="530" y="54" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">tratate ca True</text>
+  <rect x="90" y="72" width="200" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="98" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">0</text>
+  <rect x="430" y="72" width="200" height="40" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="98" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">-2</text>
+  <rect x="90" y="118" width="200" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="144" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">""</text>
+  <rect x="430" y="118" width="200" height="40" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="144" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">"0"</text>
+  <rect x="90" y="164" width="200" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="190" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">[]</text>
+  <rect x="430" y="164" width="200" height="40" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="190" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">[0]</text>
+  <rect x="90" y="210" width="200" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="236" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">None</text>
+  <rect x="430" y="210" width="200" height="40" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="236" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">"False"</text>
+  <text x="360" y="284" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Contează dacă valoarea este zero sau goală, nu textul pe care îl conține.</text>
+</svg>

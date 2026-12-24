@@ -290,7 +290,7 @@ const LandingPage = () => {
           </div>
           <Button asChild variant="link" className="mt-4 px-0">
             <Link to="/tutoriale/elevi" className="gap-1">
-              Tutoriale pentru elevi
+              Ghidul elevului
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
@@ -316,7 +316,7 @@ const LandingPage = () => {
           </div>
           <Button asChild variant="link" className="mt-4 px-0">
             <Link to="/tutoriale/profesori" className="gap-1">
-              Tutoriale pentru profesori
+              Ghidul profesorului
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
