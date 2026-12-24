@@ -190,6 +190,12 @@ describe("lesson articles", () => {
       "recursivitate-prelucrari-numerice · Greșeala de evitat: același apel scris de două ori",
       "recursiv-sau-iterativ · Greșeala de evitat: lista ca valoare implicită",
       "probleme-rezolvate-recursivitate · Greșeala de evitat: lista comună tuturor ramurilor",
+      "metoda-divide-et-impera · Greșeala de evitat: porțiuni care se suprapun",
+      "sortarea-prin-interclasare · Greșeala de evitat: rezultatul ignorat",
+      "sortarea-prin-interclasare · Greșeala de evitat: pivotul la capăt pentru liste ordonate",
+      "cautarea-binara-recursiva · Greșeala de evitat: lipsa lui return",
+      "cautarea-binara-recursiva · Greșeala de evitat: cazul care trece peste mijloc",
+      "turnurile-din-hanoi · Greșeala de evitat: rolurile neschimbate",
     ]);
   });
 

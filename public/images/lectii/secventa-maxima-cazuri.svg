@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+  <title>Secvența de sumă maximă trece peste mijloc</title>
+  <desc>-2 3 -1 4 -5 2</desc>
+  <rect x="0" y="0" width="720" height="320" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="102" y="76" width="76" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="140" y="111" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">-2</text>
+  <rect x="190" y="76" width="76" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="228" y="111" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#00e5a0" text-anchor="middle">3</text>
+  <rect x="278" y="76" width="76" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="316" y="111" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#00e5a0" text-anchor="middle">-1</text>
+  <rect x="366" y="76" width="76" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="404" y="111" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <rect x="454" y="76" width="76" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="492" y="111" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">-5</text>
+  <rect x="542" y="76" width="76" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="580" y="111" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <path d="M360 56 L360 156" stroke="#ffb84d" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="360" y="44" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">mijloc</text>
+  <path d="M352 176 L190 176 M201 181 L190 176 L201 171" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <path d="M368 176 L440 176 M429 171 L440 176 L429 181" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="262" y="202" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">extindere spre stânga: 2</text>
+  <text x="478" y="202" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">spre dreapta: 4</text>
+  <text x="360" y="248" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">2 + 4 = 6</text>
+  <text x="360" y="290" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Maximul din stânga este 3, din dreapta 4. Secvența 3, -1, 4 are suma 6.</text>
+</svg>

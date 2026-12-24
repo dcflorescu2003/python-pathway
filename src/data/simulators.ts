@@ -19,6 +19,7 @@ const RC = ["recursivitate"];
 const BT = ["backtracking-programare-dinamica"];
 const DP = ["backtracking-programare-dinamica", "programare-dinamica-probleme-clasice"];
 const GR = ["greedy-divide-et-impera"];
+const DV = ["divide-et-impera"];
 
 export const simulators: Simulator[] = [
   X("Recursivitate", "rstanga", "recursivitate-afisare-cifre-stanga-dreapta", "Recursivitate · afișarea cifrelor de la stânga la dreapta", RC),
@@ -33,10 +34,10 @@ export const simulators: Simulator[] = [
   G("Kruskal", "kruskal-arbore-partial-minim", "Algoritmul lui Kruskal"),
   G("Prim", "prim-arbore-partial-minim", "Algoritmul lui Prim"),
   G("mst", "kruskal-vs-prim", "Kruskal vs. Prim"),
-  X("Divide et Impera", "decount", "divide-numararea-elementelor-pare", "Divide et Impera · numărarea elementelor pare", GR),
-  X("Divide et Impera", "demax", "divide-maximul-din-vector", "Divide et Impera · maximul din vector", GR),
-  X("Divide et Impera", "merge", "merge-sort-interclasare", "Merge Sort · sortarea prin interclasare", [...GR, "recursivitate"]),
-  X("Divide et Impera", "quick", "quick-sort", "Quick Sort · sortarea rapidă", GR),
+  X("Divide et Impera", "decount", "divide-numararea-elementelor-pare", "Divide et Impera · numărarea elementelor pare", DV),
+  X("Divide et Impera", "demax", "divide-maximul-din-vector", "Divide et Impera · maximul din vector", DV),
+  X("Divide et Impera", "merge", "merge-sort-interclasare", "Merge Sort · sortarea prin interclasare", [...DV, "liste-ordonate"]),
+  X("Divide et Impera", "quick", "quick-sort", "Quick Sort · sortarea rapidă", DV),
   X("Backtracking", "perm", "backtracking-permutari", "Backtracking · permutări", BT),
   X("Backtracking", "arr", "backtracking-aranjamente", "Backtracking · aranjamente", BT),
   X("Backtracking", "comb", "backtracking-combinari", "Backtracking · combinări", BT),

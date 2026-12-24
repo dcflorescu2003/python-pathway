@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Etapele soluției pentru Hanoi</title>
+  <desc>n = 3</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M72 34 L72 124" stroke="#7f869e" stroke-width="4"/>
+  <path d="M26 124 L118 124" stroke="#7f869e" stroke-width="4"/>
+  <text x="72" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">A</text>
+  <rect x="28" y="102" width="88" height="20" rx="6" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="38" y="78" width="68" height="20" rx="6" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="48" y="54" width="48" height="20" rx="6" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M180 34 L180 124" stroke="#7f869e" stroke-width="4"/>
+  <path d="M134 124 L226 124" stroke="#7f869e" stroke-width="4"/>
+  <text x="180" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">B</text>
+  <path d="M288 34 L288 124" stroke="#7f869e" stroke-width="4"/>
+  <path d="M242 124 L334 124" stroke="#7f869e" stroke-width="4"/>
+  <text x="288" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">C</text>
+  <text x="180" y="170" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">la început</text>
+  <path d="M432 34 L432 124" stroke="#7f869e" stroke-width="4"/>
+  <path d="M386 124 L478 124" stroke="#7f869e" stroke-width="4"/>
+  <text x="432" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">A</text>
+  <rect x="388" y="102" width="88" height="20" rx="6" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <path d="M540 34 L540 124" stroke="#7f869e" stroke-width="4"/>
+  <path d="M494 124 L586 124" stroke="#7f869e" stroke-width="4"/>
+  <text x="540" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">B</text>
+  <rect x="506" y="102" width="68" height="20" rx="6" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="516" y="78" width="48" height="20" rx="6" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M648 34 L648 124" stroke="#7f869e" stroke-width="4"/>
+  <path d="M602 124 L694 124" stroke="#7f869e" stroke-width="4"/>
+  <text x="648" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">C</text>
+  <text x="540" y="170" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">1. n - 1 discuri: A → B</text>
+  <path d="M72 226 L72 316" stroke="#7f869e" stroke-width="4"/>
+  <path d="M26 316 L118 316" stroke="#7f869e" stroke-width="4"/>
+  <text x="72" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">A</text>
+  <path d="M180 226 L180 316" stroke="#7f869e" stroke-width="4"/>
+  <path d="M134 316 L226 316" stroke="#7f869e" stroke-width="4"/>
+  <text x="180" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">B</text>
+  <rect x="146" y="294" width="68" height="20" rx="6" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="156" y="270" width="48" height="20" rx="6" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M288 226 L288 316" stroke="#7f869e" stroke-width="4"/>
+  <path d="M242 316 L334 316" stroke="#7f869e" stroke-width="4"/>
+  <text x="288" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">C</text>
+  <rect x="244" y="294" width="88" height="20" rx="6" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="180" y="362" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">2. discul n: A → C</text>
+  <path d="M432 226 L432 316" stroke="#7f869e" stroke-width="4"/>
+  <path d="M386 316 L478 316" stroke="#7f869e" stroke-width="4"/>
+  <text x="432" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">A</text>
+  <path d="M540 226 L540 316" stroke="#7f869e" stroke-width="4"/>
+  <path d="M494 316 L586 316" stroke="#7f869e" stroke-width="4"/>
+  <text x="540" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">B</text>
+  <path d="M648 226 L648 316" stroke="#7f869e" stroke-width="4"/>
+  <path d="M602 316 L694 316" stroke="#7f869e" stroke-width="4"/>
+  <text x="648" y="338" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">C</text>
+  <rect x="604" y="294" width="88" height="20" rx="6" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="614" y="270" width="68" height="20" rx="6" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="624" y="246" width="48" height="20" rx="6" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="540" y="362" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">3. n - 1 discuri: B → C</text>
+  <text x="360" y="404" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Etapele 1 și 3 se rezolvă recursiv.</text>
+</svg>

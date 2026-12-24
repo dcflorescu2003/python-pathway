@@ -221,6 +221,29 @@ export const advancedTheories: ChapterTheory[] = [
     ],
   },
   {
+    chapterId: "x7",
+    sections: [
+      {
+        title: "Divide et Impera: împarte și stăpânește",
+        content:
+          "Divide et Impera rezolvă o problemă în trei etape:\n1. Divide — împarte problema în subprobleme mai mici, de același tip.\n2. Stăpânește — rezolvă subproblemele (recursiv), până devin banale.\n3. Combină — unește rezultatele parțiale în soluția finală.\n\nDiferența față de recursivitatea simplă: problema se împarte de obicei în două jumătăți, nu se scade doar cu 1. De aici vin complexitățile logaritmice.",
+        code: "def maxim_di(a, st, dr):\n    if st == dr:                         # o singură valoare\n        return a[st]\n    mij = (st + dr) // 2\n    m1 = maxim_di(a, st, mij)            # jumătatea stângă\n    m2 = maxim_di(a, mij + 1, dr)        # jumătatea dreaptă\n    return max(m1, m2)                   # combinare\n\nv = [12, 5, 31, 8, 19, 2]\nprint(maxim_di(v, 0, len(v) - 1))   # 31",
+      },
+      {
+        title: "Căutarea binară",
+        content:
+          "Într-o listă SORTATĂ, nu are rost să verifici elementele pe rând. Te uiți la mijloc: dacă valoarea căutată e mai mică, ignori jumătatea dreaptă, altfel pe cea stângă.\n\nLa fiecare pas spațiul de căutare se înjumătățește, deci pentru un milion de elemente ajung aproximativ 20 de comparații — complexitate O(log n).\n\nE ca jocul „ghicește numărul de la 1 la 100” în care afli doar „mai mare” sau „mai mic”.",
+        code: "def cauta(a, x):\n    st, dr = 0, len(a) - 1\n    pasi = 0\n    while st <= dr:\n        pasi += 1\n        mij = (st + dr) // 2\n        if a[mij] == x:\n            return mij, pasi\n        if a[mij] < x:\n            st = mij + 1\n        else:\n            dr = mij - 1\n    return -1, pasi\n\nnumere = list(range(0, 2_000_000, 2))\nprint(cauta(numere, 1_234_566))   # găsit în ~20 de pași",
+      },
+      {
+        title: "Sortarea prin interclasare (Merge Sort)",
+        content:
+          "Merge Sort este exemplul clasic de Divide et Impera:\n• împarte lista în două jumătăți;\n• sortează fiecare jumătate recursiv;\n• interclasează cele două jumătăți sortate, comparând mereu primele elemente rămase.\n\nComplexitatea este O(n log n) în orice caz — mult mai bună decât O(n²) al sortărilor prin selecție sau al metodei bulelor, învățate în clasa a IX-a.",
+        code: "def interclaseaza(a, b):\n    rez, i, j = [], 0, 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            rez.append(a[i]); i += 1\n        else:\n            rez.append(b[j]); j += 1\n    return rez + a[i:] + b[j:]\n\ndef merge_sort(v):\n    if len(v) <= 1:\n        return v\n    mij = len(v) // 2\n    return interclaseaza(merge_sort(v[:mij]), merge_sort(v[mij:]))\n\nprint(merge_sort([38, 4, 27, 15, 2, 41, 9]))",
+      },
+    ],
+  },
+  {
     chapterId: "xi1",
     sections: [
       {
@@ -239,24 +262,6 @@ export const advancedTheories: ChapterTheory[] = [
         content:
           "Să dăm rest cu cât mai puține monede, luând mereu cea mai mare monedă posibilă. Pentru monedele românești (50, 10, 5, 1 bani) metoda funcționează.\n\nDar pentru un sistem inventat, cu monede de 1, 3 și 4, pentru suma 6 greedy alege 4 + 1 + 1 (trei monede), deși 3 + 3 (două monede) e mai bine.\n\nLecția: înainte să folosești greedy, caută un contraexemplu. Dacă găsești unul, ai nevoie de altă tehnică — de exemplu, programare dinamică.",
         code: "def rest_greedy(suma, monede):\n    folosite = []\n    for m in sorted(monede, reverse=True):\n        while suma >= m:\n            suma -= m\n            folosite.append(m)\n    return folosite\n\nprint(rest_greedy(68, [50, 10, 5, 1]))   # [50, 10, 5, 1, 1, 1] — optim\nprint(rest_greedy(6, [1, 3, 4]))          # [4, 1, 1] — NU e optim",
-      },
-      {
-        title: "Divide et Impera: împarte și stăpânește",
-        content:
-          "Divide et Impera rezolvă o problemă în trei etape:\n1. Divide — împarte problema în subprobleme mai mici, de același tip.\n2. Stăpânește — rezolvă subproblemele (recursiv), până devin banale.\n3. Combină — unește rezultatele parțiale în soluția finală.\n\nDiferența față de recursivitatea simplă: problema se împarte de obicei în două jumătăți, nu se scade doar cu 1. De aici vin complexitățile logaritmice.",
-        code: "def maxim_di(a, st, dr):\n    if st == dr:                         # o singură valoare\n        return a[st]\n    mij = (st + dr) // 2\n    m1 = maxim_di(a, st, mij)            # jumătatea stângă\n    m2 = maxim_di(a, mij + 1, dr)        # jumătatea dreaptă\n    return max(m1, m2)                   # combinare\n\nv = [12, 5, 31, 8, 19, 2]\nprint(maxim_di(v, 0, len(v) - 1))   # 31",
-      },
-      {
-        title: "Căutarea binară",
-        content:
-          "Într-o listă SORTATĂ, nu are rost să verifici elementele pe rând. Te uiți la mijloc: dacă valoarea căutată e mai mică, ignori jumătatea dreaptă, altfel pe cea stângă.\n\nLa fiecare pas spațiul de căutare se înjumătățește, deci pentru un milion de elemente ajung aproximativ 20 de comparații — complexitate O(log n).\n\nE ca jocul „ghicește numărul de la 1 la 100” în care afli doar „mai mare” sau „mai mic”.",
-        code: "def cauta(a, x):\n    st, dr = 0, len(a) - 1\n    pasi = 0\n    while st <= dr:\n        pasi += 1\n        mij = (st + dr) // 2\n        if a[mij] == x:\n            return mij, pasi\n        if a[mij] < x:\n            st = mij + 1\n        else:\n            dr = mij - 1\n    return -1, pasi\n\nnumere = list(range(0, 2_000_000, 2))\nprint(cauta(numere, 1_234_566))   # găsit în ~20 de pași",
-      },
-      {
-        title: "Sortarea prin interclasare (Merge Sort)",
-        content:
-          "Merge Sort este exemplul clasic de Divide et Impera:\n• împarte lista în două jumătăți;\n• sortează fiecare jumătate recursiv;\n• interclasează cele două jumătăți sortate, comparând mereu primele elemente rămase.\n\nComplexitatea este O(n log n) în orice caz — mult mai bună decât O(n²) al sortărilor prin selecție sau al metodei bulelor, învățate în clasa a IX-a.",
-        code: "def interclaseaza(a, b):\n    rez, i, j = [], 0, 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            rez.append(a[i]); i += 1\n        else:\n            rez.append(b[j]); j += 1\n    return rez + a[i:] + b[j:]\n\ndef merge_sort(v):\n    if len(v) <= 1:\n        return v\n    mij = len(v) // 2\n    return interclaseaza(merge_sort(v[:mij]), merge_sort(v[mij:]))\n\nprint(merge_sort([38, 4, 27, 15, 2, 41, 9]))",
       },
     ],
   },

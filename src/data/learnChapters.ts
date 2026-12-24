@@ -120,18 +120,27 @@ export const learnChapters: LearnChapter[] = [
       "Funcții recursive în Python: cazul de bază, stiva de apeluri, recursivitate indirectă, prelucrări numerice, liste și șiruri, memoizare, generări și umplerea unei zone.",
   },
   {
-    slug: "greedy-divide-et-impera",
-    chapterId: "xi1",
+    slug: "divide-et-impera",
+    chapterId: "x7",
     number: 13,
     grade: 10,
-    title: "Divide et Impera și Greedy",
+    title: "Divide et Impera",
     description:
-      "Tehnici de programare: Divide et Impera, căutarea binară, sortarea prin interclasare (Merge Sort) și metoda Greedy, cu exemple și contraexemple în Python.",
+      "Metoda Divide et Impera în Python: etape, sumă și maxim, Merge Sort și Quick Sort, căutarea binară recursivă, turnurile din Hanoi și covorul lui Sierpinski.",
+  },
+  {
+    slug: "greedy-divide-et-impera",
+    chapterId: "xi1",
+    number: 14,
+    grade: 10,
+    title: "Metoda Greedy",
+    description:
+      "Metoda Greedy în Python: alegerea optimă la fiecare pas, selectarea activităților, restul în monede, exemple și contraexemple care arată când metoda greșește.",
   },
   {
     slug: "eficienta-si-sume-partiale",
     chapterId: "x5",
-    number: 14,
+    number: 15,
     grade: 10,
     title: "Eficiența algoritmilor și sume parțiale",
     description:
@@ -140,7 +149,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "backtracking-programare-dinamica",
     chapterId: "xi2",
-    number: 15,
+    number: 16,
     grade: 11,
     title: "Backtracking și programare dinamică",
     description:
@@ -149,7 +158,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "programare-dinamica-probleme-clasice",
     chapterId: "xi6",
-    number: 16,
+    number: 17,
     grade: 11,
     title: "Programare dinamică: probleme clasice",
     description:
@@ -158,7 +167,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "grafuri",
     chapterId: "xi3",
-    number: 17,
+    number: 18,
     grade: 11,
     title: "Grafuri: reprezentare și proprietăți",
     description:
@@ -167,7 +176,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "clase-si-obiecte",
     chapterId: "xi5",
-    number: 18,
+    number: 19,
     grade: 11,
     title: "Clase și obiecte (POO)",
     description:
@@ -176,7 +185,7 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "arbori",
     chapterId: "xi4",
-    number: 19,
+    number: 20,
     grade: 11,
     title: "Arbori cu rădăcină și arbori binari",
     description:

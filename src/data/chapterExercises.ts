@@ -94,12 +94,19 @@ export const chapterExercises: Record<string, ProposedExercise[]> = {
     { q: "Care este suma maximă a unei secvențe din [-2, 3, -1, 4, -5] (Kadane)?", a: "6, pentru secvența 3, -1, 4." },
     { q: "Cum obții a la puterea 16 prin ridicări succesive la pătrat, pornind de la a?", a: "Exact 4 ridicări la pătrat: a², a⁴, a⁸, a¹⁶ (log₂16 = 4), față de 15 înmulțiri pornind de la a în metoda naivă." },
   ],
-  "greedy-divide-et-impera": [
-    { q: "Dă un set de monede pentru care Greedy nu dă restul optim pentru suma 6.", a: "Monede {1, 3, 4}: Greedy ia 4+1+1 (3 monede), optimul este 3+3 (2 monede)." },
+  "divide-et-impera": [
+    { q: "Care sunt cele trei etape ale metodei Divide et Impera?", a: "Împărțirea în subprobleme, rezolvarea lor și combinarea rezultatelor." },
     { q: "Câți pași face căutarea binară, în cel mai rău caz, pe 1024 de elemente?", a: "Cel mult 11 comparări cu elementul din mijloc (⌊log₂1024⌋ + 1), în implementarea clasică pe un interval inclusiv." },
-    { q: "Ce condiție trebuie îndeplinită pentru căutarea binară?", a: "Lista trebuie să fie sortată." },
+    { q: "Câte mutări sunt necesare pentru 5 discuri la turnurile din Hanoi?", a: "31, adică 2^5 - 1." },
     { q: "Interclasează [1, 4, 7] și [2, 3, 8].", a: "[1, 2, 3, 4, 7, 8]." },
     { q: "Ce complexitate are Merge Sort?", a: "O(n log n) în toate cazurile, cu memorie suplimentară O(n)." },
+  ],
+  "greedy-divide-et-impera": [
+    { q: "Dă un set de monede pentru care Greedy nu dă restul optim pentru suma 6.", a: "Monede {1, 3, 4}: Greedy ia 4+1+1 (3 monede), optimul este 3+3 (2 monede)." },
+    { q: "Ce criteriu de sortare folosești pentru a alege cât mai multe activități care nu se suprapun?", a: "Crescător după ora de sfârșit." },
+    { q: "Activitățile sunt (1, 4), (3, 5), (5, 7), (6, 8). Ce alege metoda Greedy?", a: "(1, 4) și (5, 7), adică două activități." },
+    { q: "Plătește 68 de lei cu bancnote și monede de 50, 10, 5 și 1, folosind cât mai puține.", a: "50 + 10 + 5 + 1 + 1 + 1, adică 6 bucăți." },
+    { q: "Este suficient un exemplu corect pentru a demonstra că o soluție Greedy este optimă?", a: "Nu. Este nevoie de o demonstrație. Un singur contraexemplu arată însă că metoda nu este bună." },
   ],
   "backtracking-programare-dinamica": [
     { q: "Câte permutări are mulțimea {1, 2, 3, 4}?", a: "4! = 24." },

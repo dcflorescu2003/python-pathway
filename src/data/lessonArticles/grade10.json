@@ -6641,6 +6641,754 @@
   ]
  },
  {
+  "slug": "metoda-divide-et-impera",
+  "chapterSlug": "divide-et-impera",
+  "title": "Metoda Divide et Impera în Python: etape, sumă, maxim și numărare",
+  "description": "Cele trei etape ale metodei, schema generală, exemple pe liste, numărul de apeluri și adâncimea și când merită să împarți problema.",
+  "intro": [
+   "Trebuie să numeri voturile dintr-un sac foarte mare. Îl împarți în două și dai câte o jumătate la două echipe. Fiecare echipă face la fel, până când cineva rămâne cu câteva buletine, pe care le numără direct. Apoi rezultatele se adună, din aproape în aproape.",
+   "Aceasta este metoda Divide et Impera, în traducere „împarte și stăpânește”. Problema se împarte în subprobleme de același fel, iar rezultatele lor se combină."
+  ],
+  "sections": [
+   {
+    "title": "Cele trei etape",
+    "paragraphs": [
+     "Divide: împărțim problema în două sau mai multe subprobleme de același tip, mai mici și independente. Stăpânește: rezolvăm fiecare subproblemă în același mod, iar pe cele foarte mici direct. Combină: obținem rezultatul din rezultatele subproblemelor.",
+     "Independente înseamnă că rezolvarea uneia nu are nevoie de rezultatele celeilalte și că ele nu repetă aceleași calcule. La Fibonacci recursiv, subproblemele se suprapun, de aceea acolo am avut nevoie de memorare.",
+     "Metoda se scrie natural recursiv: condiția de oprire este subproblema elementară."
+    ],
+    "figure": {
+     "src": "/images/lectii/divide-arbore.svg",
+     "alt": "Maximul listei 12, 5, 31, 8: se împarte în 12, 5 și 31, 8, apoi în elemente. La întoarcere maximele sunt 12 și 31, iar rezultatul 31.",
+     "caption": "Figura 1. Lista se împarte până la un element, apoi maximele se combină.",
+     "width": 720,
+     "height": 430
+    }
+   },
+   {
+    "title": "Schema pentru o listă",
+    "paragraphs": [
+     "Subproblema este o porțiune a listei, dată prin capetele ei: st și dr, ambele incluse. Lista nu se copiază.",
+     "Dacă st == dr, porțiunea are un singur element, iar răspunsul se știe. Altfel calculăm mijlocul m = (st + dr) // 2 și rezolvăm porțiunile [st, m] și [m + 1, dr].",
+     "Exemplul calculează maximul, ca în figura 1."
+    ],
+    "code": "def maxim(L, st, dr):\n    if st == dr:                    # subproblema elementară\n        return L[st]\n    m = (st + dr) // 2              # divide\n    a = maxim(L, st, m)             # rezolvă stânga\n    b = maxim(L, m + 1, dr)         # rezolvă dreapta\n    return a if a > b else b        # combină\n\nL = [12, 5, 31, 8]\nprint(maxim(L, 0, len(L) - 1))",
+    "output": "31"
+   },
+   {
+    "title": "Aceeași schemă, altă combinare",
+    "paragraphs": [
+     "Pentru sumă, elementul singur este chiar suma lui, iar combinarea este adunarea. Pentru numărarea elementelor pare, un element contribuie cu 1 sau 0, iar combinarea este tot adunarea.",
+     "Schimbăm numai rezultatul subproblemei elementare și operația de combinare. Restul funcției rămâne neschimbat."
+    ],
+    "code": "def suma(L, st, dr):\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    return suma(L, st, m) + suma(L, m + 1, dr)\n\ndef nr_pare(L, st, dr):\n    if st == dr:\n        return 1 if L[st] % 2 == 0 else 0\n    m = (st + dr) // 2\n    return nr_pare(L, st, m) + nr_pare(L, m + 1, dr)\n\nL = [12, 5, 31, 8, 6]\nprint(suma(L, 0, 4), nr_pare(L, 0, 4))",
+    "output": "62 3"
+   },
+   {
+    "title": "Greșeala de evitat: porțiuni care se suprapun",
+    "paragraphs": [
+     "Prima jumătate se termină la m, deci a doua începe la m + 1. Dacă scriem [m, dr], porțiunea cu două elemente se împarte în [st, st] și din nou în [st, dr], deci problema nu se mai micșorează.",
+     "Programul se oprește cu RecursionError. Verifică mereu împărțirea pentru o porțiune cu două elemente."
+    ],
+    "warning": "Program greșit. A doua porțiune este [m + 1, dr].",
+    "code": "# PROGRAM GREȘIT\ndef suma(L, st, dr):\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    return suma(L, st, m) + suma(L, m, dr)    # GREȘIT: trebuie m + 1\n\nprint(suma([4, 7], 0, 1))",
+    "output": "RecursionError: maximum recursion depth exceeded"
+   },
+   {
+    "title": "Lista vidă și varianta cu secvențe",
+    "paragraphs": [
+     "Schema cu st și dr presupune cel puțin un element. Pentru lista vidă, st = 0 și dr = -1, iar condiția st == dr nu este îndeplinită la început. Tratăm cazul separat sau folosim condiția st > dr, cu rezultat 0 pentru sumă.",
+     "Varianta cu secvențe, L[:m] și L[m:], este mai scurtă, dar copiază elementele. Pentru liste cu n elemente se copiază în total aproximativ n · log₂ n valori."
+    ],
+    "code": "def suma(L, st, dr):\n    if st > dr:\n        return 0\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    return suma(L, st, m) + suma(L, m + 1, dr)\n\ndef suma2(L):\n    if len(L) <= 1:\n        return L[0] if L else 0\n    m = len(L) // 2\n    return suma2(L[:m]) + suma2(L[m:])\n\nprint(suma([], 0, -1), suma([4, 7, 1], 0, 2), suma2([]), suma2([4, 7, 1]))",
+    "output": "0 12 0 12"
+   },
+   {
+    "title": "Câte apeluri se fac",
+    "paragraphs": [
+     "Pentru n elemente, arborele apelurilor are n frunze și n - 1 noduri interioare, deci 2n - 1 apeluri. Fiecare nod interior face o combinare: n - 1 comparații sau adunări, exact ca o buclă.",
+     "Adâncimea arborelui este însă numai ⌈log₂ n⌉ + 1, deoarece porțiunile se înjumătățesc. Pentru 100000 de elemente sunt 18 niveluri, deci limita de recursivitate nu este o problemă."
+    ],
+    "code": "apeluri = 0\n\ndef maxim(L, st, dr, nivel=1):\n    global apeluri\n    apeluri += 1\n    if st == dr:\n        return L[st], nivel\n    m = (st + dr) // 2\n    a, x = maxim(L, st, m, nivel + 1)\n    b, y = maxim(L, m + 1, dr, nivel + 1)\n    return max(a, b), max(x, y)\n\nfor n in 4, 1000, 100000:\n    apeluri = 0\n    print(n, maxim(list(range(n)), 0, n - 1), \"apeluri:\", apeluri)",
+    "output": "4 (3, 3) apeluri: 7\n1000 (999, 11) apeluri: 1999\n100000 (99999, 18) apeluri: 199999"
+   },
+   {
+    "title": "Când câștigăm timp",
+    "paragraphs": [
+     "Pentru sumă și maxim, metoda nu este mai rapidă decât o buclă: ambele sunt O(n). Exemplele sunt utile pentru învățarea schemei.",
+     "Câștigul apare în două situații. Prima: după împărțire rezolvăm o singură jumătate, ca la căutarea binară și la puterea rapidă, deci O(log n). A doua: combinarea este mai ieftină decât rezolvarea directă, ca la sortarea prin interclasare, unde O(n²) devine O(n log n).",
+     "Un alt avantaj: subproblemele independente pot fi rezolvate în paralel, pe mai multe procesoare."
+    ]
+   },
+   {
+    "title": "O problemă rezolvată: toate elementele respectă condiția?",
+    "paragraphs": [
+     "Verificăm dacă toate elementele sunt pozitive. Subproblema elementară verifică un element. Combinarea este operatorul and.",
+     "Python nu mai evaluează al doilea operand dacă primul este fals, deci jumătatea dreaptă nu mai este cercetată când răspunsul este deja cunoscut."
+    ],
+    "code": "verificari = 0\n\ndef pozitive(L, st, dr):\n    global verificari\n    if st == dr:\n        verificari += 1\n        return L[st] > 0\n    m = (st + dr) // 2\n    return pozitive(L, st, m) and pozitive(L, m + 1, dr)\n\nprint(pozitive([3, 8, 1, 4], 0, 3), verificari)\nverificari = 0\nprint(pozitive([3, -8, 1, 4], 0, 3), verificari)",
+    "output": "True 4\nFalse 2"
+   },
+   {
+    "title": "O problemă rezolvată: minimul și maximul împreună",
+    "paragraphs": [
+     "Dacă aflăm separat minimul și maximul, facem 2(n - 1) comparații. Cu Divide et Impera, pentru două elemente ajunge o comparație, iar fiecare combinare face două: una pentru minim, una pentru maxim.",
+     "Când n este o putere a lui 2, rezultă 3n/2 - 2 comparații. Pentru 1024 de elemente: 1534 în loc de 2046."
+    ],
+    "code": "nr = 0\n\ndef min_max(L, st, dr):\n    global nr\n    if st == dr:\n        return L[st], L[st]\n    if dr == st + 1:\n        nr += 1\n        return (L[st], L[dr]) if L[st] < L[dr] else (L[dr], L[st])\n    m = (st + dr) // 2\n    a, b = min_max(L, st, m)\n    c, d = min_max(L, m + 1, dr)\n    nr += 2\n    return (a if a < c else c), (b if b > d else d)\n\nL = [(i * 37) % 1024 for i in range(1024)]\nprint(min_max(L, 0, 1023), \"comparații:\", nr)",
+    "output": "(0, 1023) comparații: 1534"
+   },
+   {
+    "title": "O problemă rezolvată: cmmdc-ul unei liste",
+    "paragraphs": [
+     "Cel mai mare divizor comun al mai multor numere se obține din cmmdc-ul primei jumătăți și cel al celei de-a doua. Combinarea este algoritmul lui Euclid.",
+     "Metoda funcționează deoarece gruparea numerelor nu schimbă rezultatul. Aceeași proprietate o au suma, produsul, minimul și maximul."
+    ],
+    "code": "def cmmdc(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef cmmdc_lista(L, st, dr):\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    return cmmdc(cmmdc_lista(L, st, m), cmmdc_lista(L, m + 1, dr))\n\nprint(cmmdc_lista([48, 36, 120, 84], 0, 3))",
+    "output": "12"
+   },
+   {
+    "title": "Exemplu rezolvat: ce returnează funcția?",
+    "paragraphs": [
+     "f(0, 3) = f(0, 1) - f(2, 3). f(0, 1) = 9 - 4 = 5, iar f(2, 3) = 6 - 1 = 5. Rezultatul este 0.",
+     "O parcurgere cu bucla 9 - 4 - 6 - 1 ar da -2. Scăderea nu este asociativă, deci rezultatul depinde de împărțire. Metoda este potrivită pentru operații la care gruparea nu contează."
+    ],
+    "code": "L = [9, 4, 6, 1]\n\ndef f(st, dr):\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    return f(st, m) - f(m + 1, dr)\n\nprint(f(0, 3), 9 - 4 - 6 - 1)",
+    "output": "0 -2"
+   }
+  ],
+  "pitfalls": [
+   "Suprapui cele două porțiuni la poziția m.",
+   "Uiți cazul listei vide.",
+   "Scrii m = (dr - st) // 2 în loc de (st + dr) // 2.",
+   "Uiți să combini rezultatele și returnezi numai o jumătate.",
+   "Crezi că metoda este mereu mai rapidă decât o buclă.",
+   "Aplici metoda când subproblemele se suprapun, deci calculele se repetă."
+  ],
+  "exercises": [
+   {
+    "q": "Cum se împarte porțiunea [3, 8]?",
+    "a": "m = 5, deci [3, 5] și [6, 8]."
+   },
+   {
+    "q": "Câte apeluri face schema pentru 16 elemente?",
+    "a": "31, adică 2 · 16 - 1."
+   },
+   {
+    "q": "Scrie produsul elementelor nenule ale unei liste nevide, cu Divide et Impera.",
+    "a": "def produs(L, st, dr):\n    if st == dr:\n        return L[st] if L[st] != 0 else 1\n    m = (st + dr) // 2\n    return produs(L, st, m) * produs(L, m + 1, dr)"
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă valoarea x există într-o listă neordonată, cu Divide et Impera.",
+    "a": "def exista(L, x, st, dr):\n    if st == dr:\n        return L[st] == x\n    m = (st + dr) // 2\n    return exista(L, x, st, m) or exista(L, x, m + 1, dr)"
+   },
+   {
+    "q": "Este funcția anterioară mai rapidă decât căutarea secvențială?",
+    "a": "Nu. În cazul cel mai nefavorabil verifică tot n elemente."
+   },
+   {
+    "q": "Ce returnează subproblema elementară dacă numărăm elementele egale cu 0?",
+    "a": "1 dacă L[st] == 0, altfel 0."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Trebuie să împart mereu în două părți egale?",
+    "a": "Nu, dar părțile apropiate ca mărime dau adâncimea cea mai mică."
+   },
+   {
+    "q": "Care este legătura cu recursivitatea?",
+    "a": "Recursivitatea este felul în care scriem metoda. Divide et Impera este ideea: împărțire, rezolvare, combinare."
+   },
+   {
+    "q": "Pot scrie metoda fără recursivitate?",
+    "a": "Uneori, da. Căutarea binară se scrie simplu cu while."
+   },
+   {
+    "q": "De unde vine numele?",
+    "a": "Din expresia latină „divide et impera”, atribuită politicii de a împărți adversarii pentru a-i stăpâni."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/divide-et-impera/sortarea-prin-interclasare",
+    "label": "Sortarea prin interclasare"
+   },
+   {
+    "to": "/simulatoare/divide-maximul-din-vector",
+    "label": "Simulator: maximul din vector"
+   },
+   {
+    "to": "/invata/recursivitate/stiva-de-apeluri",
+    "label": "Stiva de apeluri"
+   }
+  ]
+ },
+ {
+  "slug": "sortarea-prin-interclasare",
+  "chapterSlug": "divide-et-impera",
+  "title": "Sortarea prin interclasare și sortarea rapidă: Merge Sort și Quick Sort în Python",
+  "description": "Doi algoritmi de sortare Divide et Impera explicați pas cu pas: cum funcționează, câte comparații fac și ce avantaje are fiecare.",
+  "intro": [
+   "Sortările din clasa a IX-a, prin selecție și metoda bulelor, fac aproximativ n²/2 comparații. Pentru un milion de elemente înseamnă 500 de miliarde. Cu Divide et Impera ajung aproximativ 20 de milioane.",
+   "Merge Sort împarte simplu și muncește la combinare. Quick Sort muncește la împărțire, iar combinarea nu mai cere nimic."
+  ],
+  "sections": [
+   {
+    "title": "Ideea sortării prin interclasare",
+    "paragraphs": [
+     "O listă cu cel mult un element este deja ordonată. Altfel, o împărțim în două jumătăți, sortăm fiecare jumătate cu aceeași metodă și le interclasăm.",
+     "Interclasarea a două liste ordonate face cel mult n - 1 comparații și este explicată în capitolul „Liste ordonate”. Figura 1 urmărește algoritmul pentru patru elemente."
+    ],
+    "figure": {
+     "src": "/images/lectii/merge-sort-pasi.svg",
+     "alt": "Lista 38, 4, 27, 15 se împarte în 38, 4 și 27, 15, apoi în elemente. Se interclasează: 4, 38 și 15, 27, apoi 4, 15, 27, 38.",
+     "caption": "Figura 1. Sus, împărțirea. Jos, interclasarea.",
+     "width": 720,
+     "height": 430
+    }
+   },
+   {
+    "title": "Merge Sort, varianta care returnează o listă nouă",
+    "paragraphs": [
+     "Funcția returnează o listă ordonată și nu modifică lista inițială. Se citește aproape ca definiția.",
+     "Condiția a[i] <= b[j] păstrează ordinea inițială a elementelor egale. Spunem că sortarea este stabilă."
+    ],
+    "code": "def interclaseaza(a, b):\n    c = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            c.append(a[i])\n            i += 1\n        else:\n            c.append(b[j])\n            j += 1\n    return c + a[i:] + b[j:]\n\ndef merge_sort(L):\n    if len(L) <= 1:\n        return L[:]\n    m = len(L) // 2\n    return interclaseaza(merge_sort(L[:m]), merge_sort(L[m:]))\n\nL = [38, 4, 27, 15, 2, 41, 9]\nprint(merge_sort(L))\nprint(L)",
+    "output": "[2, 4, 9, 15, 27, 38, 41]\n[38, 4, 27, 15, 2, 41, 9]"
+   },
+   {
+    "title": "Varianta cu indici, pe aceeași listă",
+    "paragraphs": [
+     "La examene se cere deseori forma cu st și dr, care modifică lista primită. După sortarea celor două porțiuni, le interclasăm într-o listă auxiliară, apoi copiem rezultatul înapoi pe pozițiile de la st la dr.",
+     "Atribuirea L[st:dr + 1] = c înlocuiește porțiunea cu elementele din c."
+    ],
+    "code": "def sorteaza(L, st, dr):\n    if st >= dr:\n        return\n    m = (st + dr) // 2\n    sorteaza(L, st, m)\n    sorteaza(L, m + 1, dr)\n    c = []\n    i, j = st, m + 1\n    while i <= m and j <= dr:\n        if L[i] <= L[j]:\n            c.append(L[i])\n            i += 1\n        else:\n            c.append(L[j])\n            j += 1\n    L[st:dr + 1] = c + L[i:m + 1] + L[j:dr + 1]\n\nL = [38, 4, 27, 15, 2]\nsorteaza(L, 0, len(L) - 1)\nprint(L)",
+    "output": "[2, 4, 15, 27, 38]"
+   },
+   {
+    "title": "Greșeala de evitat: rezultatul ignorat",
+    "paragraphs": [
+     "Varianta care returnează o listă nouă nu modifică lista primită. Dacă apelăm merge_sort(L[:m]) fără să păstrăm rezultatul, jumătatea rămâne nesortată.",
+     "Interclasarea a două liste neordonate nu produce o listă ordonată, deci rezultatul final este greșit, fără nicio eroare."
+    ],
+    "warning": "Rezultat greșit. Scrie a = merge_sort(a) și b = merge_sort(b).",
+    "code": "# PROGRAM GREȘIT\nfrom heapq import merge\n\ndef merge_sort(L):\n    if len(L) <= 1:\n        return L\n    m = len(L) // 2\n    a, b = L[:m], L[m:]\n    merge_sort(a)    # GREȘIT: rezultatul se pierde\n    merge_sort(b)\n    return list(merge(a, b))\n\nprint(merge_sort([38, 4, 27, 15]))",
+    "output": "[27, 15, 38, 4]"
+   },
+   {
+    "title": "De ce este O(n log n)",
+    "paragraphs": [
+     "Lista se înjumătățește până la un element, deci sunt aproximativ log₂ n niveluri. Pe fiecare nivel, toate interclasările împreună prelucrează cel mult n elemente. Totalul este de ordinul n · log₂ n.",
+     "Numărul nu depinde mult de ordinea inițială: O(n log n) și în cazul cel mai nefavorabil. Prețul este memoria suplimentară, O(n).",
+     "Programul numără comparațiile pentru o listă amestecată și le compară cu sortarea prin selecție."
+    ],
+    "code": "import math\nnr = 0\n\ndef ms(L):\n    global nr\n    if len(L) <= 1:\n        return L\n    m = len(L) // 2\n    a, b = ms(L[:m]), ms(L[m:])\n    c = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        nr += 1\n        if a[i] <= b[j]:\n            c.append(a[i])\n            i += 1\n        else:\n            c.append(b[j])\n            j += 1\n    return c + a[i:] + b[j:]\n\nn = 1024\nL = [(i * 389) % 1024 for i in range(n)]\nprint(ms(L) == sorted(L))\nprint(nr <= n * math.log2(n), n * int(math.log2(n)), n * (n - 1) // 2)",
+    "output": "True\nTrue 10240 523776"
+   },
+   {
+    "title": "Ideea sortării rapide",
+    "paragraphs": [
+     "Alegem un element, numit pivot. Punem la stânga lui elementele mai mici, iar la dreapta pe cele mai mari. Pivotul a ajuns pe poziția lui finală. Repetăm pentru cele două părți.",
+     "Combinarea nu mai cere nimic: partea stângă ordonată, pivotul și partea dreaptă ordonată formează lista ordonată.",
+     "Varianta scurtă, cu liste noi, arată ideea. Grupul din mijloc conține toate valorile egale cu pivotul."
+    ],
+    "code": "def quick_sort(L):\n    if len(L) <= 1:\n        return L[:]\n    p = L[len(L) // 2]\n    mici = [x for x in L if x < p]\n    egale = [x for x in L if x == p]\n    mari = [x for x in L if x > p]\n    return quick_sort(mici) + egale + quick_sort(mari)\n\nprint(quick_sort([38, 4, 27, 15, 27, 2, 41]))",
+    "output": "[2, 4, 15, 27, 27, 38, 41]"
+   },
+   {
+    "title": "Partiționarea pe loc",
+    "paragraphs": [
+     "Folosim ca pivot ultimul element. Variabila k arată unde trebuie pus următorul element mai mic decât pivotul. Parcurgem porțiunea și, la fiecare element mai mic, îl interschimbăm cu cel de pe poziția k, apoi mărim k.",
+     "La final punem pivotul pe poziția k. Tot ce este la stânga lui k este mai mic, iar restul este cel puțin egal cu pivotul.",
+     "Nu avem nevoie de liste noi, ci numai de stiva apelurilor. Figura 2 arată rezultatul primei partiționări."
+    ],
+    "figure": {
+     "src": "/images/lectii/quick-sort-pivot.svg",
+     "alt": "Lista 38, 4, 27, 41, 2, 9, 15 cu pivotul 15, ultimul element: la stânga ajung 4, 2, 9, la dreapta 38, 27, 41. Pivotul este pe poziția finală, 3.",
+     "caption": "Figura 2. După partiționare, pivotul se află pe poziția lui finală.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def partitioneaza(L, st, dr):\n    p = L[dr]\n    k = st\n    for i in range(st, dr):\n        if L[i] < p:\n            L[i], L[k] = L[k], L[i]\n            k += 1\n    L[k], L[dr] = L[dr], L[k]\n    return k\n\ndef quick(L, st, dr):\n    if st < dr:\n        k = partitioneaza(L, st, dr)\n        quick(L, st, k - 1)\n        quick(L, k + 1, dr)\n\nL = [38, 4, 27, 41, 2, 9, 15]\nprint(partitioneaza(L, 0, 6), L)\nquick(L, 0, 6)\nprint(L)",
+    "output": "3 [4, 2, 9, 15, 38, 27, 41]\n[2, 4, 9, 15, 27, 38, 41]"
+   },
+   {
+    "title": "Greșeala de evitat: pivotul la capăt pentru liste ordonate",
+    "paragraphs": [
+     "Dacă lista este deja ordonată și pivotul este ultimul element, partea dreaptă este vidă, iar cea stângă are n - 1 elemente. Problema scade cu 1 la fiecare pas: O(n²) comparații și adâncimea n.",
+     "Pentru 2000 de elemente ordonate, programul depășește limita de recursivitate. Alegem ca pivot elementul din mijloc sau unul la întâmplare și îl mutăm întâi la capăt."
+    ],
+    "warning": "Program nepotrivit pentru liste ordonate. Alege pivotul din mijloc: m = (st + dr) // 2, apoi interschimbă L[m] cu L[dr].",
+    "code": "# PROGRAM GREȘIT\ndef quick(L, st, dr):\n    if st < dr:\n        p = L[dr]    # GREȘIT pentru liste deja ordonate\n        k = st\n        for i in range(st, dr):\n            if L[i] < p:\n                L[i], L[k] = L[k], L[i]\n                k += 1\n        L[k], L[dr] = L[dr], L[k]\n        quick(L, st, k - 1)\n        quick(L, k + 1, dr)\n\nL = list(range(2000))\nquick(L, 0, len(L) - 1)",
+    "output": "RecursionError: maximum recursion depth exceeded"
+   },
+   {
+    "title": "Merge Sort sau Quick Sort",
+    "paragraphs": [
+     "Merge Sort garantează O(n log n), este stabil, dar folosește memorie suplimentară. Quick Sort este, în medie, O(n log n), lucrează pe loc, dar în cazul nefavorabil ajunge la O(n²) și nu este stabil în varianta de mai sus.",
+     "Funcția sorted din Python folosește un algoritm derivat din Merge Sort, care profită de porțiunile deja ordonate. Este stabilă și O(n log n). În programele obișnuite o folosim pe ea.",
+     "Algoritmii se învață pentru ideile lor: interclasarea și partiționarea apar în multe alte probleme."
+    ]
+   },
+   {
+    "title": "O problemă rezolvată: numărul de inversiuni",
+    "paragraphs": [
+     "O inversiune este o pereche de poziții i < j cu L[i] > L[j]. Numărul lor arată cât de departe este lista de forma ordonată. Cu două bucle, algoritmul este O(n²).",
+     "În timpul interclasării, când alegem un element din dreapta, el este mai mic decât toate elementele rămase în stânga. Adunăm deci len(a) - i inversiuni. Rezultatul se obține în O(n log n)."
+    ],
+    "code": "def inversiuni(L):\n    if len(L) <= 1:\n        return L, 0\n    m = len(L) // 2\n    a, x = inversiuni(L[:m])\n    b, y = inversiuni(L[m:])\n    c, nr = [], x + y\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            c.append(a[i])\n            i += 1\n        else:\n            c.append(b[j])\n            j += 1\n            nr += len(a) - i\n    return c + a[i:] + b[j:], nr\n\nprint(inversiuni([3, 1, 4, 2])[1], inversiuni([4, 3, 2, 1])[1], inversiuni([1, 2, 3])[1])",
+    "output": "3 6 0"
+   },
+   {
+    "title": "Exemplu rezolvat: ce se obține după prima partiționare?",
+    "paragraphs": [
+     "Lista este [7, 2, 9, 4, 6], pivotul este 6. Elementul 7 nu este mai mic. 2 este mai mic, deci se interschimbă cu L[0]: [2, 7, 9, 4, 6], k = 1. 9 nu este mai mic. 4 este mai mic, se interschimbă cu L[1]: [2, 4, 9, 7, 6], k = 2.",
+     "La final pivotul se interschimbă cu L[2]: [2, 4, 6, 7, 9]."
+    ],
+    "code": "L = [7, 2, 9, 4, 6]\np, k = L[4], 0\nfor i in range(4):\n    if L[i] < p:\n        L[i], L[k] = L[k], L[i]\n        k += 1\nL[k], L[4] = L[4], L[k]\nprint(k, L)",
+    "output": "2 [2, 4, 6, 7, 9]"
+   }
+  ],
+  "pitfalls": [
+   "Uiți să păstrezi rezultatul apelului recursiv.",
+   "Uiți elementele rămase la interclasare.",
+   "La Quick Sort incluzi pivotul într-una dintre părți, iar problema nu se mai micșorează.",
+   "Folosești < în loc de <= la interclasare și pierzi stabilitatea.",
+   "Alegi mereu ca pivot ultimul element, fără să te gândești la liste ordonate.",
+   "Copiezi rezultatul interclasării pe pozițiile 0, 1, 2 în loc de st, st + 1."
+  ],
+  "exercises": [
+   {
+    "q": "Câte niveluri de împărțire are Merge Sort pentru 16 elemente?",
+    "a": "4 împărțiri succesive: 16, 8, 4, 2, 1."
+   },
+   {
+    "q": "Câte comparații face cel mult interclasarea finală pentru o listă cu 100 de elemente?",
+    "a": "99"
+   },
+   {
+    "q": "Lista este [5, 1, 8, 3]. Ce liste se interclasează la ultimul pas din Merge Sort?",
+    "a": "[1, 5] și [3, 8]"
+   },
+   {
+    "q": "Modifică quick_sort astfel încât să ordoneze descrescător.",
+    "a": "def quick_desc(L):\n    if len(L) <= 1:\n        return L[:]\n    p = L[len(L) // 2]\n    mici = [x for x in L if x < p]\n    egale = [x for x in L if x == p]\n    mari = [x for x in L if x > p]\n    return quick_desc(mari) + egale + quick_desc(mici)"
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă elementul de pe poziția k poate fi pivotul unei partiționări deja făcute.",
+    "a": "def este_pivot(L, k):\n    return all(x <= L[k] for x in L[:k]) and all(x >= L[k] for x in L[k + 1:])"
+   },
+   {
+    "q": "De câte ori crește, aproximativ, numărul de pași la Merge Sort când n trece de la 1000 la 1000000?",
+    "a": "De 2000 de ori: 1000 · 10 față de 1000000 · 20."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce înseamnă sortare stabilă?",
+    "a": "Elementele egale după criteriu rămân în ordinea inițială. Contează când sortăm după un câmp datele deja ordonate după altul."
+   },
+   {
+    "q": "Există ceva mai rapid decât O(n log n)?",
+    "a": "Pentru sortări bazate numai pe comparații, nu, în cazul nefavorabil. Sortarea cu listă de frecvențe este O(n + V), dar cere valori naturale mici."
+   },
+   {
+    "q": "Pot folosi heapq.merge la test?",
+    "a": "Numai dacă se permit modulele. De obicei interclasarea trebuie scrisă."
+   },
+   {
+    "q": "De ce nu apare RecursionError la Merge Sort?",
+    "a": "Adâncimea este aproximativ log₂ n. Pentru un milion de elemente sunt 21 de niveluri."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/divide-et-impera/cautarea-binara-recursiva",
+    "label": "Căutarea binară recursivă"
+   },
+   {
+    "to": "/simulatoare/merge-sort-interclasare",
+    "label": "Simulator: Merge Sort"
+   },
+   {
+    "to": "/simulatoare/quick-sort",
+    "label": "Simulator: Quick Sort"
+   }
+  ]
+ },
+ {
+  "slug": "cautarea-binara-recursiva",
+  "chapterSlug": "divide-et-impera",
+  "title": "Căutarea binară recursivă și alte probleme cu înjumătățire în Python",
+  "description": "Căutarea binară ca aplicație Divide et Impera, vârful unei liste, lista rotită, rădăcina unei ecuații și secvența de sumă maximă.",
+  "intro": [
+   "La căutarea binară împărțim lista în două, dar rezolvăm numai o jumătate. Cealaltă nu poate conține răspunsul. De aici vine viteza: O(log n).",
+   "Căutăm același tipar în alte probleme: o întrebare simplă despre mijloc ne spune ce jumătate putem elimina."
+  ],
+  "sections": [
+   {
+    "title": "Căutarea binară, varianta recursivă",
+    "paragraphs": [
+     "Principiul și varianta cu while sunt explicate în capitolul „Liste ordonate”. Aici urmărim cele trei etape: împărțim prin mijloc, rezolvăm o singură jumătate, iar combinarea lipsește, deoarece rezultatul se returnează direct.",
+     "Condiția de oprire st > dr înseamnă porțiune vidă, deci valoarea nu există."
+    ],
+    "code": "def cauta(L, x, st, dr):\n    if st > dr:\n        return -1\n    m = (st + dr) // 2\n    if L[m] == x:\n        return m\n    if x < L[m]:\n        return cauta(L, x, st, m - 1)\n    return cauta(L, x, m + 1, dr)\n\nL = [3, 8, 12, 19, 25, 31, 40]\nprint(cauta(L, 31, 0, 6), cauta(L, 20, 0, 6))",
+    "output": "5 -1"
+   },
+   {
+    "title": "Una sau două jumătăți",
+    "paragraphs": [
+     "Dacă rezolvăm ambele jumătăți, vizităm toate elementele, deci O(n). Dacă rezolvăm una singură, numărul de apeluri este numărul înjumătățirilor, deci O(log n). Figura 1 compară cele două situații.",
+     "Programul numără apelurile pentru aceeași listă: maximul are nevoie de ambele jumătăți, căutarea de una."
+    ],
+    "figure": {
+     "src": "/images/lectii/una-doua-jumatati.svg",
+     "alt": "La stânga, ambele jumătăți sunt rezolvate: 1, 2, 4, 8 porțiuni. La dreapta, numai una: 1, 1, 1, 1.",
+     "caption": "Figura 1. Stânga: O(n). Dreapta: O(log n).",
+     "width": 720,
+     "height": 330
+    },
+    "code": "apeluri = 0\n\ndef maxim(L, st, dr):\n    global apeluri\n    apeluri += 1\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    return max(maxim(L, st, m), maxim(L, m + 1, dr))\n\ndef cauta(L, x, st, dr):\n    global apeluri\n    apeluri += 1\n    if st > dr:\n        return -1\n    m = (st + dr) // 2\n    if L[m] == x:\n        return m\n    return cauta(L, x, st, m - 1) if x < L[m] else cauta(L, x, m + 1, dr)\n\nL = list(range(1024))\nmaxim(L, 0, 1023)\nprint(\"maxim:\", apeluri)\napeluri = 0\ncauta(L, 5000, 0, 1023)\nprint(\"căutare:\", apeluri)",
+    "output": "maxim: 2047\ncăutare: 12"
+   },
+   {
+    "title": "Greșeala de evitat: lipsa lui return",
+    "paragraphs": [
+     "Fără return în fața apelului recursiv, poziția găsită într-un apel interior nu ajunge la apelul inițial. Funcția returnează None pentru toate valorile care nu sunt exact la mijlocul listei.",
+     "Este cea mai frecventă greșeală la transformarea variantei cu while într-una recursivă."
+    ],
+    "warning": "Rezultat greșit pentru 25: corect este 4. Scrie return în fața fiecărui apel recursiv.",
+    "code": "# PROGRAM GREȘIT\ndef cauta(L, x, st, dr):\n    if st > dr:\n        return -1\n    m = (st + dr) // 2\n    if L[m] == x:\n        return m\n    if x < L[m]:\n        cauta(L, x, st, m - 1)    # GREȘIT: lipsește return\n    else:\n        cauta(L, x, m + 1, dr)    # GREȘIT: lipsește return\n\nL = [3, 8, 12, 19, 25]\nprint(cauta(L, 12, 0, 4), cauta(L, 25, 0, 4))",
+    "output": "2 None"
+   },
+   {
+    "title": "Vârful unei liste care crește, apoi descrește",
+    "paragraphs": [
+     "Lista 2, 5, 9, 14, 11, 7, 1 crește strict până la un vârf, apoi descrește strict. Căutăm vârful fără să verificăm toate elementele.",
+     "Comparăm L[m] cu L[m + 1]. Dacă L[m] < L[m + 1], suntem pe partea crescătoare, deci vârful este la dreapta lui m. Altfel vârful este m sau la stânga lui, deci păstrăm m în porțiune.",
+     "Porțiunea are cel puțin două elemente când calculăm m + 1, deci poziția există."
+    ],
+    "code": "def varf(L, st, dr):\n    if st == dr:\n        return st\n    m = (st + dr) // 2\n    if L[m] < L[m + 1]:\n        return varf(L, m + 1, dr)\n    return varf(L, st, m)\n\nL = [2, 5, 9, 14, 11, 7, 1]\np = varf(L, 0, len(L) - 1)\nprint(p, L[p])\nprint(varf([1, 2, 3], 0, 2), varf([9, 4], 0, 1))",
+    "output": "3 14\n2 0"
+   },
+   {
+    "title": "Minimul unei liste rotite",
+    "paragraphs": [
+     "O listă ordonată, cu valori distincte, a fost rotită: 25, 31, 40, 3, 8, 12, 19. Unde este minimul?",
+     "Comparăm mijlocul cu ultimul element al porțiunii. Dacă L[m] > L[dr], ruptura se află la dreapta lui m, deci și minimul. Altfel porțiunea de la m la dr este ordonată, iar minimul este m sau la stânga.",
+     "Poziția minimului este egală cu numărul de poziții cu care lista a fost rotită spre dreapta."
+    ],
+    "code": "def pozitie_minim(L, st, dr):\n    if st == dr:\n        return st\n    m = (st + dr) // 2\n    if L[m] > L[dr]:\n        return pozitie_minim(L, m + 1, dr)\n    return pozitie_minim(L, st, m)\n\nL = [25, 31, 40, 3, 8, 12, 19]\nprint(pozitie_minim(L, 0, 6), pozitie_minim([1, 2, 3], 0, 2))",
+    "output": "3 0"
+   },
+   {
+    "title": "Rădăcina unei ecuații",
+    "paragraphs": [
+     "Funcția f(x) = x³ + x - 5 este continuă și crescătoare. f(1) = -3, iar f(2) = 5, deci ecuația f(x) = 0 are o soluție între 1 și 2.",
+     "Calculăm f la mijlocul intervalului. Dacă semnul este negativ, soluția este la dreapta, altfel la stânga. Ne oprim când intervalul este mai scurt decât precizia dorită.",
+     "Metoda se numește metoda bisecției. Lucrăm cu numere reale, deci nu folosim nici //, nici m + 1."
+    ],
+    "code": "def f(x):\n    return x ** 3 + x - 5\n\ndef radacina(st, dr):\n    if dr - st < 1e-9:\n        return (st + dr) / 2\n    m = (st + dr) / 2\n    if f(m) < 0:\n        return radacina(m, dr)\n    return radacina(st, m)\n\nx = radacina(1, 2)\nprint(f\"{x:.6f}\", abs(f(x)) < 1e-7)",
+    "output": "1.515980 True"
+   },
+   {
+    "title": "Secvența de sumă maximă",
+    "paragraphs": [
+     "Căutăm cea mai mare sumă a unor elemente consecutive, cel puțin unul. O secvență se află în întregime în stânga, în întregime în dreapta sau trece peste mijloc.",
+     "Primele două cazuri sunt subprobleme. Pentru al treilea, extindem suma de la m spre stânga și de la m + 1 spre dreapta și păstrăm maximul din fiecare parte. Figura 2 arată cele trei cazuri.",
+     "Fiecare nivel prelucrează n elemente, deci algoritmul este O(n log n). Există și o soluție O(n), algoritmul lui Kadane."
+    ],
+    "figure": {
+     "src": "/images/lectii/secventa-maxima-cazuri.svg",
+     "alt": "Lista -2, 3, -1, 4, -5, 2 împărțită la mijloc. Secvența maximă 3, -1, 4 trece peste mijloc.",
+     "caption": "Figura 2. Secvența căutată poate trece peste linia de împărțire.",
+     "width": 720,
+     "height": 320
+    },
+    "code": "def smax(L, st, dr):\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    s = 0\n    bs = L[m]\n    for i in range(m, st - 1, -1):\n        s += L[i]\n        bs = max(bs, s)\n    s = 0\n    bd = L[m + 1]\n    for i in range(m + 1, dr + 1):\n        s += L[i]\n        bd = max(bd, s)\n    return max(smax(L, st, m), smax(L, m + 1, dr), bs + bd)\n\nprint(smax([-2, 3, -1, 4, -5, 2], 0, 5))\nprint(smax([-4, -1, -7], 0, 2))",
+    "output": "6\n-1"
+   },
+   {
+    "title": "Greșeala de evitat: cazul care trece peste mijloc",
+    "paragraphs": [
+     "Dacă returnăm numai maximul celor două jumătăți, pierdem secvențele care încep în stânga și se termină în dreapta.",
+     "Regula generală: înainte să scrii combinarea, întreabă-te dacă soluția poate avea elemente din ambele părți."
+    ],
+    "warning": "Rezultat greșit: suma maximă este 6, pentru 3, -1, 4.",
+    "code": "# PROGRAM GREȘIT\ndef smax(L, st, dr):\n    if st == dr:\n        return L[st]\n    m = (st + dr) // 2\n    return max(smax(L, st, m), smax(L, m + 1, dr))    # GREȘIT: lipsește cazul din mijloc\n\nprint(smax([-2, 3, -1, 4, -5, 2], 0, 5))",
+    "output": "4"
+   },
+   {
+    "title": "O problemă rezolvată: al k-lea element",
+    "paragraphs": [
+     "Vrem al k-lea cel mai mic element, fără să sortăm toată lista. Folosim partiționarea de la Quick Sort: pivotul împarte valorile în mai mici, egale și mai mari.",
+     "Dacă k nu depășește numărul celor mici, căutăm acolo. Dacă se află în grupul celor egale, răspunsul este pivotul. Altfel căutăm printre cele mari și scădem din k numărul celor eliminate.",
+     "În medie, algoritmul este O(n). Dacă pivotul ar împărți de fiecare dată lista în jumătate, s-ar prelucra n + n/2 + n/4 + ... elemente, mai puțin de 2n."
+    ],
+    "code": "def al_k_lea(L, k):\n    p = L[len(L) // 2]\n    mici = [x for x in L if x < p]\n    egale = L.count(p)\n    if k <= len(mici):\n        return al_k_lea(mici, k)\n    if k <= len(mici) + egale:\n        return p\n    return al_k_lea([x for x in L if x > p], k - len(mici) - egale)\n\nL = [31, 8, 25, 8, 40, 3, 12]\nprint([al_k_lea(L, k) for k in range(1, 8)])",
+    "output": "[3, 8, 8, 12, 25, 31, 40]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Funcția afișează mijlocul fiecărei porțiuni, apoi continuă numai în stânga. Pentru [0, 9], m = 4. Pentru [0, 3], m = 1. Pentru [0, 0], m = 0. Porțiunea [0, -1] este vidă.",
+     "Se afișează 4 1 0."
+    ],
+    "code": "def f(st, dr):\n    if st > dr:\n        return\n    m = (st + dr) // 2\n    print(m, end=\" \")\n    f(st, m - 1)\n\nf(0, 9)",
+    "output": "4 1 0"
+   }
+  ],
+  "pitfalls": [
+   "Uiți return în fața apelului recursiv.",
+   "Elimini poziția m când ea poate fi răspunsul.",
+   "Păstrezi poziția m în ambele jumătăți și porțiunea nu se mai micșorează.",
+   "Folosești // la probleme cu numere reale.",
+   "Ignori soluțiile care trec peste mijloc.",
+   "Aplici înjumătățirea când întrebarea despre mijloc nu elimină sigur o parte."
+  ],
+  "exercises": [
+   {
+    "q": "Câte apeluri face cel mult căutarea recursivă pentru o listă cu 7 elemente, inclusiv apelul pentru porțiunea vidă?",
+    "a": "4: porțiuni cu 7, 3, 1 și 0 elemente."
+   },
+   {
+    "q": "Ce porțiuni sunt cercetate la căutarea lui 8 în [3, 8, 12, 19, 25, 31, 40]?",
+    "a": "[0, 6], cu m = 3, apoi [0, 2], cu m = 1, unde este găsit."
+   },
+   {
+    "q": "Scrie recursiv o funcție care returnează prima poziție cu L[p] >= x într-o listă ordonată, sau len(L).",
+    "a": "def prima(L, x, st, dr):\n    if st == dr:\n        return st\n    m = (st + dr) // 2\n    if L[m] < x:\n        return prima(L, x, m + 1, dr)\n    return prima(L, x, st, m)\n\nApel: prima(L, x, 0, len(L))."
+   },
+   {
+    "q": "Într-o listă ordonată de numere întregi distincte, cum afli dacă există i cu L[i] == i?",
+    "a": "Diferența L[i] - i nu scade niciodată. Dacă L[m] < m, căutăm la dreapta, dacă L[m] > m, la stânga."
+   },
+   {
+    "q": "Câte înjumătățiri sunt necesare pentru a reduce un interval de lungime 1 sub 0.001?",
+    "a": "10, deoarece 2¹⁰ = 1024 > 1000."
+   },
+   {
+    "q": "De ce nu putem afla maximul unei liste oarecare rezolvând o singură jumătate?",
+    "a": "Fără informații despre ordine, maximul se poate afla în oricare jumătate."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Care variantă este mai bună, cu while sau recursivă?",
+    "a": "Pentru căutarea binară, cea cu while este la fel de scurtă și nu folosește stiva. Cea recursivă arată mai clar metoda."
+   },
+   {
+    "q": "De ce a doua oară căutarea binară?",
+    "a": "În capitolul „Liste ordonate” am urmărit algoritmul. Aici îl folosim ca model pentru alte probleme."
+   },
+   {
+    "q": "Este puterea rapidă tot Divide et Impera?",
+    "a": "Da. Exponentul se înjumătățește, se rezolvă o singură subproblemă, iar combinarea este ridicarea la pătrat."
+   },
+   {
+    "q": "Bisecția dă rezultatul exact?",
+    "a": "Dă o aproximare, cu eroarea controlată de condiția de oprire. Majoritatea numerelor reale nu pot fi memorate exact."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/divide-et-impera/turnurile-din-hanoi",
+    "label": "Turnurile din Hanoi și covorul lui Sierpinski"
+   },
+   {
+    "to": "/invata/liste-ordonate/cautarea-secventiala-si-binara",
+    "label": "Căutarea binară, principiu"
+   },
+   {
+    "to": "/invata/divide-et-impera/metoda-divide-et-impera",
+    "label": "Metoda Divide et Impera"
+   }
+  ]
+ },
+ {
+  "slug": "turnurile-din-hanoi",
+  "chapterSlug": "divide-et-impera",
+  "title": "Turnurile din Hanoi și covorul lui Sierpinski în Python",
+  "description": "Cum rezolvi recursiv problema turnurilor din Hanoi, de ce sunt necesare 2ⁿ - 1 mutări și cum desenezi fractali: covorul lui Sierpinski și rigla.",
+  "intro": [
+   "Trei tije, n discuri de mărimi diferite și două reguli simple. Problema turnurilor din Hanoi a fost publicată în 1883 de matematicianul francez Édouard Lucas și este exemplul clasic în care soluția recursivă are câteva rânduri, iar altele sunt greu de găsit.",
+   "Aceeași gândire desenează figuri care se repetă la scări tot mai mici, numite fractali."
+  ],
+  "sections": [
+   {
+    "title": "Regulile jocului",
+    "paragraphs": [
+     "Pe tija A se află n discuri, cel mai mare jos și cel mai mic sus. Trebuie mutate toate pe tija C, folosind tija B ca ajutor.",
+     "La fiecare pas se mută un singur disc, cel din vârful unei tije. Un disc nu poate fi așezat peste unul mai mic."
+    ]
+   },
+   {
+    "title": "Ideea recursivă",
+    "paragraphs": [
+     "Ne concentrăm pe discul cel mai mare. Ca să ajungă de pe A pe C, el trebuie să fie singur pe A, iar C trebuie să fie liberă. Deci celelalte n - 1 discuri se află toate pe B.",
+     "Rezultă trei etape: mutăm n - 1 discuri de pe A pe B, mutăm discul n de pe A pe C, mutăm n - 1 discuri de pe B pe C. Figura 1 le arată.",
+     "Prima și ultima etapă sunt aceeași problemă, cu un disc mai puțin și cu rolurile tijelor schimbate. Discul mare nu încurcă, deoarece orice disc poate sta peste el."
+    ],
+    "figure": {
+     "src": "/images/lectii/hanoi-etape.svg",
+     "alt": "Patru stări pentru n = 3: toate discurile pe A; două pe B și cel mare pe A; cel mare pe C și două pe B; toate pe C.",
+     "caption": "Figura 1. Cele trei etape ale soluției pentru n = 3.",
+     "width": 720,
+     "height": 420
+    }
+   },
+   {
+    "title": "Programul",
+    "paragraphs": [
+     "Parametrii sunt numărul de discuri și rolurile tijelor: sursă, destinație, ajutor. Pentru n = 0 nu este nimic de făcut.",
+     "La primul apel recursiv, destinația și ajutorul își schimbă rolurile. La al doilea, sursa este fosta tijă ajutătoare."
+    ],
+    "code": "def hanoi(n, sursa, dest, ajutor):\n    if n == 0:\n        return\n    hanoi(n - 1, sursa, ajutor, dest)\n    print(f\"discul {n}: {sursa} -> {dest}\")\n    hanoi(n - 1, ajutor, dest, sursa)\n\nhanoi(3, \"A\", \"C\", \"B\")",
+    "output": "discul 1: A -> C\ndiscul 2: A -> B\ndiscul 1: C -> B\ndiscul 3: A -> C\ndiscul 1: B -> A\ndiscul 2: B -> C\ndiscul 1: A -> C"
+   },
+   {
+    "title": "Greșeala de evitat: rolurile neschimbate",
+    "paragraphs": [
+     "Dacă la primul apel păstrăm aceleași roluri, cele n - 1 discuri sunt mutate pe C, iar discul mare ar ajunge peste ele. Regula este încălcată.",
+     "Programul nu știe regulile, deci nu semnalează nimic. Exemplul simulează tijele cu liste și verifică fiecare mutare."
+    ],
+    "warning": "Soluție greșită: discul 2 a fost pus peste discul 1. Schimbă rolurile tijelor la apelurile recursive.",
+    "code": "# PROGRAM GREȘIT\ntije = {\"A\": [2, 1], \"B\": [], \"C\": []}\n\ndef muta(s, d):\n    disc = tije[s].pop()\n    ok = not tije[d] or tije[d][-1] > disc\n    tije[d].append(disc)\n    print(disc, s, \"->\", d, \"corect\" if ok else \"INTERZIS\")\n\ndef hanoi(n, s, d, a):\n    if n == 0:\n        return\n    hanoi(n - 1, s, d, a)    # GREȘIT: trebuie (n - 1, s, a, d)\n    muta(s, d)\n\nhanoi(2, \"A\", \"C\", \"B\")",
+    "output": "1 A -> C corect\n2 A -> C INTERZIS"
+   },
+   {
+    "title": "Verificarea soluției prin simulare",
+    "paragraphs": [
+     "Păstrăm discurile fiecărei tije într-o listă, cu vârful la sfârșit. La fiecare mutare verificăm regula cu assert, care oprește programul dacă nu este respectată condiția.",
+     "La final, tija C trebuie să conțină toate discurile, de la cel mai mare la cel mai mic."
+    ],
+    "code": "def rezolva(n):\n    tije = {\"A\": list(range(n, 0, -1)), \"B\": [], \"C\": []}\n    nr = 0\n\n    def hanoi(k, s, d, a):\n        nonlocal nr\n        if k == 0:\n            return\n        hanoi(k - 1, s, a, d)\n        disc = tije[s].pop()\n        assert not tije[d] or tije[d][-1] > disc\n        tije[d].append(disc)\n        nr += 1\n        hanoi(k - 1, a, d, s)\n\n    hanoi(n, \"A\", \"C\", \"B\")\n    return tije[\"C\"] == list(range(n, 0, -1)), nr\n\nprint([rezolva(n) for n in range(1, 6)])",
+    "output": "[(True, 1), (True, 3), (True, 7), (True, 15), (True, 31)]"
+   },
+   {
+    "title": "Numărul de mutări",
+    "paragraphs": [
+     "Fie h(n) numărul de mutări. Avem h(0) = 0 și h(n) = 2h(n - 1) + 1. Valorile sunt 1, 3, 7, 15, adică h(n) = 2ⁿ - 1.",
+     "Soluția este optimă: orice rezolvare trebuie să ducă întâi n - 1 discuri pe tija ajutătoare, apoi să mute discul mare cel puțin o dată, apoi să aducă cele n - 1 discuri peste el.",
+     "Legenda vorbește despre 64 de discuri. Cu o mutare pe secundă ar fi nevoie de aproximativ 585 de miliarde de ani."
+    ],
+    "code": "def h(n):\n    return 0 if n == 0 else 2 * h(n - 1) + 1\n\nprint(all(h(n) == 2 ** n - 1 for n in range(65)))\nani = h(64) / (3600 * 24 * 365.25)\nprint(h(64), f\"{ani:.3e} ani\")",
+    "output": "True\n18446744073709551615 5.845e+11 ani"
+   },
+   {
+    "title": "Fractali: rigla",
+    "paragraphs": [
+     "Un fractal este o figură ale cărei părți seamănă cu întregul. Rigla este un exemplu simplu: în mijloc are o linie lungă, iar fiecare jumătate este o riglă mai mică.",
+     "Se vede schema Divide et Impera: rigla de ordin n este rigla de ordin n - 1, o linie de lungime n și încă o riglă de ordin n - 1."
+    ],
+    "code": "def rigla(n):\n    if n == 0:\n        return\n    rigla(n - 1)\n    print(\"-\" * n)\n    rigla(n - 1)\n\nrigla(3)",
+    "output": "-\n--\n-\n---\n-\n--\n-"
+   },
+   {
+    "title": "Covorul lui Sierpinski",
+    "paragraphs": [
+     "Pornim de la un pătrat plin. Îl împărțim în 9 pătrate egale și îl eliminăm pe cel din centru. Repetăm pentru cele 8 rămase. Figura 2 arată primele trei stadii.",
+     "Pentru ordinul n folosim o matrice cu latura 3ⁿ. Funcția golește pătratul din centru, apoi se apelează pentru celelalte 8.",
+     "La fiecare nivel rămân 8 din 9 părți, deci numărul celulelor pline este 8ⁿ. Desenul are simetrie față de ambele axe și ambele diagonale."
+    ],
+    "figure": {
+     "src": "/images/lectii/sierpinski-stadii.svg",
+     "alt": "Primele trei stadii ale covorului lui Sierpinski: latura 3 cu un gol, latura 9 cu 9 goluri, latura 27.",
+     "caption": "Figura 2. Covorul de ordin 1, 2 și 3.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def covor(a, i, j, lat):\n    if lat == 1:\n        return\n    t = lat // 3\n    for x in range(i + t, i + 2 * t):\n        for y in range(j + t, j + 2 * t):\n            a[x][y] = \" \"\n    for p in range(3):\n        for q in range(3):\n            if (p, q) != (1, 1):\n                covor(a, i + p * t, j + q * t, t)\n\nn = 9\na = [[\"#\"] * n for _ in range(n)]\ncovor(a, 0, 0, n)\nfor linie in a:\n    print(\"\".join(linie))\nprint(sum(linie.count(\"#\") for linie in a))",
+    "output": "#########\n# ## ## #\n#########\n###   ###\n# #   # #\n###   ###\n#########\n# ## ## #\n#########\n64"
+   },
+   {
+    "title": "Un test direct pentru o celulă",
+    "paragraphs": [
+     "Putem afla dacă celula (i, j) este plină fără matrice. Dacă atât i % 3, cât și j % 3 sunt 1, celula se află în centrul unui bloc de latură 3, deci este goală. Altfel trecem la nivelul următor, cu i // 3 și j // 3.",
+     "Este tot o recursivitate, dar cu un singur apel, deci numărul de pași este de ordinul log n. Verificăm că ambele metode dau același număr de celule pline."
+    ],
+    "code": "def plin(i, j):\n    if i == 0 and j == 0:\n        return True\n    if i % 3 == 1 and j % 3 == 1:\n        return False\n    return plin(i // 3, j // 3)\n\nfor n in 1, 2, 3, 4:\n    lat = 3 ** n\n    print(lat, sum(plin(i, j) for i in range(lat) for j in range(lat)), 8 ** n)",
+    "output": "3 8 8\n9 64 64\n27 512 512\n81 4096 4096"
+   },
+   {
+    "title": "Exemplu rezolvat: ultima mutare a unui disc",
+    "paragraphs": [
+     "Pentru n = 4, de câte ori se mută fiecare disc? Discul 4 o dată, discul 3 de două ori, discul 2 de 4 ori, discul 1 de 8 ori. În total 15.",
+     "În general, discul k se mută de 2ⁿ⁻ᵏ ori, deoarece fiecare apel pentru un disc mai mare produce două apeluri pentru următorul."
+    ],
+    "code": "f = {}\n\ndef hanoi(n, s, d, a):\n    if n > 0:\n        hanoi(n - 1, s, a, d)\n        f[n] = f.get(n, 0) + 1\n        hanoi(n - 1, a, d, s)\n\nhanoi(4, \"A\", \"C\", \"B\")\nprint(sorted(f.items()), sum(f.values()))",
+    "output": "[(1, 8), (2, 4), (3, 2), (4, 1)] 15"
+   }
+  ],
+  "pitfalls": [
+   "Nu schimbi rolurile tijelor la apelurile recursive.",
+   "Confunzi ordinea parametrilor: sursă, destinație, ajutor.",
+   "Încerci să urmărești toate mutările pentru n mare. Verifică numai cele trei etape.",
+   "Rulezi programul cu afișare pentru n = 30: sunt peste un miliard de rânduri.",
+   "La covor uiți să excluzi pătratul din centru din apelurile recursive.",
+   "Folosești pentru covor o latură care nu este putere a lui 3."
+  ],
+  "exercises": [
+   {
+    "q": "Câte mutări sunt necesare pentru 10 discuri?",
+    "a": "1023"
+   },
+   {
+    "q": "Ce mutare se face prima pentru n = 2, de pe A pe C?",
+    "a": "Discul 1 de pe A pe B."
+   },
+   {
+    "q": "Pentru n impar, pe ce tijă merge prima dată discul 1, dacă destinația este C?",
+    "a": "Pe C. Pentru n par, pe B."
+   },
+   {
+    "q": "Scrie o funcție care returnează lista mutărilor, fără afișare.",
+    "a": "def mutari(n, s, d, a):\n    if n == 0:\n        return []\n    return mutari(n - 1, s, a, d) + [(s, d)] + mutari(n - 1, a, d, s)"
+   },
+   {
+    "q": "Câte linii afișează rigla de ordin 5?",
+    "a": "31, adică 2⁵ - 1."
+   },
+   {
+    "q": "Câte goluri de mărimi diferite are covorul de ordin 3 și câte sunt din fiecare?",
+    "a": "Un gol cu latura 9, 8 goluri cu latura 3 și 64 cu latura 1."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Se poate rezolva Hanoi fără recursivitate?",
+    "a": "Da, există o regulă iterativă: la pașii impari se mută discul cel mai mic, mereu în același sens, iar la cei pari se face singura altă mutare permisă."
+   },
+   {
+    "q": "De ce este Hanoi un exemplu de Divide et Impera?",
+    "a": "Problema cu n discuri se reduce la două probleme cu n - 1 discuri, independente, plus o mutare."
+   },
+   {
+    "q": "Cu patru tije sunt mai puține mutări?",
+    "a": "Da. Problema este mult mai grea de analizat, dar numărul de mutări scade semnificativ."
+   },
+   {
+    "q": "Pot desena covorul în Tkinter?",
+    "a": "Da: folosești create_rectangle pentru fiecare pătrat gol, cu aceleași apeluri recursive."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/divide-et-impera/metoda-divide-et-impera",
+    "label": "Metoda Divide et Impera"
+   },
+   {
+    "to": "/invata/recursivitate/probleme-rezolvate-recursivitate",
+    "label": "Probleme rezolvate recursiv"
+   },
+   {
+    "to": "/invata/fisiere-interfete/tkinter-canvas-desen",
+    "label": "Desen în Tkinter"
+   }
+  ]
+ },
+ {
   "slug": "complexitatea-algoritmilor",
   "chapterSlug": "eficienta-si-sume-partiale",
   "title": "Complexitatea algoritmilor: O(n), O(n²), O(log n) explicate",
