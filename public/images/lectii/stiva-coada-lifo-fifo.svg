@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>Stiva și coada</title>
+  <desc>Stiva: 9 intră ultimul și iese primul. Coada: 4 intră primul și iese primul.</desc>
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="150" y="38" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">stiva (LIFO)</text>
+  <text x="510" y="38" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">coada (FIFO)</text>
+  <path d="M310 30 L310 310" stroke="#2a2f44" stroke-width="2"/>
+  <rect x="90" y="110" width="120" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="150" y="140" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">9</text>
+  <rect x="90" y="166" width="120" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="150" y="196" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">7</text>
+  <rect x="90" y="222" width="120" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="150" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">4</text>
+  <path d="M60 72 L110 102 M103 92 L110 102 L98 101" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="46" y="62" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">intră</text>
+  <path d="M190 102 L240 72 M228 73 L240 72 L233 82" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="256" y="62" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">iese 9</text>
+  <text x="150" y="300" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">vârful este sus</text>
+  <rect x="410" y="150" width="62" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="441" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <rect x="480" y="150" width="62" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="511" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">7</text>
+  <rect x="550" y="150" width="62" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="581" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">9</text>
+  <path d="M402 180 L350 180 M361 185 L350 180 L361 175" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="362" y="160" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">iese 4</text>
+  <path d="M688 180 L626 180 M637 185 L626 180 L637 175" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="664" y="160" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">intră</text>
+  <text x="441" y="236" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">față</text>
+  <text x="581" y="236" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">spate</text>
+  <text x="360" y="342" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Valorile au fost introduse în ordinea 4, 7, 9.</text>
+</svg>

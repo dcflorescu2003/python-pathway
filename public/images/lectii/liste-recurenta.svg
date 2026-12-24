@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img">
+  <title>Generarea unui șir recurent</title>
+  <desc>3, 5, 9, 17, 33: fiecare termen este 2 ori ultimul minus 1.</desc>
+  <rect x="0" y="0" width="720" height="280" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="50" y="110" width="84" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="92" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <path d="M138 139 L180 139 M169 134 L180 139 L169 144" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="159" y="92" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">2·3−1</text>
+  <rect x="184" y="110" width="84" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="226" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <path d="M272 139 L314 139 M303 134 L314 139 L303 144" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="293" y="92" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">2·5−1</text>
+  <rect x="318" y="110" width="84" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">9</text>
+  <path d="M406 139 L448 139 M437 134 L448 139 L437 144" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="427" y="92" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">2·9−1</text>
+  <rect x="452" y="110" width="84" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="494" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">17</text>
+  <path d="M540 139 L582 139 M571 134 L582 139 L571 144" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="561" y="92" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">2·17−1</text>
+  <rect x="586" y="110" width="84" height="58" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="628" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#00e5a0" text-anchor="middle">33</text>
+  <text x="360" y="216" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">L.append(2 * L[-1] - 1)</text>
+  <text x="360" y="250" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">L[-1] este mereu ultimul termen calculat.</text>
+</svg>

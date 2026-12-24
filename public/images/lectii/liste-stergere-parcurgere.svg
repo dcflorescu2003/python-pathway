@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>Ștergerea în timpul parcurgerii</title>
+  <desc>4 este șters, 6 ajunge pe poziția 0, bucla continuă cu poziția 1.</desc>
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="285" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">0</text>
+  <text x="363" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">1</text>
+  <text x="441" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">2</text>
+  <text x="519" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">3</text>
+  <text x="230" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">poziția</text>
+  <text x="230" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">pasul 1: poziția 0</text>
+  <rect x="250" y="54" width="70" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="285" y="85" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">4</text>
+  <rect x="328" y="54" width="70" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="363" y="85" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">6</text>
+  <rect x="406" y="54" width="70" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="441" y="85" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <rect x="484" y="54" width="70" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="519" y="85" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">8</text>
+  <path d="M285 148 L285 112 M280 123 L285 112 L290 123" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="305" y="140" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">4 este par: se șterge</text>
+  <text x="230" y="205" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">pasul 2: poziția 1</text>
+  <rect x="250" y="174" width="70" height="50" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="285" y="205" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">6</text>
+  <rect x="328" y="174" width="70" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="363" y="205" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">3</text>
+  <rect x="406" y="174" width="70" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="441" y="205" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">8</text>
+  <path d="M363 268 L363 232 M358 243 L363 232 L368 243" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="383" y="260" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">se verifică 3</text>
+  <text x="285" y="250" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">6 este sărit</text>
+  <text x="360" y="310" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ff6b6b" text-anchor="middle">rezultat: [6, 3]</text>
+  <text x="360" y="340" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Ce se află la stânga poziției curente nu mai este verificat.</text>
+</svg>

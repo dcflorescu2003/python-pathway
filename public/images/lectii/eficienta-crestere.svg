@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Creșterea numărului de operații</title>
+  <desc>O(1) constant, O(n) dreaptă, O(n²) curbă, pentru n de la 0 la 10.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M110 330 L522 330 M511 325 L522 330 L511 335" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M110 330 L110 40 M105 51 L110 40 L115 51" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="534" y="335" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">n</text>
+  <text x="96" y="48" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">operații</text>
+  <path d="M110 330 L120 330 L130 329 L140 328 L150 327 L160 326 L170 324 L180 322 L190 319 L200 316 L210 313 L220 310 L230 306 L240 301 L250 297 L260 292 L270 287 L280 281 L290 275 L300 269 L310 262 L320 256 L330 248 L340 241 L350 233 L360 225 L370 216 L380 207 L390 198 L400 188 L410 178 L420 168 L430 157 L440 146 L450 135 L460 123 L470 111 L480 99 L490 86 L500 73 L510 60" fill="none" stroke="#ffb84d" stroke-width="3"/>
+  <path d="M110 330 L510 303" stroke="#7cc4ff" stroke-width="3"/>
+  <path d="M110 327 L510 327" stroke="#00e5a0" stroke-width="3"/>
+  <text x="310" y="352" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#7f869e" text-anchor="middle">5</text>
+  <path d="M310 330 L310 262" stroke="#3a4058" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="310" cy="262" r="5" fill="#ffb84d"/>
+  <text x="510" y="352" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#7f869e" text-anchor="middle">10</text>
+  <path d="M510 330 L510 60" stroke="#3a4058" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="510" cy="60" r="5" fill="#ffb84d"/>
+  <text x="524" y="66" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="start">O(n²): 100</text>
+  <text x="298" y="256" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="end">25</text>
+  <text x="524" y="295" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7cc4ff" text-anchor="start">O(n): 10</text>
+  <text x="524" y="318" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">O(1): 1</text>
+  <text x="360" y="384" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Când n crește de la 5 la 10, n² crește de la 25 la 100.</text>
+</svg>

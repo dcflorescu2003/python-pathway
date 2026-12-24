@@ -78,6 +78,28 @@ describe("lesson articles", () => {
     }
   });
 
+  it("lists the list and sorting articles in teaching order, each with related links", () => {
+    const slugs = (chapter: string) => lessonArticles.filter((a) => a.chapterSlug === chapter).map((a) => a.slug);
+    expect(slugs("liste-organizare")).toEqual([
+      "liste-creare-indici-slicing",
+      "operatori-si-copierea-listelor",
+      "citirea-si-parcurgerea-listelor",
+      "metodele-listelor",
+      "stiva-si-coada",
+      "liste-de-frecvente",
+    ]);
+    expect(slugs("generare-sortare")).toEqual([
+      "generarea-listelor",
+      "sort-si-sorted",
+      "sortarea-prin-selectia-minimului",
+      "metoda-bulelor",
+      "sortarea-cu-lista-de-frecvente",
+      "eficienta-algoritmilor",
+    ]);
+    for (const a of lessonArticles.filter((x) => ["liste-organizare", "generare-sortare"].includes(x.chapterSlug)))
+      expect(a.related?.length, a.slug).toBeGreaterThan(0);
+  });
+
   it("marks only the intentionally wrong programs as wrong examples", () => {
     const flagged = lessonArticles.flatMap((a) => a.sections.filter((s) => s.warning).map((s) => `${a.slug} · ${s.title}`));
     expect(flagged).toEqual([
@@ -97,6 +119,19 @@ describe("lesson articles", () => {
       "tkinter-entry-text-validare · Greșeala de evitat: citirea prea devreme",
       "tkinter-pack-grid-place · Greșeala de evitat: pack și grid în același container",
       "tkinter-canvas-desen · Greșeala de evitat: axa y ca la matematică",
+      "liste-creare-indici-slicing · Greșeala de evitat: indice în afara listei",
+      "operatori-si-copierea-listelor · Greșeala de evitat: copierea cu semnul egal",
+      "citirea-si-parcurgerea-listelor · Greșeala de evitat: modificarea variabilei din for",
+      "metodele-listelor · Greșeala de evitat: atribuirea rezultatului lui append",
+      "metodele-listelor · Greșeala de evitat: ștergerea în timpul parcurgerii",
+      "stiva-si-coada · Greșeala de evitat: extragerea din structura goală",
+      "liste-de-frecvente · Greșeala de evitat: lista prea scurtă",
+      "generarea-listelor · Greșeala de evitat: atribuirea pe o poziție inexistentă",
+      "sort-si-sorted · Greșeala de evitat: L = L.sort()",
+      "sort-si-sorted · Greșeala de evitat: valori care nu se pot compara",
+      "sortarea-prin-selectia-minimului · Greșeala de evitat: compararea cu poziția",
+      "metoda-bulelor · Greșeala de evitat: comparația depășește lista",
+      "sortarea-cu-lista-de-frecvente · Greșeala de evitat: fiecare valoare o singură dată",
     ]);
   });
 

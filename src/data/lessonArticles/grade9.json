@@ -4069,6 +4069,10 @@
     ],
     "related": [
       {
+        "to": "/invata/liste-organizare/liste-creare-indici-slicing",
+        "label": "Liste în Python: creare, indici și slicing"
+      },
+      {
         "to": "/invata/fisiere-interfete/tkinter-fereastra-etichete-butoane",
         "label": "Tkinter: prima fereastră, etichete și butoane"
       },
@@ -4878,6 +4882,2294 @@
       {
         "to": "/invata/fisiere-interfete/prelucrarea-datelor-din-fisiere",
         "label": "Prelucrarea datelor din fișiere"
+      }
+    ]
+  },
+  {
+    "slug": "liste-creare-indici-slicing",
+    "chapterSlug": "liste-organizare",
+    "title": "Liste în Python: creare, indici, modificare și slicing",
+    "description": "Ce este o listă, cum accesezi elementele cu indici pozitivi și negativi, cum le modifici și cum extragi porțiuni din listă cu slicing.",
+    "intro": [
+      "O variabilă obișnuită reține o singură valoare. Pentru notele unui elev, temperaturile dintr-o lună sau punctajele unei clase avem nevoie de multe valori, păstrate în ordine și ușor de regăsit. În Python folosim pentru aceasta lista.",
+      "Învățăm cum se creează o listă, cum ajungem la un element și cum obținem o parte din listă. Aceste operații apar în aproape orice program din lecțiile următoare."
+    ],
+    "sections": [
+      {
+        "title": "Ce este o listă",
+        "paragraphs": [
+          "O listă este o succesiune de valori, numite elemente. Ordinea contează: 4, 7, 9 și 9, 7, 4 sunt liste diferite. Aceeași valoare poate apărea de mai multe ori.",
+          "La un element putem ajunge în două moduri. Prin acces direct, cerem elementul de pe o anumită poziție. Prin acces secvențial, trecem prin elemente unul după altul până îl găsim pe cel căutat.",
+          "Nu orice problemă are nevoie de o listă. Suma unor numere se poate calcula pe măsură ce le citim. Dacă însă trebuie să revenim la valori, de exemplu ca să le comparăm cu media lor, le memorăm."
+        ]
+      },
+      {
+        "title": "Crearea unei liste",
+        "paragraphs": [
+          "Scriem elementele între paranteze drepte, separate prin virgulă. Lista fără elemente se scrie []. Funcția len returnează numărul de elemente.",
+          "Lista este un obiect al clasei list. Elementele pot avea tipuri diferite, dar în practică o listă conține de obicei valori de același fel.",
+          "Funcția print afișează lista cu tot cu paranteze. Pentru a afișa numai valorile, scriem print(*note): asteriscul transmite elementele ca argumente separate."
+        ],
+        "code": "note = [8, 10, 7, 9]\nprint(note)\nprint(\"Număr de note:\", len(note))\nprint(*note)\ngol = []\nprint(gol, len(gol), type(gol))",
+        "output": "[8, 10, 7, 9]\nNumăr de note: 4\n8 10 7 9\n[] 0 <class 'list'>"
+      },
+      {
+        "title": "Indici pozitivi și indici negativi",
+        "paragraphs": [
+          "Poziția unui element se numește indice. Primul element are indicele 0, al doilea indicele 1, iar ultimul are indicele len(L) - 1. Elementul de pe poziția i este L[i].",
+          "Python acceptă și indici negativi, numărați de la sfârșit: L[-1] este ultimul element, L[-2] este penultimul. Figura 1 arată cele două numerotări.",
+          "Atenție la exprimare: „al treilea element” este L[2], pe când „elementul de pe poziția 3” este L[3]."
+        ],
+        "figure": {
+          "src": "/images/lectii/lista-indici.svg",
+          "alt": "Lista 12, 5, 18, 9, 20. Deasupra sunt indicii pozitivi de la 0 la 4, dedesubt indicii negativi de la -5 la -1.",
+          "caption": "Figura 1. Fiecare element are doi indici: unul pozitiv și unul negativ.",
+          "width": 720,
+          "height": 280
+        },
+        "code": "L = [12, 5, 18, 9, 20]\nprint(L[0], L[2])\nprint(L[-1], L[-2])\nprint(L[len(L) - 1] == L[-1])",
+        "output": "12 18\n20 9\nTrue"
+      },
+      {
+        "title": "Greșeala de evitat: indice în afara listei",
+        "paragraphs": [
+          "O listă cu 4 elemente are indicii de la 0 la 3. Expresia L[4] cere un element care nu există, iar programul se oprește cu eroarea IndexError.",
+          "Greșeala apare des când folosim len(L) ca indice. Ultimul element este L[len(L) - 1] sau, mai scurt, L[-1]. Într-o listă goală nu există niciun indice valid."
+        ],
+        "warning": "Program greșit. Indicii merg de la 0 la len(L) - 1. Pentru ultimul element scrie L[-1].",
+        "code": "# PROGRAM GREȘIT\nL = [8, 10, 7, 9]\nprint(L[len(L)])    # GREȘIT: ultimul indice este 3",
+        "output": "IndexError: list index out of range"
+      },
+      {
+        "title": "Modificarea elementelor",
+        "paragraphs": [
+          "Un element se schimbă printr-o atribuire: L[1] = 6. Lista rămâne aceeași, numai valoarea de pe poziția 1 este alta. Spunem că lista este mutabilă.",
+          "Putem folosi valoarea veche în calcul, de exemplu L[0] += 1, și putem interschimba două elemente fără variabilă auxiliară.",
+          "Șirurile de caractere se comportă diferit: s[0] = \"A\" produce o eroare, deoarece un șir nu poate fi modificat pe loc."
+        ],
+        "code": "L = [8, 10, 7, 9]\nL[1] = 6\nL[0] += 1\nprint(L)\nL[0], L[-1] = L[-1], L[0]\nL[2] = L[2] * 10\nprint(L)",
+        "output": "[9, 6, 7, 9]\n[9, 6, 70, 9]"
+      },
+      {
+        "title": "Extragerea unei porțiuni: slicing",
+        "paragraphs": [
+          "Expresia L[a:b] construiește o listă nouă cu elementele de pe pozițiile a, a + 1, ..., b - 1. Poziția b nu este inclusă, ca la range. Pentru indici pozitivi din listă, numărul de elemente este b - a.",
+          "Dacă a lipsește, se pornește de la început. Dacă b lipsește, se merge până la sfârșit. Astfel, L[:3] înseamnă primele trei elemente, iar L[-2:] ultimele două.",
+          "Ajută să ne imaginăm indicii ca tăieturi între elemente, cum arată figura 2."
+        ],
+        "figure": {
+          "src": "/images/lectii/lista-slicing.svg",
+          "alt": "Lista 12, 5, 18, 9, 20, 7 cu tăieturi numerotate de la 0 la 6. Porțiunea L[1:4], dintre tăieturile 1 și 4, conține 5, 18 și 9.",
+          "caption": "Figura 2. L[1:4] ia elementele dintre tăieturile 1 și 4.",
+          "width": 720,
+          "height": 280
+        },
+        "code": "L = [12, 5, 18, 9, 20, 7]\nprint(L[1:4])\nprint(L[:3])\nprint(L[4:])\nprint(L[-2:])\nprint(L)",
+        "output": "[5, 18, 9]\n[12, 5, 18]\n[20, 7]\n[20, 7]\n[12, 5, 18, 9, 20, 7]"
+      },
+      {
+        "title": "Slicing cu pas",
+        "paragraphs": [
+          "Al treilea număr este pasul: L[a:b:p]. Cu L[::2] luăm elementele din două în două, începând cu primul, iar cu L[1::2] pe cele de pe pozițiile impare.",
+          "Un pas negativ parcurge lista de la dreapta la stânga. Forma L[::-1] dă o listă nouă, cu elementele în ordine inversă.",
+          "Verificarea unui palindrom devine o singură comparație: L == L[::-1]."
+        ],
+        "code": "L = [10, 11, 12, 13, 14, 15]\nprint(L[::2])\nprint(L[1::2])\nprint(L[::-1])\nA = [3, 7, 7, 3]\nprint(A == A[::-1])",
+        "output": "[10, 12, 14]\n[11, 13, 15]\n[15, 14, 13, 12, 11, 10]\nTrue"
+      },
+      {
+        "title": "Un element sau o listă cu un element?",
+        "paragraphs": [
+          "Expresia L[2] este un element, deci are tipul acelui element. Expresia L[2:3] este o listă care conține un singur element.",
+          "Slicing-ul nu produce IndexError. Dacă limitele depășesc lista, se iau numai elementele existente, iar rezultatul poate fi lista vidă.",
+          "Este util când cerem „primele 10 elemente” dintr-o listă care poate avea mai puține: L[:10] funcționează oricum."
+        ],
+        "code": "L = [4, 6, 8]\nprint(L[2], L[2:3])\nprint(L[:10])\nprint(L[5:9])",
+        "output": "8 [8]\n[4, 6, 8]\n[]"
+      },
+      {
+        "title": "Înlocuirea și ștergerea unei porțiuni",
+        "paragraphs": [
+          "Unui slice îi putem atribui o listă. Elementele din porțiune sunt înlocuite cu cele noi, chiar dacă numărul lor diferă, iar lista se lungește sau se scurtează.",
+          "Instrucțiunea del șterge un element sau o porțiune: del L[0], del L[1:3]. Elementele rămase se deplasează spre stânga, deci indicii lor se schimbă."
+        ],
+        "code": "L = [1, 2, 3, 4, 5]\nL[1:3] = [20, 30, 40]\nprint(L)\ndel L[0]\nprint(L)\ndel L[1:3]\nprint(L)",
+        "output": "[1, 20, 30, 40, 4, 5]\n[20, 30, 40, 4, 5]\n[20, 4, 5]"
+      },
+      {
+        "title": "O problemă rezolvată: temperaturile unei săptămâni",
+        "paragraphs": [
+          "Lista conține temperaturile de luni până duminică. Aflăm diferența dintre ultima și prima zi, media zilelor lucrătoare și valorile din weekend.",
+          "Zilele lucrătoare sunt primele cinci elemente, t[:5], iar weekendul ultimele două, t[-2:]. Funcția sum adună elementele unei liste.",
+          "Împărțim la lungimea porțiunii, nu la 5 scris direct. Programul rămâne corect dacă schimbăm limitele."
+        ],
+        "code": "t = [14, 16, 15, 19, 21, 23, 20]\nprint(\"Diferența:\", t[-1] - t[0])\nlucru = t[:5]\nprint(\"Media în timpul săptămânii:\", sum(lucru) / len(lucru))\nprint(\"Weekend:\", t[-2:])",
+        "output": "Diferența: 6\nMedia în timpul săptămânii: 17.0\nWeekend: [23, 20]"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "L[1] este 4, iar L[-2] este 8, deci L[1] devine 12. Lista este acum [2, 12, 6, 8, 10].",
+          "L[1:4] conține elementele de pe pozițiile 1, 2 și 3: [12, 6, 8]. Pasul −1 aplicat acestei liste o inversează: [8, 6, 12].",
+          "A doua linie afișează L[::2], adică pozițiile 0, 2 și 4: [2, 6, 10]."
+        ],
+        "code": "L = [2, 4, 6, 8, 10]\nL[1] = L[1] + L[-2]\nprint(L[1:4][::-1])\nprint(L[::2])",
+        "output": "[8, 6, 12]\n[2, 6, 10]"
+      }
+    ],
+    "pitfalls": [
+      "Consideri că primul element are indicele 1.",
+      "Folosești L[len(L)] pentru ultimul element.",
+      "Uiți că L[1:4] nu include elementul de pe poziția 4.",
+      "Confunzi L[0], care este un element, cu L[0:1], care este o listă.",
+      "Crezi că L[::-1] inversează lista L. Se creează o listă nouă, iar L rămâne neschimbată.",
+      "Dai unei variabile numele list. După aceea, clasa list nu mai poate fi folosită sub numele ei."
+    ],
+    "exercises": [
+      {
+        "q": "Pentru L = [3, 6, 9, 12, 15], ce valori au L[2], L[-2], L[:2] și L[3:]?",
+        "a": "9, 12, [3, 6] și [12, 15]."
+      },
+      {
+        "q": "Cum obții ultimele trei elemente ale unei liste L?",
+        "a": "L[-3:]. Dacă lista are mai puțin de trei elemente, se obține toată lista."
+      },
+      {
+        "q": "Ce afișează L = [1, 2, 3]; L[1:1] = [7, 7]; print(L)?",
+        "a": "[1, 7, 7, 2, 3]. Porțiunea este vidă, deci elementele noi se inserează înaintea poziției 1."
+      },
+      {
+        "q": "Scrie o funcție care primește o listă cu cel puțin două elemente și interschimbă primul element cu ultimul.",
+        "a": "def schimba(L):\n    L[0], L[-1] = L[-1], L[0]"
+      },
+      {
+        "q": "Lista L are 10 elemente. Câte elemente are L[2:9:3] și care sunt pozițiile lor?",
+        "a": "Trei elemente, de pe pozițiile 2, 5 și 8."
+      },
+      {
+        "q": "Scrie expresia pentru prima jumătate a unei liste cu număr par de elemente.",
+        "a": "L[:len(L) // 2]"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Care este diferența dintre o listă și un șir de caractere?",
+        "a": "Ambele au indici și acceptă slicing. Lista poate conține orice fel de elemente și poate fi modificată, iar șirul conține numai caractere și nu poate fi modificat."
+      },
+      {
+        "q": "De ce indicii încep de la 0?",
+        "a": "Indicele arată distanța față de începutul listei. Primul element se află la distanța 0."
+      },
+      {
+        "q": "Câte elemente poate avea o listă?",
+        "a": "Oricâte încap în memorie. Listele cu un milion de numere sunt obișnuite."
+      },
+      {
+        "q": "Există tablouri ca în C++?",
+        "a": "În Python, lista este structura folosită în mod obișnuit. Spre deosebire de tabloul din C++, își poate schimba dimensiunea în timpul executării."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/liste-organizare/operatori-si-copierea-listelor",
+        "label": "Operatori pentru liste și copierea corectă"
+      },
+      {
+        "to": "/invata/liste-organizare/citirea-si-parcurgerea-listelor",
+        "label": "Citirea și parcurgerea listelor"
+      },
+      {
+        "to": "/invata/recapitulare-fundamente/bucla-for-si-range",
+        "label": "Bucla for și range"
+      }
+    ]
+  },
+  {
+    "slug": "operatori-si-copierea-listelor",
+    "chapterSlug": "liste-organizare",
+    "title": "Operatori pentru liste în Python: in, +, *, comparare și copiere",
+    "description": "Cum verifici dacă o valoare apare într-o listă, cum alipești și compari liste și de ce B = A nu creează o copie a listei A.",
+    "intro": [
+      "Listele pot fi alipite, repetate și comparate cu aceiași operatori pe care îi folosim la numere și la șiruri de caractere, dar cu alt înțeles. Fiecare operator înlocuiește o parcurgere pe care altfel ar trebui să o scriem noi.",
+      "A doua parte a lecției explică o sursă frecventă de erori: două variabile pot indica aceeași listă. Cine înțelege acest mecanism înțelege și ce se întâmplă când o funcție primește o listă."
+    ],
+    "sections": [
+      {
+        "title": "Apartenența: in și not in",
+        "paragraphs": [
+          "Expresia x in L este adevărată dacă valoarea x apare cel puțin o dată în lista L. Operatorul not in verifică situația opusă.",
+          "Este mai scurt și mai clar decât o buclă cu break. În spate, Python parcurge totuși lista element cu element, deci pentru liste foarte lungi verificarea durează.",
+          "Operatorul spune numai dacă valoarea există, nu și unde se află."
+        ],
+        "code": "interzise = [13, 17, 21]\nfor cod in 12, 17, 30:\n    if cod in interzise:\n        print(cod, \"respins\")\n    else:\n        print(cod, \"acceptat\")\nprint(30 not in interzise)",
+        "output": "12 acceptat\n17 respins\n30 acceptat\nTrue"
+      },
+      {
+        "title": "Alipirea listelor: + și +=",
+        "paragraphs": [
+          "Operatorul + construiește o listă nouă, cu elementele primei liste urmate de elementele celei de-a doua. Valorile nu se adună și nu se ordonează.",
+          "Ambii operanzi trebuie să fie liste. Pentru a alipi o singură valoare, o punem între paranteze drepte: L + [7].",
+          "Operatorul += adaugă elementele la sfârșitul listei existente, fără să creeze alta."
+        ],
+        "code": "A = [2, 4]\nB = [1, 3, 5]\nprint(A + B)\nprint(B + A)\nA += [6]\nprint(A)\nprint([0] + B + [0])",
+        "output": "[2, 4, 1, 3, 5]\n[1, 3, 5, 2, 4]\n[2, 4, 6]\n[0, 1, 3, 5, 0]"
+      },
+      {
+        "title": "Repetarea: operatorul *",
+        "paragraphs": [
+          "Expresia L * k alipește lista cu ea însăși, astfel încât elementele apar de k ori. Pentru k = 0 rezultă lista vidă.",
+          "Cea mai folosită formă este [0] * n, care creează o listă cu n zerouri. O vom folosi la listele de frecvențe și ori de câte ori vrem ca toate pozițiile să existe de la început.",
+          "Înmulțirea nu se aplică fiecărui element. Pentru a dubla valorile avem nevoie de o parcurgere."
+        ],
+        "code": "print([1, 2] * 3)\nz = [0] * 5\nz[2] = 7\nprint(z)\nprint([5] * 0)",
+        "output": "[1, 2, 1, 2, 1, 2]\n[0, 0, 7, 0, 0]\n[]"
+      },
+      {
+        "title": "Compararea listelor",
+        "paragraphs": [
+          "Două liste sunt egale dacă au aceeași lungime și aceleași elemente pe aceleași poziții. [1, 2, 3] și [3, 2, 1] nu sunt egale.",
+          "Operatorii <, >, <= și >= compară listele ca într-un dicționar. Se compară elementele de pe poziția 0, apoi cele de pe poziția 1 și așa mai departe, până la prima diferență, care decide rezultatul. Figura 1 urmărește un exemplu.",
+          "Dacă o listă se termină înainte de a găsi o diferență, cea mai scurtă este considerată mai mică."
+        ],
+        "figure": {
+          "src": "/images/lectii/liste-comparare.svg",
+          "alt": "Listele 4, 9, 1 și 4, 10. Pe poziția 0 valorile sunt egale, pe poziția 1 avem 9 mai mic decât 10, deci prima listă este mai mică.",
+          "caption": "Figura 1. Prima poziție cu valori diferite decide rezultatul.",
+          "width": 720,
+          "height": 330
+        },
+        "code": "print([1, 2, 3] == [3, 2, 1])\nprint([4, 9, 1] < [4, 10])\nprint([2, 1] < [1, 50, 50])\nprint([7, 8] < [7, 8, 0])",
+        "output": "False\nTrue\nFalse\nTrue"
+      },
+      {
+        "title": "Greșeala de evitat: copierea cu semnul egal",
+        "paragraphs": [
+          "Instrucțiunea B = A nu copiază lista. După ea există o singură listă, cu două nume. O modificare făcută prin B se vede și prin A.",
+          "Pentru numere nu observăm acest efect, deoarece un număr nu poate fi modificat pe loc. Pentru liste, consecința este că pierdem datele inițiale.",
+          "Figura 2 arată diferența dintre un al doilea nume și o copie."
+        ],
+        "figure": {
+          "src": "/images/lectii/liste-alias-copie.svg",
+          "alt": "Stânga: după B = A, ambele nume indică aceeași listă, 100, 8, 3. Dreapta: după B = A.copy(), A indică lista 5, 8, 3, iar B o altă listă, 100, 8, 3.",
+          "caption": "Figura 2. Stânga, două nume pentru o listă. Dreapta, două liste.",
+          "width": 720,
+          "height": 340
+        },
+        "warning": "Program greșit. Lista A s-a modificat și ea. Pentru o copie independentă scrie B = A.copy().",
+        "code": "# PROGRAM GREȘIT\nA = [5, 8, 3]\nB = A          # GREȘIT: B este aceeași listă, nu o copie\nB[0] = 100\nprint(\"A:\", A)\nprint(\"B:\", B)",
+        "output": "A: [100, 8, 3]\nB: [100, 8, 3]"
+      },
+      {
+        "title": "Crearea unei copii",
+        "paragraphs": [
+          "Metoda copy() creează o listă nouă cu aceleași elemente. Același efect au A[:] și list(A).",
+          "După copiere, listele sunt independente: putem modifica una fără să o afectăm pe cealaltă. Imediat după copiere ele sunt egale, dar nu sunt același obiect.",
+          "Operatorul == compară conținutul, iar operatorul is verifică dacă cele două nume indică aceeași listă."
+        ],
+        "code": "A = [5, 8, 3]\nB = A.copy()\nprint(A == B, A is B)\nB[0] = 100\nprint(A, B)",
+        "output": "True False\n[5, 8, 3] [100, 8, 3]"
+      },
+      {
+        "title": "Diferența dintre += și + pentru aceeași listă",
+        "paragraphs": [
+          "Instrucțiunea A += [4] modifică lista existentă. Dacă lista are două nume, schimbarea se vede prin ambele.",
+          "Instrucțiunea A = A + [4] construiește o listă nouă și mută numele A pe ea. Celălalt nume rămâne pe lista veche.",
+          "A doua formă copiază de fiecare dată toate elementele, deci este mai lentă. Într-o buclă care adaugă multe valori folosim += sau metoda append."
+        ],
+        "code": "A = [1, 2]\nB = A\nA += [3]\nprint(A, B)\nA = A + [4]\nprint(A, B)",
+        "output": "[1, 2, 3] [1, 2, 3]\n[1, 2, 3, 4] [1, 2, 3]"
+      },
+      {
+        "title": "Listele ca parametri ai funcțiilor",
+        "paragraphs": [
+          "Când transmitem o listă unei funcții, parametrul devine un nou nume pentru aceeași listă. Dacă funcția modifică elemente, schimbarea rămâne și după apel.",
+          "Este util când chiar vrem să modificăm lista, cum face funcția dubleaza. Dacă vrem să păstrăm originalul, lucrăm în funcție pe o copie și o returnăm.",
+          "Bunul obicei: o funcție fie modifică lista primită și nu returnează nimic, fie returnează o listă nouă și nu o atinge pe cea primită."
+        ],
+        "code": "def dubleaza(L):\n    for i in range(len(L)):\n        L[i] *= 2\n\ndef cu_dublu(L):\n    R = L.copy()\n    dubleaza(R)\n    return R\n\nv = [3, 5]\nprint(cu_dublu(v), v)\ndubleaza(v)\nprint(v)",
+        "output": "[6, 10] [3, 5]\n[6, 10]"
+      },
+      {
+        "title": "O problemă rezolvată: rotirea unei liste",
+        "paragraphs": [
+          "Mutăm primele k elemente la sfârșit, fără să le schimbăm ordinea. Pentru lista zilelor și k = 2, săptămâna începe miercuri.",
+          "Rezultatul se obține din două porțiuni: L[k:] urmată de L[:k]. Dacă numărul de rotiri depășește lungimea, calculăm restul: 9 rotiri pentru 7 elemente înseamnă 2.",
+          "Funcția returnează o listă nouă. Cazul listei vide este tratat separat, deoarece împărțirea la 0 nu este permisă."
+        ],
+        "code": "def roteste(L, k):\n    if not L:\n        return []\n    k %= len(L)\n    return L[k:] + L[:k]\n\nzile = [\"L\", \"Ma\", \"Mi\", \"J\", \"V\", \"S\", \"D\"]\nprint(roteste(zile, 2))\nprint(roteste(zile, 9) == roteste(zile, 2))\nprint(roteste([1, 2, 3], 1))",
+        "output": "['Mi', 'J', 'V', 'S', 'D', 'L', 'Ma']\nTrue\n[2, 3, 1]"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "B este alt nume pentru lista lui A, iar C este o copie făcută înainte de modificări: [1, 2, 3].",
+          "B[1] = 20 schimbă lista comună: A devine [1, 20, 3]. Apoi A += [4] o prelungește tot pe loc, deci B este și el [1, 20, 3, 4].",
+          "Se afișează [1, 20, 3, 4], [1, 2, 3], apoi False, deoarece 2 apare în C, dar nu mai apare în B."
+        ],
+        "code": "A = [1, 2, 3]\nB = A\nC = A[:]\nB[1] = 20\nA += [4]\nprint(B, C)\nprint(2 in B)",
+        "output": "[1, 20, 3, 4] [1, 2, 3]\nFalse"
+      }
+    ],
+    "pitfalls": [
+      "Folosești B = A în loc de o copie.",
+      "Scrii L + 5. Apare TypeError, deoarece + cere două liste. Forma corectă este L + [5].",
+      "Te aștepți ca [1, 2] * 3 să fie [3, 6].",
+      "Compari cu is în loc de == pentru a verifica dacă două liste au aceleași valori.",
+      "Modifici într-o funcție lista primită, deși programul mai are nevoie de cea inițială.",
+      "Compari liste care au pe aceeași poziție un număr și un text. Operatorul < produce TypeError."
+    ],
+    "exercises": [
+      {
+        "q": "Ce valori au [1, 2] + [3], [1, 2] * 2 și 3 in [1, 2] * 2?",
+        "a": "[1, 2, 3], [1, 2, 1, 2] și False."
+      },
+      {
+        "q": "Care listă este mai mică: [5, 1, 9] sau [5, 2]?",
+        "a": "[5, 1, 9], deoarece la prima diferență, pe poziția 1, avem 1 < 2."
+      },
+      {
+        "q": "Creează o listă cu 20 de elemente egale cu −1.",
+        "a": "L = [-1] * 20"
+      },
+      {
+        "q": "Ce afișează A = [1]; B = A; B = B + [2]; print(A)?",
+        "a": "[1]. Expresia B + [2] creează o listă nouă, iar B este mutat pe ea."
+      },
+      {
+        "q": "Scrie o funcție care primește o listă și returnează o listă nouă cu elementele ei urmate de aceleași elemente în ordine inversă.",
+        "a": "def oglinda(L):\n    return L + L[::-1]"
+      },
+      {
+        "q": "Cum verifici dacă lista B este o rotire a listei A, folosind funcția roteste?",
+        "a": "def este_rotire(A, B):\n    if A == B:\n        return True\n    for k in range(len(A)):\n        if roteste(A, k) == B:\n            return True\n    return False"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Copia făcută cu copy() este completă?",
+        "a": "Pentru liste de numere sau de șiruri, da. Dacă elementele sunt la rândul lor liste, se copiază numai lista exterioară. Situația apare la matrice, în clasa a X-a."
+      },
+      {
+        "q": "De ce x in L este lent pentru liste mari?",
+        "a": "Verificarea parcurge elementele pe rând, deci poate face până la len(L) comparații. Pentru multe căutări există mulțimile, studiate în clasa a X-a."
+      },
+      {
+        "q": "Pot scădea două liste?",
+        "a": "Nu, operatorul − nu este definit pentru liste. Construim o listă nouă cu elementele care nu apar în cealaltă."
+      },
+      {
+        "q": "Ce înseamnă if L:?",
+        "a": "O listă vidă este considerată falsă, iar una cu elemente este adevărată. Deci if L: verifică dacă lista are cel puțin un element."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/liste-organizare/citirea-si-parcurgerea-listelor",
+        "label": "Citirea și parcurgerea listelor"
+      },
+      {
+        "to": "/invata/liste-organizare/liste-creare-indici-slicing",
+        "label": "Liste: creare, indici și slicing"
+      },
+      {
+        "to": "/invata/subprograme/functii-cu-parametri",
+        "label": "Funcții cu parametri în Python"
+      }
+    ]
+  },
+  {
+    "slug": "citirea-si-parcurgerea-listelor",
+    "chapterSlug": "liste-organizare",
+    "title": "Citirea și parcurgerea listelor în Python: len, sum, min, max, enumerate",
+    "description": "Cum construiești o listă din date citite de la tastatură sau din fișier, cum o parcurgi cu for și cum afli maximul și pozițiile lui.",
+    "intro": [
+      "Listele devin utile când le umplem cu date reale. Datele pot fi scrise câte una pe rând, toate pe același rând sau într-un fișier, iar programul trebuie să le adune într-o listă.",
+      "După citire urmează parcurgerea. Vedem două feluri de a trece prin elemente, când alegem fiecare și cum rezolvăm probleme cu două parcurgeri, imposibile fără memorare."
+    ],
+    "sections": [
+      {
+        "title": "Citirea a n valori, una câte una",
+        "paragraphs": [
+          "Pornim de la lista vidă, citim n, apoi citim fiecare valoare și o adăugăm la sfârșit cu metoda append.",
+          "Lista crește cu câte un element la fiecare pas. La final are lungimea n.",
+          "Rezultatul de mai jos corespunde datelor introduse pe rând: 4, apoi 7, 10, 8, 10."
+        ],
+        "code": "n = int(input())\nL = []\nfor i in range(n):\n    x = int(input())\n    L.append(x)\nprint(L)\nprint(\"Am citit\", len(L), \"valori\")",
+        "output": "[7, 10, 8, 10]\nAm citit 4 valori"
+      },
+      {
+        "title": "Citirea valorilor de pe un singur rând",
+        "paragraphs": [
+          "Dacă toate valorile sunt scrise pe același rând, le despărțim cu split și le transformăm cu int. Funcția map aplică int fiecărei bucăți, iar list construiește lista.",
+          "Forma list(map(int, input().split())) este una dintre cele mai folosite linii de Python la probleme cu liste. Nu mai avem nevoie de n.",
+          "Pentru numere reale scriem float în loc de int. Rezultatul corespunde rândului 7 10 8 10."
+        ],
+        "code": "L = list(map(int, input().split()))\nprint(L)\nprint(\"Suma:\", sum(L))",
+        "output": "[7, 10, 8, 10]\nSuma: 35"
+      },
+      {
+        "title": "Citirea dintr-un fișier",
+        "paragraphs": [
+          "Aceeași idee funcționează pentru un fișier întreg. Metoda read citește tot conținutul, split îl împarte după spații și treceri la linie nouă, deci așezarea numerelor nu contează.",
+          "Dacă primul număr este n, îl separăm cu un slice: restul listei începe de la poziția 1.",
+          "Pentru o listă cu elementele de pe o singură linie folosim readline în loc de read."
+        ],
+        "code": "# fișierul date.in conține:\n# 5\n# 12 7 9\n# 3 20\n\nwith open(\"date.in\") as f:\n    valori = list(map(int, f.read().split()))\nn = valori[0]\nL = valori[1:n + 1]\nprint(n, L)",
+        "output": "5 [12, 7, 9, 3, 20]"
+      },
+      {
+        "title": "Funcții predefinite pentru liste",
+        "paragraphs": [
+          "Funcția len dă numărul de elemente, sum dă suma, min și max dau cea mai mică și cea mai mare valoare. Media se calculează ca sum(L) / len(L).",
+          "Pentru lista vidă, sum returnează 0, dar min, max și media produc erori. Verificăm întâi if L:.",
+          "Funcțiile parcurg lista în locul nostru. La școală se cere adesea și varianta scrisă manual, de aceea o exersăm mai jos."
+        ],
+        "code": "L = [9, 7, 10, 4]\nif L:\n    print(len(L), sum(L), min(L), max(L))\n    print(\"Media:\", sum(L) / len(L))\nprint(sum([]))",
+        "output": "4 30 4 10\nMedia: 7.5\n0"
+      },
+      {
+        "title": "Două feluri de parcurgere",
+        "paragraphs": [
+          "Cu for x in L trecem direct prin valori. Este forma cea mai simplă, potrivită pentru sume, numărări și afișări.",
+          "Cu for i in range(len(L)) trecem prin indici. Avem astfel și poziția i, și valoarea L[i], iar elementele pot fi modificate.",
+          "Alegerea este simplă: dacă nu ai nevoie de poziție, folosește prima formă."
+        ],
+        "code": "L = [15, 22, 8, 31]\npare = 0\nfor x in L:\n    if x % 2 == 0:\n        pare += 1\nprint(\"Pare:\", pare)\n\nfor i in range(len(L)):\n    if L[i] > 20:\n        L[i] -= 20\nprint(L)",
+        "output": "Pare: 2\n[15, 2, 8, 11]"
+      },
+      {
+        "title": "Greșeala de evitat: modificarea variabilei din for",
+        "paragraphs": [
+          "În for x in L, variabila x primește pe rând fiecare valoare. Atribuirea x = x * 2 schimbă numai variabila x, nu și elementul din listă.",
+          "Programul nu dă nicio eroare, dar lista rămâne la fel. Pentru modificare parcurgem indicii și scriem L[i] = L[i] * 2."
+        ],
+        "warning": "Program greșit. Lista nu s-a dublat. Folosește for i in range(len(L)) și atribuie lui L[i].",
+        "code": "# PROGRAM GREȘIT\nL = [1, 2, 3]\nfor x in L:\n    x = x * 2    # GREȘIT: se modifică x, nu lista\nprint(L)",
+        "output": "[1, 2, 3]"
+      },
+      {
+        "title": "Poziție și valoare: enumerate",
+        "paragraphs": [
+          "Funcția enumerate dă la fiecare pas o pereche: poziția și valoarea. Scriem două variabile în for și nu mai folosim L[i].",
+          "Parametrul start schimbă numărul de la care se începe. Cu start=1 obținem o numerotare obișnuită, potrivită pentru afișare."
+        ],
+        "code": "nume = [\"Ana\", \"Vlad\", \"Ioana\"]\nfor i, x in enumerate(nume):\n    print(i, x, end=\"; \")\nprint()\nfor loc, x in enumerate(nume, start=1):\n    print(f\"{loc}. {x}\")",
+        "output": "0 Ana; 1 Vlad; 2 Ioana;\n1. Ana\n2. Vlad\n3. Ioana"
+      },
+      {
+        "title": "Maximul și toate pozițiile lui",
+        "paragraphs": [
+          "Prima parcurgere află maximul. Pornim cu primul element, nu cu 0, ca programul să fie corect și pentru valori negative.",
+          "A doua parcurgere adună pozițiile pe care apare maximul. Nu le putem afla la citire, fiindcă valoarea maximă este cunoscută abia la sfârșit. Aici se vede de ce am memorat valorile. Figura 1 arată cele două treceri.",
+          "Funcția returnează două rezultate: maximul și lista pozițiilor."
+        ],
+        "figure": {
+          "src": "/images/lectii/liste-maxim-pozitii.svg",
+          "alt": "Prima parcurgere a listei 4, 9, 2, 9, 7 actualizează maximul: 4, apoi 9. A doua parcurgere găsește valoarea 9 pe pozițiile 1 și 3.",
+          "caption": "Figura 1. O parcurgere pentru maxim, încă una pentru poziții.",
+          "width": 720,
+          "height": 360
+        },
+        "code": "def maxim_si_pozitii(L):\n    maxim = L[0]\n    for x in L:\n        if x > maxim:\n            maxim = x\n    poz = []\n    for i in range(len(L)):\n        if L[i] == maxim:\n            poz.append(i)\n    return maxim, poz\n\nprint(maxim_si_pozitii([4, 9, 2, 9, 7]))\nprint(maxim_si_pozitii([-5, -2, -8]))",
+        "output": "(9, [1, 3])\n(-2, [1])"
+      },
+      {
+        "title": "Compararea elementelor vecine",
+        "paragraphs": [
+          "Multe probleme cer relația dintre un element și cel care îi urmează. Perechile sunt L[i] și L[i + 1], cu i de la 0 la len(L) - 2, deci bucla este for i in range(len(L) - 1).",
+          "Funcția de mai jos verifică dacă lista este ordonată crescător. La prima pereche greșită răspunsul este sigur, deci ieșim cu return.",
+          "Pentru o listă vidă sau cu un element nu există perechi, bucla nu se execută, iar răspunsul este True."
+        ],
+        "code": "def crescatoare(L):\n    for i in range(len(L) - 1):\n        if L[i] > L[i + 1]:\n            return False\n    return True\n\nprint(crescatoare([2, 5, 5, 9]))\nprint(crescatoare([2, 7, 5, 9]))\nprint(crescatoare([4]))",
+        "output": "True\nFalse\nTrue"
+      },
+      {
+        "title": "O problemă rezolvată: câte valori depășesc media",
+        "paragraphs": [
+          "Citim valorile dintr-un fișier, calculăm media, apoi numărăm elementele mai mari decât ea și afișăm pozițiile lor, numerotate de la 1.",
+          "Este o problemă tipică pentru liste: media se află după prima parcurgere, comparațiile se fac la a doua.",
+          "Pentru datele din exemplu, media este 20."
+        ],
+        "code": "# fișierul vanzari.txt conține:\n# 10 30 15 25 20\n\nwith open(\"vanzari.txt\") as f:\n    L = list(map(int, f.read().split()))\nmedia = sum(L) / len(L)\nnr = 0\nprint(\"Media:\", media)\nfor zi, x in enumerate(L, start=1):\n    if x > media:\n        nr += 1\n        print(\"ziua\", zi, \"cu\", x)\nprint(\"Total:\", nr)",
+        "output": "Media: 20.0\nziua 2 cu 30\nziua 4 cu 25\nTotal: 2"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Bucla adună la fiecare element valoarea celui dinaintea lui. Se pornește de la poziția 1, iar modificările se văd la pașii următori.",
+          "i = 1: L[1] = 2 + 3 = 5. i = 2: L[2] = 4 + 5 = 9. i = 3: L[3] = 1 + 9 = 10.",
+          "Lista devine [3, 5, 9, 10]. Fiecare element este suma tuturor valorilor inițiale până la el."
+        ],
+        "code": "L = [3, 2, 4, 1]\nfor i in range(1, len(L)):\n    L[i] += L[i - 1]\nprint(L)",
+        "output": "[3, 5, 9, 10]"
+      }
+    ],
+    "pitfalls": [
+      "Uiți L = [] înaintea citirii.",
+      "Scrii L = [] în interiorul buclei. Lista se golește la fiecare pas și rămâne numai ultima valoare.",
+      "Pornești maximul de la 0 pentru valori care pot fi negative.",
+      "Folosești range(len(L)) la compararea vecinilor. Pentru ultimul i, L[i + 1] nu există.",
+      "Calculezi media unei liste vide.",
+      "Confunzi poziția maximului cu valoarea maximă."
+    ],
+    "exercises": [
+      {
+        "q": "Scrie o funcție care returnează câte elemente ale unei liste sunt negative.",
+        "a": "def cate_negative(L):\n    nr = 0\n    for x in L:\n        if x < 0:\n            nr += 1\n    return nr"
+      },
+      {
+        "q": "Pe un rând sunt scrise mai multe numere întregi. Afișează-le în ordine inversă, separate prin spațiu.",
+        "a": "L = list(map(int, input().split()))\nprint(*L[::-1])"
+      },
+      {
+        "q": "Scrie o funcție care primește două liste de aceeași lungime și returnează lista sumelor elementelor de pe aceleași poziții.",
+        "a": "def suma_liste(A, B):\n    R = []\n    for i in range(len(A)):\n        R.append(A[i] + B[i])\n    return R"
+      },
+      {
+        "q": "Ce afișează for i in range(len(L) - 1): print(L[i + 1] - L[i], end=\" \") pentru L = [2, 7, 4, 10]?",
+        "a": "5 -3 6"
+      },
+      {
+        "q": "Scrie o funcție care returnează poziția primului element par sau −1 dacă nu există.",
+        "a": "def primul_par(L):\n    for i in range(len(L)):\n        if L[i] % 2 == 0:\n            return i\n    return -1"
+      },
+      {
+        "q": "Cum afli a doua valoare ca mărime dintr-o listă cu cel puțin două valori distincte, printr-o singură parcurgere?",
+        "a": "def al_doilea(L):\n    m1 = m2 = None\n    for x in L:\n        if m1 is None or x > m1:\n            m1, m2 = x, m1\n        elif x != m1 and (m2 is None or x > m2):\n            m2 = x\n    return m2"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Când memorez valorile și când nu?",
+        "a": "Memorează-le dacă ai nevoie de mai multe parcurgeri, de ordine inversă sau de sortare. Pentru sumă, maxim sau numărare este suficient să le prelucrezi la citire."
+      },
+      {
+        "q": "De ce primesc eroare la int(input()) când scriu mai multe numere?",
+        "a": "Funcția int transformă un singur număr. Pentru mai multe valori pe rând folosește input().split()."
+      },
+      {
+        "q": "Pot parcurge două liste în același timp?",
+        "a": "Da, cu for x, y in zip(A, B). Parcurgerea se oprește la sfârșitul listei mai scurte."
+      },
+      {
+        "q": "Cum afișez lista fără paranteze?",
+        "a": "Cu print(*L). Pentru alt separator scrie print(*L, sep=\", \")."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/liste-organizare/metodele-listelor",
+        "label": "Metodele listelor: append, insert, pop, remove"
+      },
+      {
+        "to": "/invata/fisiere-interfete/citirea-numerelor-din-fisier",
+        "label": "Citirea numerelor dintr-un fișier"
+      },
+      {
+        "to": "/invata/liste-organizare/liste-creare-indici-slicing",
+        "label": "Liste: creare, indici și slicing"
+      }
+    ]
+  },
+  {
+    "slug": "metodele-listelor",
+    "chapterSlug": "liste-organizare",
+    "title": "Metodele listelor în Python: append, insert, pop, remove, index, count",
+    "description": "Cum adaugi, inserezi, ștergi și cauți elemente într-o listă, ce returnează fiecare metodă și de ce nu ștergi elemente în timpul parcurgerii.",
+    "intro": [
+      "Lista este un obiect al clasei list, iar clasa îi oferă metode pentru operațiile obișnuite. Unele modifică lista, altele numai oferă informații despre ea.",
+      "Pentru fiecare metodă răspundem la trei întrebări: ce argumente primește, ce efect are asupra listei și ce returnează. Cele mai multe greșeli vin din ignorarea celei de-a treia."
+    ],
+    "sections": [
+      {
+        "title": "Adăugarea la sfârșit: append și extend",
+        "paragraphs": [
+          "Metoda append(x) adaugă valoarea x la sfârșitul listei. Metoda extend(M) adaugă, pe rând, toate elementele listei M.",
+          "Dacă îi dăm lui append o listă, ea este adăugată ca un singur element. De aceea, a doua linie afișată conține o listă în interiorul altei liste.",
+          "Ambele metode modifică lista și returnează None."
+        ],
+        "code": "A = [4, 7]\nA.append(9)\nprint(A)\nA.append([1, 2])\nprint(A, len(A))\nB = [4, 7]\nB.extend([1, 2])\nprint(B, len(B))",
+        "output": "[4, 7, 9]\n[4, 7, 9, [1, 2]] 4\n[4, 7, 1, 2] 4"
+      },
+      {
+        "title": "Inserarea pe o poziție: insert",
+        "paragraphs": [
+          "Metoda insert(p, x) pune valoarea x pe poziția p. Elementele de la poziția p înainte se deplasează cu un loc spre dreapta, cum arată figura 1.",
+          "Pentru p = 0 valoarea ajunge prima. Dacă p este mai mare decât lungimea listei, valoarea se adaugă la sfârșit, fără eroare.",
+          "Deplasarea costă timp. O inserare la începutul unei liste cu un milion de elemente le mută pe toate."
+        ],
+        "figure": {
+          "src": "/images/lectii/liste-insert-pop.svg",
+          "alt": "Sus: la insert(2, 30) în lista 10, 20, 40, elementul 40 se deplasează la dreapta. Jos: la pop(1) din lista 10, 20, 30, 40, elementul 20 este scos, iar 30 și 40 se deplasează la stânga.",
+          "caption": "Figura 1. Inserarea și ștergerea deplasează elementele din dreapta.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "L = [10, 20, 40]\nL.insert(2, 30)\nprint(L)\nL.insert(0, 5)\nprint(L)\nL.insert(100, 50)\nprint(L)",
+        "output": "[10, 20, 30, 40]\n[5, 10, 20, 30, 40]\n[5, 10, 20, 30, 40, 50]"
+      },
+      {
+        "title": "Ștergerea după poziție: pop",
+        "paragraphs": [
+          "Metoda pop() scoate ultimul element, iar pop(p) scoate elementul de pe poziția p. Este singura metodă de modificare din lecție care returnează ceva util: valoarea scoasă.",
+          "După ștergere, elementele din dreapta se deplasează spre stânga, deci lista nu rămâne cu goluri.",
+          "Pentru o poziție inexistentă sau pentru lista vidă apare IndexError."
+        ],
+        "code": "L = [10, 20, 30, 40]\nx = L.pop()\nprint(x, L)\ny = L.pop(1)\nprint(y, L)\nprint(x + y)",
+        "output": "40 [10, 20, 30]\n20 [10, 30]\n60"
+      },
+      {
+        "title": "Ștergerea după valoare: remove",
+        "paragraphs": [
+          "Metoda remove(x) caută prima apariție a valorii x și o șterge. Celelalte apariții rămân în listă. Metoda returnează None.",
+          "Dacă valoarea nu există, apare ValueError. Verificăm înainte cu in sau tratăm excepția cu try.",
+          "Diferența esențială: pop primește o poziție, remove primește o valoare. Pentru L = [3, 1, 2], pop(1) scoate valoarea 1, aflată pe poziția 1, iar remove(2) scoate valoarea 2."
+        ],
+        "code": "L = [7, 3, 7, 5]\nL.remove(7)\nprint(L)\nfor x in 5, 8:\n    if x in L:\n        L.remove(x)\n    else:\n        print(x, \"nu apare în listă\")\nprint(L)",
+        "output": "[3, 7, 5]\n8 nu apare în listă\n[3, 7]"
+      },
+      {
+        "title": "Căutare și numărare: index și count",
+        "paragraphs": [
+          "Metoda index(x) returnează poziția primei apariții a lui x. Dacă valoarea lipsește, apare ValueError.",
+          "Metoda count(x) returnează numărul de apariții, iar pentru o valoare absentă returnează 0. Niciuna nu modifică lista.",
+          "Pentru următoarea apariție, index acceptă și poziția de la care începe căutarea: L.index(x, p)."
+        ],
+        "code": "L = [6, 9, 6, 4, 6]\nprint(L.count(6), L.count(10))\np = L.index(6)\nq = L.index(6, p + 1)\nprint(p, q)\nprint(L)",
+        "output": "3 0\n0 2\n[6, 9, 6, 4, 6]"
+      },
+      {
+        "title": "Greșeala de evitat: atribuirea rezultatului lui append",
+        "paragraphs": [
+          "Metodele care modifică lista returnează None. Instrucțiunea L = L.append(9) adaugă valoarea, apoi pune în L rezultatul metodei, adică None. Lista se pierde.",
+          "Scriem numai L.append(9). Aceeași regulă este valabilă pentru extend, insert, remove, reverse, clear și sort."
+        ],
+        "warning": "Program greșit. Lista s-a pierdut. Scrie L.append(9), fără atribuire.",
+        "code": "# PROGRAM GREȘIT\nL = [4, 7]\nL = L.append(9)    # GREȘIT: append returnează None\nprint(L)",
+        "output": "None"
+      },
+      {
+        "title": "Greșeala de evitat: ștergerea în timpul parcurgerii",
+        "paragraphs": [
+          "Vrem să ștergem toate numerele pare. Când ștergem un element, cele din dreapta se deplasează, dar bucla for trece la poziția următoare. Elementul venit pe locul liber nu mai este verificat.",
+          "În exemplu, după ștergerea lui 4, valoarea 6 ajunge pe poziția 0, iar bucla continuă cu poziția 1. Figura 2 arată cum este sărit.",
+          "Rezultatul greșit poate trece neobservat, deoarece uneori programul merge bine. Soluția este în secțiunea următoare."
+        ],
+        "figure": {
+          "src": "/images/lectii/liste-stergere-parcurgere.svg",
+          "alt": "Pasul 1: bucla este la poziția 0, valoarea 4, care se șterge. Lista devine 6, 3, 8. Pasul 2: bucla trece la poziția 1, valoarea 3, deci 6 nu este verificat niciodată.",
+          "caption": "Figura 2. După ștergere, valoarea 6 ajunge pe o poziție deja trecută.",
+          "width": 720,
+          "height": 360
+        },
+        "warning": "Program greșit. Valoarea 6 a rămas în listă, deși este pară. Nu șterge elemente din lista pe care o parcurgi.",
+        "code": "# PROGRAM GREȘIT\nL = [4, 6, 3, 8]\nfor x in L:\n    if x % 2 == 0:\n        L.remove(x)    # GREȘIT: lista se modifică în timpul parcurgerii\nprint(L)",
+        "output": "[6, 3]"
+      },
+      {
+        "title": "Eliminarea corectă a mai multor elemente",
+        "paragraphs": [
+          "Cea mai clară soluție construiește o listă nouă cu elementele care rămân. Lista inițială este doar citită.",
+          "Dacă trebuie modificată chiar lista primită, îi înlocuim conținutul la final cu L[:] = rezultat. Forma aceasta păstrează lista, deci schimbarea se vede și în programul care a apelat funcția."
+        ],
+        "code": "def fara_pare(L):\n    R = []\n    for x in L:\n        if x % 2 != 0:\n            R.append(x)\n    return R\n\nv = [4, 6, 3, 8, 5]\nprint(fara_pare(v))\nv[:] = fara_pare(v)\nprint(v)",
+        "output": "[3, 5]\n[3, 5]"
+      },
+      {
+        "title": "Inversare și golire: reverse și clear",
+        "paragraphs": [
+          "Metoda reverse() inversează ordinea elementelor chiar în listă. Nu este o sortare: ultimul element devine primul, indiferent de valoare. Spre deosebire de ea, L[::-1] creează o listă nouă.",
+          "Metoda clear() șterge toate elementele. După ea lista există, dar are lungimea 0."
+        ],
+        "code": "L = [3, 9, 1]\nM = L[::-1]\nprint(L, M)\nL.reverse()\nprint(L)\nL.clear()\nprint(L, M)",
+        "output": "[3, 9, 1] [1, 9, 3]\n[1, 9, 3]\n[] [1, 9, 3]"
+      },
+      {
+        "title": "O problemă rezolvată: inserarea într-o listă ordonată",
+        "paragraphs": [
+          "Avem o listă ordonată crescător și o valoare nouă. O inserăm astfel încât lista să rămână ordonată.",
+          "Căutăm prima poziție pe care se află o valoare mai mare decât x. Dacă nu există, poziția căutată este sfârșitul listei. Bucla while tratează ambele situații: se oprește fie la valoarea găsită, fie la p = len(L).",
+          "Ordinea condițiilor contează. Verificăm întâi p < len(L), altfel L[p] ar putea cere un element inexistent."
+        ],
+        "code": "def insereaza_ordonat(L, x):\n    p = 0\n    while p < len(L) and L[p] <= x:\n        p += 1\n    L.insert(p, x)\n\nL = [12, 18, 25, 40]\nfor x in 22, 5, 50:\n    insereaza_ordonat(L, x)\nprint(L)",
+        "output": "[5, 12, 18, 22, 25, 40, 50]"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Lista inițială este [5, 2, 9]. După append(4) devine [5, 2, 9, 4].",
+          "pop(0) scoate 5, deci rămâne [2, 9, 4], iar x este 5. insert(1, x) dă [2, 5, 9, 4].",
+          "remove(9) dă [2, 5, 4]. Poziția valorii 4 este 2, iar count(9) este 0. Se afișează [2, 5, 4] 2 0."
+        ],
+        "code": "L = [5, 2, 9]\nL.append(4)\nx = L.pop(0)\nL.insert(1, x)\nL.remove(9)\nprint(L, L.index(4), L.count(9))",
+        "output": "[2, 5, 4] 2 0"
+      }
+    ],
+    "pitfalls": [
+      "Scrii L = L.append(x) și pierzi lista.",
+      "Confunzi pop(p), care primește o poziție, cu remove(x), care primește o valoare.",
+      "Crezi că remove(x) șterge toate aparițiile lui x.",
+      "Ștergi elemente din lista pe care o parcurgi cu for.",
+      "Apelezi index sau remove pentru o valoare care nu există, fără verificare.",
+      "Folosești append în loc de extend pentru a alipi două liste."
+    ],
+    "exercises": [
+      {
+        "q": "Lista L este [1, 2, 3, 4, 5]. Mută de două ori primul element la sfârșit.",
+        "a": "for i in range(2):\n    L.append(L.pop(0))\n\nLista devine [3, 4, 5, 1, 2]."
+      },
+      {
+        "q": "Ce returnează fiecare dintre metodele append, pop, remove, index și count?",
+        "a": "append și remove returnează None, pop returnează elementul scos, index returnează o poziție, iar count un număr de apariții."
+      },
+      {
+        "q": "Scrie o funcție care șterge toate aparițiile valorii x din lista L și modifică lista primită.",
+        "a": "def sterge_toate(L, x):\n    while x in L:\n        L.remove(x)"
+      },
+      {
+        "q": "Scrie o funcție care inserează valoarea 0 între oricare două elemente vecine și returnează o listă nouă.",
+        "a": "def cu_zerouri(L):\n    R = []\n    for x in L:\n        R.append(x)\n        R.append(0)\n    if R:\n        R.pop()\n    return R"
+      },
+      {
+        "q": "Ce afișează L = [1, 2]; L.insert(-1, 9); print(L)?",
+        "a": "[1, 9, 2]. Poziția −1 este cea a ultimului element, iar valoarea se inserează înaintea lui."
+      },
+      {
+        "q": "Scrie o funcție care returnează lista valorilor distincte, în ordinea primei apariții.",
+        "a": "def distincte(L):\n    R = []\n    for x in L:\n        if x not in R:\n            R.append(x)\n    return R"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Care este diferența dintre del L[p] și L.pop(p)?",
+        "a": "Ambele șterg elementul de pe poziția p. Metoda pop îl și returnează, iar del poate șterge și o porțiune întreagă."
+      },
+      {
+        "q": "Pot șterge elemente dacă parcurg lista de la dreapta la stânga?",
+        "a": "Da. Cu for i in range(len(L) - 1, -1, -1) și del L[i], deplasările afectează numai elementele deja verificate."
+      },
+      {
+        "q": "append sau +=?",
+        "a": "Pentru o singură valoare, append este mai clar. Pentru mai multe, extend și += au același efect."
+      },
+      {
+        "q": "Cum memorez metodele?",
+        "a": "Întreabă-te dacă metoda schimbă lista. Dacă da, de regulă returnează None. Excepția importantă este pop."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/liste-organizare/stiva-si-coada",
+        "label": "Stiva și coada în Python"
+      },
+      {
+        "to": "/invata/liste-organizare/operatori-si-copierea-listelor",
+        "label": "Operatori pentru liste și copierea corectă"
+      },
+      {
+        "to": "/invata/subprograme/introducere-poo-clase-obiecte",
+        "label": "Clase, obiecte și metode"
+      }
+    ]
+  },
+  {
+    "slug": "stiva-si-coada",
+    "chapterSlug": "liste-organizare",
+    "title": "Stiva și coada în Python: LIFO, FIFO, append, pop și deque",
+    "description": "Ce sunt stiva și coada, cum le implementezi cu o listă, când folosești deque și cum rezolvi problema parantezelor corecte.",
+    "intro": [
+      "Uneori nu avem voie să luăm orice element dintr-o listă. Dintr-un teanc de farfurii o luăm pe cea de sus, iar la un ghișeu este servit cel care a venit primul. Aceste reguli de acces definesc două structuri: stiva și coada.",
+      "Ambele se pot construi cu liste Python. Restricția nu este impusă de limbaj, ci este o regulă pe care o respectăm noi, pentru că descrie exact problema."
+    ],
+    "sections": [
+      {
+        "title": "Două reguli de acces",
+        "paragraphs": [
+          "Într-o stivă adăugăm și scoatem elemente la același capăt, numit vârf. Ultimul element introdus este primul scos. Regula se numește LIFO, de la Last In, First Out.",
+          "Într-o coadă adăugăm la un capăt și scoatem de la celălalt. Primul element introdus este primul scos. Regula se numește FIFO, de la First In, First Out.",
+          "Dacă introducem 4, 7, 9, din stivă ies în ordinea 9, 7, 4, iar din coadă în ordinea 4, 7, 9. Figura 1 compară cele două structuri."
+        ],
+        "figure": {
+          "src": "/images/lectii/stiva-coada-lifo-fifo.svg",
+          "alt": "Stânga: o stivă cu 4 la bază, 7 și 9 în vârf; 9 iese primul. Dreapta: o coadă cu 4 în față, apoi 7 și 9; 4 iese primul, iar elementele noi intră în spate.",
+          "caption": "Figura 1. Stiva folosește un singur capăt, coada le folosește pe amândouă.",
+          "width": 720,
+          "height": 360
+        }
+      },
+      {
+        "title": "Stiva: append și pop",
+        "paragraphs": [
+          "Vârful stivei este sfârșitul listei. Adăugăm cu append și scoatem cu pop fără argument. Ambele operații sunt rapide, deoarece nu deplasează alte elemente.",
+          "Elementul din vârf poate fi consultat fără să îl scoatem, cu S[-1].",
+          "Butonul de anulare al unui editor funcționează așa: fiecare acțiune se pune în stivă, iar anularea o scoate pe ultima."
+        ],
+        "code": "S = []\nfor x in 4, 7, 9:\n    S.append(x)\nprint(\"Vârful:\", S[-1])\nwhile S:\n    print(S.pop(), end=\" \")\nprint()\nprint(S)",
+        "output": "Vârful: 9\n9 7 4\n[]"
+      },
+      {
+        "title": "Greșeala de evitat: extragerea din structura goală",
+        "paragraphs": [
+          "Dintr-o stivă goală nu avem ce scoate. Apelul pop produce eroarea IndexError, la fel și citirea lui S[-1].",
+          "Înainte de fiecare extragere verificăm dacă structura conține elemente, cu if S: sau while S:."
+        ],
+        "warning": "Program greșit. A doua extragere se face dintr-o stivă goală. Verifică întâi cu if S:.",
+        "code": "# PROGRAM GREȘIT\nS = [5]\nprint(S.pop())\nprint(S.pop())    # GREȘIT: stiva este deja goală",
+        "output": "5\nIndexError: pop from empty list"
+      },
+      {
+        "title": "Coada cu o listă: pop(0)",
+        "paragraphs": [
+          "Adăugăm la sfârșit cu append și scoatem de la început cu pop(0). Primul element venit este primul servit.",
+          "Metoda este simplă, dar pop(0) deplasează toate elementele rămase. Pentru câteva zeci de elemente nu contează. Pentru sute de mii, programul devine lent."
+        ],
+        "code": "C = [\"Ana\", \"Vlad\"]\nC.append(\"Ioana\")\nprint(\"Servit:\", C.pop(0))\nC.append(\"Radu\")\nprint(\"Servit:\", C.pop(0))\nprint(\"Așteaptă:\", C)",
+        "output": "Servit: Ana\nServit: Vlad\nAșteaptă: ['Ioana', 'Radu']"
+      },
+      {
+        "title": "Coada eficientă: deque",
+        "paragraphs": [
+          "Modulul collections oferă clasa deque, care adaugă și scoate rapid la ambele capete. Metoda popleft scoate primul element, iar append adaugă la sfârșit.",
+          "Un deque se creează gol sau dintr-o listă și se verifică la fel, cu if C:. Funcția len și parcurgerea cu for funcționează ca la liste.",
+          "Este alegerea potrivită pentru cozi, de exemplu la parcurgerea grafurilor, în clasa a XI-a."
+        ],
+        "code": "from collections import deque\n\nC = deque([4, 7])\nC.append(9)\nprint(C.popleft())\nprint(C[0], len(C))\nwhile C:\n    print(C.popleft(), end=\" \")",
+        "output": "4\n7 2\n7 9"
+      },
+      {
+        "title": "Urmărirea operațiilor pas cu pas",
+        "paragraphs": [
+          "La teste apare des o succesiune de operații, iar noi trebuie să aflăm conținutul final. Scriem starea structurii după fiecare operație.",
+          "Programul de mai jos face același lucru: afișează stiva și coada după fiecare pas. Aceleași valori intră în ambele, dar ies altele."
+        ],
+        "code": "S = [10, 20]\nC = [10, 20]\nfor x in 30, 40:\n    S.append(x)\n    C.append(x)\n    print(\"intră\", x)\n    print(\"  din S iese\", S.pop(), \"și rămâne\", S)\n    print(\"  din C iese\", C.pop(0), \"și rămâne\", C)",
+        "output": "intră 30\n  din S iese 30 și rămâne [10, 20]\n  din C iese 10 și rămâne [20, 30]\nintră 40\n  din S iese 40 și rămâne [10, 20]\n  din C iese 20 și rămâne [30, 40]"
+      },
+      {
+        "title": "Paranteze închise corect",
+        "paragraphs": [
+          "O expresie cu paranteze este corectă dacă fiecare paranteză deschisă are pereche și perechile nu se încrucișează. (a + [b]) este corectă, (a + [b)] nu este.",
+          "Parcurgem textul. O paranteză deschisă intră în stivă. La una închisă, vârful stivei trebuie să fie perechea ei: ultima deschisă se închide prima, exact regula LIFO. Figura 2 urmărește un exemplu.",
+          "La final stiva trebuie să fie goală, altfel au rămas paranteze neînchise."
+        ],
+        "figure": {
+          "src": "/images/lectii/stiva-paranteze.svg",
+          "alt": "Pentru textul ( [ ] ): după primul caracter stiva conține (, după al doilea ( și [, la ] se scoate [, la ) se scoate (, iar stiva rămâne goală.",
+          "caption": "Figura 2. Fiecare paranteză închisă o scoate din stivă pe ultima deschisă.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "def corect(text):\n    S = []\n    for c in text:\n        if c in \"([\":\n            S.append(c)\n        elif c in \")]\":\n            if not S:\n                return False\n            d = S.pop()\n            if d + c not in [\"()\", \"[]\"]:\n                return False\n    return not S\n\nfor e in \"(a+[b])\", \"(a+[b)]\", \"((a)\", \"a)\":\n    print(e, corect(e))",
+        "output": "(a+[b]) True\n(a+[b)] False\n((a) False\na) False"
+      },
+      {
+        "title": "Conversia în baza 2 cu o stivă",
+        "paragraphs": [
+          "Prin împărțiri repetate la 2 obținem cifrele binare de la dreapta la stânga. Trebuie afișate în ordine inversă, iar o stivă face exact acest lucru.",
+          "Punem resturile în stivă, apoi le scoatem. Primul scos este ultimul rest, adică prima cifră a numărului.",
+          "Pentru n = 0 bucla de împărțiri nu se execută, deci tratăm cazul separat."
+        ],
+        "code": "def in_baza_2(n):\n    if n == 0:\n        return \"0\"\n    S = []\n    while n > 0:\n        S.append(n % 2)\n        n //= 2\n    rezultat = \"\"\n    while S:\n        rezultat += str(S.pop())\n    return rezultat\n\nprint(in_baza_2(13), in_baza_2(8), in_baza_2(0))",
+        "output": "1101 1000 0"
+      },
+      {
+        "title": "O problemă rezolvată: ghișeul",
+        "paragraphs": [
+          "La un ghișeu, fiecare client are nevoie de un număr de minute. Un client este servit cel mult 3 minute, apoi, dacă nu a terminat, trece la sfârșitul cozii. În ce ordine termină clienții și după cât timp?",
+          "Memorăm în coadă perechi formate din nume și minutele rămase. Scoatem primul client, îl servim, apoi fie îl declarăm terminat, fie îl adăugăm înapoi.",
+          "Calculatoarele împart în mod asemănător timpul procesorului între programe."
+        ],
+        "code": "from collections import deque\n\nC = deque([(\"Ana\", 5), (\"Vlad\", 2), (\"Ioana\", 4)])\ntimp = 0\nwhile C:\n    nume, minute = C.popleft()\n    servit = min(3, minute)\n    timp += servit\n    if minute > servit:\n        C.append((nume, minute - servit))\n    else:\n        print(nume, \"termină la minutul\", timp)",
+        "output": "Vlad termină la minutul 5\nAna termină la minutul 10\nIoana termină la minutul 11"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Valorile 1, 2 și 3 intră în stivă, apoi stiva se golește în coadă. Din stivă ies 3, 2, 1, deci coada devine [3, 2, 1].",
+          "Din coadă iese primul element venit, adică 3. Se afișează 3 [2, 1].",
+          "Trecerea printr-o stivă inversează ordinea. Trecerea printr-o coadă o păstrează."
+        ],
+        "code": "S = []\nfor x in 1, 2, 3:\n    S.append(x)\nC = []\nwhile S:\n    C.append(S.pop())\nprint(C.pop(0), C)",
+        "output": "3 [2, 1]"
+      }
+    ],
+    "pitfalls": [
+      "Scoți dintr-o structură goală fără verificare.",
+      "Folosești pop() pentru coadă. Fără argument, pop scoate ultimul element, nu primul.",
+      "Confunzi vârful stivei, S[-1], cu S[0].",
+      "Uiți să verifici la final dacă stiva parantezelor este goală.",
+      "Folosești pop(0) pentru cozi foarte lungi. Alege deque.",
+      "Parcurgi stiva cu for în loc să o golești cu while, iar ordinea obținută este cea a introducerii."
+    ],
+    "exercises": [
+      {
+        "q": "Într-o stivă goală se introduc 5, 8, 2, se scoate un element, se introduce 6 și se mai scot două. Ce rămâne?",
+        "a": "5. După introducere stiva este 5, 8, 2. Iese 2, intră 6, apoi ies 6 și 8."
+      },
+      {
+        "q": "Aceleași operații se fac într-o coadă. Ce rămâne?",
+        "a": "6. Coada este 5, 8, 2. Iese 5, intră 6, apoi ies 8 și 2."
+      },
+      {
+        "q": "Scrie o funcție care inversează o listă folosind o stivă și returnează o listă nouă.",
+        "a": "def inversa(L):\n    S = L.copy()\n    R = []\n    while S:\n        R.append(S.pop())\n    return R"
+      },
+      {
+        "q": "Este corectă expresia ([)]? De ce?",
+        "a": "Nu. La întâlnirea lui ), în vârful stivei se află [, care nu este perechea ei."
+      },
+      {
+        "q": "Ce structură folosești pentru documentele trimise la imprimantă?",
+        "a": "O coadă, deoarece se tipăresc în ordinea în care au fost trimise."
+      },
+      {
+        "q": "Cum modifici funcția corect ca să accepte și acolade?",
+        "a": "Adaugi { la parantezele deschise, } la cele închise și perechea \"{}\" în lista perechilor permise."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Există în Python o clasă numită stivă?",
+        "a": "Nu este necesară. Lista, cu append și pop, este soluția obișnuită."
+      },
+      {
+        "q": "Ce legătură are stiva cu apelurile de funcții?",
+        "a": "Fiecare apel așază un spațiu nou pe stiva de apeluri, iar funcția din vârf se termină prima. Este aceeași regulă LIFO."
+      },
+      {
+        "q": "De unde vine numele deque?",
+        "a": "De la double-ended queue, coadă cu două capete: se poate adăuga și scoate la ambele."
+      },
+      {
+        "q": "Pot folosi deque și pentru stivă?",
+        "a": "Da, cu append și pop. Pentru stive simple lista este la fel de potrivită."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/liste-organizare/liste-de-frecvente",
+        "label": "Liste de frecvențe"
+      },
+      {
+        "to": "/invata/liste-organizare/metodele-listelor",
+        "label": "Metodele listelor: append, insert, pop, remove"
+      },
+      {
+        "to": "/invata/subprograme/variabile-locale-si-globale",
+        "label": "Stiva de apeluri a funcțiilor"
+      }
+    ]
+  },
+  {
+    "slug": "liste-de-frecvente",
+    "chapterSlug": "liste-organizare",
+    "title": "Liste de frecvențe în Python: numărarea aparițiilor fiecărei valori",
+    "description": "Cum construiești o listă de frecvențe, cum afli valoarea cea mai frecventă, valorile lipsă și valorile distincte și când metoda nu este potrivită.",
+    "intro": [
+      "De câte ori apare fiecare notă? Ce cifre lipsesc dintr-un număr? Care este cel mai vândut produs? Toate aceste întrebări se rezolvă cu aceeași idee: păstrăm câte un contor pentru fiecare valoare posibilă.",
+      "Contoarele stau într-o listă, iar poziția în listă este chiar valoarea numărată. O singură parcurgere a datelor este suficientă pentru toate răspunsurile."
+    ],
+    "sections": [
+      {
+        "title": "Ideea: poziția este valoarea",
+        "paragraphs": [
+          "Într-o listă de frecvențe F, elementul F[x] arată de câte ori apare valoarea x. Dacă valorile sunt între 0 și 5, lista are 6 elemente, cu pozițiile de la 0 la 5.",
+          "Pentru datele 2, 4, 2, 5, 4, 2, valoarea 2 apare de trei ori, deci F[2] = 3. Valorile care lipsesc au frecvența 0. Figura 1 arată corespondența.",
+          "Lista de frecvențe nu păstrează ordinea datelor, ci numai numărul aparițiilor."
+        ],
+        "figure": {
+          "src": "/images/lectii/lista-de-frecvente.svg",
+          "alt": "Datele 2, 4, 2, 5, 4, 2. Lista F are pozițiile 0-5 și valorile 0, 0, 3, 0, 2, 1. Poziția 2 conține 3, deoarece valoarea 2 apare de trei ori.",
+          "caption": "Figura 1. Valoarea citită devine poziție, iar contorul de pe acea poziție crește.",
+          "width": 720,
+          "height": 340
+        }
+      },
+      {
+        "title": "Construirea listei",
+        "paragraphs": [
+          "Creăm lista cu zerouri, [0] * (valoarea maximă + 1). Plusul este necesar deoarece pozițiile încep de la 0.",
+          "Parcurgem datele și, pentru fiecare valoare x, executăm F[x] += 1. Nu căutăm nimic și nu comparăm nimic: valoarea ne duce direct la contorul ei.",
+          "Varianta cu L.count(x) apelată pentru fiecare valoare posibilă dă același rezultat, dar parcurge lista de fiecare dată."
+        ],
+        "code": "note = [7, 10, 8, 7, 9, 10, 7]\nF = [0] * 11\nfor x in note:\n    F[x] += 1\nprint(F)\nfor x in range(1, 11):\n    if F[x] > 0:\n        print(\"Nota\", x, \"- apariții:\", F[x])",
+        "output": "[0, 0, 0, 0, 0, 0, 0, 3, 1, 1, 2]\nNota 7 - apariții: 3\nNota 8 - apariții: 1\nNota 9 - apariții: 1\nNota 10 - apariții: 2"
+      },
+      {
+        "title": "Greșeala de evitat: lista prea scurtă",
+        "paragraphs": [
+          "Pentru note de la 1 la 10, o listă cu 10 elemente are pozițiile de la 0 la 9. Nota 10 cere poziția 10, care nu există, iar programul se oprește.",
+          "Dimensiunea corectă este valoarea maximă posibilă plus 1. Poziția 0 rămâne nefolosită, dar formula F[nota] este mult mai clară decât F[nota - 1]."
+        ],
+        "warning": "Program greșit. Lista are pozițiile 0-9. Pentru valori până la 10 creează [0] * 11.",
+        "code": "# PROGRAM GREȘIT\nF = [0] * 10    # GREȘIT: pentru nota 10 este nevoie de 11 elemente\nfor nota in 7, 9, 10:\n    F[nota] += 1\nprint(F)",
+        "output": "IndexError: list index out of range"
+      },
+      {
+        "title": "Frecvența cifrelor unui număr",
+        "paragraphs": [
+          "Cifrele sunt valori între 0 și 9, deci lista are întotdeauna 10 elemente. Nu avem nevoie să memorăm cifrele: le numărăm pe măsură ce le extragem.",
+          "Funcția returnează lista de frecvențe, pe care o putem folosi pentru mai multe întrebări. Pentru n = 0 numărăm cifra 0, tratată separat."
+        ],
+        "code": "def frecvente_cifre(n):\n    F = [0] * 10\n    if n == 0:\n        F[0] = 1\n    while n > 0:\n        F[n % 10] += 1\n        n //= 10\n    return F\n\nprint(frecvente_cifre(3533))\nprint(frecvente_cifre(2026)[2])",
+        "output": "[0, 0, 0, 3, 0, 1, 0, 0, 0, 0]\n2"
+      },
+      {
+        "title": "Valoarea cea mai frecventă",
+        "paragraphs": [
+          "Frecvența maximă este max(F). Valoarea căutată este poziția pe care se află acest maxim, adică F.index(max(F)).",
+          "Metoda index găsește prima poziție, deci la egalitate obținem cea mai mică valoare. Pentru toate valorile cu frecvență maximă facem o parcurgere.",
+          "Nu confunda cele două rezultate: max(F) este un număr de apariții, iar poziția lui este valoarea."
+        ],
+        "code": "nivel = [2, 4, 2, 5, 4, 1]\nF = [0] * 6\nfor x in nivel:\n    F[x] += 1\nm = max(F)\nprint(\"Frecvența maximă:\", m)\nprint(\"Prima valoare:\", F.index(m))\nfor x in range(6):\n    if F[x] == m:\n        print(x, end=\" \")",
+        "output": "Frecvența maximă: 2\nPrima valoare: 2\n2 4"
+      },
+      {
+        "title": "Valori lipsă și valori distincte",
+        "paragraphs": [
+          "O valoare lipsește dacă frecvența ei este 0. O valoare apare cel puțin o dată dacă frecvența este mai mare decât 0.",
+          "Parcurgerea listei F afișează valorile distincte deja în ordine crescătoare, fără nicio sortare.",
+          "În exemplu, produsele au coduri de la 1 la 9, iar codurile vândute sunt într-un fișier. Căutarea începe de la 1, deoarece codul 0 nu există."
+        ],
+        "code": "# fișierul vandute.txt conține:\n# 3 5 7 3\n# 8 2 7 3\n\nF = [0] * 10\nwith open(\"vandute.txt\") as f:\n    for x in f.read().split():\n        F[int(x)] += 1\nlipsa = []\nvandute = []\nfor cod in range(1, 10):\n    if F[cod] == 0:\n        lipsa.append(cod)\n    else:\n        vandute.append(cod)\nprint(\"Vândute:\", vandute)\nprint(\"Nevândute:\", lipsa)",
+        "output": "Vândute: [2, 3, 5, 7, 8]\nNevândute: [1, 4, 6, 9]"
+      },
+      {
+        "title": "Intervale care nu încep de la 0",
+        "paragraphs": [
+          "Temperaturile dintr-o lună de iarnă pot fi între −20 și 20. O poziție negativă ar însemna, în Python, un element numărat de la sfârșit, deci frecvențele s-ar amesteca.",
+          "Deplasăm valorile: temperatura t se numără pe poziția t + 20. Lista are 41 de elemente. La afișare facem drumul invers: poziția p corespunde temperaturii p - 20.",
+          "Aceeași idee economisește memorie pentru un interval precum 2000-2030: folosim poziția an - 2000 și numai 31 de elemente."
+        ],
+        "code": "temperaturi = [-3, 0, 2, -3, -20, 2, -3]\nF = [0] * 41\nfor t in temperaturi:\n    F[t + 20] += 1\nfor p in range(41):\n    if F[p] > 0:\n        print(p - 20, \"grade:\", F[p])",
+        "output": "-20 grade: 1\n-3 grade: 3\n0 grade: 1\n2 grade: 2"
+      },
+      {
+        "title": "Două numere cu aceleași cifre",
+        "paragraphs": [
+          "Numerele 1223 și 3212 sunt formate din aceleași cifre, așezate în altă ordine. Le recunoaștem după listele de frecvențe, care sunt egale.",
+          "Comparăm direct listele cu ==. Fără frecvențe ar trebui să căutăm pentru fiecare cifră o pereche și să ținem minte ce am folosit."
+        ],
+        "code": "def frecvente_cifre(n):\n    F = [0] * 10\n    while n > 0:\n        F[n % 10] += 1\n        n //= 10\n    return F\n\ndef aceleasi_cifre(a, b):\n    return frecvente_cifre(a) == frecvente_cifre(b)\n\nprint(aceleasi_cifre(1223, 3212))\nprint(aceleasi_cifre(1223, 1233))",
+        "output": "True\nFalse"
+      },
+      {
+        "title": "O problemă rezolvată: cel mai mare număr din cifrele date",
+        "paragraphs": [
+          "Rearanjăm cifrele unui număr astfel încât să obținem cel mai mare număr posibil. Cifrele mari trebuie să fie în față.",
+          "Parcurgem cifrele de la 9 la 0 și adăugăm fiecare cifră de F[c] ori, cu formula cunoscută r = r * 10 + c.",
+          "Pentru 40271 obținem 74210."
+        ],
+        "code": "def cel_mai_mare(n):\n    F = [0] * 10\n    while n > 0:\n        F[n % 10] += 1\n        n //= 10\n    r = 0\n    for c in range(9, -1, -1):\n        for k in range(F[c]):\n            r = r * 10 + c\n    return r\n\nprint(cel_mai_mare(40271))\nprint(cel_mai_mare(5055))",
+        "output": "74210\n5550"
+      },
+      {
+        "title": "Când metoda nu este potrivită",
+        "paragraphs": [
+          "Valorile trebuie să fie numere întregi dintr-un interval cunoscut și nu prea mare. Pentru coduri numerice de 13 cifre, lista ar avea nevoie de mii de miliarde de elemente.",
+          "Pentru numere reale sau texte, valoarea nu poate fi poziție. În astfel de situații folosim dicționare, studiate în clasa a X-a, care păstrează contoare numai pentru valorile întâlnite.",
+          "Dacă ne interesează o singură valoare, L.count(x) este suficient."
+        ]
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Se numără cifrele lui 72227: cifra 2 apare de 3 ori, iar 7 de 2 ori.",
+          "Bucla afișează fiecare cifră prezentă, urmată de frecvența ei, în ordinea crescătoare a cifrelor.",
+          "Se afișează 2372, adică „2 de 3 ori, 7 de 2 ori”."
+        ],
+        "code": "n = 72227\nF = [0] * 10\nwhile n > 0:\n    F[n % 10] += 1\n    n //= 10\nfor c in range(10):\n    if F[c] > 0:\n        print(c, F[c], sep=\"\", end=\"\")",
+        "output": "2372"
+      }
+    ],
+    "pitfalls": [
+      "Creezi lista cu un element mai puțin decât este nevoie.",
+      "Confunzi valoarea x cu frecvența F[x].",
+      "Scrii F[x] = 1 în loc de F[x] += 1. Afli numai dacă valoarea există.",
+      "Folosești valori negative ca poziții. Python nu dă eroare, dar numără pe alt loc.",
+      "Uiți că poziția 0 poate să nu corespundă unei valori valide, de exemplu la note.",
+      "Apelezi L.count(x) într-o buclă pentru fiecare valoare, deși o singură parcurgere este suficientă."
+    ],
+    "exercises": [
+      {
+        "q": "Ce listă de frecvențe se obține pentru valorile 1, 3, 1, 0, 3, 1, aflate în intervalul [0, 4]?",
+        "a": "[1, 3, 0, 2, 0]"
+      },
+      {
+        "q": "Câte elemente trebuie să aibă lista de frecvențe pentru numere de cel mult patru cifre?",
+        "a": "10000, cu pozițiile de la 0 la 9999."
+      },
+      {
+        "q": "Scrie o funcție care returnează câte cifre distincte are un număr natural nenul.",
+        "a": "def cifre_distincte(n):\n    F = [0] * 10\n    while n > 0:\n        F[n % 10] += 1\n        n //= 10\n    nr = 0\n    for x in F:\n        if x > 0:\n            nr += 1\n    return nr"
+      },
+      {
+        "q": "Un elev are note de la 1 la 10 în lista F, construită ca în lecție. Cum afli suma notelor folosind numai F?",
+        "a": "suma = 0\nfor x in range(1, 11):\n    suma += x * F[x]"
+      },
+      {
+        "q": "Un număr este palindromizabil dacă cifrele lui pot fi rearanjate într-un palindrom. Ce condiție trebuie să îndeplinească lista de frecvențe? Zerourile de la început nu se iau în considerare.",
+        "a": "Cel mult o cifră are frecvența impară. Aceasta se așază în mijloc."
+      },
+      {
+        "q": "Ce afișează sum(F), dacă F este lista de frecvențe a unei liste L?",
+        "a": "Numărul de elemente ale listei L, deoarece fiecare element a mărit un contor cu 1."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Lista de frecvențe se numește și vector de frecvență?",
+        "a": "Da. Termenul vector de frecvență este folosit des în culegeri și la examene. În Python îl reprezentăm printr-o listă."
+      },
+      {
+        "q": "Pot număra și litere?",
+        "a": "Da. Litera se transformă în poziție cu ord(c) - ord(\"a\"), iar lista are 26 de elemente. Funcțiile ord și chr se studiază la șiruri de caractere."
+      },
+      {
+        "q": "Ce este Counter?",
+        "a": "O clasă din modulul collections care numără automat aparițiile. Este utilă după ce ai înțeles cum funcționează numărarea."
+      },
+      {
+        "q": "Pot afla frecvențele fără să memorez datele?",
+        "a": "Da. Mărim contorul imediat după citirea fiecărei valori, ca în exemplul cu fișierul."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/generare-sortare/sortarea-cu-lista-de-frecvente",
+        "label": "Sortarea cu listă de frecvențe"
+      },
+      {
+        "to": "/invata/liste-organizare/citirea-si-parcurgerea-listelor",
+        "label": "Citirea și parcurgerea listelor"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+        "label": "Cifrele unui număr în Python"
+      }
+    ]
+  },
+  {
+    "slug": "generarea-listelor",
+    "chapterSlug": "generare-sortare",
+    "title": "Generarea listelor în Python: formule, condiții, recurențe și comprehensiune",
+    "description": "Cum construiești o listă după o regulă: pătrate, numere cu o proprietate, cifrele unui număr, Fibonacci, plus forma scurtă [expresie for x in ...].",
+    "intro": [
+      "Nu toate listele vin din date citite. Uneori elementele se obțin dintr-o regulă: pătratele numerelor, numerele prime până la n sau un șir în care fiecare termen depinde de cei dinaintea lui.",
+      "Schema este mereu aceeași: pornim de la lista vidă și adăugăm elemente cu append. Diferă numai felul în care obținem elementul următor."
+    ],
+    "sections": [
+      {
+        "title": "Elemente date de o formulă",
+        "paragraphs": [
+          "Fiecare element se calculează direct din indicele lui. Pentru primele n pătrate, elementul corespunzător lui i este i * i.",
+          "Cu range controlăm valorile lui i. Pornim de la 1 și mergem până la n inclusiv, deci scriem range(1, n + 1).",
+          "Schimbând formula obținem alte liste: 2 * i pentru numere pare, 2 ** i pentru puterile lui 2."
+        ],
+        "code": "n = 7\nL = []\nfor i in range(1, n + 1):\n    L.append(i * i)\nprint(L)",
+        "output": "[1, 4, 9, 16, 25, 36, 49]"
+      },
+      {
+        "title": "Elemente cu o proprietate dată",
+        "paragraphs": [
+          "Trecem prin toate valorile posibile și le păstrăm numai pe cele care respectă condiția. De obicei nu știm dinainte câte vor fi.",
+          "Verificarea stă într-o funcție separată, astfel încât generarea rămâne scurtă. Aici alegem numerele prime dintr-un interval."
+        ],
+        "code": "def prim(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\nL = []\nfor x in range(10, 40):\n    if prim(x):\n        L.append(x)\nprint(L)",
+        "output": "[11, 13, 17, 19, 23, 29, 31, 37]"
+      },
+      {
+        "title": "Forma scurtă: comprehensiunea listelor",
+        "paragraphs": [
+          "Cele trei rânduri de mai sus, lista vidă, for și append, se pot scrie într-unul singur: [expresie for x in valori]. Se citește „expresia, pentru fiecare x din valori”.",
+          "Condiția se adaugă la sfârșit: [expresie for x in valori if condiție]. Se păstrează numai valorile pentru care condiția este adevărată.",
+          "Folosim forma scurtă pentru reguli simple. Dacă expresia devine greu de citit, bucla obișnuită este mai bună."
+        ],
+        "code": "patrate = [i * i for i in range(1, 8)]\nprint(patrate)\npare = [x for x in [3, 8, 5, 12, 6] if x % 2 == 0]\nprint(pare)\nprint([x // 2 for x in pare])",
+        "output": "[1, 4, 9, 16, 25, 36, 49]\n[8, 12, 6]\n[4, 6, 3]"
+      },
+      {
+        "title": "Lista cifrelor unui număr",
+        "paragraphs": [
+          "Cifrele se obțin cu % și //, de la dreapta la stânga. Lista construită cu append are deci ordinea inversă față de scrierea numărului.",
+          "Apelăm reverse la final. Am putea insera fiecare cifră pe poziția 0, dar inserările deplasează mereu toate elementele.",
+          "Pentru n = 0 lista trebuie să fie [0], caz tratat separat."
+        ],
+        "code": "def cifre(n):\n    if n == 0:\n        return [0]\n    L = []\n    while n > 0:\n        L.append(n % 10)\n        n //= 10\n    L.reverse()\n    return L\n\nprint(cifre(58320))\nprint(cifre(0))",
+        "output": "[5, 8, 3, 2, 0]\n[0]"
+      },
+      {
+        "title": "Șiruri recurente",
+        "paragraphs": [
+          "Într-un șir recurent, fiecare termen se calculează din cei anteriori. Avem nevoie de unul sau mai mulți termeni de pornire și de o relație.",
+          "Exemplu: primul termen este 3, iar fiecare termen următor este dublul celui dinainte, minus 1. Termenul precedent este mereu ultimul din listă, L[-1], cum arată figura 1.",
+          "Lista păstrează toți termenii, deci îi putem afișa sau verifica ulterior."
+        ],
+        "figure": {
+          "src": "/images/lectii/liste-recurenta.svg",
+          "alt": "Lista începe cu 3. Fiecare termen se obține din ultimul prin formula 2 ori L[-1] minus 1: 3, 5, 9, 17, 33.",
+          "caption": "Figura 1. Termenul nou se calculează din ultimul element al listei.",
+          "width": 720,
+          "height": 280
+        },
+        "code": "n = 6\nL = [3]\nwhile len(L) < n:\n    L.append(2 * L[-1] - 1)\nprint(L)",
+        "output": "[3, 5, 9, 17, 33, 65]"
+      },
+      {
+        "title": "Șirul lui Fibonacci",
+        "paragraphs": [
+          "Primii doi termeni sunt 1 și 1, iar fiecare dintre următorii este suma celor doi dinaintea lui. În listă, aceștia sunt L[-1] și L[-2].",
+          "Funcția returnează primii n termeni. Pentru n = 1 bucla nu se execută, dar lista are deja doi termeni, de aceea returnăm L[:n].",
+          "Fără listă am folosi numai două variabile. Lista este utilă când avem nevoie de toți termenii."
+        ],
+        "code": "def fibonacci(n):\n    L = [1, 1]\n    while len(L) < n:\n        L.append(L[-1] + L[-2])\n    return L[:n]\n\nprint(fibonacci(10))\nprint(fibonacci(1))",
+        "output": "[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\n[1]"
+      },
+      {
+        "title": "Greșeala de evitat: atribuirea pe o poziție inexistentă",
+        "paragraphs": [
+          "Lista vidă nu are poziția 0, deci L[0] = 1 produce o eroare. Atribuirea modifică un element existent, nu creează unul nou.",
+          "Avem două soluții: adăugăm cu append sau creăm de la început o listă de lungime n, cu [0] * n, apoi completăm pozițiile."
+        ],
+        "warning": "Program greșit. Într-o listă vidă nu poți atribui pe poziția i. Folosește append sau pornește de la [0] * 5.",
+        "code": "# PROGRAM GREȘIT\nL = []\nfor i in range(5):\n    L[i] = i * i    # GREȘIT: poziția i nu există\nprint(L)",
+        "output": "IndexError: list assignment index out of range"
+      },
+      {
+        "title": "Numerele prime cu ciurul lui Eratostene",
+        "paragraphs": [
+          "Pentru toate numerele prime până la n există o metodă mai rapidă decât verificarea fiecăruia. Pornim de la o listă în care toate numerele sunt considerate prime, apoi tăiem multiplii.",
+          "Elementul e_prim[x] răspunde la întrebarea „este x prim?”. Pentru fiecare d rămas netăiat, marcăm cu False multiplii d · d, d · (d + 1) și așa mai departe. Multiplii mai mici au fost tăiați deja.",
+          "Este suficient să mergem cu d până la radical din n."
+        ],
+        "code": "def ciur(n):\n    e_prim = [True] * (n + 1)\n    e_prim[0] = e_prim[1] = False\n    d = 2\n    while d * d <= n:\n        if e_prim[d]:\n            for m in range(d * d, n + 1, d):\n                e_prim[m] = False\n        d += 1\n    return [x for x in range(n + 1) if e_prim[x]]\n\nprint(ciur(50))",
+        "output": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]"
+      },
+      {
+        "title": "O problemă rezolvată: scăderea vecinilor",
+        "paragraphs": [
+          "Dintr-o listă de n numere formăm lista diferențelor dintre vecini, care are n − 1 elemente. Repetăm până rămâne un singur număr și afișăm fiecare etapă.",
+          "La fiecare pas generăm o listă nouă din cea curentă, apoi o înlocuim. Folosim valoarea absolută, ca rezultatele să fie naturale.",
+          "Bucla se oprește când lista are un element, deci se execută de n − 1 ori."
+        ],
+        "code": "L = [7, 3, 10, 4]\nwhile len(L) > 1:\n    L = [abs(L[i] - L[i + 1]) for i in range(len(L) - 1)]\n    print(L)",
+        "output": "[4, 7, 6]\n[3, 1]\n[2]"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Lista pornește cu 1 și 2. La fiecare pas se adaugă produsul ultimelor două elemente, micșorat cu 1.",
+          "i = 0: 2 · 1 − 1 = 1. i = 1: 1 · 2 − 1 = 1. i = 2: 1 · 1 − 1 = 0. i = 3: 0 · 1 − 1 = −1.",
+          "Lista este [1, 2, 1, 1, 0, -1], iar expresia finală păstrează numai valorile pozitive: [1, 2, 1, 1]."
+        ],
+        "code": "L = [1, 2]\nfor i in range(4):\n    L.append(L[-1] * L[-2] - 1)\nprint(L)\nprint([x for x in L if x > 0])",
+        "output": "[1, 2, 1, 1, 0, -1]\n[1, 2, 1, 1]"
+      }
+    ],
+    "pitfalls": [
+      "Atribui pe o poziție care nu există încă.",
+      "Scrii range(1, n) și pierzi ultimul termen.",
+      "Uiți termenii de pornire ai unui șir recurent. L[-1] dintr-o listă vidă produce IndexError.",
+      "Uiți că cifrele obținute cu % 10 vin în ordine inversă.",
+      "Folosești o comprehensiune numai ca să afișezi valori. Pentru afișare este potrivit for.",
+      "Pui condiția la începutul comprehensiunii. Forma de filtrare are if la sfârșit."
+    ],
+    "exercises": [
+      {
+        "q": "Construiește lista multiplilor lui 3 mai mici decât 30, începând cu 3.",
+        "a": "L = list(range(3, 30, 3))"
+      },
+      {
+        "q": "Scrie, ca o comprehensiune, lista cuburilor numerelor impare de la 1 la 9.",
+        "a": "[i ** 3 for i in range(1, 10, 2)]"
+      },
+      {
+        "q": "Scrie o funcție care returnează lista divizorilor unui număr natural nenul.",
+        "a": "def divizori(n):\n    return [d for d in range(1, n + 1) if n % d == 0]"
+      },
+      {
+        "q": "Un șir are primii termeni 3 și 5, iar fiecare termen următor este dublul ultimului minus penultimul. Care sunt primii 5 termeni?",
+        "a": "3, 5, 7, 9, 11. În program: L.append(2 * L[-1] - L[-2])."
+      },
+      {
+        "q": "Scrie o funcție care construiește un număr din lista cifrelor lui.",
+        "a": "def numar(L):\n    n = 0\n    for c in L:\n        n = n * 10 + c\n    return n"
+      },
+      {
+        "q": "Ce listă produce [x for x in range(20) if x % 4 == 1]?",
+        "a": "[1, 5, 9, 13, 17]"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Comprehensiunea este mai rapidă decât append?",
+        "a": "De obicei puțin mai rapidă, dar diferența contează numai pentru liste foarte lungi. O alegem pentru claritate."
+      },
+      {
+        "q": "Pot folosi două bucle într-o comprehensiune?",
+        "a": "Da, de exemplu [i * j for i in range(1, 4) for j in range(1, 4)]. Prima buclă scrisă este cea exterioară."
+      },
+      {
+        "q": "De ce range(5) nu este o listă?",
+        "a": "Obiectul range produce valorile pe rând, fără să le memoreze pe toate. Dacă ai nevoie de listă, scrie list(range(5))."
+      },
+      {
+        "q": "Cum generez o listă cu numere aleatoare?",
+        "a": "Cu modulul random: [random.randint(1, 100) for i in range(10)]. La fiecare rulare rezultatul este altul."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/generare-sortare/sort-si-sorted",
+        "label": "sort() și sorted() în Python"
+      },
+      {
+        "to": "/invata/liste-organizare/metodele-listelor",
+        "label": "Metodele listelor"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr și numere prime"
+      }
+    ]
+  },
+  {
+    "slug": "sort-si-sorted",
+    "chapterSlug": "generare-sortare",
+    "title": "sort() și sorted() în Python: sortare crescătoare, descrescătoare și cu key",
+    "description": "Care este diferența dintre metoda sort și funcția sorted, cum sortezi descrescător, după un criteriu propriu și cum obții un clasament.",
+    "intro": [
+      "O listă ordonată răspunde ușor la multe întrebări: care sunt primele trei punctaje, care este valoarea din mijloc, ce valori se repetă. Python are două unelte gata făcute pentru sortare: metoda sort și funcția sorted.",
+      "Ele fac aceeași treabă, dar au efecte diferite asupra listei. În lecțiile următoare vom scrie și noi algoritmi de sortare, ca să înțelegem ce se petrece în interior."
+    ],
+    "sections": [
+      {
+        "title": "Metoda sort modifică lista",
+        "paragraphs": [
+          "Apelul L.sort() așază elementele în ordine crescătoare, chiar în lista L. Ordinea inițială se pierde.",
+          "Metoda returnează None, ca toate metodele care modifică lista. O scriem singură pe rând, fără atribuire."
+        ],
+        "code": "L = [12, 5, 18, 9]\nL.sort()\nprint(L)\nprint(\"Minim:\", L[0], \"Maxim:\", L[-1])",
+        "output": "[5, 9, 12, 18]\nMinim: 5 Maxim: 18"
+      },
+      {
+        "title": "Funcția sorted returnează o listă nouă",
+        "paragraphs": [
+          "Apelul sorted(L) construiește o listă ordonată și lasă lista L neschimbată. Rezultatul trebuie memorat sau folosit imediat.",
+          "O alegem când avem nevoie și de ordinea inițială, de exemplu ordinea în care au fost introduse datele. Figura 1 compară cele două variante.",
+          "Funcția acceptă și alte obiecte care pot fi parcurse, de exemplu un șir de caractere, dar rezultatul este mereu o listă."
+        ],
+        "figure": {
+          "src": "/images/lectii/sort-vs-sorted.svg",
+          "alt": "L.sort() transformă lista 12, 5, 18, 9 în 5, 9, 12, 18 și returnează None. sorted(L) lasă lista L neschimbată și returnează o listă nouă, 5, 9, 12, 18.",
+          "caption": "Figura 1. Metoda schimbă lista, funcția creează alta.",
+          "width": 720,
+          "height": 330
+        },
+        "code": "L = [12, 5, 18, 9]\nS = sorted(L)\nprint(S)\nprint(L)\nprint(sorted(\"python\"))",
+        "output": "[5, 9, 12, 18]\n[12, 5, 18, 9]\n['h', 'n', 'o', 'p', 't', 'y']"
+      },
+      {
+        "title": "Greșeala de evitat: L = L.sort()",
+        "paragraphs": [
+          "Metoda sort sortează lista, apoi returnează None. Atribuirea pune None în L, iar lista ordonată nu mai poate fi folosită.",
+          "Avem două forme corecte: L.sort(), fără atribuire, sau L = sorted(L)."
+        ],
+        "warning": "Program greșit. Lista s-a pierdut. Scrie L.sort() sau L = sorted(L).",
+        "code": "# PROGRAM GREȘIT\nL = [3, 1, 2]\nL = L.sort()    # GREȘIT: sort returnează None\nprint(L)",
+        "output": "None"
+      },
+      {
+        "title": "Ordine descrescătoare",
+        "paragraphs": [
+          "Parametrul reverse=True cere ordinea descrescătoare și funcționează pentru ambele variante.",
+          "Metoda reverse() are alt efect: inversează ordinea existentă, fără să sorteze. Pentru o listă neordonată, rezultatul este tot neordonat.",
+          "După o sortare crescătoare, reverse() dă ordinea descrescătoare, deci sort() urmat de reverse() este echivalent, dar mai lung."
+        ],
+        "code": "L = [7, 10, 4, 9]\nprint(sorted(L, reverse=True))\nM = L.copy()\nM.reverse()\nprint(M)\nprint(L)",
+        "output": "[10, 9, 7, 4]\n[9, 4, 10, 7]\n[7, 10, 4, 9]"
+      },
+      {
+        "title": "Primele k valori dintr-un clasament",
+        "paragraphs": [
+          "După sortarea descrescătoare, primele k elemente formează podiumul: S[:k]. Dacă sunt mai puțin de k valori, slicing-ul le ia pe toate, fără eroare.",
+          "Ultimele k dintr-o listă sortată descrescător sunt cele mai mici, în ordine descrescătoare. Pentru a le afișa crescător sortăm lista altfel sau inversăm porțiunea."
+        ],
+        "code": "punctaje = [85, 40, 92, 67, 100, 55]\nk = 3\nS = sorted(punctaje, reverse=True)\nprint(\"Cele mai mari:\", S[:k])\nprint(\"Cele mai mici:\", sorted(punctaje)[:k])",
+        "output": "Cele mai mari: [100, 92, 85]\nCele mai mici: [40, 55, 67]"
+      },
+      {
+        "title": "Mediana: valoarea din mijloc",
+        "paragraphs": [
+          "Mediana împarte datele ordonate în două părți egale. Pentru un număr impar de valori este elementul din mijloc. Pentru un număr par este media celor două din mijloc.",
+          "Spre deosebire de medie, mediana nu este influențată mult de o valoare extremă. În exemplu, un singur salariu foarte mare ridică media, dar nu schimbă mediana."
+        ],
+        "code": "def mediana(L):\n    S = sorted(L)\n    n = len(S)\n    if n % 2 == 1:\n        return S[n // 2]\n    return (S[n // 2 - 1] + S[n // 2]) / 2\n\nv = [3, 4, 5, 4, 30]\nprint(\"Media:\", sum(v) / len(v), \"Mediana:\", mediana(v))\nprint(mediana([8, 2, 6, 4]))",
+        "output": "Media: 9.2 Mediana: 4\n5.0"
+      },
+      {
+        "title": "Sortarea după un criteriu: key",
+        "paragraphs": [
+          "Parametrul key primește o funcție. Python o apelează pentru fiecare element și compară rezultatele, nu elementele. Funcția se scrie fără paranteze.",
+          "Cu key=abs sortăm după valoarea absolută, iar cu key=len șirurile după lungime. Putem scrie și funcția noastră, de exemplu ultima cifră.",
+          "Elementele cu aceeași cheie rămân în ordinea în care erau. Spunem că sortarea este stabilă."
+        ],
+        "code": "def ultima_cifra(x):\n    return x % 10\n\nprint(sorted([-7, 3, -1, 5], key=abs))\nprint(sorted([41, 12, 93, 21, 52], key=ultima_cifra))\nprint(sorted([\"portocală\", \"măr\", \"caisă\"], key=len))",
+        "output": "[-1, 3, 5, -7]\n[41, 21, 12, 52, 93]\n['măr', 'caisă', 'portocală']"
+      },
+      {
+        "title": "Greșeala de evitat: valori care nu se pot compara",
+        "paragraphs": [
+          "Sortarea compară elementele între ele. Un număr și un text nu pot fi comparate, deci lista amestecată produce TypeError.",
+          "Situația apare când uităm conversia unor valori citite. Soluția este să transformăm toate elementele înainte de sortare: L = [int(x) for x in L]."
+        ],
+        "warning": "Program greșit. Lista conține și numere, și text. Transformă toate valorile în numere înainte de sortare.",
+        "code": "# PROGRAM GREȘIT\nL = [30, \"7\", 12]    # GREȘIT: \"7\" este text\nL.sort()\nprint(L)",
+        "output": "TypeError: '<' not supported between instances of 'str' and 'int'"
+      },
+      {
+        "title": "Atenție la numere memorate ca text",
+        "paragraphs": [
+          "Dacă toate elementele sunt șiruri, nu apare nicio eroare, dar ordinea este cea din dicționar. Șirul \"100\" este înaintea lui \"25\", deoarece se compară întâi primul caracter.",
+          "Putem converti lista sau putem cere compararea după valoarea numerică, cu key=int."
+        ],
+        "code": "L = [\"25\", \"100\", \"9\"]\nprint(sorted(L))\nprint(sorted(L, key=int))\nprint(sorted([int(x) for x in L]))",
+        "output": "['100', '25', '9']\n['9', '25', '100']\n[9, 25, 100]"
+      },
+      {
+        "title": "O problemă rezolvată: cele mai apropiate două valori",
+        "paragraphs": [
+          "Căutăm două elemente ale listei cu diferența cât mai mică. Fără sortare ar trebui să comparăm toate perechile.",
+          "După sortare, valorile apropiate ajung alături, deci este suficient să comparăm vecinii. Pornim cu prima pereche și o înlocuim când găsim una mai apropiată.",
+          "Pentru lista din exemplu, sortată, avem 1, 8, 15, 19, 21, 30. Cea mai mică diferență este între 19 și 21."
+        ],
+        "code": "L = [15, 1, 30, 21, 8, 19]\nS = sorted(L)\na, b = S[0], S[1]\nfor i in range(1, len(S) - 1):\n    if S[i + 1] - S[i] < b - a:\n        a, b = S[i], S[i + 1]\nprint(a, b, \"diferența\", b - a)",
+        "output": "19 21 diferența 2"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "B este o listă nouă, ordonată: [2, 5, 8]. A rămâne [8, 2, 5].",
+          "A.append(1) dă [8, 2, 5, 1], apoi A.reverse() inversează ordinea: [1, 5, 2, 8]. Nu este o sortare.",
+          "B nu este afectată de modificările lui A. Se afișează [1, 5, 2, 8] [2, 5, 8]."
+        ],
+        "code": "A = [8, 2, 5]\nB = sorted(A)\nA.append(1)\nA.reverse()\nprint(A, B)",
+        "output": "[1, 5, 2, 8] [2, 5, 8]"
+      }
+    ],
+    "pitfalls": [
+      "Scrii L = L.sort().",
+      "Apelezi sorted(L) fără să memorezi rezultatul și te aștepți ca L să fie ordonată.",
+      "Confunzi reverse() cu sort(reverse=True).",
+      "Sortezi numere memorate ca texte.",
+      "Scrii key=abs() cu paranteze. Parametrul primește funcția, nu un apel.",
+      "Folosești sort() când enunțul cere explicit scrierea unui algoritm de sortare."
+    ],
+    "exercises": [
+      {
+        "q": "Ce afișează L = [4, 1, 3]; sorted(L); print(L)?",
+        "a": "[4, 1, 3]. Rezultatul lui sorted nu a fost folosit."
+      },
+      {
+        "q": "Sortează lista L descrescător, fără să o modifici.",
+        "a": "S = sorted(L, reverse=True)"
+      },
+      {
+        "q": "Scrie o funcție care elimină câte o apariție a minimului și a maximului și returnează lista ordonată. Lista are cel puțin trei elemente.",
+        "a": "def fara_extreme(L):\n    return sorted(L)[1:-1]"
+      },
+      {
+        "q": "Sortează numerele [123, 50, 9, 71] după suma cifrelor.",
+        "a": "def suma_cifre(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\nprint(sorted([123, 50, 9, 71], key=suma_cifre))\n\nSe afișează [50, 123, 71, 9]."
+      },
+      {
+        "q": "Cum verifici dacă o listă este ordonată crescător, folosind sorted?",
+        "a": "L == sorted(L)"
+      },
+      {
+        "q": "Cum verifici, după sortare, dacă o listă are valori care se repetă?",
+        "a": "def are_duplicate(L):\n    S = sorted(L)\n    for i in range(len(S) - 1):\n        if S[i] == S[i + 1]:\n            return True\n    return False"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ce algoritm folosește Python?",
+        "a": "Timsort, o combinație între sortarea prin interclasare și sortarea prin inserție. Este rapid și profită de porțiunile deja ordonate."
+      },
+      {
+        "q": "Pentru ce mai învățăm alți algoritmi?",
+        "a": "Ei dezvoltă gândirea algoritmică, apar la examene și explică de ce unele metode sunt mai rapide decât altele."
+      },
+      {
+        "q": "Cum sortez texte cu diacritice?",
+        "a": "sorted compară codurile caracterelor, deci ă, ș și ț ajung după z. Pentru ordinea din alfabetul românesc este nevoie de o cheie specială."
+      },
+      {
+        "q": "Cum se ordonează literele mari și mici?",
+        "a": "Literele mari au coduri mai mici, deci ajung înaintea celor mici. Cu key=str.lower diferența este ignorată."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/generare-sortare/sortarea-prin-selectia-minimului",
+        "label": "Sortarea prin selecția minimului"
+      },
+      {
+        "to": "/invata/generare-sortare/generarea-listelor",
+        "label": "Generarea listelor"
+      },
+      {
+        "to": "/invata/liste-organizare/metodele-listelor",
+        "label": "Metodele listelor"
+      }
+    ]
+  },
+  {
+    "slug": "sortarea-prin-selectia-minimului",
+    "chapterSlug": "generare-sortare",
+    "title": "Sortarea prin selecția minimului în Python, explicată pas cu pas",
+    "description": "Cum funcționează sortarea prin selecție, de ce sunt suficienți n − 1 pași, câte comparații se fac și cum sortezi descrescător sau două liste odată.",
+    "intro": [
+      "Dacă ai de așezat câteva cărți de joc în ordine, poți căuta cea mai mică și o pui prima, apoi cauți cea mai mică dintre cele rămase și o pui a doua. Aceasta este ideea sortării prin selecția minimului.",
+      "Scriem algoritmul treptat: întâi un singur pas, apoi toată sortarea. Numărăm comparațiile și îl adaptăm pentru alte cerințe."
+    ],
+    "sections": [
+      {
+        "title": "Ideea: o parte sortată care crește",
+        "paragraphs": [
+          "Împărțim lista în două părți. În stânga sunt elementele așezate definitiv, în dreapta cele neprelucrate. La început partea sortată este goală.",
+          "La fiecare pas găsim minimul din partea nesortată și îl interschimbăm cu primul element al acesteia. Partea sortată crește cu un element. Figura 1 urmărește lista 29, 10, 14, 37, 13.",
+          "Un element ajuns în partea sortată nu se mai mută."
+        ],
+        "figure": {
+          "src": "/images/lectii/sortare-selectie-pasi.svg",
+          "alt": "Lista 29, 10, 14, 37, 13. După pasul 1: 10, 29, 14, 37, 13. După pasul 2: 10, 13, 14, 37, 29. După pasul 3: neschimbată. După pasul 4: 10, 13, 14, 29, 37.",
+          "caption": "Figura 1. Partea colorată este sortată. La fiecare pas intră în ea minimul din rest.",
+          "width": 720,
+          "height": 420
+        }
+      },
+      {
+        "title": "Un singur pas",
+        "paragraphs": [
+          "Pentru pasul i, căutăm poziția minimului printre elementele de la i la sfârșit. Pornim cu presupunerea că minimul este chiar pe poziția i, apoi comparăm cu elementele următoare.",
+          "Reținem poziția, nu valoarea, pentru că la final trebuie să interschimbăm două elemente din listă.",
+          "Mai jos este numai pasul i = 0: valoarea 10 ajunge pe prima poziție, iar 29 îi ia locul."
+        ],
+        "code": "L = [29, 10, 14, 37, 13]\ni = 0\npoz_min = i\nfor j in range(i + 1, len(L)):\n    if L[j] < L[poz_min]:\n        poz_min = j\nprint(\"Minimul\", L[poz_min], \"este pe poziția\", poz_min)\nL[i], L[poz_min] = L[poz_min], L[i]\nprint(L)",
+        "output": "Minimul 10 este pe poziția 1\n[10, 29, 14, 37, 13]"
+      },
+      {
+        "title": "Algoritmul complet",
+        "paragraphs": [
+          "Repetăm pasul pentru i = 0, 1, ..., n − 2. Bucla exterioară alege locul de completat, cea interioară caută minimul pentru acel loc.",
+          "Funcția modifică lista primită și nu returnează nimic, la fel ca metoda sort.",
+          "Sunt suficienți n − 1 pași: după ce primele n − 1 locuri sunt completate corect, ultimul element este automat cel mai mare."
+        ],
+        "code": "def sortare_selectie(L):\n    n = len(L)\n    for i in range(n - 1):\n        poz_min = i\n        for j in range(i + 1, n):\n            if L[j] < L[poz_min]:\n                poz_min = j\n        L[i], L[poz_min] = L[poz_min], L[i]\n\nv = [29, 10, 14, 37, 13]\nsortare_selectie(v)\nprint(v)",
+        "output": "[10, 13, 14, 29, 37]"
+      },
+      {
+        "title": "Lista după fiecare pas",
+        "paragraphs": [
+          "Pentru a înțelege un algoritm de sortare, afișăm lista la sfârșitul fiecărui pas. Bara verticală separă partea sortată de rest.",
+          "La pasul al treilea minimul se află deja la locul lui. Elementul se interschimbă cu el însuși, iar lista nu se modifică.",
+          "La testele scrise se cere adesea exact acest tabel."
+        ],
+        "code": "L = [29, 10, 14, 37, 13]\nn = len(L)\nfor i in range(n - 1):\n    poz_min = i\n    for j in range(i + 1, n):\n        if L[j] < L[poz_min]:\n            poz_min = j\n    L[i], L[poz_min] = L[poz_min], L[i]\n    print(*L[:i + 1], \"|\", *L[i + 1:])",
+        "output": "10 | 29 14 37 13\n10 13 | 14 37 29\n10 13 14 | 37 29\n10 13 14 29 | 37"
+      },
+      {
+        "title": "Greșeala de evitat: compararea cu poziția",
+        "paragraphs": [
+          "Variabila poz_min este un indice. Condiția L[j] < poz_min compară o valoare din listă cu o poziție, două lucruri fără legătură.",
+          "Programul nu dă nicio eroare, dar lista rămâne nesortată. Condiția corectă compară două valori: L[j] < L[poz_min]."
+        ],
+        "warning": "Program greșit. Lista nu este sortată. Condiția corectă este L[j] < L[poz_min].",
+        "code": "# PROGRAM GREȘIT\nL = [29, 10, 14, 37, 13]\nfor i in range(len(L) - 1):\n    poz_min = i\n    for j in range(i + 1, len(L)):\n        if L[j] < poz_min:    # GREȘIT: se compară cu un indice\n            poz_min = j\n    L[i], L[poz_min] = L[poz_min], L[i]\nprint(L)",
+        "output": "[29, 10, 14, 37, 13]"
+      },
+      {
+        "title": "Câte comparații se fac",
+        "paragraphs": [
+          "La primul pas comparăm minimul cu celelalte n − 1 elemente, la al doilea cu n − 2, iar la ultimul cu unul singur. În total: (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2.",
+          "Pentru 5 elemente sunt 10 comparații, pentru 1000 sunt 499500. Numărul nu depinde de ordinea inițială: o listă deja sortată cere la fel de multe comparații.",
+          "Interschimbările sunt în schimb puține, cel mult n − 1."
+        ],
+        "code": "def comparatii(L):\n    nr = 0\n    n = len(L)\n    for i in range(n - 1):\n        p = i\n        for j in range(i + 1, n):\n            nr += 1\n            if L[j] < L[p]:\n                p = j\n        L[i], L[p] = L[p], L[i]\n    return nr\n\nprint(comparatii([5, 1, 4, 2, 3]))\nprint(comparatii([1, 2, 3, 4, 5]))\nprint(comparatii(list(range(1000))))",
+        "output": "10\n10\n499500"
+      },
+      {
+        "title": "Sortarea descrescătoare",
+        "paragraphs": [
+          "Pentru ordine descrescătoare căutăm maximul în loc de minim. Se schimbă un singur semn: > în loc de <.",
+          "Redenumim și variabila, din poz_min în poz_max. Un nume care nu mai corespunde rolului derutează la recitire."
+        ],
+        "code": "def sortare_descrescatoare(L):\n    for i in range(len(L) - 1):\n        poz_max = i\n        for j in range(i + 1, len(L)):\n            if L[j] > L[poz_max]:\n                poz_max = j\n        L[i], L[poz_max] = L[poz_max], L[i]\n\nv = [120, 95, 150, 80, 110]\nsortare_descrescatoare(v)\nprint(v)",
+        "output": "[150, 120, 110, 95, 80]"
+      },
+      {
+        "title": "Numai primele k valori",
+        "paragraphs": [
+          "Pentru un podium nu este nevoie să sortăm toată lista. După k pași, primele k locuri sunt completate corect, deci putem opri bucla exterioară.",
+          "Pentru 1000 de punctaje și k = 3 se fac aproximativ 3000 de comparații, față de aproape 500000 la sortarea completă.",
+          "Folosim min(k, len(L)), ca funcția să meargă și pentru liste mai scurte."
+        ],
+        "code": "def primele(L, k):\n    L = L.copy()\n    k = min(k, len(L))\n    for i in range(k):\n        p = i\n        for j in range(i + 1, len(L)):\n            if L[j] > L[p]:\n                p = j\n        L[i], L[p] = L[p], L[i]\n    return L[:k]\n\nprint(primele([67, 92, 40, 100, 85, 73], 3))",
+        "output": "[100, 92, 85]"
+      },
+      {
+        "title": "O problemă rezolvată: clasament cu nume",
+        "paragraphs": [
+          "Avem două liste: numele elevilor și punctajele lor, pe aceleași poziții. Dacă sortăm numai punctajele, legătura cu numele se pierde.",
+          "Soluția este să facem aceeași interschimbare în ambele liste. Comparăm punctajele, dar mutăm și numele.",
+          "La final afișăm clasamentul cu enumerate, începând de la locul 1."
+        ],
+        "code": "nume = [\"Ana\", \"Vlad\", \"Ioana\", \"Radu\"]\npuncte = [82, 95, 70, 88]\nn = len(puncte)\nfor i in range(n - 1):\n    p = i\n    for j in range(i + 1, n):\n        if puncte[j] > puncte[p]:\n            p = j\n    puncte[i], puncte[p] = puncte[p], puncte[i]\n    nume[i], nume[p] = nume[p], nume[i]\nfor loc, x in enumerate(nume, start=1):\n    print(loc, x, puncte[loc - 1])",
+        "output": "1 Vlad 95\n2 Radu 88\n3 Ana 82\n4 Ioana 70"
+      },
+      {
+        "title": "Exemplu rezolvat: starea după doi pași",
+        "paragraphs": [
+          "Lista este [8, 3, 9, 1, 5]. La primul pas minimul este 1, pe poziția 3. Se interschimbă cu 8: [1, 3, 9, 8, 5].",
+          "La al doilea pas căutăm între 3, 9, 8, 5. Minimul este 3, aflat deja la locul lui, deci lista nu se schimbă.",
+          "Programul face numai doi pași și afișează [1, 3, 9, 8, 5]."
+        ],
+        "code": "L = [8, 3, 9, 1, 5]\nfor i in range(2):\n    p = i\n    for j in range(i + 1, len(L)):\n        if L[j] < L[p]:\n            p = j\n    L[i], L[p] = L[p], L[i]\nprint(L)",
+        "output": "[1, 3, 9, 8, 5]"
+      }
+    ],
+    "pitfalls": [
+      "Compari L[j] cu poz_min în loc de L[poz_min].",
+      "Reții valoarea minimă, dar nu și poziția ei, și nu mai poți interschimba.",
+      "Faci interschimbarea în interiorul buclei a doua, la fiecare valoare mai mică. Rezultatul este corect, dar cu multe mutări inutile.",
+      "Pornești bucla interioară de la 0 și strici partea deja sortată.",
+      "Uiți poz_min = i la începutul fiecărui pas.",
+      "Sortezi o singură listă dintre două care trebuie să rămână corelate."
+    ],
+    "exercises": [
+      {
+        "q": "Care este lista [6, 2, 8, 4] după primul pas și după al doilea?",
+        "a": "După primul pas: [2, 6, 8, 4]. După al doilea: [2, 4, 8, 6]."
+      },
+      {
+        "q": "Câte comparații se fac pentru o listă cu 10 elemente?",
+        "a": "45, adică 10 · 9 / 2."
+      },
+      {
+        "q": "Câte interschimbări se fac cel mult pentru n elemente?",
+        "a": "n − 1, câte una la fiecare pas."
+      },
+      {
+        "q": "Modifică sortarea astfel încât numerele să fie ordonate crescător după ultima cifră.",
+        "a": "Se schimbă numai condiția: L[j] % 10 < L[p] % 10."
+      },
+      {
+        "q": "Scrie o funcție care sortează crescător numai primele m elemente ale listei și le lasă pe celelalte neschimbate.",
+        "a": "def sorteaza_primele(L, m):\n    for i in range(m - 1):\n        p = i\n        for j in range(i + 1, m):\n            if L[j] < L[p]:\n                p = j\n        L[i], L[p] = L[p], L[i]"
+      },
+      {
+        "q": "O listă are toate elementele egale. Ce face algoritmul?",
+        "a": "Face toate comparațiile, dar poz_min rămâne mereu i, deci lista nu se modifică."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Este o metodă rapidă?",
+        "a": "Pentru liste mici, da. Pentru zeci de mii de elemente devine lentă, deoarece numărul de comparații crește cu pătratul lui n."
+      },
+      {
+        "q": "Este o sortare stabilă?",
+        "a": "În forma obișnuită, nu. Interschimbarea poate muta un element peste altul egal cu el și le poate schimba ordinea relativă."
+      },
+      {
+        "q": "De ce o învățăm, dacă există sort()?",
+        "a": "Folosește idei care revin des: căutarea poziției minimului, interschimbarea și două bucle imbricate. Este cerută și la examene."
+      },
+      {
+        "q": "Care este avantajul față de metoda bulelor?",
+        "a": "Face mult mai puține interschimbări, cel mult una la fiecare pas."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/generare-sortare/metoda-bulelor",
+        "label": "Metoda bulelor (Bubble Sort)"
+      },
+      {
+        "to": "/invata/generare-sortare/sort-si-sorted",
+        "label": "sort() și sorted() în Python"
+      },
+      {
+        "to": "/invata/liste-organizare/citirea-si-parcurgerea-listelor",
+        "label": "Parcurgerea listelor și maximul"
+      }
+    ]
+  },
+  {
+    "slug": "metoda-bulelor",
+    "chapterSlug": "generare-sortare",
+    "title": "Metoda bulelor în Python (Bubble Sort): explicație, program și pași",
+    "description": "Cum sortează metoda bulelor prin compararea vecinilor, cum oprești algoritmul la timp, câte parcurgeri face și cum se compară cu selecția minimului.",
+    "intro": [
+      "Privim lista și întrebăm, pentru fiecare pereche de vecini: sunt în ordinea corectă? Dacă nu, îi schimbăm între ei. După câteva treceri prin listă nu mai este nimic de schimbat, deci lista este sortată.",
+      "Valorile mari se deplasează treptat spre dreapta, ca bulele de aer care urcă în apă. De aici vine numele metodei."
+    ],
+    "sections": [
+      {
+        "title": "O parcurgere a listei",
+        "paragraphs": [
+          "Comparăm L[i] cu L[i + 1] pentru i de la 0 la n − 2. Dacă primul este mai mare, îi interschimbăm.",
+          "După o parcurgere completă, cel mai mare element ajunge sigur pe ultima poziție: odată întâlnit, el câștigă toate comparațiile următoare. Figura 1 urmărește fiecare comparație pentru lista 7, 3, 9, 2.",
+          "Restul listei nu este neapărat ordonat, dar este mai aproape de ordine."
+        ],
+        "figure": {
+          "src": "/images/lectii/metoda-bulelor-parcurgere.svg",
+          "alt": "Lista 7, 3, 9, 2. Perechea 7, 3 se schimbă. Perechea 7, 9 rămâne. Perechea 9, 2 se schimbă. Rezultat: 3, 7, 2, 9, cu 9 pe ultima poziție.",
+          "caption": "Figura 1. O parcurgere duce cel mai mare element la sfârșit.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "L = [7, 3, 9, 2]\nfor i in range(len(L) - 1):\n    if L[i] > L[i + 1]:\n        L[i], L[i + 1] = L[i + 1], L[i]\n    print(\"după perechea\", i, i + 1, L)",
+        "output": "după perechea 0 1 [3, 7, 9, 2]\ndupă perechea 1 2 [3, 7, 9, 2]\ndupă perechea 2 3 [3, 7, 2, 9]"
+      },
+      {
+        "title": "Algoritmul complet",
+        "paragraphs": [
+          "Repetăm parcurgerile cât timp mai facem interschimbări. Variabila logică sortata pornește cu True la fiecare parcurgere și devine False la prima interschimbare.",
+          "Dacă o parcurgere întreagă nu a schimbat nimic, toți vecinii sunt în ordine, deci lista este sortată și ne oprim.",
+          "Pornim cu sortata = False, pentru ca bucla while să se execute cel puțin o dată."
+        ],
+        "code": "def metoda_bulelor(L):\n    sortata = False\n    while not sortata:\n        sortata = True\n        for i in range(len(L) - 1):\n            if L[i] > L[i + 1]:\n                L[i], L[i + 1] = L[i + 1], L[i]\n                sortata = False\n\nv = [7, 3, 9, 2, 5]\nmetoda_bulelor(v)\nprint(v)",
+        "output": "[2, 3, 5, 7, 9]"
+      },
+      {
+        "title": "Lista după fiecare parcurgere",
+        "paragraphs": [
+          "Afișăm lista la sfârșitul fiecărei parcurgeri. Se vede cum valorile mari ajung pe rând la dreapta: 9 după prima, 7 după a doua.",
+          "Ultima parcurgere nu schimbă nimic. Ea este necesară, deoarece numai așa aflăm că lista este sortată."
+        ],
+        "code": "L = [7, 3, 9, 2, 5]\nnr = 0\nsortata = False\nwhile not sortata:\n    sortata = True\n    for i in range(len(L) - 1):\n        if L[i] > L[i + 1]:\n            L[i], L[i + 1] = L[i + 1], L[i]\n            sortata = False\n    nr += 1\n    print(\"parcurgerea\", nr, L)",
+        "output": "parcurgerea 1 [3, 7, 2, 5, 9]\nparcurgerea 2 [3, 2, 5, 7, 9]\nparcurgerea 3 [2, 3, 5, 7, 9]\nparcurgerea 4 [2, 3, 5, 7, 9]"
+      },
+      {
+        "title": "Scurtarea parcurgerilor",
+        "paragraphs": [
+          "După prima parcurgere ultimul element este la locul lui, după a doua ultimele două și așa mai departe. Nu mai are rost să le comparăm.",
+          "Reținem în ultim poziția până la care mai trebuie comparat și o micșorăm după fiecare parcurgere. Rezultatul este același, dar numărul de comparații scade aproape la jumătate în cazul cel mai nefavorabil.",
+          "Exemplul numără comparațiile pentru o listă ordonată descrescător."
+        ],
+        "code": "def bule(L, scurtare):\n    nr = 0\n    ultim = len(L) - 1\n    sortata = False\n    while not sortata:\n        sortata = True\n        for i in range(ultim):\n            nr += 1\n            if L[i] > L[i + 1]:\n                L[i], L[i + 1] = L[i + 1], L[i]\n                sortata = False\n        if scurtare:\n            ultim -= 1\n    return nr\n\nprint(bule([5, 4, 3, 2, 1], False))\nprint(bule([5, 4, 3, 2, 1], True))",
+        "output": "20\n10"
+      },
+      {
+        "title": "Greșeala de evitat: comparația depășește lista",
+        "paragraphs": [
+          "Condiția folosește L[i + 1]. Pentru i = len(L) - 1, elementul următor nu există, iar programul se oprește cu IndexError.",
+          "Bucla corectă este for i in range(len(L) - 1): o listă cu n elemente are n − 1 perechi de vecini."
+        ],
+        "warning": "Program greșit. Pentru ultimul indice, L[i + 1] nu există. Scrie range(len(L) - 1).",
+        "code": "# PROGRAM GREȘIT\nL = [7, 3, 9]\nfor i in range(len(L)):    # GREȘIT: ultimul i nu are vecin la dreapta\n    if L[i] > L[i + 1]:\n        L[i], L[i + 1] = L[i + 1], L[i]\nprint(L)",
+        "output": "IndexError: list index out of range"
+      },
+      {
+        "title": "Cazul favorabil și cazul nefavorabil",
+        "paragraphs": [
+          "Pentru o listă deja sortată se face o singură parcurgere, cu n − 1 comparații. Acesta este cazul cel mai favorabil și marele avantaj al metodei.",
+          "Pentru o listă ordonată descrescător se fac n parcurgeri, iar fiecare pereche este interschimbată: n(n − 1)/2 interschimbări.",
+          "Un element mic aflat la sfârșit este problematic, deoarece coboară cu o singură poziție la fiecare parcurgere. Pentru [2, 3, 4, 5, 1] sunt necesare tot 5 parcurgeri."
+        ],
+        "code": "def parcurgeri(L):\n    nr = 0\n    sortata = False\n    while not sortata:\n        sortata = True\n        nr += 1\n        for i in range(len(L) - 1):\n            if L[i] > L[i + 1]:\n                L[i], L[i + 1] = L[i + 1], L[i]\n                sortata = False\n    return nr\n\nprint(parcurgeri([1, 2, 3, 4, 5]))\nprint(parcurgeri([5, 1, 2, 3, 4]))\nprint(parcurgeri([2, 3, 4, 5, 1]))\nprint(parcurgeri([5, 4, 3, 2, 1]))",
+        "output": "1\n2\n5\n5"
+      },
+      {
+        "title": "Câte interschimbări se fac",
+        "paragraphs": [
+          "O pereche de elemente, nu neapărat vecine, este o inversiune dacă primul este mai mare decât al doilea. Lista sortată nu are inversiuni.",
+          "Fiecare interschimbare de vecini elimină exact o inversiune. Prin urmare, numărul de interschimbări este egal cu numărul inversiunilor din lista inițială.",
+          "Lista 7, 3, 9, 2 are patru inversiuni: (7, 3), (7, 2), (3, 2) și (9, 2)."
+        ],
+        "code": "L = [7, 3, 9, 2]\ninversiuni = 0\nfor i in range(len(L)):\n    for j in range(i + 1, len(L)):\n        if L[i] > L[j]:\n            inversiuni += 1\n\nschimbari = 0\nsortata = False\nwhile not sortata:\n    sortata = True\n    for i in range(len(L) - 1):\n        if L[i] > L[i + 1]:\n            L[i], L[i + 1] = L[i + 1], L[i]\n            schimbari += 1\n            sortata = False\nprint(inversiuni, schimbari)",
+        "output": "4 4"
+      },
+      {
+        "title": "Metoda bulelor sau selecția minimului?",
+        "paragraphs": [
+          "Selecția face mereu n(n − 1)/2 comparații, dar cel mult n − 1 interschimbări. Metoda bulelor se poate opri mai devreme, dar poate face foarte multe interschimbări.",
+          "Pentru liste aproape sortate alegem metoda bulelor. Dacă mutarea elementelor este costisitoare, selecția este mai potrivită.",
+          "Pentru liste mari, ambele sunt lente. În practică folosim sort sau sorted."
+        ]
+      },
+      {
+        "title": "O problemă rezolvată: note ordonate descrescător",
+        "paragraphs": [
+          "Citim notele dintr-un fișier, le ordonăm descrescător cu metoda bulelor și scriem rezultatul în alt fișier.",
+          "Pentru ordine descrescătoare schimbăm semnul comparației: interschimbăm când L[i] < L[i + 1]. Restul algoritmului este identic.",
+          "Valorile egale nu se interschimbă. Dacă am scrie <= în loc de <, două note egale s-ar schimba la nesfârșit, iar bucla while nu s-ar mai opri."
+        ],
+        "code": "# fișierul note.in conține:\n# 7 10 8\n# 9 10 6\n\nwith open(\"note.in\") as f:\n    L = list(map(int, f.read().split()))\nsortata = False\nwhile not sortata:\n    sortata = True\n    for i in range(len(L) - 1):\n        if L[i] < L[i + 1]:\n            L[i], L[i + 1] = L[i + 1], L[i]\n            sortata = False\nwith open(\"note.out\", \"w\") as g:\n    print(*L, file=g)\nwith open(\"note.out\") as g:\n    print(g.read())",
+        "output": "10 10 9 8 7 6"
+      },
+      {
+        "title": "Exemplu rezolvat: starea după o parcurgere",
+        "paragraphs": [
+          "Lista este [4, 9, 1, 6, 2]. Comparăm 4 cu 9: rămân. Comparăm 9 cu 1: se schimbă, [4, 1, 9, 6, 2].",
+          "Comparăm 9 cu 6: se schimbă, [4, 1, 6, 9, 2]. Comparăm 9 cu 2: se schimbă, [4, 1, 6, 2, 9].",
+          "Programul numără interschimbările, deci afișează lista și valoarea 3."
+        ],
+        "code": "L = [4, 9, 1, 6, 2]\nnr = 0\nfor i in range(len(L) - 1):\n    if L[i] > L[i + 1]:\n        L[i], L[i + 1] = L[i + 1], L[i]\n        nr += 1\nprint(L, nr)",
+        "output": "[4, 1, 6, 2, 9] 3"
+      }
+    ],
+    "pitfalls": [
+      "Folosești range(len(L)) și ceri un vecin care nu există.",
+      "Pui sortata = True în afara buclei while. Algoritmul nu se mai oprește.",
+      "Scrii >= în condiție. Valorile egale se interschimbă la nesfârșit.",
+      "Faci o singură parcurgere și crezi că lista este sortată.",
+      "Compari elemente aflate la distanță, ca la selecție, în loc de vecini.",
+      "Uiți sortata = False după interschimbare. Bucla se oprește prea devreme."
+    ],
+    "exercises": [
+      {
+        "q": "Care este lista [5, 2, 8, 1] după prima parcurgere?",
+        "a": "[2, 5, 1, 8]. Se schimbă perechile (5, 2) și (8, 1)."
+      },
+      {
+        "q": "Câte parcurgeri se fac pentru [20, 18, 18, 25, 21], inclusiv cea de verificare?",
+        "a": "Două. După prima, lista este [18, 18, 20, 21, 25], iar a doua confirmă că este sortată."
+      },
+      {
+        "q": "Câte inversiuni are lista [4, 3, 2, 1]?",
+        "a": "6, adică toate perechile: 4 · 3 / 2."
+      },
+      {
+        "q": "Scrie o funcție care verifică, printr-o singură parcurgere, dacă o listă este sortată crescător.",
+        "a": "def este_sortata(L):\n    for i in range(len(L) - 1):\n        if L[i] > L[i + 1]:\n            return False\n    return True"
+      },
+      {
+        "q": "Cum modifici algoritmul ca numerele pare să ajungă înaintea celor impare?",
+        "a": "Condiția de interschimbare devine: L[i] % 2 == 1 and L[i + 1] % 2 == 0."
+      },
+      {
+        "q": "De ce este nevoie de o parcurgere fără interschimbări la sfârșit?",
+        "a": "Algoritmul află că lista este sortată numai atunci când o parcurgere întreagă nu găsește nicio pereche greșită."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Este metoda bulelor o sortare stabilă?",
+        "a": "Da. Elementele egale nu se interschimbă, deci își păstrează ordinea inițială."
+      },
+      {
+        "q": "Pot scrie algoritmul cu două bucle for?",
+        "a": "Da: for k in range(n - 1), apoi for i in range(n - 1 - k). Se sortează corect, dar se pierde oprirea timpurie dacă nu adaugi și verificarea."
+      },
+      {
+        "q": "Cât durează pentru 10000 de elemente?",
+        "a": "Poate ajunge la aproximativ 50 de milioane de comparații, adică la câteva secunde în Python. Funcția sorted termină în câteva milisecunde."
+      },
+      {
+        "q": "Unde se folosește în practică?",
+        "a": "Rar. Are valoare didactică și este utilă pentru liste foarte scurte sau aproape sortate."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/generare-sortare/sortarea-cu-lista-de-frecvente",
+        "label": "Sortarea cu listă de frecvențe"
+      },
+      {
+        "to": "/invata/generare-sortare/sortarea-prin-selectia-minimului",
+        "label": "Sortarea prin selecția minimului"
+      },
+      {
+        "to": "/invata/generare-sortare/eficienta-algoritmilor",
+        "label": "Eficiența algoritmilor"
+      }
+    ]
+  },
+  {
+    "slug": "sortarea-cu-lista-de-frecvente",
+    "chapterSlug": "generare-sortare",
+    "title": "Sortarea cu listă de frecvențe în Python (Counting Sort)",
+    "description": "Cum sortezi numere fără să le compari între ele, folosind frecvențele, când este metoda foarte rapidă și când nu poate fi aplicată.",
+    "intro": [
+      "Metodele bazate pe comparații întreabă mereu care element este mai mic. Dacă știm că valorile sunt numere naturale dintr-un interval mic, putem renunța la comparații.",
+      "Numărăm de câte ori apare fiecare valoare, apoi scriem valorile în ordine, fiecare de câte ori apare. Metoda se numește sortare cu listă de frecvențe sau, în engleză, counting sort."
+    ],
+    "sections": [
+      {
+        "title": "Cele două etape",
+        "paragraphs": [
+          "Prima etapă construiește lista de frecvențe F, în care F[x] este numărul de apariții ale valorii x.",
+          "A doua etapă parcurge valorile posibile, de la cea mai mică la cea mai mare, și scrie fiecare valoare x de F[x] ori. Pozițiile listei F sunt deja în ordine, deci rezultatul este sortat. Figura 1 arată ambele etape.",
+          "În niciun moment nu comparăm două elemente între ele."
+        ],
+        "figure": {
+          "src": "/images/lectii/sortare-frecvente-etape.svg",
+          "alt": "Lista 3, 1, 4, 3, 1, 3. Frecvențele: F[1]=2, F[2]=0, F[3]=3, F[4]=1. Reconstrucția: 1, 1, 3, 3, 3, 4.",
+          "caption": "Figura 1. Numărăm, apoi reconstruim lista din frecvențe.",
+          "width": 720,
+          "height": 380
+        }
+      },
+      {
+        "title": "Afișarea valorilor în ordine",
+        "paragraphs": [
+          "Dacă este suficient să afișăm valorile sortate, nu mai construim o listă nouă. Bucla exterioară trece prin valori, iar cea interioară afișează valoarea curentă de F[x] ori.",
+          "Pentru F[x] = 0, bucla interioară nu se execută, deci valorile lipsă sunt sărite automat."
+        ],
+        "code": "L = [3, 1, 4, 3, 1, 3]\nF = [0] * 5\nfor x in L:\n    F[x] += 1\nprint(F)\nfor x in range(5):\n    for k in range(F[x]):\n        print(x, end=\" \")",
+        "output": "[0, 2, 0, 3, 1]\n1 1 3 3 3 4"
+      },
+      {
+        "title": "Funcția de sortare",
+        "paragraphs": [
+          "Dimensiunea listei F depinde de cea mai mare valoare, aflată cu max(L). Funcția construiește și returnează o listă nouă.",
+          "Expresia [x] * F[x] este o listă în care x apare de F[x] ori. Cu += o alipim la rezultat, deci bucla interioară nu mai este necesară.",
+          "Lista vidă este tratată separat, deoarece max([]) produce o eroare."
+        ],
+        "code": "def sortare_frecvente(L):\n    if not L:\n        return []\n    F = [0] * (max(L) + 1)\n    for x in L:\n        F[x] += 1\n    R = []\n    for x in range(len(F)):\n        R += [x] * F[x]\n    return R\n\nprint(sortare_frecvente([7, 2, 9, 2, 0, 7, 5]))\nprint(sortare_frecvente([]))",
+        "output": "[0, 2, 2, 5, 7, 7, 9]\n[]"
+      },
+      {
+        "title": "Ordinea descrescătoare",
+        "paragraphs": [
+          "Lista de frecvențe se construiește la fel. Se schimbă numai parcurgerea: valorile sunt luate de la cea mai mare la cea mai mică, cu range(max, -1, -1).",
+          "Nu avem nevoie de o a doua sortare sau de o inversare."
+        ],
+        "code": "prioritati = [5, 3, 5, 2, 9, 3, 5]\nF = [0] * 10\nfor x in prioritati:\n    F[x] += 1\nfor x in range(9, 0, -1):\n    for k in range(F[x]):\n        print(x, end=\" \")",
+        "output": "9 5 5 5 3 3 2"
+      },
+      {
+        "title": "Greșeala de evitat: fiecare valoare o singură dată",
+        "paragraphs": [
+          "La reconstrucție este ușor să scriem if F[x] > 0 și să adăugăm valoarea o dată. Lista obținută este ordonată, dar și-a pierdut duplicatele.",
+          "Acest program rezolvă altă problemă, aflarea valorilor distincte. Pentru sortare, x trebuie adăugat de F[x] ori. O verificare simplă: lista sortată trebuie să aibă aceeași lungime ca lista inițială."
+        ],
+        "warning": "Program greșit. S-au pierdut valorile care se repetă. Adaugă fiecare valoare x de F[x] ori.",
+        "code": "# PROGRAM GREȘIT\nL = [3, 1, 4, 3, 1, 3]\nF = [0] * 5\nfor x in L:\n    F[x] += 1\nR = []\nfor x in range(5):\n    if F[x] > 0:\n        R.append(x)    # GREȘIT: x trebuie adăugat de F[x] ori\nprint(R, len(R) == len(L))",
+        "output": "[1, 3, 4] False"
+      },
+      {
+        "title": "Sortare fără memorarea valorilor",
+        "paragraphs": [
+          "Numărarea se poate face chiar la citire. Atunci nu mai păstrăm datele, ci numai frecvențele, iar memoria folosită nu depinde de numărul de valori.",
+          "Un fișier cu milioane de note de la 1 la 10 se sortează cu o listă de 11 elemente.",
+          "Exemplul afișează crescător numai codurile de două cifre dintr-un fișier."
+        ],
+        "code": "# fișierul coduri.in conține:\n# 104 25 7 91\n# 1000 13 8 25\n\nF = [0] * 100\nwith open(\"coduri.in\") as f:\n    for linie in f:\n        for t in linie.split():\n            x = int(t)\n            if 10 <= x <= 99:\n                F[x] += 1\nfor x in range(10, 100):\n    for k in range(F[x]):\n        print(x, end=\" \")",
+        "output": "13 25 25 91"
+      },
+      {
+        "title": "Valori negative: deplasarea intervalului",
+        "paragraphs": [
+          "Dacă valorile sunt între minim și maxim, numărăm valoarea x pe poziția x - minim. Lista F are maxim - minim + 1 elemente.",
+          "La reconstrucție, poziția p corespunde valorii p + minim. Funcția merge acum pentru orice numere întregi dintr-un interval restrâns, inclusiv pentru ani sau pentru temperaturi negative."
+        ],
+        "code": "def sortare_interval(L):\n    if not L:\n        return []\n    a, b = min(L), max(L)\n    F = [0] * (b - a + 1)\n    for x in L:\n        F[x - a] += 1\n    R = []\n    for p in range(len(F)):\n        R += [p + a] * F[p]\n    return R\n\nprint(sortare_interval([3, -2, 0, -2, 5]))\nprint(sortare_interval([2024, 2019, 2026, 2019]))",
+        "output": "[-2, -2, 0, 3, 5]\n[2019, 2019, 2024, 2026]"
+      },
+      {
+        "title": "Cât de rapidă este metoda",
+        "paragraphs": [
+          "Prima etapă trece o dată prin cele n elemente, a doua o dată prin cele k valori posibile și scrie n elemente. Numărul de operații crește proporțional cu n + k.",
+          "Pentru 100000 de note de la 1 la 10, metoda face câteva sute de mii de operații. Selecția minimului ar face aproximativ 5 miliarde de comparații.",
+          "Exemplul numără pașii celor două etape."
+        ],
+        "code": "def pasi(n, k):\n    return n + k + n\n\nn = 100000\nprint(\"Frecvențe:\", pasi(n, 11))\nprint(\"Selecție: \", n * (n - 1) // 2)",
+        "output": "Frecvențe: 200011\nSelecție:  4999950000"
+      },
+      {
+        "title": "Când nu folosim metoda",
+        "paragraphs": [
+          "Dacă intervalul valorilor este mult mai mare decât numărul lor, lista F este aproape goală și ocupă memorie degeaba. Pentru lista [5, 900000000] am avea nevoie de 900 de milioane de contoare.",
+          "Metoda nu se aplică direct numerelor reale, deoarece nu pot fi poziții într-o listă. Notele cu două zecimale pot fi însă transformate în întregi, prin înmulțire cu 100 și rotunjire.",
+          "Regula practică: valori întregi, interval cunoscut, interval comparabil ca mărime cu numărul de elemente."
+        ]
+      },
+      {
+        "title": "O problemă rezolvată: cel mai mic număr din cifrele date",
+        "paragraphs": [
+          "Rearanjăm cifrele unui număr natural nenul ca să obținem cel mai mic număr cu același număr de cifre. Cifrele mici trebuie puse în față, dar numărul nu poate începe cu 0.",
+          "Căutăm cea mai mică cifră nenulă, o punem prima și îi micșorăm frecvența. Apoi adăugăm toate cifrele rămase, de la 0 la 9.",
+          "Pentru 40271, prima cifră este 1, apoi urmează 0, 2, 4, 7."
+        ],
+        "code": "def cel_mai_mic(n):\n    F = [0] * 10\n    while n > 0:\n        F[n % 10] += 1\n        n //= 10\n    c = 1\n    while F[c] == 0:\n        c += 1\n    r = c\n    F[c] -= 1\n    for c in range(10):\n        for k in range(F[c]):\n            r = r * 10 + c\n    return r\n\nprint(cel_mai_mic(40271))\nprint(cel_mai_mic(5500))",
+        "output": "10247\n5005"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Lista F are 6 elemente și devine [0, 1, 3, 0, 1, 1] pentru datele 2, 5, 2, 1, 4, 2.",
+          "Bucla transformă frecvențele în sume: F[1] = 1, F[2] = 4, F[3] = 4, F[4] = 5, F[5] = 6. Acum F[x] arată câte valori sunt mai mici sau egale cu x.",
+          "Se afișează [0, 1, 4, 4, 5, 6]. De exemplu, 4 valori sunt cel mult egale cu 3."
+        ],
+        "code": "F = [0] * 6\nfor x in 2, 5, 2, 1, 4, 2:\n    F[x] += 1\nfor x in range(1, 6):\n    F[x] += F[x - 1]\nprint(F)",
+        "output": "[0, 1, 4, 4, 5, 6]"
+      }
+    ],
+    "pitfalls": [
+      "Adaugi fiecare valoare o singură dată și pierzi duplicatele.",
+      "Creezi lista F cu max(L) elemente în loc de max(L) + 1.",
+      "Folosești metoda pentru valori foarte mari sau foarte împrăștiate.",
+      "Uiți cazul listei vide.",
+      "Numeri valori negative direct ca poziții.",
+      "La ordinea descrescătoare scrii range(max, 0, -1) deși valoarea 0 este posibilă."
+    ],
+    "exercises": [
+      {
+        "q": "Sortează cu frecvențe lista [2, 0, 2, 1, 0]. Care este F și care este rezultatul?",
+        "a": "F = [2, 1, 2], iar lista sortată este [0, 0, 1, 2, 2]."
+      },
+      {
+        "q": "Câte elemente are F pentru ani de naștere între 2005 și 2012, dacă deplasăm intervalul?",
+        "a": "8, adică 2012 − 2005 + 1."
+      },
+      {
+        "q": "Scrie o funcție care primește lista de frecvențe F și returnează mediana, dacă numărul de valori este impar.",
+        "a": "def mediana(F):\n    mijloc = sum(F) // 2\n    nr = 0\n    for x in range(len(F)):\n        nr += F[x]\n        if nr > mijloc:\n            return x"
+      },
+      {
+        "q": "Pentru ce este mai potrivită metoda: 50000 de vârste sau 50 de prețuri între 1 și 1000000?",
+        "a": "Pentru vârste: multe valori într-un interval mic. Pentru cele 50 de prețuri, o sortare obișnuită este mai bună."
+      },
+      {
+        "q": "Cum afișezi crescător numai valorile care apar exact o dată?",
+        "a": "for x in range(len(F)):\n    if F[x] == 1:\n        print(x, end=\" \")"
+      },
+      {
+        "q": "Este sortată corect o listă dacă rezultatul are altă lungime decât datele inițiale?",
+        "a": "Nu. Sortarea schimbă numai ordinea, deci trebuie să păstreze toate elementele."
+      }
+    ],
+    "faq": [
+      {
+        "q": "De ce spunem că nu compară elementele?",
+        "a": "Fiecare valoare este folosită direct ca poziție. Ordinea provine din parcurgerea pozițiilor, nu din comparații."
+      },
+      {
+        "q": "Este mai rapidă decât sorted?",
+        "a": "Numărul de pași crește mai lent, dar sorted este scrisă foarte eficient în C. În Python, diferența practică depinde de date, iar sorted câștigă adesea."
+      },
+      {
+        "q": "Metoda modifică lista inițială?",
+        "a": "Varianta din lecție returnează o listă nouă. Pentru a modifica lista primită putem scrie L[:] = R la final."
+      },
+      {
+        "q": "Pot sorta litere?",
+        "a": "Da, transformând fiecare literă în poziție cu ord, apoi înapoi cu chr."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/generare-sortare/eficienta-algoritmilor",
+        "label": "Eficiența algoritmilor"
+      },
+      {
+        "to": "/invata/liste-organizare/liste-de-frecvente",
+        "label": "Liste de frecvențe"
+      },
+      {
+        "to": "/invata/generare-sortare/metoda-bulelor",
+        "label": "Metoda bulelor (Bubble Sort)"
+      }
+    ]
+  },
+  {
+    "slug": "eficienta-algoritmilor",
+    "chapterSlug": "generare-sortare",
+    "title": "Eficiența algoritmilor pentru clasa a IX-a: câte operații face un program",
+    "description": "Cum compari două soluții corecte, cum numeri operațiile, ce înseamnă O(1), O(n), O(√n) și O(n²) și ce ascund instrucțiunile scurte.",
+    "intro": [
+      "Două programe pot da același rezultat corect, dar unul să termine imediat, iar celălalt în câteva minute. Diferența nu se vede pe date mici, ci atunci când datele cresc.",
+      "În această lecție numărăm operațiile pe care le face un program și vedem cum crește acest număr. Folosim algoritmi pe care îi cunoști deja: sume, divizori, numere prime, căutare și sortare."
+    ],
+    "sections": [
+      {
+        "title": "Ce comparăm",
+        "paragraphs": [
+          "Durata în secunde depinde de calculator, de limbaj și de ce alte programe rulează. De aceea comparăm numărul de operații elementare: comparații, atribuiri, calcule.",
+          "Ne interesează cum crește acest număr odată cu dimensiunea datelor, notată de obicei cu n. Pentru o listă, n este numărul de elemente.",
+          "A doua resursă este memoria: câte valori trebuie păstrate în același timp."
+        ]
+      },
+      {
+        "title": "Aceeași sumă, două variante",
+        "paragraphs": [
+          "Calculăm 1 + 2 + ... + n. Varianta cu buclă face n adunări. Varianta cu formula n(n + 1)/2 face o adunare, o înmulțire și o împărțire, oricare ar fi n.",
+          "Pentru n = 10 diferența nu se simte. Pentru n = 1000000, prima variantă face un milion de pași, a doua tot trei operații.",
+          "Exemplul verifică și că ambele variante dau același rezultat."
+        ],
+        "code": "def suma_bucla(n):\n    s = pasi = 0\n    for i in range(1, n + 1):\n        s += i\n        pasi += 1\n    return s, pasi\n\nfor n in 10, 1000, 1000000:\n    s, pasi = suma_bucla(n)\n    print(n, \"pași:\", pasi, \"egal cu formula:\", s == n * (n + 1) // 2)",
+        "output": "10 pași: 10 egal cu formula: True\n1000 pași: 1000 egal cu formula: True\n1000000 pași: 1000000 egal cu formula: True"
+      },
+      {
+        "title": "Notația O",
+        "paragraphs": [
+          "Scriem O(1) dacă numărul de operații nu depinde de n, O(n) dacă poate crește proporțional cu n și O(n²) dacă poate crește proporțional cu pătratul lui n. Se citește „o de n”.",
+          "Nu ne interesează constantele. Un program cu 3n + 5 operații este tot O(n), deoarece pentru n mare contează felul creșterii. Din n² + n păstrăm numai n².",
+          "Figura 1 arată cât de repede se depărtează curbele."
+        ],
+        "figure": {
+          "src": "/images/lectii/eficienta-crestere.svg",
+          "alt": "Trei curbe pentru n de la 0 la 10: O(1) este orizontală, O(n) este o dreaptă care ajunge la 10, O(n²) este o curbă care ajunge la 100.",
+          "caption": "Figura 1. Când n se dublează, n² devine de patru ori mai mare.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "for n in 10, 100, 1000:\n    print(f\"n = {n}: O(1) -> 1, O(n) -> {n}, O(n²) -> {n * n}\")",
+        "output": "n = 10: O(1) -> 1, O(n) -> 10, O(n²) -> 100\nn = 100: O(1) -> 1, O(n) -> 100, O(n²) -> 10000\nn = 1000: O(1) -> 1, O(n) -> 1000, O(n²) -> 1000000"
+      },
+      {
+        "title": "Bucle una după alta și bucle imbricate",
+        "paragraphs": [
+          "Dacă două bucle sunt scrise una după alta, numărul de operații se adună: n + n = 2n, adică tot O(n).",
+          "Dacă a doua buclă se află în interiorul primei, ea se execută din nou la fiecare pas, deci numerele se înmulțesc: n · n, adică O(n²).",
+          "Numărul de rânduri nu spune nimic despre eficiență. Contează de câte ori se execută fiecare."
+        ],
+        "code": "n = 100\npasi = 0\nfor i in range(n):\n    pasi += 1\nfor i in range(n):\n    pasi += 1\nprint(\"Una după alta:\", pasi)\n\npasi = 0\nfor i in range(n):\n    for j in range(n):\n        pasi += 1\nprint(\"Imbricate:\", pasi)",
+        "output": "Una după alta: 200\nImbricate: 10000"
+      },
+      {
+        "title": "Bucla interioară mai scurtă",
+        "paragraphs": [
+          "La sortarea prin selecție, bucla interioară pornește de la i + 1, deci se scurtează la fiecare pas. Totalul este (n − 1) + (n − 2) + ... + 1 = n(n − 1)/2.",
+          "În figura 2, comparațiile formează un triunghi, puțin sub jumătate din pătratul n × n. Pentru n mare, n(n − 1)/2 crește tot ca n², deci algoritmul este O(n²)."
+        ],
+        "figure": {
+          "src": "/images/lectii/eficienta-triunghi.svg",
+          "alt": "Un pătrat de 5 pe 5 în care sunt colorate celulele cu j mai mare decât i: 4, 3, 2 și 1 celule pe rânduri, în total 10.",
+          "caption": "Figura 2. Pentru n = 5 se fac 4 + 3 + 2 + 1 = 10 comparații.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "def comparatii(n):\n    pasi = 0\n    for i in range(n - 1):\n        for j in range(i + 1, n):\n            pasi += 1\n    return pasi\n\nfor n in 5, 10, 20, 40:\n    print(n, comparatii(n), n * (n - 1) // 2)",
+        "output": "5 10 10\n10 45 45\n20 190 190\n40 780 780"
+      },
+      {
+        "title": "Un algoritm O(√n): numere prime",
+        "paragraphs": [
+          "Pentru a verifica dacă n este prim, putem încerca toți divizorii de la 2 la n − 1. Sunt aproximativ n încercări. Dacă ne oprim la radical, sunt aproximativ √n.",
+          "Pentru numărul prim 1000003, prima variantă face un milion de încercări, a doua sub o mie. Răspunsul este același.",
+          "Îmbunătățirea nu vine dintr-un calculator mai rapid, ci dintr-o observație matematică: divizorii vin în perechi."
+        ],
+        "code": "def incercari_toate(n):\n    pasi = 0\n    for d in range(2, n):\n        pasi += 1\n        if n % d == 0:\n            break\n    return pasi\n\ndef incercari_radical(n):\n    pasi = 0\n    d = 2\n    while d * d <= n:\n        pasi += 1\n        if n % d == 0:\n            break\n        d += 1\n    return pasi\n\nprint(incercari_toate(1000003), incercari_radical(1000003))",
+        "output": "1000001 999"
+      },
+      {
+        "title": "Cazul favorabil și cazul nefavorabil",
+        "paragraphs": [
+          "Același algoritm poate face un număr diferit de pași pentru date de aceeași mărime. La căutarea unei valori într-o listă, o putem găsi pe prima poziție sau deloc.",
+          "De obicei comunicăm cazul cel mai nefavorabil, pentru că ne dă o garanție. Căutarea secvențială este O(n).",
+          "La metoda bulelor, o listă deja sortată cere O(n) operații, iar una ordonată invers O(n²)."
+        ],
+        "code": "def cauta(L, x):\n    pasi = 0\n    for y in L:\n        pasi += 1\n        if y == x:\n            return pasi\n    return pasi\n\nL = list(range(1, 1001))\nprint(cauta(L, 1), cauta(L, 500), cauta(L, 5000))",
+        "output": "1 500 1000"
+      },
+      {
+        "title": "Costul ascuns al instrucțiunilor scurte",
+        "paragraphs": [
+          "O instrucțiune scurtă poate conține o parcurgere. Expresiile x in L, max(L), sum(L), L.count(x) și L.insert(0, x) sunt toate O(n). În schimb, L[i], len(L) și L.append(x) nu depind practic de lungimea listei.",
+          "Dacă scriem max(L) în interiorul unei bucle, maximul se recalculează la fiecare pas, deci programul devine O(n²). Îl calculăm o singură dată, înaintea buclei.",
+          "Exemplul numără comparațiile celor două variante, considerând că max(L) face n pași."
+        ],
+        "code": "L = [3, 9, 4, 9, 1, 9]\nn = len(L)\n\npasi = 0\nnr = 0\nfor x in L:\n    pasi += n          # costul lui max(L)\n    if x == max(L):\n        nr += 1\nprint(nr, \"pași:\", pasi)\n\npasi = n               # max(L) se calculează o singură dată\nm = max(L)\nnr = 0\nfor x in L:\n    pasi += 1\n    if x == m:\n        nr += 1\nprint(nr, \"pași:\", pasi)",
+        "output": "3 pași: 36\n3 pași: 12"
+      },
+      {
+        "title": "Memoria: cu listă sau fără",
+        "paragraphs": [
+          "Pentru maximul unor valori dintr-un fișier avem nevoie de o singură variabilă în plus: citim, comparăm, trecem mai departe. Memoria este O(1).",
+          "Dacă punem întâi toate valorile într-o listă, memoria crește cu numărul lor, deci este O(n). Rezultatul este același, iar timpul este O(n) în ambele cazuri.",
+          "Lista se justifică atunci când avem nevoie din nou de valori, de exemplu pentru a le compara cu media."
+        ]
+      },
+      {
+        "title": "O estimare utilă",
+        "paragraphs": [
+          "Dacă știm tipul creșterii, putem estima durata pentru date mai mari. La un algoritm O(n), date de 10 ori mai multe înseamnă o durată de aproximativ 10 ori mai mare. La unul O(n²), de 100 de ori.",
+          "Exemplu: o sortare O(n²) durează 2 secunde pentru 5000 de elemente. Pentru 20000, adică de 4 ori mai multe, durează aproximativ 2 · 4² = 32 de secunde.",
+          "Estimarea nu este exactă, dar arată dacă programul termină în secunde sau în ore."
+        ],
+        "code": "def estimare(durata, n1, n2, exponent):\n    return durata * (n2 / n1) ** exponent\n\nprint(estimare(2, 5000, 20000, 1), \"s pentru O(n)\")\nprint(estimare(2, 5000, 20000, 2), \"s pentru O(n²)\")",
+        "output": "8.0 s pentru O(n)\n32.0 s pentru O(n²)"
+      },
+      {
+        "title": "Exemplu rezolvat: câți pași face programul?",
+        "paragraphs": [
+          "Variabila i pornește de la n și se împarte la 2 la fiecare pas, deci valorile sunt 100, 50, 25, 12, 6, 3, 1. Bucla se execută de 7 ori.",
+          "Numărul de pași crește foarte încet: pentru n = 1000000 sunt numai 20. Un astfel de algoritm se notează O(log n) și îl vei întâlni în clasa a X-a, la căutarea binară.",
+          "Același fel de creștere are și numărul cifrelor: pentru un număr de 10 ori mai mare avem un singur pas în plus."
+        ],
+        "code": "def pasi(n):\n    nr = 0\n    i = n\n    while i > 0:\n        nr += 1\n        i //= 2\n    return nr\n\nprint(pasi(100), pasi(1000000))",
+        "output": "7 20"
+      }
+    ],
+    "pitfalls": [
+      "Judeci eficiența după numărul de rânduri din program.",
+      "Compari duratele a două programe rulate pe calculatoare diferite.",
+      "Uiți că x in L, max(L) sau L.count(x) parcurg lista.",
+      "Păstrezi constantele: O(2n) se scrie O(n).",
+      "Testezi numai pe date mici și tragi concluzii pentru date mari.",
+      "Alegi varianta mai rapidă înainte să verifici dacă este corectă."
+    ],
+    "exercises": [
+      {
+        "q": "Ce ordin de creștere are afișarea ultimului element al unei liste?",
+        "a": "O(1). Expresia L[-1] nu depinde de numărul de elemente."
+      },
+      {
+        "q": "O buclă cu n pași conține o buclă cu 10 pași. Ce ordin are?",
+        "a": "O(n). Se fac 10n operații, iar constanta 10 se ignoră."
+      },
+      {
+        "q": "Ce ordin are afișarea tablei înmulțirii n × n?",
+        "a": "O(n²), deoarece se afișează n · n produse."
+      },
+      {
+        "q": "Un algoritm O(n²) durează 4 secunde pentru 1000 de elemente. Cât durează aproximativ pentru 3000?",
+        "a": "36 de secunde: datele sunt de 3 ori mai multe, deci durata crește de 9 ori."
+      },
+      {
+        "q": "Rescrie eficient: for x in L: if L.count(x) == 1: print(x), pentru valori între 0 și 1000.",
+        "a": "F = [0] * 1001\nfor x in L:\n    F[x] += 1\nfor x in L:\n    if F[x] == 1:\n        print(x)"
+      },
+      {
+        "q": "Ce este mai bun pentru a afla dacă o listă de n numere are duplicate: compararea tuturor perechilor sau sortarea urmată de compararea vecinilor?",
+        "a": "Sortarea cu sorted urmată de compararea vecinilor. Compararea tuturor perechilor este O(n²), iar sorted este mult mai rapidă pentru liste mari."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cum măsor durata reală?",
+        "a": "Cu time.perf_counter() din modulul time: reții valoarea înainte și după și faci diferența. Repetă măsurarea, deoarece rezultatele variază."
+      },
+      {
+        "q": "Trebuie să aleg mereu varianta cea mai rapidă?",
+        "a": "Întâi programul trebuie să fie corect și clar. Eficiența devine importantă când datele sunt multe sau când problema impune o limită de timp."
+      },
+      {
+        "q": "Ce ordin are funcția sorted?",
+        "a": "O(n log n), mult mai puțin decât O(n²) pentru liste mari."
+      },
+      {
+        "q": "Un algoritm cu O(n) este mereu mai rapid decât unul cu O(n²)?",
+        "a": "Pentru date suficient de mari, da. Pentru date foarte mici, constantele ignorate pot inversa rezultatul."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/eficienta-si-sume-partiale/complexitatea-algoritmilor",
+        "label": "Complexitatea algoritmilor, pentru clasa a X-a"
+      },
+      {
+        "to": "/invata/generare-sortare/sortarea-prin-selectia-minimului",
+        "label": "Sortarea prin selecția minimului"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+        "label": "Divizorii unui număr și numere prime"
       }
     ]
   }

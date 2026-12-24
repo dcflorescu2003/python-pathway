@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Pașii sortării prin selecția minimului</title>
+  <desc>29 10 14 37 13; 10 29 14 37 13; 10 13 14 37 29; 10 13 14 37 29; 10 13 14 29 37.</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="150" y="61" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">inițial</text>
+  <rect x="170" y="30" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="203" y="61" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">29</text>
+  <rect x="244" y="30" width="66" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="277" y="61" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">10</text>
+  <rect x="318" y="30" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="351" y="61" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">14</text>
+  <rect x="392" y="30" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="425" y="61" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">37</text>
+  <rect x="466" y="30" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="499" y="61" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">13</text>
+  <text x="560" y="61" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">minimul: 10</text>
+  <text x="150" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">după pasul 1</text>
+  <rect x="170" y="100" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="203" y="131" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">10</text>
+  <rect x="244" y="100" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="277" y="131" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">29</text>
+  <rect x="318" y="100" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="351" y="131" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">14</text>
+  <rect x="392" y="100" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="425" y="131" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">37</text>
+  <rect x="466" y="100" width="66" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="499" y="131" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">13</text>
+  <text x="560" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">minimul: 13</text>
+  <text x="150" y="201" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">după pasul 2</text>
+  <rect x="170" y="170" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="203" y="201" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">10</text>
+  <rect x="244" y="170" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="277" y="201" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">13</text>
+  <rect x="318" y="170" width="66" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="351" y="201" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">14</text>
+  <rect x="392" y="170" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="425" y="201" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">37</text>
+  <rect x="466" y="170" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="499" y="201" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">29</text>
+  <text x="560" y="201" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">minimul: 14</text>
+  <text x="150" y="271" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">după pasul 3</text>
+  <rect x="170" y="240" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="203" y="271" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">10</text>
+  <rect x="244" y="240" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="277" y="271" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">13</text>
+  <rect x="318" y="240" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="351" y="271" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">14</text>
+  <rect x="392" y="240" width="66" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="425" y="271" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">37</text>
+  <rect x="466" y="240" width="66" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="499" y="271" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">29</text>
+  <text x="560" y="271" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">minimul: 29</text>
+  <text x="150" y="341" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">după pasul 4</text>
+  <rect x="170" y="310" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="203" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">10</text>
+  <rect x="244" y="310" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="277" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">13</text>
+  <rect x="318" y="310" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="351" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">14</text>
+  <rect x="392" y="310" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="425" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">29</text>
+  <rect x="466" y="310" width="66" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="499" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">37</text>
+  <text x="560" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="start">sortată</text>
+  <text x="360" y="402" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Verde: partea sortată. Portocaliu: minimul din partea nesortată.</text>
+</svg>

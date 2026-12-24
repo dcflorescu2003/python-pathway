@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Verificarea parantezelor cu o stivă</title>
+  <desc>( [ ] ): stiva devine (, ([, (, goală.</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="70" y="30" width="60" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="100" y="63" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#7cc4ff" text-anchor="middle">(</text>
+  <text x="100" y="108" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">intră (</text>
+  <path d="M60 250 L140 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M60 150 L60 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M140 150 L140 250" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="70" y="206" width="60" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="100" y="232" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">(</text>
+  <rect x="230" y="30" width="60" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="260" y="63" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#7cc4ff" text-anchor="middle">[</text>
+  <text x="260" y="108" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">intră [</text>
+  <path d="M220 250 L300 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M220 150 L220 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M300 150 L300 250" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="230" y="206" width="60" height="40" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="260" y="232" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">(</text>
+  <rect x="230" y="160" width="60" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="260" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">[</text>
+  <rect x="390" y="30" width="60" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="420" y="63" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#7cc4ff" text-anchor="middle">]</text>
+  <text x="420" y="108" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">iese [</text>
+  <path d="M380 250 L460 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M380 150 L380 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M460 150 L460 250" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="390" y="206" width="60" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="420" y="232" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">(</text>
+  <rect x="550" y="30" width="60" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="580" y="63" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#7cc4ff" text-anchor="middle">)</text>
+  <text x="580" y="108" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">iese (</text>
+  <path d="M540 250 L620 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M540 150 L540 250" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M620 150 L620 250" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="580" y="215" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">goală</text>
+  <text x="360" y="284" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">starea stivei după fiecare caracter</text>
+  <text x="360" y="318" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">stiva este goală la final: expresie corectă</text>
+</svg>

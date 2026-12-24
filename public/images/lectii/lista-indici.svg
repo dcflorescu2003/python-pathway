@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img">
+  <title>Indicii unei liste</title>
+  <desc>Pozitivi 0-4, negativi -5 la -1.</desc>
+  <rect x="0" y="0" width="720" height="280" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="170" y="104" width="80" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="210" y="142" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">12</text>
+  <rect x="258" y="104" width="80" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="298" y="142" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <rect x="346" y="104" width="80" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="386" y="142" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">18</text>
+  <rect x="434" y="104" width="80" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="474" y="142" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">9</text>
+  <rect x="522" y="104" width="80" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="562" y="142" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">20</text>
+  <text x="210" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="210" y="194" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">−5</text>
+  <text x="298" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="298" y="194" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">−4</text>
+  <text x="386" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">2</text>
+  <text x="386" y="194" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">−3</text>
+  <text x="474" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">3</text>
+  <text x="474" y="194" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">−2</text>
+  <text x="562" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <text x="562" y="194" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">−1</text>
+  <text x="150" y="88" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">pozitivi</text>
+  <text x="150" y="140" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">lista L</text>
+  <text x="150" y="194" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">negativi</text>
+  <text x="360" y="248" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">L[1] și L[−4] sunt același element: 5.</text>
+</svg>

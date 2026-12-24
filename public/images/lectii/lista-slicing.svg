@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img">
+  <title>Slicing: L[1:4]</title>
+  <desc>Elementele dintre tăieturile 1 și 4: 5, 18, 9.</desc>
+  <rect x="0" y="0" width="720" height="280" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="110" y="100" width="76" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="148" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">12</text>
+  <rect x="194" y="100" width="76" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="232" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">5</text>
+  <rect x="278" y="100" width="76" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="316" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">18</text>
+  <rect x="362" y="100" width="76" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="400" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">9</text>
+  <rect x="446" y="100" width="76" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="484" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">20</text>
+  <rect x="530" y="100" width="76" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="568" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">7</text>
+  <path d="M106 88 L106 172" stroke="#7f869e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="106" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">0</text>
+  <path d="M190 88 L190 172" stroke="#00e5a0" stroke-width="3"/>
+  <text x="190" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <path d="M274 88 L274 172" stroke="#7f869e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="274" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">2</text>
+  <path d="M358 88 L358 172" stroke="#7f869e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="358" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">3</text>
+  <path d="M442 88 L442 172" stroke="#00e5a0" stroke-width="3"/>
+  <text x="442" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <path d="M526 88 L526 172" stroke="#7f869e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="526" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">5</text>
+  <path d="M610 88 L610 172" stroke="#7f869e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="610" y="78" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">6</text>
+  <path d="M190 196 L442 196" stroke="#00e5a0" stroke-width="2"/>
+  <text x="316" y="222" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">L[1:4]</text>
+  <text x="360" y="258" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Tăietura 4 se află înaintea elementului de pe poziția 4.</text>
+</svg>

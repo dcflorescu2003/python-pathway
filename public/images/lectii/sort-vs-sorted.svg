@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>sort și sorted</title>
+  <desc>L.sort() modifică L; sorted(L) creează o listă nouă.</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="180" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">L.sort()</text>
+  <text x="540" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">S = sorted(L)</text>
+  <path d="M360 30 L360 270" stroke="#2a2f44" stroke-width="2"/>
+  <text x="34" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#aeb4c8" text-anchor="middle">L</text>
+  <rect x="60" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="89" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">12</text>
+  <rect x="126" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="155" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <rect x="192" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="221" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">18</text>
+  <rect x="258" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="287" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">9</text>
+  <path d="M188 124 L188 176 M193 165 L188 176 L183 165" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="34" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#aeb4c8" text-anchor="middle">L</text>
+  <rect x="60" y="184" width="58" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="89" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">5</text>
+  <rect x="126" y="184" width="58" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="155" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">9</text>
+  <rect x="192" y="184" width="58" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="221" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">12</text>
+  <rect x="258" y="184" width="58" height="48" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="287" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">18</text>
+  <text x="394" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#aeb4c8" text-anchor="middle">L</text>
+  <rect x="420" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="449" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">12</text>
+  <rect x="486" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="515" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <rect x="552" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="581" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">18</text>
+  <rect x="618" y="70" width="58" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="647" y="100" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">9</text>
+  <path d="M548 124 L548 176 M553 165 L548 176 L543 165" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="394" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#aeb4c8" text-anchor="middle">S</text>
+  <rect x="420" y="184" width="58" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="449" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">5</text>
+  <rect x="486" y="184" width="58" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="515" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">9</text>
+  <rect x="552" y="184" width="58" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="581" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">12</text>
+  <rect x="618" y="184" width="58" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="647" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">18</text>
+  <text x="188" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">ordinea veche s-a pierdut</text>
+  <text x="548" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">L rămâne neschimbată</text>
+  <text x="360" y="306" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">sort() returnează None, sorted() returnează lista ordonată.</text>
+</svg>

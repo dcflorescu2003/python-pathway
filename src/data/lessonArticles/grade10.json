@@ -1282,6 +1282,12 @@
     "q": "Contează constantele din complexitate?",
     "a": "Pentru n mare contează mai ales ordinul de creștere; constantele fac diferența doar între algoritmi de același ordin."
    }
+  ],
+  "related": [
+   {
+    "to": "/invata/generare-sortare/eficienta-algoritmilor",
+    "label": "Eficiența algoritmilor, pentru clasa a IX-a"
+   }
   ]
  },
  {
@@ -1364,6 +1370,12 @@
    {
     "q": "Ce câștig față de calculul direct?",
     "a": "După o pregătire în O(n), fiecare întrebare primește răspuns în O(1) în loc de O(n)."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/liste-organizare/liste-de-frecvente",
+    "label": "Liste de frecvențe, pentru clasa a IX-a"
    }
   ]
  }

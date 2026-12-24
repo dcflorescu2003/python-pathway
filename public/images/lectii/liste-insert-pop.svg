@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>insert și pop</title>
+  <desc>insert(2, 30): 40 se mută la dreapta. pop(1): 20 iese, restul se mută la stânga.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="120" y="70" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">insert(2, 30)</text>
+  <rect x="260" y="44" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="298" y="73" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">10</text>
+  <rect x="344" y="44" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="382" y="73" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">20</text>
+  <rect x="428" y="44" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="466" y="73" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">40</text>
+  <rect x="260" y="128" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="298" y="157" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">10</text>
+  <rect x="344" y="128" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="382" y="157" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">20</text>
+  <rect x="428" y="128" width="76" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="466" y="157" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#00e5a0" text-anchor="middle">30</text>
+  <rect x="512" y="128" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="550" y="157" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">40</text>
+  <path d="M466 94 L546 122 M538 114 L546 122 L534 123" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="120" y="154" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">40 se deplasează</text>
+  <path d="M40 200 L680 200" stroke="#2a2f44" stroke-width="2"/>
+  <text x="120" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">pop(1)</text>
+  <rect x="260" y="226" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="298" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">10</text>
+  <rect x="344" y="226" width="76" height="46" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="382" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#ffb84d" text-anchor="middle">20</text>
+  <rect x="428" y="226" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="466" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">30</text>
+  <rect x="512" y="226" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="550" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">40</text>
+  <rect x="260" y="310" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="298" y="339" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">10</text>
+  <rect x="344" y="310" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="382" y="339" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">30</text>
+  <rect x="428" y="310" width="76" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="466" y="339" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#eef0f6" text-anchor="middle">40</text>
+  <path d="M466 276 L386 304 M398 305 L386 304 L394 296" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M550 276 L470 304 M482 305 L470 304 L478 296" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="120" y="336" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">30 și 40 se deplasează</text>
+  <text x="360" y="386" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Lista rămâne fără goluri după fiecare operație.</text>
+</svg>
