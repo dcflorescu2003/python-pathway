@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>Căutarea în arborele de căutare</title>
+  <desc>valoarea 60</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M360 75 L220 165" stroke="#4a5270" stroke-width="2.5"/>
+  <path d="M360 75 L500 165" stroke="#00e5a0" stroke-width="4"/>
+  <path d="M220 165 L150 255" stroke="#4a5270" stroke-width="2.5"/>
+  <path d="M220 165 L290 255" stroke="#4a5270" stroke-width="2.5"/>
+  <path d="M500 165 L430 255" stroke="#00e5a0" stroke-width="4"/>
+  <path d="M500 165 L570 255" stroke="#4a5270" stroke-width="2.5"/>
+  <circle cx="360" cy="75" r="21" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="360" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">50</text>
+  <circle cx="220" cy="165" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="220" y="171" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">30</text>
+  <circle cx="500" cy="165" r="21" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="500" y="171" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">70</text>
+  <circle cx="150" cy="255" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="150" y="261" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">20</text>
+  <circle cx="290" cy="255" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="290" y="261" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">40</text>
+  <circle cx="430" cy="255" r="21" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="430" y="261" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">60</text>
+  <circle cx="570" cy="255" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="570" y="261" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">80</text>
+  <text x="452" y="112" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">60 > 50</text>
+  <text x="446" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="end">60 &lt; 70</text>
+  <text x="360" y="326" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Subarborele cu rădăcina 30 nu este verificat deloc.</text>
+</svg>

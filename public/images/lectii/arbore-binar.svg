@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Arbore binar</title>
+  <desc>fiu stâng și fiu drept</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M490 165 L425 255" stroke="#3a4058" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M360 75 L230 165" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M360 75 L490 165" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M230 165 L165 255" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M230 165 L295 255" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M490 165 L555 255" stroke="#7a84a8" stroke-width="2.5"/>
+  <circle cx="360" cy="75" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="360" y="81" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <circle cx="230" cy="165" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="230" y="171" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">2</text>
+  <circle cx="490" cy="165" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="490" y="171" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">3</text>
+  <circle cx="165" cy="255" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="165" y="261" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <circle cx="295" cy="255" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="295" y="261" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">5</text>
+  <circle cx="555" cy="255" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="555" y="261" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">6</text>
+  <circle cx="425" cy="255" r="21" fill="#131622" stroke="#3a4058" stroke-width="1.5"/>
+  <text x="278" y="112" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#ffb84d" text-anchor="end">stâng</text>
+  <text x="442" y="112" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="start">drept</text>
+  <text x="360" y="318" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Nodul 3 nu are fiu stâng.</text>
+</svg>

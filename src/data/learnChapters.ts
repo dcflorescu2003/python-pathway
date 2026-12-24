@@ -180,7 +180,7 @@ export const learnChapters: LearnChapter[] = [
     grade: 11,
     title: "Arbori cu rădăcină și arbori binari",
     description:
-      "Arbori și proprietățile lor, vectorul de tați, frunze și niveluri, arbori binari, parcurgerile RSD, SRD, SDR și arbori binari de căutare în Python.",
+      "Arbori în Python: rădăcină, vector de tați, liste de fii, arbori binari, parcurgeri în preordine, inordine și postordine, arbori de căutare, heap și heapsort.",
   },
   {
     slug: "clase-si-obiecte",

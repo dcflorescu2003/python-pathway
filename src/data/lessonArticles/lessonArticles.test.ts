@@ -231,6 +231,12 @@ describe("lesson articles", () => {
       "ciclul-eulerian · Greșeala de evitat: nodul adăugat la intrare",
       "algoritmul-lui-prim · Greșeala de evitat: cea mai ieftină muchie rămasă",
       "algoritmul-lui-kruskal · Greșeala de evitat: schimbarea unei singure etichete",
+      "arbori-cu-radacina · Greșeala de evitat: numai numărul muchiilor",
+      "reprezentarea-arborilor · Greșeala de evitat: căutarea fiilor în vectorul de tați",
+      "arbori-binari · Greșeala de evitat: cazul de bază la frunză",
+      "parcurgerea-arborilor-binari · Greșeala de evitat: rădăcina în locul greșit",
+      "arbori-binari-de-cautare · Greșeala de evitat: verificarea numai a fiilor",
+      "heap-si-heapsort · Greșeala de evitat: coborârea spre fiul mai mare",
     ]);
   });
 

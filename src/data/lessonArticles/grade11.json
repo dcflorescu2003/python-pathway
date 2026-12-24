@@ -3471,5 +3471,1062 @@
     "label": "Simulator: Kruskal și Prim"
    }
   ]
+ },
+ {
+  "slug": "arbori-cu-radacina",
+  "chapterSlug": "arbori",
+  "title": "Arbori și arbori cu rădăcină în Python: definiții și proprietăți",
+  "description": "Ce este un arbore, definiții echivalente, rădăcină, nivel, înălțime, tată, fiu, frate și frunză, cu verificări în Python.",
+  "intro": [
+   "Un arbore genealogic, folderele de pe disc, organigrama unei firme: toate au un punct de plecare și ramificații care nu se mai unesc. Structura comună este arborele.",
+   "Arborele este un graf special. Are exact atâtea muchii câte sunt necesare pentru a lega toate nodurile, niciuna în plus."
+  ],
+  "sections": [
+   {
+    "title": "Definiția",
+    "paragraphs": [
+     "Un arbore este un graf neorientat conex și fără cicluri.",
+     "Un arbore cu n noduri are exact n - 1 muchii. Dacă eliminăm oricare muchie, graful nu mai este conex. Dacă adăugăm o muchie între două noduri neadiacente, apare exact un ciclu."
+    ],
+    "figure": {
+     "src": "/images/lectii/arbore-radacina.svg",
+     "alt": "Arbore cu rădăcina 1, fiii 2, 3, 4; fiii lui 2 sunt 5 și 6; fiul lui 4 este 7. Nivelurile sunt 0, 1 și 2.",
+     "caption": "Figura 1. Arborele lecției. Verde: frunzele.",
+     "width": 720,
+     "height": 360
+    }
+   },
+   {
+    "title": "Definiții echivalente",
+    "paragraphs": [
+     "Pentru un graf neorientat cu n noduri, următoarele afirmații înseamnă același lucru:",
+     "1. Graful este conex și fără cicluri. 2. Graful este conex și are n - 1 muchii. 3. Graful nu are cicluri și are n - 1 muchii. 4. Între oricare două noduri distincte există un singur lanț elementar.",
+     "A doua formulare este cea mai comodă în program: numărăm muchiile, apoi verificăm conexitatea printr-o parcurgere."
+    ],
+    "code": "def arbore(n, muchii):\n    if len(muchii) != n - 1:\n        return False\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    gasite, stiva = {1}, [1]\n    while stiva:\n        for y in v[stiva.pop()]:\n            if y not in gasite:\n                gasite.add(y)\n                stiva.append(y)\n    return len(gasite) == n\n\nprint(arbore(7, [(1, 2), (1, 3), (1, 4), (2, 5), (2, 6), (4, 7)]))\nprint(arbore(4, [(1, 2), (2, 3), (3, 1)]))\nprint(arbore(4, [(1, 2), (2, 3), (3, 4), (4, 1)]))",
+    "output": "True\nFalse\nFalse"
+   },
+   {
+    "title": "Greșeala de evitat: numai numărul muchiilor",
+    "paragraphs": [
+     "Un graf cu n - 1 muchii nu este automat arbore. Un triunghi și un nod izolat au 4 noduri și 3 muchii, dar graful nu este conex și conține un ciclu."
+    ],
+    "warning": "Rezultat greșit: nodul 4 este izolat. Verifică și conexitatea.",
+    "code": "# PROGRAM GREȘIT\ndef arbore(n, muchii):\n    return len(muchii) == n - 1    # GREȘIT: nu verifică și conexitatea\n\nprint(arbore(4, [(1, 2), (2, 3), (3, 1)]))",
+    "output": "True"
+   },
+   {
+    "title": "Rădăcina și relațiile dintre noduri",
+    "paragraphs": [
+     "Alegem un nod și îl numim rădăcină. Arborele devine arbore cu rădăcină, iar fiecare muchie capătă un sens, de la rădăcină în jos.",
+     "Dacă x este legat direct de y și x este mai aproape de rădăcină, x este tatăl lui y, iar y este fiul lui x. Rădăcina nu are tată. Orice alt nod are exact un tată.",
+     "Frații sunt noduri cu același tată. O frunză este un nod fără fii. Descendenții lui x sunt toate nodurile de sub el, iar ascendenții sunt nodurile de pe drumul spre rădăcină.",
+     "În figură, 2 este tatăl lui 5 și 6, nodurile 5 și 6 sunt frați, iar frunzele sunt 3, 5, 6 și 7."
+    ]
+   },
+   {
+    "title": "Niveluri și înălțime",
+    "paragraphs": [
+     "Rădăcina se află pe nivelul 0. Un fiu se află pe nivelul tatălui plus 1. Nivelul unui nod este lungimea lanțului până la rădăcină.",
+     "Înălțimea arborelui este cel mai mare nivel. Unele cărți numerotează nivelurile de la 1, deci citește cu atenție convenția din enunț.",
+     "O parcurgere în lățime din rădăcină dă tații și nivelurile."
+    ],
+    "code": "from collections import deque\n\ndef inradacineaza(n, muchii, radacina):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    tata = [0] * (n + 1)\n    nivel = [-1] * (n + 1)\n    nivel[radacina] = 0\n    coada = deque([radacina])\n    while coada:\n        x = coada.popleft()\n        for y in sorted(v[x]):\n            if nivel[y] == -1:\n                nivel[y] = nivel[x] + 1\n                tata[y] = x\n                coada.append(y)\n    return tata[1:], nivel[1:]\n\nm = [(1, 2), (1, 3), (1, 4), (2, 5), (2, 6), (4, 7)]\ntata, nivel = inradacineaza(7, m, 1)\nprint(\"tați:\", tata)\nprint(\"niveluri:\", nivel, \"înălțime:\", max(nivel))",
+    "output": "tați: [0, 1, 1, 1, 2, 2, 4]\nniveluri: [0, 1, 1, 1, 2, 2, 2] înălțime: 2"
+   },
+   {
+    "title": "Altă rădăcină, alt arbore cu rădăcină",
+    "paragraphs": [
+     "Același arbore poate avea orice nod drept rădăcină. Muchiile nu se schimbă, dar tații, nivelurile și înălțimea se pot schimba.",
+     "Programul calculează înălțimea pentru fiecare rădăcină. Rădăcinile cu înălțimea minimă formează centrul arborelui. Un arbore are unul sau două centre."
+    ],
+    "code": "v = {1: [2, 3, 4], 2: [1, 5, 6], 3: [1], 4: [1, 7], 5: [2], 6: [2], 7: [4]}\n\ndef inaltime(x, tata=0):\n    return max((1 + inaltime(y, x) for y in v[x] if y != tata), default=0)\n\nh = {r: inaltime(r) for r in v}\nprint(h)\nprint(\"centru:\", [r for r in h if h[r] == min(h.values())])",
+    "output": "{1: 2, 2: 3, 3: 3, 4: 3, 5: 4, 6: 4, 7: 4}\ncentru: [1]"
+   },
+   {
+    "title": "De ce are n - 1 muchii",
+    "paragraphs": [
+     "Alegem o rădăcină. Fiecare dintre celelalte n - 1 noduri are exact o muchie spre tatăl lui, iar fiecare muchie leagă un nod de tatăl lui. Deci sunt n - 1 muchii.",
+     "Consecință: suma gradelor este 2 · (n - 1). Un arbore cu cel puțin două noduri are cel puțin două noduri cu gradul 1. Altfel, suma ar fi cel puțin 1 + 2 · (n - 1), mai mare decât valoarea reală."
+    ]
+   },
+   {
+    "title": "Pădurea",
+    "paragraphs": [
+     "O pădure este un graf neorientat fără cicluri. Fiecare componentă conexă a ei este un arbore.",
+     "O pădure cu n noduri și c componente are n - c muchii."
+    ],
+    "code": "n, m = 12, 8\nprint(\"arbori în pădure:\", n - m)",
+    "output": "arbori în pădure: 4"
+   },
+   {
+    "title": "O problemă rezolvată: diametrul",
+    "paragraphs": [
+     "Diametrul unui arbore este lungimea celui mai lung lanț elementar. Pornim o parcurgere dintr-un nod oarecare și găsim cel mai îndepărtat nod, a. A doua parcurgere, din a, găsește cel mai îndepărtat nod b. Distanța dintre a și b este diametrul.",
+     "Metoda este corectă pentru arbori, nu pentru orice graf."
+    ],
+    "code": "def departe(v, start):\n    d = {start: 0}\n    stiva = [start]\n    while stiva:\n        x = stiva.pop()\n        for y in v[x]:\n            if y not in d:\n                d[y] = d[x] + 1\n                stiva.append(y)\n    nod = max(d, key=lambda x: d[x])\n    return nod, d[nod]\n\nv = {1: [2, 3, 4], 2: [1, 5, 6], 3: [1], 4: [1, 7], 5: [2], 6: [2], 7: [4]}\na, _ = departe(v, 1)\nb, lungime = departe(v, a)\nprint(sorted([a, b]), lungime)",
+    "output": "[5, 7] 4"
+   },
+   {
+    "title": "Exemplu rezolvat: grade date",
+    "paragraphs": [
+     "Un arbore are 3 noduri cu gradul 3, câteva noduri cu gradul 1 și niciun alt nod. Câte frunze are, privite ca noduri de grad 1?",
+     "Notăm cu k numărul lor. Suma gradelor este 9 + k, iar numărul muchiilor este 3 + k - 1. Din 9 + k = 2 · (k + 2) obținem k = 5."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Verifici numai că sunt n - 1 muchii.",
+   "Numerotezi nivelurile de la 1, deși enunțul le numerotează de la 0.",
+   "Crezi că rădăcina este fixată de desen. Orice nod poate fi rădăcină.",
+   "Numești frunză rădăcina care are un fiu, doar pentru că are gradul 1.",
+   "Confunzi înălțimea cu numărul nivelurilor.",
+   "Aplici metoda diametrului la grafuri cu cicluri."
+  ],
+  "exercises": [
+   {
+    "q": "Câte muchii are un arbore cu 25 de noduri?",
+    "a": "24"
+   },
+   {
+    "q": "Un graf conex are 9 noduri și 9 muchii. Este arbore?",
+    "a": "Nu. Are cu o muchie mai mult decât un arbore, deci conține un ciclu."
+   },
+   {
+    "q": "În arborele lecției, care sunt ascendenții lui 6?",
+    "a": "2 și 1"
+   },
+   {
+    "q": "Care este diametrul unui lanț cu 8 noduri?",
+    "a": "7"
+   },
+   {
+    "q": "O pădure are 20 de noduri și 5 arbori. Câte muchii are?",
+    "a": "15"
+   },
+   {
+    "q": "Scrie o funcție care returnează frunzele, folosind vectorul de tați cu poziția 0 nefolosită.",
+    "a": "def frunze(t):\n    tati = set(t[1:])\n    return [x for x in range(1, len(t)) if x not in tati]"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Un singur nod este arbore?",
+    "a": "Da. Are 0 muchii, iar nodul este și rădăcină, și frunză."
+   },
+   {
+    "q": "Care este legătura cu arborele parțial?",
+    "a": "Arborele parțial al unui graf conex este un graf parțial al lui care este arbore."
+   },
+   {
+    "q": "De ce desenăm rădăcina sus?",
+    "a": "Este o convenție. Desenul arată clar nivelurile."
+   },
+   {
+    "q": "Arborele cu rădăcină este graf orientat?",
+    "a": "Îl putem privi astfel, cu arce de la tată la fiu."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/arbori/reprezentarea-arborilor",
+    "label": "Reprezentarea arborilor"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/componente-conexe",
+    "label": "Componente conexe"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-lui-prim",
+    "label": "Arborele parțial de cost minim"
+   }
+  ]
+ },
+ {
+  "slug": "reprezentarea-arborilor",
+  "chapterSlug": "arbori",
+  "title": "Reprezentarea arborilor în Python: vector de tați și liste de fii",
+  "description": "Cum păstrezi un arbore cu referințe ascendente și descendente, cum treci de la una la alta și cum verifici un vector de tați.",
+  "intro": [
+   "Dacă fiecare elev își știe diriginta, putem afla imediat dirigintele unui elev. Pentru a afla elevii unui diriginte trebuie să căutăm în toată lista. Situația se inversează dacă fiecare diriginte are lista elevilor.",
+   "La arbori avem aceeași alegere: păstrăm tatăl fiecărui nod sau fiii fiecărui nod."
+  ],
+  "sections": [
+   {
+    "title": "Vectorul de tați",
+    "paragraphs": [
+     "Fiecare nod are cel mult un tată, deci este suficient un vector t: t[x] este tatăl lui x, iar t[rădăcină] = 0.",
+     "Reprezentarea ocupă numai n valori. Se numește cu referințe ascendente, deoarece fiecare nod trimite în sus."
+    ],
+    "figure": {
+     "src": "/images/lectii/arbore-reprezentari.svg",
+     "alt": "Arborele cu rădăcina 1, vectorul de tați 0, 1, 1, 1, 2, 2, 4 și listele de fii.",
+     "caption": "Figura 1. Vectorul de tați și listele de fii pentru același arbore.",
+     "width": 720,
+     "height": 370
+    },
+    "code": "t = [0, 0, 1, 1, 1, 2, 2, 4]    # poziția 0 nu este folosită\nn = len(t) - 1\nradacina = t.index(0, 1)\nprint(\"rădăcina:\", radacina)\nprint(\"tatăl lui 6:\", t[6])\nprint(\"fiii lui 1:\", [x for x in range(1, n + 1) if t[x] == 1])",
+    "output": "rădăcina: 1\ntatăl lui 6: 2\nfiii lui 1: [2, 3, 4]"
+   },
+   {
+    "title": "Drumul până la rădăcină",
+    "paragraphs": [
+     "Urcăm din tată în tată până ajungem la 0. Numărul pașilor este nivelul nodului.",
+     "Operația este foarte simplă cu vectorul de tați. Durata este proporțională cu nivelul nodului."
+    ],
+    "code": "t = [0, 0, 1, 1, 1, 2, 2, 4]\n\ndef drum(x):\n    r = []\n    while x != 0:\n        r.append(x)\n        x = t[x]\n    return r\n\nprint(drum(6), \"nivel\", len(drum(6)) - 1)",
+    "output": "[6, 2, 1] nivel 2"
+   },
+   {
+    "title": "Listele de fii",
+    "paragraphs": [
+     "Pentru fiecare nod păstrăm lista fiilor. Reprezentarea are referințe descendente: fiecare nod trimite în jos.",
+     "O construim din vectorul de tați printr-o singură parcurgere. Fiii apar în ordine crescătoare, deoarece luăm nodurile în ordine."
+    ],
+    "code": "t = [0, 0, 1, 1, 1, 2, 2, 4]\nn = len(t) - 1\nfii = [[] for _ in range(n + 1)]\nfor x in range(1, n + 1):\n    if t[x] != 0:\n        fii[t[x]].append(x)\n\nfor x in range(1, n + 1):\n    print(x, fii[x])\nprint(\"frunze:\", [x for x in range(1, n + 1) if not fii[x]])",
+    "output": "1 [2, 3, 4]\n2 [5, 6]\n3 []\n4 [7]\n5 []\n6 []\n7 []\nfrunze: [3, 5, 6, 7]"
+   },
+   {
+    "title": "Greșeala de evitat: căutarea fiilor în vectorul de tați",
+    "paragraphs": [
+     "Pentru fiii lui 2 căutăm pozițiile pe care apare valoarea 2, nu valoarea de pe poziția 2. t[2] este tatăl lui 2, nu un fiu."
+    ],
+    "warning": "Rezultat greșit: fiii lui 2 sunt 5 și 6. Caută nodurile x cu t[x] == 2.",
+    "code": "# PROGRAM GREȘIT\nt = [0, 0, 1, 1, 1, 2, 2, 4]\nprint(\"un fiu al lui 2:\", t[2])    # GREȘIT: t[2] este tatăl",
+    "output": "un fiu al lui 2: 1"
+   },
+   {
+    "title": "De la liste de fii la vectorul de tați",
+    "paragraphs": [
+     "Parcurgem fiecare listă și notăm tatăl. Singurul nod care nu apare în nicio listă este rădăcina."
+    ],
+    "code": "fii = [[], [2, 3, 4], [5, 6], [], [7], [], [], []]\nt = [0] * len(fii)\nfor x in range(1, len(fii)):\n    for y in fii[x]:\n        t[y] = x\nprint(t[1:])",
+    "output": "[0, 1, 1, 1, 2, 2, 4]"
+   },
+   {
+    "title": "Este corect vectorul de tați?",
+    "paragraphs": [
+     "Un vector descrie un arbore cu rădăcină dacă are exact un 0, valorile sunt între 0 și n, iar din fiecare nod se ajunge la rădăcină.",
+     "Ultima condiție elimină circuitele. În vectorul 0, 3, 2, nodurile 2 și 3 sunt fiecare tatăl celuilalt.",
+     "Urcăm cel mult n pași. Dacă nu am ajuns la 0, suntem într-un circuit."
+    ],
+    "code": "def valid(t):\n    n = len(t) - 1\n    if t[1:].count(0) != 1 or any(not 0 <= p <= n for p in t[1:]):\n        return False\n    for x in range(1, n + 1):\n        pasi = 0\n        while x != 0 and pasi <= n:\n            x = t[x]\n            pasi += 1\n        if x != 0:\n            return False\n    return True\n\nprint(valid([0, 0, 1, 1, 1, 2, 2, 4]))\nprint(valid([0, 0, 3, 2]))\nprint(valid([0, 0, 0, 1]))",
+    "output": "True\nFalse\nFalse"
+   },
+   {
+    "title": "Nivelurile tuturor nodurilor",
+    "paragraphs": [
+     "Cu listele de fii coborâm din rădăcină și calculăm fiecare nivel o singură dată. Timpul este O(n).",
+     "Dacă am urca separat din fiecare nod, un arbore în formă de lanț ar cere O(n²)."
+    ],
+    "code": "fii = [[], [2, 3, 4], [5, 6], [], [7], [], [], []]\nnivel = [0] * len(fii)\nstiva = [1]\nwhile stiva:\n    x = stiva.pop()\n    for y in fii[x]:\n        nivel[y] = nivel[x] + 1\n        stiva.append(y)\nprint(nivel[1:])\nfor k in range(max(nivel) + 1):\n    print(\"nivelul\", k, [x for x in range(1, len(fii)) if nivel[x] == k])",
+    "output": "[0, 1, 1, 1, 2, 2, 2]\nnivelul 0 [1]\nnivelul 1 [2, 3, 4]\nnivelul 2 [5, 6, 7]"
+   },
+   {
+    "title": "Câte noduri are fiecare subarbore?",
+    "paragraphs": [
+     "Subarborele lui x conține nodul x și toți descendenții lui. Mărimea este 1 plus suma mărimilor subarborilor fiilor.",
+     "Definiția este recursivă, deci și programul este recursiv."
+    ],
+    "code": "fii = [[], [2, 3, 4], [5, 6], [], [7], [], [], []]\nmarime = [0] * len(fii)\n\ndef calculeaza(x):\n    marime[x] = 1 + sum(calculeaza(y) for y in fii[x])\n    return marime[x]\n\ncalculeaza(1)\nprint(marime[1:])",
+    "output": "[7, 3, 1, 2, 1, 1, 1]"
+   },
+   {
+    "title": "Folderele de pe disc",
+    "paragraphs": [
+     "Un dicționar imbricat descrie direct un arbore: cheile sunt nume, iar valorile sunt subfoldere. Funcția afișează arborele cu spații proporționale cu nivelul."
+    ],
+    "code": "disc = {\"Teme\": {\"Info\": {\"grafuri\": {}, \"arbori\": {}}, \"Mate\": {}}, \"Poze\": {}}\n\ndef afiseaza(d, nivel=0):\n    for nume, continut in d.items():\n        print(\"  \" * nivel + nume)\n        afiseaza(continut, nivel + 1)\n\nafiseaza(disc)",
+    "output": "Teme\n  Info\n    grafuri\n    arbori\n  Mate\nPoze"
+   },
+   {
+    "title": "O problemă rezolvată: cel mai apropiat strămoș comun",
+    "paragraphs": [
+     "Doi veri au un bunic comun. Pentru două noduri x și y căutăm cel mai de jos nod care se află pe ambele drumuri spre rădăcină. Un nod este considerat aici și propriul strămoș.",
+     "Reținem drumul lui x, apoi urcăm din y până la primul nod reținut."
+    ],
+    "code": "def stramos(t, x, y):\n    drum = set()\n    while x != 0:\n        drum.add(x)\n        x = t[x]\n    while y not in drum:\n        y = t[y]\n    return y\n\nt = [0, 0, 1, 1, 1, 2, 2, 4]\nprint(stramos(t, 5, 6), stramos(t, 6, 7), stramos(t, 2, 5))",
+    "output": "2 1 2"
+   },
+   {
+    "title": "Exemplu rezolvat: citim vectorul",
+    "paragraphs": [
+     "Vectorul de tați este 3, 3, 0, 1, 1, 4. Rădăcina este 3, deoarece t[3] = 0.",
+     "Fiii lui 3 sunt 1 și 2. Fiii lui 1 sunt 4 și 5. Fiul lui 4 este 6. Frunzele sunt 2, 5 și 6, iar înălțimea este 3, pe drumul 3, 1, 4, 6."
+    ],
+    "code": "t = [0, 3, 3, 0, 1, 1, 4]\nprint([x for x in range(1, 7) if x not in t[1:]])\nx, nivel = 6, 0\nwhile t[x] != 0:\n    x = t[x]\n    nivel += 1\nprint(nivel)",
+    "output": "[2, 5, 6]\n3"
+   }
+  ],
+  "pitfalls": [
+   "Confunzi t[x], tatăl lui x, cu fiii lui x.",
+   "Uiți că poziția 0 nu este nod.",
+   "Cauți rădăcina cu t.index(0) și găsești poziția 0. Folosește t.index(0, 1).",
+   "Accepți un vector cu două valori 0.",
+   "Nu verifici existența circuitelor.",
+   "Recalculezi fiii prin căutare pentru fiecare nod: timpul devine O(n²)."
+  ],
+  "exercises": [
+   {
+    "q": "Vectorul de tați este 2, 0, 2, 3, 3. Care este rădăcina?",
+    "a": "2"
+   },
+   {
+    "q": "Care sunt frunzele pentru același vector?",
+    "a": "1, 4 și 5"
+   },
+   {
+    "q": "Care este nivelul lui 5?",
+    "a": "2"
+   },
+   {
+    "q": "Vectorul 0, 1, 4, 3 descrie un arbore?",
+    "a": "Nu. Nodurile 3 și 4 formează un circuit."
+   },
+   {
+    "q": "Scrie o funcție care returnează frații lui x.",
+    "a": "def frati(t, x):\n    return [y for y in range(1, len(t)) if y != x and t[y] == t[x]]"
+   },
+   {
+    "q": "Câte valori diferite de 0 are vectorul de tați al unui arbore cu 30 de noduri?",
+    "a": "29"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Când aleg vectorul de tați?",
+    "a": "Când urci des spre rădăcină, de exemplu la strămoși și la mulțimi disjuncte."
+   },
+   {
+    "q": "Când aleg listele de fii?",
+    "a": "Când cobori din rădăcină: parcurgeri, mărimi, înălțime."
+   },
+   {
+    "q": "Pot păstra ambele?",
+    "a": "Da. Memoria rămâne O(n)."
+   },
+   {
+    "q": "Valoarea rădăcinii poate fi -1?",
+    "a": "Da, este o altă convenție, folosită mai ales când nodurile sunt numerotate de la 0."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/arbori/arbori-cu-radacina",
+    "label": "Arbori cu rădăcină"
+   },
+   {
+    "to": "/invata/arbori/arbori-binari",
+    "label": "Arbori binari"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-lui-kruskal",
+    "label": "Mulțimi disjuncte"
+   }
+  ]
+ },
+ {
+  "slug": "arbori-binari",
+  "chapterSlug": "arbori",
+  "title": "Arbori ordonați și arbori binari în Python",
+  "description": "Fiul stâng și fiul drept, arbori binari plini, compleți și perfecți, înălțime, număr de noduri și expresii aritmetice ca arbori.",
+  "intro": [
+   "La un arbore genealogic contează cine este primul născut. La o întrebare cu răspuns da sau nu există două direcții diferite. În asemenea situații, ordinea fiilor face parte din informație."
+  ],
+  "sections": [
+   {
+    "title": "Arbori ordonați",
+    "paragraphs": [
+     "Un arbore ordonat este un arbore cu rădăcină în care fiii fiecărui nod au o ordine: primul, al doilea și așa mai departe.",
+     "Dacă schimbăm ordinea a doi fii, obținem un arbore ordonat diferit, deși arborele cu rădăcină este același. În listele de fii, ordinea este chiar ordinea din listă."
+    ]
+   },
+   {
+    "title": "Arborele binar",
+    "paragraphs": [
+     "Într-un arbore binar, fiecare nod are cel mult doi fii, numiți fiul stâng și fiul drept. Un arbore binar poate fi și vid.",
+     "Contează poziția: un nod care are numai fiu stâng diferă de un nod care are numai fiu drept. De aceea, arborele binar nu este doar un arbore ordonat cu cel mult doi fii.",
+     "Subarborele stâng al lui x este arborele binar cu rădăcina în fiul stâng, eventual vid. Analog pentru cel drept."
+    ],
+    "figure": {
+     "src": "/images/lectii/arbore-binar.svg",
+     "alt": "Arbore binar: rădăcina 1, fiii 2 și 3; 2 are fiii 4 și 5; 3 are numai fiul drept 6.",
+     "caption": "Figura 1. Nodul 3 are numai fiu drept. Locul fiului stâng rămâne gol.",
+     "width": 720,
+     "height": 340
+    }
+   },
+   {
+    "title": "Reprezentarea cu doi vectori",
+    "paragraphs": [
+     "st[x] este fiul stâng al lui x, iar dr[x] este fiul drept. Valoarea 0 înseamnă că fiul lipsește.",
+     "Rădăcina este nodul care nu apare în niciun vector."
+    ],
+    "code": "st = [0, 2, 4, 0, 0, 0, 0]\ndr = [0, 3, 5, 6, 0, 0, 0]\nn = 6\nradacina = [x for x in range(1, n + 1) if x not in st and x not in dr][0]\nprint(\"rădăcina:\", radacina)\nfor x in range(1, n + 1):\n    print(x, \"stâng:\", st[x] or \"-\", \"drept:\", dr[x] or \"-\")",
+    "output": "rădăcina: 1\n1 stâng: 2 drept: 3\n2 stâng: 4 drept: 5\n3 stâng: - drept: 6\n4 stâng: - drept: -\n5 stâng: - drept: -\n6 stâng: - drept: -"
+   },
+   {
+    "title": "Reprezentarea imbricată",
+    "paragraphs": [
+     "Un nod poate fi o listă cu trei elemente: valoarea, subarborele stâng și subarborele drept. Arborele vid este None.",
+     "Reprezentarea este recursivă, ca definiția. O vom folosi la arborii de căutare. În capitolul următor vom scrie și varianta cu obiecte."
+    ],
+    "code": "a = [1, [2, [4, None, None], [5, None, None]], [3, None, [6, None, None]]]\n\nprint(\"rădăcina:\", a[0])\nprint(\"fiul stâng:\", a[1][0])\nprint(\"fiul drept al lui 3:\", a[2][2][0])\nprint(\"fiul stâng al lui 3:\", a[2][1])",
+    "output": "rădăcina: 1\nfiul stâng: 2\nfiul drept al lui 3: 6\nfiul stâng al lui 3: None"
+   },
+   {
+    "title": "Numărul nodurilor și înălțimea",
+    "paragraphs": [
+     "Numărul nodurilor este 1 plus numărul nodurilor din cei doi subarbori. Pentru arborele vid este 0.",
+     "Înălțimea este 1 plus maximul înălțimilor subarborilor. Pentru ca o frunză să aibă înălțimea 0, arborele vid primește înălțimea -1."
+    ],
+    "code": "def noduri(a):\n    return 0 if a is None else 1 + noduri(a[1]) + noduri(a[2])\n\ndef inaltime(a):\n    return -1 if a is None else 1 + max(inaltime(a[1]), inaltime(a[2]))\n\ndef frunze(a):\n    if a is None:\n        return 0\n    if a[1] is None and a[2] is None:\n        return 1\n    return frunze(a[1]) + frunze(a[2])\n\na = [1, [2, [4, None, None], [5, None, None]], [3, None, [6, None, None]]]\nprint(noduri(a), inaltime(a), frunze(a))",
+    "output": "6 2 3"
+   },
+   {
+    "title": "Greșeala de evitat: cazul de bază la frunză",
+    "paragraphs": [
+     "Dacă ne oprim numai la frunze, funcția eșuează la nodurile cu un singur fiu, deoarece se apelează pentru None."
+    ],
+    "warning": "Program greșit. Cazul de bază sigur este arborele vid: if a is None.",
+    "code": "# PROGRAM GREȘIT\ndef noduri(a):\n    if a[1] is None and a[2] is None:    # GREȘIT: a poate fi None\n        return 1\n    return 1 + noduri(a[1]) + noduri(a[2])\n\nprint(noduri([3, None, [6, None, None]]))",
+    "output": "TypeError: 'NoneType' object is not subscriptable"
+   },
+   {
+    "title": "Arbori binari cu formă specială",
+    "paragraphs": [
+     "Un arbore binar strict are la fiecare nod fie 0, fie 2 fii. Dacă are f frunze, are f - 1 noduri interioare, deci 2 · f - 1 noduri în total.",
+     "Un arbore binar plin are toate nivelurile complet ocupate. Nivelul k are 2 la puterea k noduri, deci un arbore plin de înălțime h are 2 la puterea h + 1, minus 1 noduri.",
+     "Un arbore binar complet are toate nivelurile pline, cu excepția eventuală a ultimului, care este ocupat de la stânga la dreapta.",
+     "Atenție la denumiri: în alte cărți, strict, plin și complet pot avea alt sens. Verifică definiția din manual sau din enunț."
+    ],
+    "figure": {
+     "src": "/images/lectii/arbori-binari-tipuri.svg",
+     "alt": "Trei arbori: strict, cu 5 noduri; plin, cu 7 noduri; complet, cu 6 noduri.",
+     "caption": "Figura 2. Strict, plin și complet.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "for h in range(5):\n    print(\"înălțime\", h, \"ultimul nivel\", 2 ** h, \"total\", 2 ** (h + 1) - 1)",
+    "output": "înălțime 0 ultimul nivel 1 total 1\nînălțime 1 ultimul nivel 2 total 3\nînălțime 2 ultimul nivel 4 total 7\nînălțime 3 ultimul nivel 8 total 15\nînălțime 4 ultimul nivel 16 total 31"
+   },
+   {
+    "title": "Arborele complet într-un singur vector",
+    "paragraphs": [
+     "Numerotăm nodurile unui arbore complet pe niveluri, de la stânga la dreapta, începând cu 1. Fiii nodului i sunt 2 · i și 2 · i + 1, iar tatăl lui este i // 2.",
+     "Nu mai avem nevoie de st și dr. Proprietatea stă la baza structurii heap."
+    ],
+    "code": "v = [None, \"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]\nn = len(v) - 1\nfor i in range(1, n + 1):\n    fii = [v[j] for j in (2 * i, 2 * i + 1) if j <= n]\n    tata = v[i // 2] if i > 1 else \"-\"\n    print(v[i], \"tată:\", tata, \"fii:\", fii)",
+    "output": "A tată: - fii: ['B', 'C']\nB tată: A fii: ['D', 'E']\nC tată: A fii: ['F']\nD tată: B fii: []\nE tată: B fii: []\nF tată: C fii: []"
+   },
+   {
+    "title": "O problemă rezolvată: valoarea unei expresii",
+    "paragraphs": [
+     "Expresia (3 + 5) * (9 - 2) este un arbore binar strict: frunzele sunt numere, iar nodurile interioare sunt operatori.",
+     "Valoarea unui nod se calculează din valorile subarborilor. Parantezele nu mai sunt necesare: structura arborelui arată ordinea."
+    ],
+    "code": "def valoare(a):\n    x, st, dr = a\n    if st is None:\n        return x\n    p, q = valoare(st), valoare(dr)\n    if x == \"+\":\n        return p + q\n    if x == \"-\":\n        return p - q\n    return p * q\n\ndef f(x):\n    return [x, None, None]\n\ne = [\"*\", [\"+\", f(3), f(5)], [\"-\", f(9), f(2)]]\nprint(valoare(e))",
+    "output": "56"
+   },
+   {
+    "title": "Exemplu rezolvat: ce înălțime are?",
+    "paragraphs": [
+     "Un arbore binar cu 10 noduri are înălțimea cel puțin 3, deoarece un arbore de înălțime 2 are cel mult 7 noduri. Înălțimea este cel mult 9, când fiecare nod are cel mult un fiu.",
+     "Forma este importantă: în primul caz, căutarea într-un arbore poate fi rapidă, iar în al doilea arborele se comportă ca o listă."
+    ],
+    "code": "def minima(n):\n    h = 0\n    while 2 ** (h + 1) - 1 < n:\n        h += 1\n    return h\n\nprint(minima(10), 10 - 1)\nprint(minima(1_000_000))",
+    "output": "3 9\n19"
+   }
+  ],
+  "pitfalls": [
+   "Ignori diferența dintre fiu stâng și fiu drept.",
+   "Folosești o frunză drept singur caz de bază.",
+   "Atribui arborelui vid înălțimea 0 și frunzei tot 0.",
+   "Confunzi strict, plin și complet.",
+   "Folosești regula 2 · i pentru un arbore care nu este complet, fără să lași goluri.",
+   "Schimbi ordinea subarborilor la scădere."
+  ],
+  "exercises": [
+   {
+    "q": "Câte noduri are cel mult un arbore binar de înălțime 5?",
+    "a": "63"
+   },
+   {
+    "q": "Un arbore binar strict are 8 frunze. Câte noduri are?",
+    "a": "15"
+   },
+   {
+    "q": "Într-un arbore complet numerotat de la 1, cine este tatăl nodului 13?",
+    "a": "6"
+   },
+   {
+    "q": "Câți fii are nodul 6 dintr-un arbore complet cu 12 noduri?",
+    "a": "Unul, nodul 12."
+   },
+   {
+    "q": "Câți arbori binari diferiți ca formă există cu 3 noduri?",
+    "a": "5"
+   },
+   {
+    "q": "Scrie o funcție care construiește imaginea în oglindă a unui arbore imbricat.",
+    "a": "def oglinda(a):\n    if a is None:\n        return None\n    return [a[0], oglinda(a[2]), oglinda(a[1])]"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Arborele vid este arbore binar?",
+    "a": "Da. Astfel, subarborii pot lipsi fără cazuri speciale."
+   },
+   {
+    "q": "Orice arbore cu cel mult doi fii pe nod este binar?",
+    "a": "Devine binar după ce stabilim pentru fiecare fiu dacă este stâng sau drept."
+   },
+   {
+    "q": "Un arbore plin este și complet?",
+    "a": "Da. Toate nivelurile sunt ocupate, inclusiv ultimul."
+   },
+   {
+    "q": "Pot păstra valori text?",
+    "a": "Da. Prima componentă a nodului poate avea orice tip."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/arbori/reprezentarea-arborilor",
+    "label": "Reprezentarea arborilor"
+   },
+   {
+    "to": "/invata/arbori/parcurgerea-arborilor-binari",
+    "label": "Parcurgerea arborilor binari"
+   },
+   {
+    "to": "/invata/arbori/heap-si-heapsort",
+    "label": "Heap și heapsort"
+   }
+  ]
+ },
+ {
+  "slug": "parcurgerea-arborilor-binari",
+  "chapterSlug": "arbori",
+  "title": "Parcurgerea arborilor binari în Python: preordine, inordine, postordine",
+  "description": "RSD, SRD și SDR: ordinea vizitării, programe recursive, parcurgere pe niveluri și reconstituirea arborelui.",
+  "intro": [
+   "Citim o carte de la început, dar un arbore nu are un singur mod firesc de citire. Putem vizita întâi rădăcina, putem să o lăsăm între cei doi subarbori sau la sfârșit.",
+   "Litera R înseamnă rădăcină, S subarborele stâng, iar D subarborele drept."
+  ],
+  "sections": [
+   {
+    "title": "Cele trei ordini",
+    "paragraphs": [
+     "Preordine, RSD: rădăcina, subarborele stâng, subarborele drept.",
+     "Inordine, SRD: subarborele stâng, rădăcina, subarborele drept.",
+     "Postordine, SDR: subarborele stâng, subarborele drept, rădăcina.",
+     "Regula se aplică recursiv în fiecare subarbore. Stângul este vizitat mereu înaintea dreptului, iar numele arată locul rădăcinii."
+    ],
+    "figure": {
+     "src": "/images/lectii/parcurgeri-binare.svg",
+     "alt": "Arborele binar cu nodurile 1-6 și cele trei ordini: preordine 1 2 4 5 3 6, inordine 4 2 5 1 3 6, postordine 4 5 2 6 3 1.",
+     "caption": "Figura 1. Același arbore, trei ordini.",
+     "width": 720,
+     "height": 380
+    }
+   },
+   {
+    "title": "Programul",
+    "paragraphs": [
+     "Cele trei funcții diferă numai prin locul în care adăugăm rădăcina. Arborele vid produce lista vidă."
+    ],
+    "code": "def rsd(a):\n    return [] if a is None else [a[0]] + rsd(a[1]) + rsd(a[2])\n\ndef srd(a):\n    return [] if a is None else srd(a[1]) + [a[0]] + srd(a[2])\n\ndef sdr(a):\n    return [] if a is None else sdr(a[1]) + sdr(a[2]) + [a[0]]\n\na = [1, [2, [4, None, None], [5, None, None]], [3, None, [6, None, None]]]\nprint(\"preordine: \", *rsd(a))\nprint(\"inordine:  \", *srd(a))\nprint(\"postordine:\", *sdr(a))",
+    "output": "preordine:  1 2 4 5 3 6\ninordine:   4 2 5 1 3 6\npostordine: 4 5 2 6 3 1"
+   },
+   {
+    "title": "Varianta eficientă",
+    "paragraphs": [
+     "Concatenarea creează multe liste noi. Pentru arbori mari adăugăm valorile într-o singură listă. Fiecare nod este vizitat o dată, deci timpul este O(n).",
+     "Aici folosim vectorii st și dr."
+    ],
+    "code": "st = [0, 2, 4, 0, 0, 0, 0]\ndr = [0, 3, 5, 6, 0, 0, 0]\n\ndef inordine(x, r):\n    if x != 0:\n        inordine(st[x], r)\n        r.append(x)\n        inordine(dr[x], r)\n    return r\n\nprint(inordine(1, []))",
+    "output": "[4, 2, 5, 1, 3, 6]"
+   },
+   {
+    "title": "Greșeala de evitat: rădăcina în locul greșit",
+    "paragraphs": [
+     "Un singur rând mutat schimbă ordinea. Funcția se numește postordine, dar adaugă rădăcina înaintea subarborelui drept, deci face inordine."
+    ],
+    "warning": "Rezultat greșit: postordinea este 2, 3, 1. Rădăcina se adaugă după ambii subarbori.",
+    "code": "# PROGRAM GREȘIT\ndef postordine(a):\n    if a is None:\n        return []\n    return postordine(a[1]) + [a[0]] + postordine(a[2])    # GREȘIT: rădăcina trebuie la final\n\nprint(postordine([1, [2, None, None], [3, None, None]]))",
+    "output": "[2, 1, 3]"
+   },
+   {
+    "title": "Parcurgerea pe niveluri",
+    "paragraphs": [
+     "Vizităm nivelurile de sus în jos, iar pe fiecare nivel de la stânga la dreapta. Este o parcurgere în lățime, deci folosim o coadă.",
+     "Pentru un arbore nu avem nevoie de marcaje: la fiecare nod se ajunge numai prin tatăl lui."
+    ],
+    "code": "from collections import deque\n\ndef niveluri(a):\n    r = []\n    coada = deque([a] if a else [])\n    while coada:\n        rand = []\n        for _ in range(len(coada)):\n            x = coada.popleft()\n            rand.append(x[0])\n            for fiu in x[1:]:\n                if fiu is not None:\n                    coada.append(fiu)\n        r.append(rand)\n    return r\n\na = [1, [2, [4, None, None], [5, None, None]], [3, None, [6, None, None]]]\nprint(niveluri(a))",
+    "output": "[[1], [2, 3], [4, 5, 6]]"
+   },
+   {
+    "title": "La ce folosește fiecare",
+    "paragraphs": [
+     "Preordinea copiază sau afișează structura de sus în jos: tatăl apare înaintea fiilor.",
+     "Inordinea dă valorile în ordine crescătoare într-un arbore binar de căutare cu valori distincte.",
+     "Postordinea calculează rezultate care depind de fii: mărimi, înălțimi, valoarea unei expresii. La o expresie, postordinea dă forma poloneză postfixată, fără paranteze."
+    ],
+    "code": "def srd(a):\n    if a[1] is None:\n        return str(a[0])\n    return \"(\" + srd(a[1]) + a[0] + srd(a[2]) + \")\"\n\ndef sdr(a):\n    return [str(a[0])] if a[1] is None else sdr(a[1]) + sdr(a[2]) + [a[0]]\n\ne = [\"*\", [\"+\", [3, None, None], [5, None, None]], [\"-\", [9, None, None], [2, None, None]]]\nprint(srd(e))\nprint(*sdr(e))",
+    "output": "((3+5)*(9-2))\n3 5 + 9 2 - *"
+   },
+   {
+    "title": "Evaluarea formei postfixate",
+    "paragraphs": [
+     "Citim elementele de la stânga la dreapta. Un număr intră în stivă. Un operator scoate două numere, face operația și pune rezultatul înapoi.",
+     "Primul număr scos este al doilea operand, important la scădere."
+    ],
+    "code": "stiva = []\nfor x in \"3 5 + 9 2 - *\".split():\n    if x in \"+-*\":\n        b, a = stiva.pop(), stiva.pop()\n        stiva.append(a + b if x == \"+\" else a - b if x == \"-\" else a * b)\n    else:\n        stiva.append(int(x))\nprint(stiva)",
+    "output": "[56]"
+   },
+   {
+    "title": "O problemă rezolvată: reconstituirea arborelui",
+    "paragraphs": [
+     "Dacă valorile sunt distincte, preordinea și inordinea determină un singur arbore binar.",
+     "Primul element din preordine este rădăcina. Poziția lui în inordine separă subarborele stâng de cel drept. Continuăm recursiv.",
+     "La fel putem folosi postordinea și inordinea; rădăcina este atunci ultima. Numai preordinea și postordinea nu ajung, în general: un nod cu un singur fiu dă aceleași liste, indiferent dacă fiul este stâng sau drept."
+    ],
+    "code": "def construieste(pre, ino):\n    if not pre:\n        return None\n    r = pre[0]\n    k = ino.index(r)\n    return [r, construieste(pre[1:k + 1], ino[:k]), construieste(pre[k + 1:], ino[k + 1:])]\n\na = construieste([1, 2, 4, 5, 3, 6], [4, 2, 5, 1, 3, 6])\nprint(a == [1, [2, [4, None, None], [5, None, None]], [3, None, [6, None, None]]])\n\ndef sdr(a):\n    return [] if a is None else sdr(a[1]) + sdr(a[2]) + [a[0]]\n\nprint(sdr(a))",
+    "output": "True\n[4, 5, 2, 6, 3, 1]"
+   },
+   {
+    "title": "Parcurgerea arborilor oarecare",
+    "paragraphs": [
+     "La un arbore cu oricâți fii avem preordine și postordine: rădăcina înaintea tuturor fiilor sau după ei. Inordinea nu are sens, deoarece nu există un singur loc „între” fii."
+    ],
+    "code": "fii = {1: [2, 3, 4], 2: [5, 6], 3: [], 4: [7], 5: [], 6: [], 7: []}\n\ndef pre(x):\n    return [x] + [z for y in fii[x] for z in pre(y)]\n\ndef post(x):\n    return [z for y in fii[x] for z in post(y)] + [x]\n\nprint(pre(1))\nprint(post(1))",
+    "output": "[1, 2, 5, 6, 3, 4, 7]\n[5, 6, 2, 3, 7, 4, 1]"
+   },
+   {
+    "title": "Exemplu rezolvat: pe hârtie",
+    "paragraphs": [
+     "Preordinea este A B D C E, iar inordinea este B D A C E.",
+     "Rădăcina este A. În inordine, la stânga sunt B, D, iar la dreapta C, E. În subarborele stâng, B este rădăcina, iar D este fiul drept, deoarece apare după B în inordine. În cel drept, C este rădăcina, iar E este fiul drept.",
+     "Postordinea este D B E C A."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Parcurgi dreptul înaintea stângului.",
+   "Muți rădăcina pe altă poziție și schimbi tipul parcurgerii.",
+   "Uiți cazul arborelui vid.",
+   "Încerci reconstituirea numai din preordine și postordine.",
+   "Folosești reconstituirea cu valori repetate.",
+   "Inversezi operanzii la evaluarea postfixată."
+  ],
+  "exercises": [
+   {
+    "q": "Rădăcina 5 are fiii 3 și 8, iar 3 are fiul drept 4. Dă cele trei parcurgeri.",
+    "a": "Preordine: 5 3 4 8. Inordine: 3 4 5 8. Postordine: 4 3 8 5."
+   },
+   {
+    "q": "Preordinea începe cu 9. Ce știi despre arbore?",
+    "a": "Rădăcina este 9."
+   },
+   {
+    "q": "Pe ce poziție apare rădăcina în postordine?",
+    "a": "Pe ultima."
+   },
+   {
+    "q": "Inordinea este 2 7 1 9 4, iar rădăcina este 9. Câte noduri are subarborele stâng?",
+    "a": "3"
+   },
+   {
+    "q": "Scrie forma postfixată a expresiei 2 * (7 - 4) + 6.",
+    "a": "2 7 4 - * 6 +"
+   },
+   {
+    "q": "Scrie o funcție care returnează suma valorilor dintr-un arbore imbricat.",
+    "a": "def suma(a):\n    if a is None:\n        return 0\n    return a[0] + suma(a[1]) + suma(a[2])"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce înseamnă VSD, SVD, SDV?",
+    "a": "Aceleași ordini, cu V pentru vârf în loc de R pentru rădăcină."
+   },
+   {
+    "q": "Preordinea este DFS?",
+    "a": "Da. Preordinea este ordinea în care DFS intră în noduri, cu fiul stâng înaintea celui drept. Postordinea este ordinea ieșirii."
+   },
+   {
+    "q": "Pot face parcurgerile fără recursivitate?",
+    "a": "Da, cu o stivă. Preordinea este cea mai simplă: pui întâi fiul drept, apoi pe cel stâng."
+   },
+   {
+    "q": "Ce complexitate au?",
+    "a": "O(n), dacă nu concatenezi liste la fiecare apel."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/arbori/arbori-binari",
+    "label": "Arbori binari"
+   },
+   {
+    "to": "/invata/arbori/arbori-binari-de-cautare",
+    "label": "Arbori binari de căutare"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/parcurgerea-in-adancime-dfs",
+    "label": "Parcurgerea DFS"
+   }
+  ]
+ },
+ {
+  "slug": "arbori-binari-de-cautare",
+  "chapterSlug": "arbori",
+  "title": "Arbori binari de căutare în Python: căutare, inserare, ștergere",
+  "description": "Cum cauți și inserezi într-un arbore binar de căutare, de ce contează ordinea inserării și cum ștergi un nod păstrând proprietatea.",
+  "intro": [
+   "Într-un dicționar tipărit deschizi la mijloc și decizi dacă mergi la stânga sau la dreapta. Arborele binar de căutare păstrează această decizie în fiecare nod."
+  ],
+  "sections": [
+   {
+    "title": "Proprietatea",
+    "paragraphs": [
+     "Un arbore binar de căutare, prescurtat ABC, îndeplinește o condiție pentru fiecare nod x: toate valorile din subarborele stâng sunt mai mici decât x, iar toate valorile din subarborele drept sunt mai mari.",
+     "Condiția privește toți descendenții, nu numai fiii. În lecție folosim valori distincte."
+    ],
+    "figure": {
+     "src": "/images/lectii/abc-cautare.svg",
+     "alt": "Arbore de căutare cu rădăcina 50, fiii 30 și 70, frunzele 20, 40, 60, 80. Drumul căutării lui 60 este 50, 70, 60.",
+     "caption": "Figura 1. Căutarea valorii 60: trei comparații.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Căutarea",
+    "paragraphs": [
+     "Comparăm valoarea căutată cu rădăcina. Dacă sunt egale, am terminat. Dacă este mai mică, mergem la stânga, altfel la dreapta. Dacă ajungem la un subarbore vid, valoarea lipsește.",
+     "La fiecare pas eliminăm un subarbore întreg. Numărul pașilor este cel mult înălțimea plus 1."
+    ],
+    "code": "def cauta(a, v):\n    drum = []\n    while a is not None:\n        drum.append(a[0])\n        if v == a[0]:\n            return True, drum\n        a = a[1] if v < a[0] else a[2]\n    return False, drum\n\na = [50, [30, [20, None, None], [40, None, None]], [70, [60, None, None], [80, None, None]]]\nprint(cauta(a, 60))\nprint(cauta(a, 45))",
+    "output": "(True, [50, 70, 60])\n(False, [50, 30, 40])"
+   },
+   {
+    "title": "Inserarea",
+    "paragraphs": [
+     "Căutăm valoarea. Locul în care căutarea ajunge la un subarbore vid este locul noului nod. Nodul inserat este întotdeauna frunză.",
+     "Funcția returnează arborele modificat. Dacă valoarea există deja, nu schimbă nimic."
+    ],
+    "code": "def insereaza(a, v):\n    if a is None:\n        return [v, None, None]\n    if v < a[0]:\n        a[1] = insereaza(a[1], v)\n    elif v > a[0]:\n        a[2] = insereaza(a[2], v)\n    return a\n\ndef srd(a):\n    return [] if a is None else srd(a[1]) + [a[0]] + srd(a[2])\n\na = None\nfor v in [50, 30, 70, 20, 40, 60, 80, 30]:\n    a = insereaza(a, v)\nprint(a)\nprint(srd(a))",
+    "output": "[50, [30, [20, None, None], [40, None, None]], [70, [60, None, None], [80, None, None]]]\n[20, 30, 40, 50, 60, 70, 80]"
+   },
+   {
+    "title": "Inordinea este sortată",
+    "paragraphs": [
+     "În inordine vizităm întâi valorile mai mici, apoi rădăcina, apoi valorile mai mari. Aplicat în fiecare subarbore, rezultatul este șirul crescător.",
+     "Consecință: putem sorta inserând toate valorile și citindu-le în inordine. Minimul se află mergând mereu la stânga, iar maximul mergând mereu la dreapta."
+    ],
+    "code": "a = [50, [30, [20, None, None], [40, None, None]], [70, [60, None, None], [80, None, None]]]\n\ndef minim(a):\n    while a[1] is not None:\n        a = a[1]\n    return a[0]\n\ndef maxim(a):\n    while a[2] is not None:\n        a = a[2]\n    return a[0]\n\nprint(minim(a), maxim(a))",
+    "output": "20 80"
+   },
+   {
+    "title": "Ordinea inserării schimbă forma",
+    "paragraphs": [
+     "Aceleași valori pot da arbori diferiți. Dacă inserăm valorile gata sortate, fiecare nod are numai fiu drept, iar arborele devine un lanț. Căutarea este atunci la fel de lentă ca într-o listă.",
+     "Pentru o inserare în ordine aleatoare, înălțimea medie este proporțională cu log n."
+    ],
+    "figure": {
+     "src": "/images/lectii/abc-ordine-inserare.svg",
+     "alt": "Stânga: inserarea 4, 2, 6, 1, 3, 5, 7 dă un arbore de înălțime 2. Dreapta: inserarea 1, 2, 3, 4, 5 dă un lanț.",
+     "caption": "Figura 2. Forma depinde de ordinea inserării.",
+     "width": 720,
+     "height": 360
+    },
+    "code": "import random\n\ndef insereaza(a, v):\n    nou = [v, None, None]\n    if a is None:\n        return nou\n    x = a\n    while True:\n        k = 1 if v < x[0] else 2\n        if x[k] is None:\n            x[k] = nou\n            return a\n        x = x[k]\n\ndef inaltime(a):\n    h, nivel = -1, [a]\n    while nivel:\n        h += 1\n        nivel = [f for x in nivel for f in x[1:] if f is not None]\n    return h\n\ndef arbore(valori):\n    a = None\n    for v in valori:\n        a = insereaza(a, v)\n    return a\n\nprint(inaltime(arbore([4, 2, 6, 1, 3, 5, 7])), inaltime(arbore([1, 2, 3, 4, 5, 6, 7])))\nvalori = list(range(1000))\nprint(inaltime(arbore(valori)))\nrandom.seed(1)\nrandom.shuffle(valori)\nprint(inaltime(arbore(valori)))",
+    "output": "2 6\n999\n19"
+   },
+   {
+    "title": "Greșeala de evitat: verificarea numai a fiilor",
+    "paragraphs": [
+     "Pentru a verifica proprietatea nu ajunge să comparăm fiecare nod cu fiii lui. În exemplu, 60 este fiul drept al lui 30, deci pare corect, dar se află în stânga lui 50."
+    ],
+    "warning": "Rezultat greșit: 60 nu are voie în subarborele stâng al lui 50. Verifică intervalul permis pentru fiecare nod.",
+    "code": "# PROGRAM GREȘIT\ndef este_abc(a):\n    if a is None:\n        return True\n    if a[1] is not None and a[1][0] >= a[0]:\n        return False\n    if a[2] is not None and a[2][0] <= a[0]:\n        return False\n    return este_abc(a[1]) and este_abc(a[2])    # GREȘIT: compară numai cu fiii\n\nprint(este_abc([50, [30, None, [60, None, None]], [70, None, None]]))",
+    "output": "True"
+   },
+   {
+    "title": "Verificarea corectă",
+    "paragraphs": [
+     "Fiecare nod primește un interval permis. La stânga, limita superioară devine valoarea nodului. La dreapta, limita inferioară devine valoarea nodului."
+    ],
+    "code": "def este_abc(a, jos=float(\"-inf\"), sus=float(\"inf\")):\n    if a is None:\n        return True\n    if not jos < a[0] < sus:\n        return False\n    return este_abc(a[1], jos, a[0]) and este_abc(a[2], a[0], sus)\n\nprint(este_abc([50, [30, None, [60, None, None]], [70, None, None]]))\nprint(este_abc([50, [30, None, [40, None, None]], [70, None, None]]))",
+    "output": "False\nTrue"
+   },
+   {
+    "title": "Ștergerea",
+    "paragraphs": [
+     "Căutăm nodul. Dacă are cel mult un fiu, îl înlocuim cu acel fiu sau cu arborele vid.",
+     "Dacă are doi fii, îi înlocuim valoarea cu succesorul: cea mai mică valoare din subarborele drept. Apoi ștergem succesorul din subarborele drept. Succesorul nu are fiu stâng, deci a doua ștergere este simplă."
+    ],
+    "code": "def sterge(a, v):\n    if a is None:\n        return None\n    if v < a[0]:\n        a[1] = sterge(a[1], v)\n    elif v > a[0]:\n        a[2] = sterge(a[2], v)\n    else:\n        if a[1] is None:\n            return a[2]\n        if a[2] is None:\n            return a[1]\n        s = a[2]\n        while s[1] is not None:\n            s = s[1]\n        a[0] = s[0]\n        a[2] = sterge(a[2], s[0])\n    return a\n\na = [50, [30, [20, None, None], [40, None, None]], [70, [60, None, None], [80, None, None]]]\na = sterge(a, 20)\nprint(a)\na = sterge(a, 50)\nprint(a)",
+    "output": "[50, [30, None, [40, None, None]], [70, [60, None, None], [80, None, None]]]\n[60, [30, None, [40, None, None]], [70, None, [80, None, None]]]"
+   },
+   {
+    "title": "O problemă rezolvată: valorile dintr-un interval",
+    "paragraphs": [
+     "Căutăm toate valorile dintre p și q. Nu coborâm la stânga dacă nodul este deja cel mult p, iar la dreapta dacă este cel puțin q."
+    ],
+    "code": "def interval(a, p, q):\n    if a is None:\n        return []\n    r = []\n    if a[0] > p:\n        r += interval(a[1], p, q)\n    if p <= a[0] <= q:\n        r.append(a[0])\n    if a[0] < q:\n        r += interval(a[2], p, q)\n    return r\n\na = [50, [30, [20, None, None], [40, None, None]], [70, [60, None, None], [80, None, None]]]\nprint(interval(a, 35, 65))",
+    "output": "[40, 50, 60]"
+   },
+   {
+    "title": "Exemplu rezolvat: construcție pe hârtie",
+    "paragraphs": [
+     "Inserăm 8, 3, 10, 1, 6, 14, 4. Rădăcina este 8. Valoarea 3 merge la stânga, 10 la dreapta, 1 la stânga lui 3, 6 la dreapta lui 3, 14 la dreapta lui 10, iar 4 la stânga lui 6.",
+     "Înălțimea este 3. Căutarea lui 4 verifică 8, 3, 6, 4. Preordinea este 8, 3, 1, 6, 4, 10, 14."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Compari fiecare nod numai cu fiii lui.",
+   "Uiți să reatribui rezultatul: a = insereaza(a, v).",
+   "Inserezi valori sortate și te aștepți la căutare rapidă.",
+   "Accepți valori egale fără să stabilești regula.",
+   "La ștergerea unui nod cu doi fii, pierzi un subarbore.",
+   "Folosești varianta recursivă pe un arbore-lanț cu mii de noduri."
+  ],
+  "exercises": [
+   {
+    "q": "Inserezi 5, 2, 8, 6. Cine este tatăl lui 6?",
+    "a": "8"
+   },
+   {
+    "q": "Câte comparații de noduri face cel mult căutarea într-un arbore de înălțime 4?",
+    "a": "5"
+   },
+   {
+    "q": "Preordinea unui ABC este 5, 3, 1, 4, 9. Care este inordinea?",
+    "a": "1, 3, 4, 5, 9"
+   },
+   {
+    "q": "Ce ordine de inserare a valorilor 1-7 dă un arbore plin?",
+    "a": "De exemplu 4, 2, 6, 1, 3, 5, 7."
+   },
+   {
+    "q": "Ștergi 70 din arborele figurii 1. Ce valoare îl înlocuiește, după regula din lecție?",
+    "a": "80, cea mai mică valoare din subarborele lui drept."
+   },
+   {
+    "q": "Scrie o funcție care numără valorile mai mari decât v dintr-un ABC.",
+    "a": "def mai_mari(a, v):\n    if a is None:\n        return 0\n    if a[0] <= v:\n        return mai_mari(a[2], v)\n    return 1 + mai_mari(a[1], v) + mai_mari(a[2], v)"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce complexitate are căutarea?",
+    "a": "O(h), unde h este înălțimea. Este O(log n) pentru un arbore echilibrat și O(n) în cazul cel mai rău."
+   },
+   {
+    "q": "Există arbori care se echilibrează singuri?",
+    "a": "Da, de exemplu arborii AVL și arborii roșu-negru."
+   },
+   {
+    "q": "De ce nu folosesc direct un set?",
+    "a": "Pentru simpla apartenență, set este mai potrivit. Arborele păstrează însă ordinea și permite căutări pe intervale."
+   },
+   {
+    "q": "Pot folosi predecesorul la ștergere?",
+    "a": "Da. Cea mai mare valoare din subarborele stâng este la fel de bună."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/arbori/parcurgerea-arborilor-binari",
+    "label": "Parcurgerea arborilor binari"
+   },
+   {
+    "to": "/invata/arbori/arbori-binari",
+    "label": "Arbori binari"
+   },
+   {
+    "to": "/invata/arbori/heap-si-heapsort",
+    "label": "Heap și heapsort"
+   }
+  ]
+ },
+ {
+  "slug": "heap-si-heapsort",
+  "chapterSlug": "arbori",
+  "title": "Heap în Python: inserare, extragere, heapsort și modulul heapq",
+  "description": "Ce este un heap, cum inserezi și cum extragi minimul în timp logaritmic, cum funcționează heapsort și cum folosești heapq.",
+  "intro": [
+   "La camera de gardă, următorul pacient nu este neapărat primul sosit, ci cel mai grav. Avem nevoie de o structură din care să extragem mereu elementul cu prioritatea cea mai mare.",
+   "O listă sortată oferă repede extremul, dar inserarea mută multe elemente. Heapul face ambele operații rapid."
+  ],
+  "sections": [
+   {
+    "title": "Definiția",
+    "paragraphs": [
+     "Un heap, sau ansamblu, este un arbore binar complet în care fiecare nod respectă o relație cu fiii lui. Într-un min-heap, valoarea nodului este mai mică sau egală cu valorile fiilor. Într-un max-heap este mai mare sau egală.",
+     "Prin urmare, în min-heap minimul se află în rădăcină. Restul elementelor nu este sortat complet: nu există nicio regulă între frați."
+    ],
+    "figure": {
+     "src": "/images/lectii/heap-vector.svg",
+     "alt": "Min-heap cu valorile 2, 5, 3, 9, 6, 8 desenat ca arbore și ca listă cu indicii 0-5.",
+     "caption": "Figura 1. Același heap, ca arbore și ca listă. Fiii poziției i sunt 2i + 1 și 2i + 2.",
+     "width": 720,
+     "height": 380
+    }
+   },
+   {
+    "title": "Heapul într-o listă",
+    "paragraphs": [
+     "Arborele fiind complet, îl păstrăm pe niveluri într-o listă. Cu indici de la 0, fiii poziției i sunt 2 · i + 1 și 2 · i + 2, iar tatăl este (i - 1) // 2.",
+     "La numerotarea de la 1, formulele sunt 2 · i, 2 · i + 1 și i // 2. Nu le amesteca."
+    ],
+    "code": "def este_min_heap(h):\n    return all(h[(i - 1) // 2] <= h[i] for i in range(1, len(h)))\n\nprint(este_min_heap([2, 5, 3, 9, 6, 8]))\nprint(este_min_heap([2, 5, 3, 4, 6, 8]))",
+    "output": "True\nFalse"
+   },
+   {
+    "title": "Inserarea: urcarea",
+    "paragraphs": [
+     "Adăugăm valoarea la sfârșitul listei, deci arborele rămâne complet. Cât timp este mai mică decât tatăl, le schimbăm între ele.",
+     "Valoarea urcă cel mult câte niveluri are arborele, deci timpul este O(log n)."
+    ],
+    "code": "def insereaza(h, v):\n    h.append(v)\n    i = len(h) - 1\n    while i > 0 and h[i] < h[(i - 1) // 2]:\n        p = (i - 1) // 2\n        h[i], h[p] = h[p], h[i]\n        i = p\n\nh = []\nfor v in [9, 6, 8, 5, 2, 3]:\n    insereaza(h, v)\n    print(\"inserez\", v, h)",
+    "output": "inserez 9 [9]\ninserez 6 [6, 9]\ninserez 8 [6, 9, 8]\ninserez 5 [5, 6, 8, 9]\ninserez 2 [2, 5, 8, 9, 6]\ninserez 3 [2, 5, 3, 9, 6, 8]"
+   },
+   {
+    "title": "Extragerea minimului: coborârea",
+    "paragraphs": [
+     "Minimul este pe poziția 0. Mutăm ultimul element în locul lui, apoi îl coborâm: îl schimbăm cu fiul mai mic, cât timp acesta are o valoare mai mică.",
+     "Alegem fiul mai mic, altfel relația cu celălalt fiu ar fi încălcată. Timpul este O(log n)."
+    ],
+    "code": "def extrage(h):\n    minim = h[0]\n    ultim = h.pop()\n    if h:\n        h[0] = ultim\n        i = 0\n        while 2 * i + 1 < len(h):\n            f = 2 * i + 1\n            if f + 1 < len(h) and h[f + 1] < h[f]:\n                f += 1\n            if h[i] <= h[f]:\n                break\n            h[i], h[f] = h[f], h[i]\n            i = f\n    return minim\n\nh = [2, 5, 3, 9, 6, 8]\nwhile h:\n    print(extrage(h), h)",
+    "output": "2 [3, 5, 8, 9, 6]\n3 [5, 6, 8, 9]\n5 [6, 9, 8]\n6 [8, 9]\n8 [9]\n9 []"
+   },
+   {
+    "title": "Greșeala de evitat: coborârea spre fiul mai mare",
+    "paragraphs": [
+     "Dacă schimbăm mereu cu fiul stâng, fără să alegem fiul mai mic, rădăcina poate deveni mai mare decât fiul drept."
+    ],
+    "warning": "Rezultat greșit: în rădăcină este 5, dar fiul drept este 3. Alege întotdeauna fiul mai mic.",
+    "code": "# PROGRAM GREȘIT\nh = [8, 5, 3, 9, 6]\ni = 0\nwhile 2 * i + 1 < len(h) and h[2 * i + 1] < h[i]:\n    f = 2 * i + 1    # GREȘIT: nu compară cu fiul drept\n    h[i], h[f] = h[f], h[i]\n    i = f\nprint(h)\nprint(all(h[(i - 1) // 2] <= h[i] for i in range(1, len(h))))",
+    "output": "[5, 8, 3, 9, 6]\nFalse"
+   },
+   {
+    "title": "Modulul heapq",
+    "paragraphs": [
+     "Python oferă operațiile de min-heap în modulul heapq. heappush inserează, heappop extrage minimul, iar heapify transformă o listă în heap, pe loc, în timp O(n).",
+     "h[0] arată minimul fără să îl extragă. Heapul este o listă obișnuită, deci nu modifica direct elementele."
+    ],
+    "code": "import heapq\n\nh = [9, 6, 8, 5, 2, 3]\nheapq.heapify(h)\nprint(h[0])\nheapq.heappush(h, 1)\nprint([heapq.heappop(h) for _ in range(len(h))])\nprint(heapq.nsmallest(2, [9, 6, 8, 5]), heapq.nlargest(2, [9, 6, 8, 5]))",
+    "output": "2\n[1, 2, 3, 5, 6, 8, 9]\n[5, 6] [9, 8]"
+   },
+   {
+    "title": "Priorități și max-heap",
+    "paragraphs": [
+     "Pentru priorități punem în heap tupluri. Se compară întâi prima componentă, apoi următoarele. Un număr de ordine evită compararea ultimelor componente și păstrează ordinea sosirii la priorități egale.",
+     "Pentru un max-heap cu numere putem insera valorile cu semn schimbat."
+    ],
+    "code": "import heapq\n\npacienti = [(2, \"Ana\"), (1, \"Dan\"), (3, \"Ion\"), (1, \"Bia\")]    # 1 = urgență maximă\nh = []\nfor ordine, (grad, nume) in enumerate(pacienti):\n    heapq.heappush(h, (grad, ordine, nume))\nwhile h:\n    print(heapq.heappop(h)[2], end=\" \")\nprint()\n\nm = [-x for x in [4, 9, 7]]\nheapq.heapify(m)\nprint(-heapq.heappop(m))",
+    "output": "Dan Bia Ana Ion\n9"
+   },
+   {
+    "title": "Heapsort",
+    "paragraphs": [
+     "Construim un max-heap din toată lista. Maximul este pe poziția 0: îl schimbăm cu ultimul element, micșorăm heapul cu 1 și refacem relația prin coborâre. Repetăm.",
+     "Timpul este O(n · log n) și în cazul cel mai rău, iar sortarea folosește numai câteva variabile suplimentare. Construcția începe de la ultimul nod care are fii.",
+     "Comparăm rezultatul cu sorted pe 300 de liste aleatoare."
+    ],
+    "code": "import random\n\ndef coboara(a, i, n):\n    while 2 * i + 1 < n:\n        f = 2 * i + 1\n        if f + 1 < n and a[f + 1] > a[f]:\n            f += 1\n        if a[i] >= a[f]:\n            return\n        a[i], a[f] = a[f], a[i]\n        i = f\n\ndef heapsort(a):\n    n = len(a)\n    for i in range(n // 2 - 1, -1, -1):\n        coboara(a, i, n)\n    for ultim in range(n - 1, 0, -1):\n        a[0], a[ultim] = a[ultim], a[0]\n        coboara(a, 0, ultim)\n    return a\n\nprint(heapsort([5, 2, 9, 1, 7, 2]))\nrandom.seed(4)\nok = True\nfor _ in range(300):\n    l = [random.randint(-20, 20) for _ in range(random.randint(0, 30))]\n    ok = ok and heapsort(l[:]) == sorted(l)\nprint(ok)",
+    "output": "[1, 2, 2, 5, 7, 9]\nTrue"
+   },
+   {
+    "title": "O problemă rezolvată: cele mai mari k valori",
+    "paragraphs": [
+     "Dintr-un șir foarte lung păstrăm numai cele mai mari k valori. Folosim un min-heap cu cel mult k elemente. Rădăcina este cea mai mică dintre valorile păstrate, deci o comparăm cu fiecare valoare nouă.",
+     "Timpul este O(n · log k), iar memoria O(k)."
+    ],
+    "code": "import heapq\n\ndef cele_mai_mari(valori, k):\n    h = []\n    for v in valori:\n        if len(h) < k:\n            heapq.heappush(h, v)\n        elif v > h[0]:\n            heapq.heapreplace(h, v)\n    return sorted(h, reverse=True)\n\nprint(cele_mai_mari([4, 9, 1, 7, 8, 3, 9], 3))",
+    "output": "[9, 9, 8]"
+   },
+   {
+    "title": "Exemplu rezolvat: o inserare pas cu pas",
+    "paragraphs": [
+     "În heapul 2, 5, 3, 9, 6, 8 inserăm 1. Ajunge pe poziția 6. Tatăl este poziția 2, cu valoarea 3: le schimbăm. Noul tată este poziția 0, cu valoarea 2: le schimbăm din nou.",
+     "Rezultatul este 1, 5, 2, 9, 6, 8, 3."
+    ],
+    "code": "import heapq\nh = [2, 5, 3, 9, 6, 8]\nheapq.heappush(h, 1)\nprint(h)",
+    "output": "[1, 5, 2, 9, 6, 8, 3]"
+   }
+  ],
+  "pitfalls": [
+   "Crezi că un heap este o listă sortată.",
+   "Amesteci formulele pentru indici de la 0 cu cele pentru indici de la 1.",
+   "Cobori spre un fiu oarecare, nu spre fiul mai mic.",
+   "Modifici direct un element din heap și strici relația.",
+   "Folosești heapq așteptând maximul. Este min-heap.",
+   "Confunzi heapul cu arborele binar de căutare."
+  ],
+  "exercises": [
+   {
+    "q": "Lista 1, 3, 2, 7, 4 este min-heap?",
+    "a": "Da."
+   },
+   {
+    "q": "Care sunt fiii poziției 3, cu indici de la 0?",
+    "a": "Pozițiile 7 și 8, dacă există."
+   },
+   {
+    "q": "Unde se poate afla maximul într-un min-heap cu valori distincte?",
+    "a": "Într-o frunză."
+   },
+   {
+    "q": "Din heapul 1, 4, 2, 9, 5, 3 extragem minimul. Care este noua listă?",
+    "a": "2, 4, 3, 9, 5"
+   },
+   {
+    "q": "Câte niveluri are un heap cu 100 de elemente?",
+    "a": "7, numerotate de la 0 la 6."
+   },
+   {
+    "q": "Scrie o funcție care sortează o listă folosind numai heapify și heappop.",
+    "a": "import heapq\n\ndef sorteaza(l):\n    h = l[:]\n    heapq.heapify(h)\n    return [heapq.heappop(h) for _ in range(len(h))]"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce heapify este O(n), nu O(n log n)?",
+    "a": "Majoritatea nodurilor sunt aproape de frunze și coboară puține niveluri. Suma tuturor coborârilor este proporțională cu n."
+   },
+   {
+    "q": "Heapsort este stabilă?",
+    "a": "Nu. Elementele egale își pot schimba ordinea."
+   },
+   {
+    "q": "Unde am mai folosit heapq?",
+    "a": "La algoritmii Dijkstra și Prim."
+   },
+   {
+    "q": "Heapul are legătură cu memoria heap?",
+    "a": "Nu. Este doar aceeași denumire în engleză."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/arbori/arbori-binari",
+    "label": "Arbori binari"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-lui-dijkstra",
+    "label": "Algoritmul lui Dijkstra"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/algoritmul-lui-prim",
+    "label": "Algoritmul lui Prim"
+   }
+  ]
  }
 ]
