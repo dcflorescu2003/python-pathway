@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>Paradigme de programare</title>
+  <desc>clasificare</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="70" y="50" width="260" height="56" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="200" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">imperativă</text>
+  <rect x="390" y="50" width="260" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#00e5a0" text-anchor="middle">declarativă</text>
+  <text x="200" y="130" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">spunem cum</text>
+  <text x="520" y="130" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">spunem ce</text>
+  <path d="M200 142 L111 186 M123 186 L111 186 L118 177" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <rect x="40" y="190" width="142" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="111" y="219" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">procedurală</text>
+  <text x="111" y="264" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">subprograme</text>
+  <path d="M200 142 L277 186 M270 176 L277 186 L265 185" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <rect x="206" y="190" width="142" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="277" y="219" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">obiectuală</text>
+  <text x="277" y="264" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">clase, obiecte</text>
+  <path d="M520 142 L443 186 M455 185 L443 186 L450 176" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <rect x="372" y="190" width="142" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="443" y="219" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">funcțională</text>
+  <text x="443" y="264" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">funcții pure</text>
+  <path d="M520 142 L609 186 M602 177 L609 186 L597 186" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <rect x="538" y="190" width="142" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="609" y="219" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">interogări</text>
+  <text x="609" y="264" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">SQL</text>
+  <text x="360" y="322" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Python permite combinarea lor în același program.</text>
+</svg>

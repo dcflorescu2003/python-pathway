@@ -189,7 +189,7 @@ export const learnChapters: LearnChapter[] = [
     grade: 11,
     title: "Clase și obiecte (POO)",
     description:
-      "Programare orientată pe obiecte în Python: clase, __init__ și self, __str__, atribute de instanță și de clasă, încapsulare, moștenire și clasa Fractie.",
+      "Clase și obiecte în Python: constructor, metode speciale, încapsulare, moștenire, polimorfism, liste înlănțuite, stivă și coadă, o aplicație completă.",
   },
   {
     slug: "programare-dinamica-probleme-clasice",

@@ -4528,5 +4528,1372 @@
     "label": "Algoritmul lui Prim"
    }
   ]
+ },
+ {
+  "slug": "clase-obiecte-constructor",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Clase și obiecte în Python: constructor, atribute și metode",
+  "description": "Ce este o clasă și ce este un obiect, cum scrii __init__, ce înseamnă self și care este diferența dintre atribute de instanță și de clasă.",
+  "intro": [
+   "Un elev are nume, clasă și note. Dacă păstrăm datele în liste separate, trebuie să avem grijă ca pozițiile să corespundă mereu. Dacă le păstrăm într-un dicționar, orice program poate scrie o cheie greșită.",
+   "Programarea orientată pe obiecte pune datele împreună cu operațiile care le prelucrează."
+  ],
+  "sections": [
+   {
+    "title": "Clasa și obiectul",
+    "paragraphs": [
+     "Clasa este un tip de date definit de noi. Descrie ce date are și ce poate face un obiect. Obiectul, numit și instanță, este un exemplar concret al clasei.",
+     "Clasa Elev este modelul, iar Ana și Dan sunt două obiecte construite după el. Fiecare are propriile date.",
+     "Datele unui obiect se numesc atribute, iar funcțiile definite în clasă se numesc metode."
+    ],
+    "figure": {
+     "src": "/images/lectii/clasa-obiecte.svg",
+     "alt": "Clasa Elev cu atributele nume și note și metodele adauga și media, și două obiecte: Ana cu notele 9, 10 și Dan cu nota 7.",
+     "caption": "Figura 1. O clasă și două obiecte ale ei.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Prima clasă",
+    "paragraphs": [
+     "Numele claselor încep, prin convenție, cu literă mare. Metoda __init__ este apelată automat la crearea obiectului și îi dă valorile inițiale. În programă este numită constructor.",
+     "Primul parametru, self, este chiar obiectul pe care lucrăm. Instrucțiunea self.nume = nume creează atributul nume al acelui obiect.",
+     "La apel nu scriem valoarea pentru self. Python o transmite automat."
+    ],
+    "code": "class Elev:\n    def __init__(self, nume):\n        self.nume = nume\n        self.note = []\n\n    def adauga(self, nota):\n        self.note.append(nota)\n\n    def media(self):\n        return sum(self.note) / len(self.note)\n\nana = Elev(\"Ana\")\ndan = Elev(\"Dan\")\nana.adauga(9)\nana.adauga(10)\ndan.adauga(7)\nprint(ana.nume, ana.media())\nprint(dan.nume, dan.media())",
+    "output": "Ana 9.5\nDan 7.0"
+   },
+   {
+    "title": "Ce se întâmplă la un apel",
+    "paragraphs": [
+     "Apelul ana.adauga(9) este echivalent cu Elev.adauga(ana, 9). În interiorul metodei, self este obiectul ana, deci self.note este lista ei.",
+     "De aceea, orice metodă obișnuită are self ca prim parametru. Numele self este o convenție respectată de toți programatorii."
+    ],
+    "code": "class Contor:\n    def __init__(self):\n        self.valoare = 0\n\n    def creste(self, pas=1):\n        self.valoare += pas\n\na = Contor()\na.creste()\nContor.creste(a, 5)\nprint(a.valoare)\nprint(type(a).__name__, isinstance(a, Contor))",
+    "output": "6\nContor True"
+   },
+   {
+    "title": "Greșeala de evitat: self uitat",
+    "paragraphs": [
+     "Fără self, nume = nume modifică numai o variabilă locală, care dispare la sfârșitul metodei. Obiectul nu primește niciun atribut."
+    ],
+    "warning": "Program greșit. Atributele obiectului se scriu cu self.",
+    "code": "# PROGRAM GREȘIT\nclass Elev:\n    def __init__(self, nume):\n        nume = nume    # GREȘIT: trebuie self.nume = nume\n\nana = Elev(\"Ana\")\nprint(ana.nume)",
+    "output": "AttributeError: 'Elev' object has no attribute 'nume'"
+   },
+   {
+    "title": "Atribute de instanță și atribute de clasă",
+    "paragraphs": [
+     "Un atribut de instanță aparține unui obiect și este creat cu self. Un atribut de clasă este scris direct în clasă și este comun tuturor obiectelor.",
+     "Atributele de clasă sunt potrivite pentru constante și contoare comune. Le modificăm prin numele clasei: Bilet.vandute."
+    ],
+    "code": "class Bilet:\n    pret = 25\n    vandute = 0\n\n    def __init__(self, loc):\n        self.loc = loc\n        Bilet.vandute += 1\n\na = Bilet(\"A1\")\nb = Bilet(\"A2\")\nprint(a.loc, b.loc, a.pret, b.pret)\nprint(Bilet.vandute)",
+    "output": "A1 A2 25 25\n2"
+   },
+   {
+    "title": "Greșeala de evitat: lista comună",
+    "paragraphs": [
+     "Dacă punem lista direct în clasă, există o singură listă pentru toate obiectele. Nota adăugată Anei apare și la Dan."
+    ],
+    "warning": "Rezultat greșit: Dan nu are note. Creează lista în __init__, cu self.note = [].",
+    "code": "# PROGRAM GREȘIT\nclass Elev:\n    note = []    # GREȘIT: listă comună tuturor elevilor\n\n    def __init__(self, nume):\n        self.nume = nume\n\nana = Elev(\"Ana\")\ndan = Elev(\"Dan\")\nana.note.append(10)\nprint(dan.note)",
+    "output": "[10]"
+   },
+   {
+    "title": "Două nume, același obiect",
+    "paragraphs": [
+     "Atribuirea nu copiază obiectul. După b = a, ambele nume se referă la același obiect, deci o modificare se vede prin oricare dintre ele.",
+     "Operatorul is verifică dacă două nume se referă la același obiect. Pentru o copie folosim copy.copy sau construim un obiect nou."
+    ],
+    "code": "import copy\n\nclass Punct:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\na = Punct(1, 2)\nb = a\nc = copy.copy(a)\nb.x = 10\nprint(a.x, c.x)\nprint(a is b, a is c)",
+    "output": "10 1\nTrue False"
+   },
+   {
+    "title": "Obiecte într-o listă",
+    "paragraphs": [
+     "Obiectele pot fi păstrate în liste, sortate și filtrate. Parametrul key al funcției sorted alege atributul după care comparăm."
+    ],
+    "code": "class Carte:\n    def __init__(self, titlu, pagini):\n        self.titlu = titlu\n        self.pagini = pagini\n\ncarti = [Carte(\"Algoritmi\", 320), Carte(\"Poezii\", 90), Carte(\"Atlas\", 150)]\nfor c in sorted(carti, key=lambda c: c.pagini):\n    print(c.titlu, c.pagini)\nprint(sum(c.pagini for c in carti))",
+    "output": "Poezii 90\nAtlas 150\nAlgoritmi 320\n560"
+   },
+   {
+    "title": "O problemă rezolvată: dreptunghiul",
+    "paragraphs": [
+     "Un dreptunghi are lungime și lățime. Știe să își calculeze aria și perimetrul, să se mărească de k ori și să spună dacă este pătrat.",
+     "Constructorul respinge dimensiunile care nu sunt pozitive, deci orice obiect creat este corect."
+    ],
+    "code": "class Dreptunghi:\n    def __init__(self, lungime, latime):\n        if lungime <= 0 or latime <= 0:\n            raise ValueError(\"Dimensiunile trebuie să fie pozitive.\")\n        self.lungime = lungime\n        self.latime = latime\n\n    def aria(self):\n        return self.lungime * self.latime\n\n    def perimetrul(self):\n        return 2 * (self.lungime + self.latime)\n\n    def mareste(self, k):\n        self.lungime *= k\n        self.latime *= k\n\n    def este_patrat(self):\n        return self.lungime == self.latime\n\nd = Dreptunghi(5, 3)\nprint(d.aria(), d.perimetrul(), d.este_patrat())\nd.mareste(2)\nprint(d.aria())\ntry:\n    Dreptunghi(4, -1)\nexcept ValueError as e:\n    print(e)",
+    "output": "15 16 False\n60\nDimensiunile trebuie să fie pozitive."
+   },
+   {
+    "title": "Exemplu rezolvat: câte obiecte?",
+    "paragraphs": [
+     "Programul are trei nume, dar numai două obiecte. Numele a și c se referă la același cont, deci depunerea prin c se vede prin a."
+    ],
+    "code": "class Cont:\n    def __init__(self, suma):\n        self.suma = suma\n\na = Cont(100)\nb = Cont(100)\nc = a\nc.suma += 50\nprint(a.suma, b.suma, c.suma)\nprint(len({id(a), id(b), id(c)}))",
+    "output": "150 100 150\n2"
+   }
+  ],
+  "pitfalls": [
+   "Uiți self în lista parametrilor sau în fața atributului.",
+   "Scrii _init_ cu câte o singură liniuță. Numele corect are două liniuțe de fiecare parte.",
+   "Pui o listă ca atribut de clasă.",
+   "Transmiți explicit self la apelul ana.adauga(ana, 9).",
+   "Uiți parantezele: Elev în loc de Elev(...).",
+   "Crezi că b = a creează o copie."
+  ],
+  "exercises": [
+   {
+    "q": "Ce este mai general, clasa sau obiectul?",
+    "a": "Clasa. Obiectul este o instanță a ei."
+   },
+   {
+    "q": "Când este apelată metoda __init__?",
+    "a": "Automat, după crearea obiectului."
+   },
+   {
+    "q": "Clasa are atributul de clasă total = 0. Trei obiecte execută în constructor Clasa.total += 1. Ce valoare are total?",
+    "a": "3"
+   },
+   {
+    "q": "Scrie clasa Cerc cu atributul raza și metodele aria și lungimea.",
+    "a": "from math import pi\n\nclass Cerc:\n    def __init__(self, raza):\n        self.raza = raza\n\n    def aria(self):\n        return pi * self.raza ** 2\n\n    def lungimea(self):\n        return 2 * pi * self.raza"
+   },
+   {
+    "q": "Cum scrii ana.adauga(8) folosind numele clasei?",
+    "a": "Elev.adauga(ana, 8)"
+   },
+   {
+    "q": "Două obiecte au aceleași valori. Este adevărat a is b?",
+    "a": "Nu. Sunt două obiecte diferite."
+   }
+  ],
+  "faq": [
+   {
+    "q": "__init__ este cu adevărat constructorul?",
+    "a": "La școală îl numim constructor. Tehnic, obiectul este creat de __new__, iar __init__ îl inițializează."
+   },
+   {
+    "q": "Pot adăuga atribute mai târziu?",
+    "a": "Da, dar este mai clar să le creezi pe toate în __init__."
+   },
+   {
+    "q": "Pot avea mai mulți constructori?",
+    "a": "Nu mai multe metode __init__. Poți folosi parametri cu valori implicite."
+   },
+   {
+    "q": "Când merită o clasă?",
+    "a": "Când mai multe date merg mereu împreună și au operații proprii."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/metode-speciale",
+    "label": "Metode speciale"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/incapsulare-niveluri-de-acces",
+    "label": "Încapsulare"
+   },
+   {
+    "to": "/invata/subprograme",
+    "label": "Subprograme și funcții"
+   }
+  ]
+ },
+ {
+  "slug": "metode-speciale",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Metode speciale în Python: __str__, __eq__, __lt__, __add__, __len__",
+  "description": "Cum faci ca obiectele tale să poată fi afișate, comparate, adunate, sortate și parcurse cu for, folosind metode speciale.",
+  "intro": [
+   "Putem scrie 3 + 4, dar și \"ab\" + \"cd\". Același operator funcționează diferit pentru tipuri diferite. Cu metode speciale, putem stabili ce înseamnă +, == sau print pentru obiectele noastre."
+  ],
+  "sections": [
+   {
+    "title": "Ce sunt metodele speciale",
+    "paragraphs": [
+     "Numele lor încep și se termină cu două liniuțe de subliniere. Nu le apelăm de obicei direct: Python le apelează când folosim un operator sau o funcție predefinită.",
+     "print(a) folosește __str__, a == b folosește __eq__, a + b folosește __add__, iar len(a) folosește __len__."
+    ],
+    "figure": {
+     "src": "/images/lectii/metode-speciale.svg",
+     "alt": "Tabel cu expresiile print(a), a == b, a < b, a + b, len(a) și metodele speciale corespunzătoare.",
+     "caption": "Figura 1. Expresia scrisă și metoda apelată.",
+     "width": 720,
+     "height": 360
+    }
+   },
+   {
+    "title": "Afișarea: __str__ și __repr__",
+    "paragraphs": [
+     "Fără __str__, print afișează numele clasei și o adresă, informații inutile pentru utilizator.",
+     "__str__ returnează un text pentru utilizator. __repr__ returnează un text pentru programator, folosit și la afișarea unei liste de obiecte. Dacă lipsește __str__, print folosește __repr__.",
+     "Metodele returnează textul. Nu îl afișează cu print."
+    ],
+    "code": "class Punct:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\n    def __repr__(self):\n        return f\"Punct({self.x}, {self.y})\"\n\na = Punct(2, 5)\nprint(a)\nprint([a, Punct(0, 1)])",
+    "output": "(2, 5)\n[Punct(2, 5), Punct(0, 1)]"
+   },
+   {
+    "title": "Greșeala de evitat: print în __str__",
+    "paragraphs": [
+     "Metoda trebuie să returneze un text. Dacă folosește print, returnează None, iar programul se oprește cu eroare."
+    ],
+    "warning": "Program greșit. Folosește return cu un șir de caractere.",
+    "code": "# PROGRAM GREȘIT\nclass Punct:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __str__(self):\n        print(self.x, self.y)    # GREȘIT: trebuie return\n\nprint(Punct(2, 5))",
+    "output": "2 5\nTypeError: __str__ returned non-string (type NoneType)"
+   },
+   {
+    "title": "Egalitatea",
+    "paragraphs": [
+     "Implicit, două obiecte sunt egale numai dacă sunt același obiect. Cu __eq__ stabilim egalitatea după valori.",
+     "Dacă celălalt operand are alt tip, returnăm NotImplemented. Python decide atunci că valorile nu sunt egale, fără eroare.",
+     "Operatorul != folosește automat rezultatul opus."
+    ],
+    "code": "class Punct:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __eq__(self, alt):\n        if not isinstance(alt, Punct):\n            return NotImplemented\n        return (self.x, self.y) == (alt.x, alt.y)\n\na, b = Punct(1, 2), Punct(1, 2)\nprint(a == b, a is b, a != Punct(1, 3))\nprint(a == \"text\", Punct(1, 2) in [b])",
+    "output": "True False True\nFalse True"
+   },
+   {
+    "title": "Ordinea și sortarea",
+    "paragraphs": [
+     "Pentru sortare este suficientă metoda __lt__, care corespunde operatorului <. Funcțiile sorted, min și metoda sort o folosesc.",
+     "Aici ordonăm elevii descrescător după medie, iar la medii egale alfabetic. Compararea tuplurilor rezolvă ambele criterii."
+    ],
+    "code": "class Elev:\n    def __init__(self, nume, media):\n        self.nume, self.media = nume, media\n\n    def __lt__(self, alt):\n        return (-self.media, self.nume) < (-alt.media, alt.nume)\n\n    def __repr__(self):\n        return f\"{self.nume}:{self.media}\"\n\nelevi = [Elev(\"Dan\", 8.5), Elev(\"Ana\", 9.7), Elev(\"Bia\", 8.5)]\nprint(sorted(elevi))\nprint(min(elevi))",
+    "output": "[Ana:9.7, Bia:8.5, Dan:8.5]\nAna:9.7"
+   },
+   {
+    "title": "Operatori aritmetici",
+    "paragraphs": [
+     "__add__ corespunde lui +, __sub__ lui -, __mul__ lui *. Rezultatul trebuie să fie un obiect nou. Operanzii nu se modifică, la fel ca la numere.",
+     "Pentru vectori din plan, suma se face pe componente, iar înmulțirea cu un număr mărește ambele componente. __rmul__ permite și scrierea 3 * v."
+    ],
+    "code": "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __add__(self, alt):\n        return Vector(self.x + alt.x, self.y + alt.y)\n\n    def __mul__(self, k):\n        return Vector(self.x * k, self.y * k)\n\n    __rmul__ = __mul__\n\n    def __repr__(self):\n        return f\"<{self.x}, {self.y}>\"\n\nu, v = Vector(1, 2), Vector(3, -1)\nprint(u + v, u * 3, 3 * u)\nprint(u, v)",
+    "output": "<4, 1> <3, 6> <3, 6>\n<1, 2> <3, -1>"
+   },
+   {
+    "title": "Un obiect care se comportă ca o colecție",
+    "paragraphs": [
+     "__len__ permite len(a), __getitem__ permite a[i], __contains__ permite x in a, iar __iter__ permite parcurgerea cu for.",
+     "Clasa Clasament folosește în interior o listă, dar expune numai operațiile necesare."
+    ],
+    "code": "class Clasament:\n    def __init__(self):\n        self.lista = []\n\n    def adauga(self, nume, puncte):\n        self.lista.append((puncte, nume))\n        self.lista.sort(reverse=True)\n\n    def __len__(self):\n        return len(self.lista)\n\n    def __getitem__(self, i):\n        return self.lista[i][1]\n\n    def __contains__(self, nume):\n        return any(n == nume for _, n in self.lista)\n\n    def __iter__(self):\n        return iter([n for _, n in self.lista])\n\nc = Clasament()\nfor nume, p in (\"Ana\", 40), (\"Dan\", 55), (\"Bia\", 47):\n    c.adauga(nume, p)\nprint(len(c), c[0], \"Ion\" in c)\nprint(*c)",
+    "output": "3 Dan False\nDan Bia Ana"
+   },
+   {
+    "title": "Obiecte în mulțimi și dicționare",
+    "paragraphs": [
+     "Dacă definim __eq__, obiectele nu mai pot fi puse automat în set și nici folosite drept chei. Trebuie să definim și __hash__.",
+     "Regula: obiectele egale trebuie să aibă același hash. Îl calculăm din tuplul acelorași atribute. Atributele folosite nu trebuie modificate după ce obiectul a intrat în mulțime."
+    ],
+    "code": "class Punct:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __eq__(self, alt):\n        return isinstance(alt, Punct) and (self.x, self.y) == (alt.x, alt.y)\n\n    def __hash__(self):\n        return hash((self.x, self.y))\n\nprint(len({Punct(1, 2), Punct(1, 2), Punct(0, 0)}))",
+    "output": "2"
+   },
+   {
+    "title": "O problemă rezolvată: clasa Fracție",
+    "paragraphs": [
+     "O fracție păstrează numărătorul și numitorul în formă ireductibilă, cu numitorul pozitiv. Adunarea aduce la același numitor, iar constructorul simplifică rezultatul.",
+     "Compararea a/b < c/d se face prin produse, fără numere reale. Este corectă deoarece numitorii sunt pozitivi."
+    ],
+    "code": "from math import gcd\n\nclass Fractie:\n    def __init__(self, a, b=1):\n        if b == 0:\n            raise ZeroDivisionError(\"Numitorul nu poate fi 0.\")\n        if b < 0:\n            a, b = -a, -b\n        d = gcd(a, b)\n        self.a, self.b = a // d, b // d\n\n    def __add__(self, f):\n        return Fractie(self.a * f.b + f.a * self.b, self.b * f.b)\n\n    def __mul__(self, f):\n        return Fractie(self.a * f.a, self.b * f.b)\n\n    def __eq__(self, f):\n        return (self.a, self.b) == (f.a, f.b)\n\n    def __lt__(self, f):\n        return self.a * f.b < f.a * self.b\n\n    def __repr__(self):\n        return str(self.a) if self.b == 1 else f\"{self.a}/{self.b}\"\n\nx, y = Fractie(1, 6), Fractie(3, -9)\nprint(x, y, x + y, x * y)\nprint(Fractie(2, 4) == Fractie(1, 2), sorted([x, Fractie(1, 2), y]))",
+    "output": "1/6 -1/3 -1/6 -1/18\nTrue [-1/3, 1/6, 1/2]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce metodă se apelează?",
+    "paragraphs": [
+     "Pentru a + b, Python încearcă întâi a.__add__(b). Verificăm cu numere: și ele sunt obiecte."
+    ],
+    "code": "print((3).__add__(4), \"ab\".__len__(), [1, 2].__contains__(2))",
+    "output": "7 2 True"
+   }
+  ],
+  "pitfalls": [
+   "Folosești print în loc de return în __str__.",
+   "Modifici operanzii în __add__.",
+   "Definești __eq__ și uiți __hash__, deși pui obiectele în set.",
+   "Scrii _str_ cu câte o liniuță. Python îl tratează ca pe o metodă obișnuită.",
+   "Compari numai o parte dintre atribute, fără să fie intenționat.",
+   "Dai unui operator un înțeles surprinzător."
+  ],
+  "exercises": [
+   {
+    "q": "Ce metodă folosește expresia a - b?",
+    "a": "__sub__"
+   },
+   {
+    "q": "Ce afișează print(a), dacă există numai __repr__?",
+    "a": "Textul returnat de __repr__."
+   },
+   {
+    "q": "Adaugă clasei Punct metoda __sub__, care returnează un punct nou cu diferențele coordonatelor.",
+    "a": "class Punct:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __sub__(self, alt):\n        return Punct(self.x - alt.x, self.y - alt.y)"
+   },
+   {
+    "q": "Ce metodă trebuie definită pentru sorted?",
+    "a": "__lt__"
+   },
+   {
+    "q": "Un obiect are __len__, care returnează 0. Ce valoare de adevăr are?",
+    "a": "False, dacă nu este definită și metoda __bool__."
+   },
+   {
+    "q": "Cât este Fractie(4, -6) în forma păstrată?",
+    "a": "-2/3"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Trebuie să le învăț pe toate?",
+    "a": "Nu. Începe cu __init__, __str__, __eq__ și __lt__."
+   },
+   {
+    "q": "Trebuie definite toate comparațiile?",
+    "a": "Pentru sortare ajunge __lt__. Pentru toate operațiile poți folosi functools.total_ordering."
+   },
+   {
+    "q": "Se numește supraîncărcarea operatorilor?",
+    "a": "Da. Un operator primește un comportament pentru tipul nostru."
+   },
+   {
+    "q": "De ce returnez NotImplemented?",
+    "a": "Pentru ca Python să poată încerca operația celuilalt operand înainte de a decide."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/clase-obiecte-constructor",
+    "label": "Clase și obiecte"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/incapsulare-niveluri-de-acces",
+    "label": "Încapsulare"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/mostenirea",
+    "label": "Moștenire"
+   }
+  ]
+ },
+ {
+  "slug": "incapsulare-niveluri-de-acces",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Încapsulare în Python: atribute protejate, private, property, destructor",
+  "description": "Cum protejezi datele unui obiect, ce înseamnă _x și __x, cum folosești property și ce trebuie să știi despre destructorul __del__.",
+  "intro": [
+   "La un bancomat poți retrage bani numai prin operațiile permise. Nu poți modifica direct soldul. Un obiect bine scris funcționează la fel: datele se schimbă prin metode care verifică regulile."
+  ],
+  "sections": [
+   {
+    "title": "Ce este încapsularea",
+    "paragraphs": [
+     "Încapsularea înseamnă că datele și operațiile stau împreună în clasă, iar detaliile interne nu sunt folosite direct din exterior.",
+     "Avantajul: regula este verificată într-un singur loc. Dacă schimbăm reprezentarea internă, programele care folosesc metodele rămân valabile."
+    ],
+    "figure": {
+     "src": "/images/lectii/incapsulare.svg",
+     "alt": "Obiectul Cont cu soldul în interior și metodele depune, retrage și sold la margine; accesul direct este marcat ca nepermis.",
+     "caption": "Figura 1. Din exterior se lucrează prin metode.",
+     "width": 720,
+     "height": 340
+    }
+   },
+   {
+    "title": "Problema accesului direct",
+    "paragraphs": [
+     "Dacă soldul este public, orice instrucțiune îl poate modifica, chiar și cu o valoare fără sens. Obiectul nu poate reacționa."
+    ],
+    "warning": "Rezultat greșit: soldul nu trebuie să fie negativ. Protejează atributul și oferă metode care verifică.",
+    "code": "# PROGRAM GREȘIT\nclass Cont:\n    def __init__(self, sold):\n        self.sold = sold\n\n    def retrage(self, suma):\n        if suma <= self.sold:\n            self.sold -= suma\n\nc = Cont(100)\nc.sold = -500    # GREȘIT: ocolește verificarea din retrage\nprint(c.sold)",
+    "output": "-500"
+   },
+   {
+    "title": "Niveluri de acces",
+    "paragraphs": [
+     "Python nu interzice accesul prin cuvinte precum private. Folosește convenții de nume.",
+     "sold este public: poate fi folosit de oriunde. _sold este protejat: este destinat clasei și claselor derivate. __sold este privat: numele este transformat automat, deci nu poate fi folosit din greșeală din exterior.",
+     "Transformarea adaugă numele clasei: __sold din clasa Cont devine _Cont__sold. Este o protecție împotriva greșelilor, nu o măsură de securitate."
+    ],
+    "code": "class Cont:\n    def __init__(self, titular, sold):\n        self.titular = titular\n        self._moneda = \"lei\"\n        self.__sold = sold\n\n    def sold(self):\n        return self.__sold\n\nc = Cont(\"Ana\", 100)\nprint(c.titular, c._moneda, c.sold())\ntry:\n    print(c.__sold)\nexcept AttributeError as e:\n    print(e)",
+    "output": "Ana lei 100\n'Cont' object has no attribute '__sold'"
+   },
+   {
+    "title": "O clasă care își apără datele",
+    "paragraphs": [
+     "Toate modificările trec prin metode. O operație nepermisă ridică o excepție, iar soldul rămâne neschimbat."
+    ],
+    "code": "class Cont:\n    def __init__(self, sold=0):\n        self.__sold = 0\n        self.depune(sold)\n\n    def depune(self, suma):\n        if suma < 0:\n            raise ValueError(\"Suma nu poate fi negativă.\")\n        self.__sold += suma\n\n    def retrage(self, suma):\n        if suma < 0:\n            raise ValueError(\"Suma nu poate fi negativă.\")\n        if suma > self.__sold:\n            raise ValueError(\"Fonduri insuficiente.\")\n        self.__sold -= suma\n\n    def sold(self):\n        return self.__sold\n\nc = Cont(100)\nc.depune(50)\nc.retrage(30)\ntry:\n    c.retrage(1000)\nexcept ValueError as e:\n    print(e)\nprint(c.sold())",
+    "output": "Fonduri insuficiente.\n120"
+   },
+   {
+    "title": "Capcana atribuirii din exterior",
+    "paragraphs": [
+     "Instrucțiunea c.__sold = 5, scrisă în afara clasei, nu modifică atributul privat. Creează un atribut nou, numit chiar __sold. Metodele clasei folosesc în continuare _Cont__sold."
+    ],
+    "code": "class Cont:\n    def __init__(self):\n        self.__sold = 100\n\n    def sold(self):\n        return self.__sold\n\nc = Cont()\nc.__sold = 5\nprint(c.sold(), sorted(vars(c)))",
+    "output": "100 ['_Cont__sold', '__sold']"
+   },
+   {
+    "title": "Proprietăți",
+    "paragraphs": [
+     "Decoratorul @property permite citirea unei metode ca pe un atribut, fără paranteze. Metoda marcată cu @temperatura.setter este apelată la atribuire și poate verifica valoarea.",
+     "Fără setter, proprietatea poate fi numai citită. Valorile calculate, precum fahrenheit, sunt potrivite pentru proprietăți."
+    ],
+    "code": "class Termometru:\n    def __init__(self, celsius):\n        self.celsius = celsius\n\n    @property\n    def celsius(self):\n        return self.__celsius\n\n    @celsius.setter\n    def celsius(self, valoare):\n        if valoare < -273.15:\n            raise ValueError(\"Sub zero absolut.\")\n        self.__celsius = valoare\n\n    @property\n    def fahrenheit(self):\n        return self.__celsius * 9 / 5 + 32\n\nt = Termometru(20)\nt.celsius = 25\nprint(t.celsius, t.fahrenheit)\ntry:\n    t.celsius = -300\nexcept ValueError as e:\n    print(e)\nprint(t.celsius)",
+    "output": "25 77.0\nSub zero absolut.\n25"
+   },
+   {
+    "title": "Nu returna direct lista internă",
+    "paragraphs": [
+     "Dacă o metodă returnează lista internă, codul din exterior o poate modifica. Returnăm o copie sau un tuplu."
+    ],
+    "code": "class Catalog:\n    def __init__(self):\n        self.__note = []\n\n    def adauga(self, nota):\n        if not 1 <= nota <= 10:\n            raise ValueError(\"Notă nevalidă\")\n        self.__note.append(nota)\n\n    def note(self):\n        return tuple(self.__note)\n\nc = Catalog()\nc.adauga(9)\nc.adauga(7)\nprint(c.note(), len(c.note()))",
+    "output": "(9, 7) 2"
+   },
+   {
+    "title": "Destructorul",
+    "paragraphs": [
+     "Metoda __del__ este apelată când obiectul este distrus. Un obiect poate fi distrus când nu mai există nicio referință la el. Python eliberează singur memoria.",
+     "Instrucțiunea del șterge un nume, nu neapărat obiectul. În exemplu, obiectul rămâne cât timp există al doilea nume.",
+     "Momentul apelului nu este garantat de limbaj. În CPython, obiectul simplu este distrus imediat după dispariția ultimei referințe, dar nu trebuie să ne bazăm pe acest lucru."
+    ],
+    "code": "class Fisier:\n    def __init__(self, nume):\n        self.nume = nume\n        print(\"creat\", nume)\n\n    def __del__(self):\n        print(\"distrus\", self.nume)\n\na = Fisier(\"date\")\nb = a\ndel a\nprint(\"obiectul încă există:\", b.nume)\ndel b\nprint(\"sfârșit\")",
+    "output": "creat date\nobiectul încă există: date\ndistrus date\nsfârșit"
+   },
+   {
+    "title": "Alternativa sigură: with",
+    "paragraphs": [
+     "Pentru închiderea fișierelor și a conexiunilor folosim with, nu __del__. Metodele __enter__ și __exit__ sunt apelate la intrarea în bloc și la ieșire, chiar dacă apare o excepție."
+    ],
+    "code": "class Usa:\n    def __enter__(self):\n        print(\"deschis\")\n        return self\n\n    def __exit__(self, tip, valoare, urma):\n        print(\"închis\")\n        return False\n\ntry:\n    with Usa():\n        print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"eroare tratată\")",
+    "output": "deschis\nînchis\neroare tratată"
+   },
+   {
+    "title": "Exemplu rezolvat: public sau privat?",
+    "paragraphs": [
+     "Un joc are clasa Jucator cu numele, numărul de vieți și scorul. Numele poate fi public. Viețile trebuie să fie între 0 și 3, deci le protejăm și oferim metoda pierde_viata.",
+     "Scorul crește numai prin puncte pozitive, deci îl protejăm și oferim adauga_puncte. Regula generală: protejează datele care au o condiție de respectat."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Crezi că __x este o protecție de securitate.",
+   "Modifici direct _x din afara clasei.",
+   "Scrii setter care se apelează pe sine: self.celsius = valoare în interiorul setterului lui celsius.",
+   "Returnezi lista internă.",
+   "Folosești __del__ pentru închiderea fișierelor.",
+   "Crezi că del a distruge întotdeauna obiectul."
+  ],
+  "exercises": [
+   {
+    "q": "Ce nume intern are atributul __cod din clasa Produs?",
+    "a": "_Produs__cod"
+   },
+   {
+    "q": "Ce convenție arată că un atribut este protejat?",
+    "a": "O singură liniuță de subliniere la început."
+   },
+   {
+    "q": "Ce se întâmplă la atribuirea unei proprietăți fără setter?",
+    "a": "Se ridică AttributeError."
+   },
+   {
+    "q": "Scrie clasa Jucator cu 3 vieți private, metoda pierde_viata, care nu coboară sub 0, și proprietatea vieti.",
+    "a": "class Jucator:\n    def __init__(self):\n        self.__vieti = 3\n\n    def pierde_viata(self):\n        if self.__vieti > 0:\n            self.__vieti -= 1\n\n    @property\n    def vieti(self):\n        return self.__vieti"
+   },
+   {
+    "q": "Există trei nume pentru același obiect. După del pentru unul, este obiectul distrus?",
+    "a": "Nu. Mai există două referințe."
+   },
+   {
+    "q": "De ce este util să verifici datele într-un singur loc?",
+    "a": "Regula nu poate fi uitată, iar schimbarea ei se face o singură dată."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Trebuie să fac private toate atributele?",
+    "a": "Nu. În Python, atributele simple pot rămâne publice. Le poți transforma mai târziu în proprietăți fără să schimbi codul care le folosește."
+   },
+   {
+    "q": "Care este diferența dintre metodă și proprietate?",
+    "a": "Proprietatea se citește fără paranteze și este potrivită pentru o caracteristică a obiectului."
+   },
+   {
+    "q": "_x este blocat de Python?",
+    "a": "Nu. Este numai o convenție."
+   },
+   {
+    "q": "Trebuie să eliberez memoria în Python?",
+    "a": "Nu. Interpretorul o eliberează automat."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/clase-obiecte-constructor",
+    "label": "Clase și obiecte"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/mostenirea",
+    "label": "Moștenire"
+   },
+   {
+    "to": "/invata/fisiere-interfete/tratarea-exceptiilor-try-except",
+    "label": "Tratarea excepțiilor"
+   }
+  ]
+ },
+ {
+  "slug": "mostenirea",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Moștenirea în Python: clasă de bază, clasă derivată, super și polimorfism",
+  "description": "Cum construiești o clasă nouă pornind de la una existentă, cum folosești super(), cum redefinești metode și ce este polimorfismul.",
+  "intro": [
+   "Un pătrat este un dreptunghi cu laturi egale. Un elev și un profesor sunt persoane. Nu vrem să scriem din nou codul comun, ci să îl preluăm și să adăugăm diferențele."
+  ],
+  "sections": [
+   {
+    "title": "Clasa de bază și clasa derivată",
+    "paragraphs": [
+     "Clasa derivată preia atributele și metodele clasei de bază. Scriem numele clasei de bază între paranteze: class Elev(Persoana).",
+     "Moștenirea exprimă relația „este un”: un elev este o persoană. Clasa derivată poate adăuga metode, poate redefini metode și poate folosi tot ce este moștenit."
+    ],
+    "figure": {
+     "src": "/images/lectii/mostenire.svg",
+     "alt": "Clasa de bază Persoana cu numele și metoda prezinta; clasele derivate Elev, cu clasa și note, și Profesor, cu materia.",
+     "caption": "Figura 1. Elev și Profesor moștenesc din Persoana.",
+     "width": 720,
+     "height": 380
+    }
+   },
+   {
+    "title": "Primul exemplu",
+    "paragraphs": [
+     "Elev nu are __init__ propriu, deci îl folosește pe cel din Persoana. Metoda invata aparține numai clasei Elev."
+    ],
+    "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def prezinta(self):\n        return f\"Sunt {self.nume}\"\n\nclass Elev(Persoana):\n    def invata(self, materie):\n        return f\"{self.nume} învață {materie}\"\n\ne = Elev(\"Ana\")\nprint(e.prezinta())\nprint(e.invata(\"informatică\"))\nprint(isinstance(e, Elev), isinstance(e, Persoana), issubclass(Elev, Persoana))",
+    "output": "Sunt Ana\nAna învață informatică\nTrue True True"
+   },
+   {
+    "title": "super și constructorul",
+    "paragraphs": [
+     "Dacă clasa derivată are propriul __init__, el îl înlocuiește pe cel din clasa de bază. Îl apelăm explicit pe cel de bază cu super().__init__(...), apoi adăugăm atributele noi.",
+     "super() se referă la clasa următoare din lanțul moștenirii. La moștenirea simplă, aceasta este clasa de bază."
+    ],
+    "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def prezinta(self):\n        return f\"Sunt {self.nume}\"\n\nclass Elev(Persoana):\n    def __init__(self, nume, clasa):\n        super().__init__(nume)\n        self.clasa = clasa\n\n    def prezinta(self):\n        return super().prezinta() + f\", din clasa {self.clasa}\"\n\nprint(Persoana(\"Ion\").prezinta())\nprint(Elev(\"Ana\", \"XI A\").prezinta())",
+    "output": "Sunt Ion\nSunt Ana, din clasa XI A"
+   },
+   {
+    "title": "Greșeala de evitat: super uitat",
+    "paragraphs": [
+     "Constructorul clasei derivate nu îl apelează automat pe cel de bază. Fără super().__init__, atributul nume nu este creat."
+    ],
+    "warning": "Program greșit. Apelează super().__init__(nume) la începutul constructorului.",
+    "code": "# PROGRAM GREȘIT\nclass Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Elev(Persoana):\n    def __init__(self, nume, clasa):\n        self.clasa = clasa    # GREȘIT: lipsește super().__init__(nume)\n\nprint(Elev(\"Ana\", \"XI A\").nume)",
+    "output": "AttributeError: 'Elev' object has no attribute 'nume'"
+   },
+   {
+    "title": "Redefinirea metodelor",
+    "paragraphs": [
+     "O metodă din clasa derivată cu același nume o înlocuiește pe cea din clasa de bază. Python caută metoda întâi în clasa obiectului, apoi în clasele de bază.",
+     "Regula se aplică și pentru apelurile făcute din metodele moștenite: descriere, scrisă în Figura, folosește aria potrivită fiecărui obiect."
+    ],
+    "code": "from math import pi\n\nclass Figura:\n    def aria(self):\n        raise NotImplementedError\n\n    def descriere(self):\n        return f\"{type(self).__name__}: {self.aria():.2f}\"\n\nclass Cerc(Figura):\n    def __init__(self, r):\n        self.r = r\n\n    def aria(self):\n        return pi * self.r ** 2\n\nclass Dreptunghi(Figura):\n    def __init__(self, a, b):\n        self.a, self.b = a, b\n\n    def aria(self):\n        return self.a * self.b\n\nclass Patrat(Dreptunghi):\n    def __init__(self, l):\n        super().__init__(l, l)\n\nfor f in [Cerc(1), Dreptunghi(2, 3), Patrat(4)]:\n    print(f.descriere())",
+    "output": "Cerc: 3.14\nDreptunghi: 6.00\nPatrat: 16.00"
+   },
+   {
+    "title": "Polimorfism",
+    "paragraphs": [
+     "În bucla de mai sus, același apel, f.descriere(), produce comportamente diferite, în funcție de obiect. Aceasta este ideea de polimorfism.",
+     "Avantajul: pentru o figură nouă scriem o clasă nouă. Bucla rămâne neschimbată și nu avem nevoie de un șir de instrucțiuni if după tip.",
+     "În Python, polimorfismul nu cere neapărat moștenire. Este suficient ca obiectele să aibă metoda cerută."
+    ],
+    "code": "class Rata:\n    def sunet(self):\n        return \"mac\"\n\nclass Robot:\n    def sunet(self):\n        return \"bip\"\n\nprint([x.sunet() for x in (Rata(), Robot())])",
+    "output": "['mac', 'bip']"
+   },
+   {
+    "title": "Clase abstracte",
+    "paragraphs": [
+     "Figura nu este destinată creării de obiecte. Modulul abc permite să impunem acest lucru: o clasă care are metode abstracte neimplementate nu poate fi instanțiată."
+    ],
+    "code": "from abc import ABC, abstractmethod\n\nclass Figura(ABC):\n    @abstractmethod\n    def aria(self):\n        pass\n\nclass Patrat(Figura):\n    def __init__(self, l):\n        self.l = l\n\n    def aria(self):\n        return self.l ** 2\n\nprint(Patrat(3).aria())\ntry:\n    Figura()\nexcept TypeError:\n    print(\"Figura este abstractă\")",
+    "output": "9\nFigura este abstractă"
+   },
+   {
+    "title": "Moștenire sau compunere?",
+    "paragraphs": [
+     "Moștenirea exprimă „este un”. Compunerea exprimă „are un”: un obiect păstrează alte obiecte ca atribute.",
+     "O mașină are un motor, dar nu este un motor. Deci motorul este un atribut, nu o clasă de bază."
+    ],
+    "code": "class Motor:\n    def __init__(self, putere):\n        self.putere = putere\n\nclass Masina:\n    def __init__(self, model, putere):\n        self.model = model\n        self.motor = Motor(putere)\n\nm = Masina(\"Dacia\", 90)\nprint(m.model, m.motor.putere)",
+    "output": "Dacia 90"
+   },
+   {
+    "title": "O problemă rezolvată: angajații",
+    "paragraphs": [
+     "Orice angajat are un salariu de bază. Managerul primește în plus un bonus, iar vânzătorul un comision din vânzări. Calculăm totalul de plată fără să verificăm tipul fiecărui angajat."
+    ],
+    "code": "class Angajat:\n    def __init__(self, nume, baza):\n        self.nume, self.baza = nume, baza\n\n    def salariu(self):\n        return self.baza\n\nclass Manager(Angajat):\n    def __init__(self, nume, baza, bonus):\n        super().__init__(nume, baza)\n        self.bonus = bonus\n\n    def salariu(self):\n        return super().salariu() + self.bonus\n\nclass Vanzator(Angajat):\n    def __init__(self, nume, baza, vanzari):\n        super().__init__(nume, baza)\n        self.vanzari = vanzari\n\n    def salariu(self):\n        return super().salariu() + self.vanzari * 5 // 100\n\nechipa = [Angajat(\"Ion\", 4000), Manager(\"Ana\", 6000, 1500), Vanzator(\"Dan\", 3500, 20000)]\nfor a in echipa:\n    print(a.nume, a.salariu())\nprint(sum(a.salariu() for a in echipa))",
+    "output": "Ion 4000\nAna 7500\nDan 4500\n16000"
+   },
+   {
+    "title": "Exemplu rezolvat: ce metodă se execută?",
+    "paragraphs": [
+     "Clasa C moștenește din B, iar B din A. Metoda f există în A și B, iar g numai în A. Pentru un obiect C, f este găsită în B, iar g în A."
+    ],
+    "code": "class A:\n    def f(self):\n        return \"A.f\"\n\n    def g(self):\n        return \"A.g, apoi \" + self.f()\n\nclass B(A):\n    def f(self):\n        return \"B.f\"\n\nclass C(B):\n    pass\n\nprint(C().f())\nprint(C().g())\nprint([k.__name__ for k in C.__mro__])",
+    "output": "B.f\nA.g, apoi B.f\n['C', 'B', 'A', 'object']"
+   }
+  ],
+  "pitfalls": [
+   "Uiți super().__init__.",
+   "Folosești moștenirea pentru relația „are un”.",
+   "Schimbi numărul parametrilor unei metode redefinite, fără motiv.",
+   "Încerci să folosești în clasa derivată un atribut __x din clasa de bază. Numele lui este transformat.",
+   "Apelezi self.prezinta() în loc de super().prezinta() în metoda redefinită. Apar apeluri fără sfârșit.",
+   "Verifici tipul cu multe if în loc să redefinești metoda."
+  ],
+  "exercises": [
+   {
+    "q": "Pisica este un animal. Care este clasa de bază?",
+    "a": "Animal"
+   },
+   {
+    "q": "Clasa derivată nu are __init__. Ce constructor este folosit?",
+    "a": "Cel al clasei de bază."
+   },
+   {
+    "q": "O bibliotecă are cărți. Moștenire sau compunere?",
+    "a": "Compunere."
+   },
+   {
+    "q": "Scrie clasa Cub, derivată din Patrat, cu metoda volum. Clasa Patrat are atributul l și metoda aria.",
+    "a": "class Patrat:\n    def __init__(self, l):\n        self.l = l\n\n    def aria(self):\n        return self.l ** 2\n\nclass Cub(Patrat):\n    def volum(self):\n        return self.aria() * self.l"
+   },
+   {
+    "q": "Este bună din punct de vedere logic moștenirea Cub din Patrat?",
+    "a": "Nu. Programul funcționează, dar un cub nu este un pătrat. Mai potrivit este ca un cub să aibă o față pătrată."
+   },
+   {
+    "q": "Ce returnează isinstance(Persoana(\"Ion\"), Elev)?",
+    "a": "False. O persoană nu este neapărat elev."
+   }
+  ],
+  "faq": [
+   {
+    "q": "O clasă poate moșteni din mai multe clase?",
+    "a": "Da, Python permite moștenirea multiplă. La început folosește moștenirea simplă."
+   },
+   {
+    "q": "Toate clasele moștenesc din ceva?",
+    "a": "Da, direct sau indirect din object."
+   },
+   {
+    "q": "Ce este __mro__?",
+    "a": "Ordinea în care Python caută metodele în clase."
+   },
+   {
+    "q": "Când folosesc un atribut protejat _x?",
+    "a": "Când clasele derivate au nevoie de el, dar exteriorul nu."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/incapsulare-niveluri-de-acces",
+    "label": "Încapsulare"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/metode-speciale",
+    "label": "Metode speciale"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/aplicatie-biblioteca",
+    "label": "Aplicație: biblioteca"
+   }
+  ]
+ },
+ {
+  "slug": "liste-simplu-inlantuite",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Liste simplu înlănțuite în Python: noduri, inserare, ștergere, inversare",
+  "description": "Cum construiești o listă din noduri legate, cum inserezi, cauți, ștergi și inversezi și când este mai bună decât lista obișnuită.",
+  "intro": [
+   "La o vânătoare de comori, fiecare bilet conține un mesaj și locul următorului bilet. Nu ai nevoie de o hartă completă. Este suficient să știi unde este primul bilet.",
+   "O listă înlănțuită funcționează la fel: fiecare nod cunoaște valoarea lui și nodul următor."
+  ],
+  "sections": [
+   {
+    "title": "Nodul și lista",
+    "paragraphs": [
+     "Un nod are două atribute: info, valoarea păstrată, și urm, referința la nodul următor. La ultimul nod, urm este None.",
+     "Lista reține primul nod, numit cap sau prim. Dacă prim este None, lista este vidă.",
+     "În C++ legăturile sunt pointeri. În Python folosim referințe la obiecte, iar memoria nodurilor nefolosite este eliberată automat.",
+     "Tema este cerută la profilul intensiv."
+    ],
+    "figure": {
+     "src": "/images/lectii/lista-simpla.svg",
+     "alt": "Lista 4, 7, 9: fiecare nod are valoarea și o săgeată spre următorul; ultimul are None.",
+     "caption": "Figura 1. Lista 4, 7, 9 și inserarea lui 8 după 7.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Construirea manuală",
+    "paragraphs": [
+     "Creăm trei noduri și le legăm. Pentru parcurgere folosim o variabilă care pornește de la prim și trece la nodul următor până ajunge la None."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm=None):\n        self.info = info\n        self.urm = urm\n\nprim = Nod(4, Nod(7, Nod(9)))\n\np = prim\nwhile p is not None:\n    print(p.info, end=\" -> \")\n    p = p.urm\nprint(\"None\")",
+    "output": "4 -> 7 -> 9 -> None"
+   },
+   {
+    "title": "Clasa Lista",
+    "paragraphs": [
+     "Metoda __iter__ cu yield permite parcurgerea cu for. Inserarea la început are timpul O(1). Inserarea la sfârșit cere găsirea ultimului nod, deci O(n), dacă nu păstrăm și o referință spre el."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm=None):\n        self.info = info\n        self.urm = urm\n\nclass Lista:\n    def __init__(self, valori=()):\n        self.prim = None\n        for v in valori:\n            self.la_sfarsit(v)\n\n    def __iter__(self):\n        p = self.prim\n        while p is not None:\n            yield p.info\n            p = p.urm\n\n    def la_inceput(self, v):\n        self.prim = Nod(v, self.prim)\n\n    def la_sfarsit(self, v):\n        if self.prim is None:\n            self.prim = Nod(v)\n            return\n        p = self.prim\n        while p.urm is not None:\n            p = p.urm\n        p.urm = Nod(v)\n\nl = Lista([4, 7, 9])\nl.la_inceput(1)\nl.la_sfarsit(12)\nprint(*l)\nprint(sum(l), max(l), 7 in l)",
+    "output": "1 4 7 9 12\n33 12 True"
+   },
+   {
+    "title": "Inserarea după un nod",
+    "paragraphs": [
+     "Noul nod preia legătura nodului p, apoi p este legat de noul nod. Ambele operații sunt cuprinse în p.urm = Nod(v, p.urm), deoarece partea dreaptă este calculată prima.",
+     "Nu mutăm niciun alt element. Dacă avem deja nodul p, timpul este O(1)."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm=None):\n        self.info, self.urm = info, urm\n\ndef valori(p):\n    r = []\n    while p is not None:\n        r.append(p.info)\n        p = p.urm\n    return r\n\nprim = Nod(4, Nod(7, Nod(9)))\np = prim\nwhile p is not None and p.info != 7:\n    p = p.urm\nif p is not None:\n    p.urm = Nod(8, p.urm)\nprint(valori(prim))",
+    "output": "[4, 7, 8, 9]"
+   },
+   {
+    "title": "Greșeala de evitat: pierderea restului listei",
+    "paragraphs": [
+     "Dacă legăm întâi p de noul nod și abia apoi citim p.urm, vechea legătură este pierdută. Noul nod ajunge legat de el însuși, iar 9 nu mai poate fi atins.",
+     "Afișăm numai primele 5 valori, deoarece parcurgerea completă nu s-ar mai opri."
+    ],
+    "warning": "Rezultat greșit. Ordinea corectă: nou.urm = p.urm, apoi p.urm = nou.",
+    "code": "# PROGRAM GREȘIT\nclass Nod:\n    def __init__(self, info, urm=None):\n        self.info, self.urm = info, urm\n\nprim = Nod(4, Nod(7, Nod(9)))\np = prim.urm\nnou = Nod(8)\np.urm = nou         # GREȘIT: legătura spre 9 este pierdută\nnou.urm = p.urm\n\nq = prim\nfor _ in range(5):\n    print(q.info, end=\" \")\n    q = q.urm",
+    "output": "4 7 8 8 8"
+   },
+   {
+    "title": "Ștergerea",
+    "paragraphs": [
+     "Pentru a șterge un nod, legăm nodul dinaintea lui de cel de după el. Avem nevoie deci de nodul anterior.",
+     "Cazul special este primul nod: atunci se schimbă prim. Funcția șterge prima apariție a valorii și returnează noul început al listei."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm=None):\n        self.info, self.urm = info, urm\n\ndef sterge(prim, v):\n    if prim is None:\n        return None\n    if prim.info == v:\n        return prim.urm\n    p = prim\n    while p.urm is not None and p.urm.info != v:\n        p = p.urm\n    if p.urm is not None:\n        p.urm = p.urm.urm\n    return prim\n\ndef valori(p):\n    r = []\n    while p is not None:\n        r.append(p.info)\n        p = p.urm\n    return r\n\nl = Nod(4, Nod(7, Nod(9, Nod(7))))\nl = sterge(l, 7)\nprint(valori(l))\nl = sterge(l, 4)\nprint(valori(l))\nl = sterge(l, 100)\nprint(valori(l))",
+    "output": "[4, 9, 7]\n[9, 7]\n[9, 7]"
+   },
+   {
+    "title": "Inversarea",
+    "paragraphs": [
+     "Parcurgem lista și întoarcem fiecare legătură. Avem nevoie de trei referințe: nodul anterior, nodul curent și nodul următor, reținut înainte de schimbarea legăturii.",
+     "Timpul este O(n), iar memoria suplimentară este constantă."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm=None):\n        self.info, self.urm = info, urm\n\ndef inverseaza(prim):\n    anterior = None\n    while prim is not None:\n        urmator = prim.urm\n        prim.urm = anterior\n        anterior = prim\n        prim = urmator\n    return anterior\n\np = inverseaza(Nod(4, Nod(7, Nod(9))))\nwhile p is not None:\n    print(p.info, end=\" \")\n    p = p.urm",
+    "output": "9 7 4"
+   },
+   {
+    "title": "Lista ordonată și interclasarea",
+    "paragraphs": [
+     "Interclasăm două liste ordonate refolosind nodurile lor, fără să creăm altele. Un nod auxiliar, numit santinelă, elimină cazul special al primului element."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm=None):\n        self.info, self.urm = info, urm\n\ndef interclaseaza(a, b):\n    santinela = ultim = Nod(None)\n    while a is not None and b is not None:\n        if a.info <= b.info:\n            ultim.urm, a = a, a.urm\n        else:\n            ultim.urm, b = b, b.urm\n        ultim = ultim.urm\n    ultim.urm = a if a is not None else b\n    return santinela.urm\n\np = interclaseaza(Nod(1, Nod(5, Nod(8))), Nod(2, Nod(5, Nod(9, Nod(10)))))\nwhile p is not None:\n    print(p.info, end=\" \")\n    p = p.urm",
+    "output": "1 2 5 5 8 9 10"
+   },
+   {
+    "title": "Lista înlănțuită sau lista Python?",
+    "paragraphs": [
+     "Lista Python oferă accesul l[i] în O(1). La lista înlănțuită trebuie să parcurgem i noduri.",
+     "Inserarea la început este O(1) la lista înlănțuită și O(n) la lista Python, care mută toate elementele.",
+     "În programele obișnuite din Python folosim list sau deque. Lista înlănțuită este importantă pentru înțelegerea legăturilor dintre obiecte: arborii și grafurile folosesc aceeași idee."
+    ]
+   },
+   {
+    "title": "O problemă rezolvată: mijlocul listei",
+    "paragraphs": [
+     "Găsim nodul din mijloc într-o singură parcurgere. Un cursor avansează câte un nod, iar altul câte două. Când al doilea ajunge la capăt, primul este la mijloc.",
+     "Pentru un număr par de noduri obținem al doilea dintre cele două din mijloc."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm=None):\n        self.info, self.urm = info, urm\n\ndef mijloc(prim):\n    lent = rapid = prim\n    while rapid is not None and rapid.urm is not None:\n        lent = lent.urm\n        rapid = rapid.urm.urm\n    return lent.info\n\nprint(mijloc(Nod(4, Nod(7, Nod(9)))))\nprint(mijloc(Nod(4, Nod(7, Nod(9, Nod(12))))))",
+    "output": "7\n9"
+   },
+   {
+    "title": "Exemplu rezolvat: urmărim legăturile",
+    "paragraphs": [
+     "Lista este 2, 5, 8, 11, iar p este nodul cu valoarea 5. După p.urm = p.urm.urm, nodul 5 este legat direct de 11. Lista devine 2, 5, 11.",
+     "Dacă p ar fi ultimul nod, p.urm ar fi None, iar p.urm.urm ar produce o eroare. De aceea verificăm întâi p.urm."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Pierzi prim: îl folosești drept cursor de parcurgere și nu mai poți ajunge la început.",
+   "Schimbi legăturile în ordinea greșită.",
+   "Uiți cazul listei vide sau al primului nod.",
+   "Accesezi p.urm.urm fără să verifici p.urm.",
+   "Uiți să reatribui rezultatul: l = sterge(l, v).",
+   "Parcurgi o listă care conține o legătură spre un nod anterior: bucla nu se oprește."
+  ],
+  "exercises": [
+   {
+    "q": "Câte legături se modifică la ștergerea unui nod din interior?",
+    "a": "Una, cea a nodului anterior."
+   },
+   {
+    "q": "Ce complexitate are aflarea ultimului element, dacă păstrăm numai prim?",
+    "a": "O(n)"
+   },
+   {
+    "q": "Lista este 3, 6, 9. Ce listă rezultă după prim = Nod(1, prim.urm)?",
+    "a": "1, 6, 9"
+   },
+   {
+    "q": "Scrie o funcție care numără nodurile cu valori pare.",
+    "a": "def pare(p):\n    nr = 0\n    while p is not None:\n        if p.info % 2 == 0:\n            nr += 1\n        p = p.urm\n    return nr"
+   },
+   {
+    "q": "Scrie o funcție care returnează ultima valoare dintr-o listă nevidă.",
+    "a": "def ultima(p):\n    while p.urm is not None:\n        p = p.urm\n    return p.info"
+   },
+   {
+    "q": "Câte noduri se parcurg pentru a ajunge la al 10-lea element, pornind de la primul?",
+    "a": "Se fac 9 treceri la nodul următor."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Memoria nodului șters trebuie eliberată?",
+    "a": "Nu în Python. În C++ se folosește delete."
+   },
+   {
+    "q": "De ce nu folosesc direct lista Python?",
+    "a": "În aplicații, da. Aici învățăm cum funcționează o structură înlănțuită."
+   },
+   {
+    "q": "Pot folosi recursivitatea?",
+    "a": "Da, dar pentru liste cu peste aproximativ 1000 de noduri se depășește limita implicită."
+   },
+   {
+    "q": "Cum aflu dacă lista are un ciclu?",
+    "a": "Cu doi cursori, unul lent și unul rapid. Dacă se întâlnesc, există ciclu."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/liste-dublu-inlantuite-si-circulare",
+    "label": "Liste dublu înlănțuite"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/clase-obiecte-constructor",
+    "label": "Clase și obiecte"
+   },
+   {
+    "to": "/invata/arbori/arbori-binari",
+    "label": "Arbori binari"
+   }
+  ]
+ },
+ {
+  "slug": "liste-dublu-inlantuite-si-circulare",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Liste dublu înlănțuite, circulare, stivă și coadă în Python",
+  "description": "Noduri cu două legături, liste circulare, problema lui Josephus și implementarea stivei și a cozii cu noduri înlănțuite.",
+  "intro": [
+   "Într-o aplicație cu fotografii poți merge la poza următoare, dar și la cea anterioară. După ultima poză, unele aplicații revin la prima. Prima situație cere o listă dublu înlănțuită, a doua o listă circulară."
+  ],
+  "sections": [
+   {
+    "title": "Lista dublu înlănțuită",
+    "paragraphs": [
+     "Fiecare nod are două legături: ant, spre nodul anterior, și urm, spre nodul următor. Primul nod are ant = None, iar ultimul are urm = None.",
+     "Avantajul este parcurgerea în ambele sensuri și ștergerea unui nod cunoscut în O(1), fără căutarea celui anterior. Prețul este o legătură în plus pentru fiecare nod."
+    ],
+    "figure": {
+     "src": "/images/lectii/lista-dubla-circulara.svg",
+     "alt": "Sus: lista dublu înlănțuită 4, 7, 9 cu săgeți în ambele sensuri. Jos: lista circulară cu nodurile 1-5.",
+     "caption": "Figura 1. Listă dublu înlănțuită și listă circulară.",
+     "width": 720,
+     "height": 390
+    }
+   },
+   {
+    "title": "Clasa ListaDubla",
+    "paragraphs": [
+     "Păstrăm referințe la ambele capete. La adăugare legăm noul nod de vechiul capăt, în ambele sensuri. Dacă lista era vidă, noul nod este și primul, și ultimul."
+    ],
+    "code": "class Nod:\n    def __init__(self, info):\n        self.info = info\n        self.ant = self.urm = None\n\nclass ListaDubla:\n    def __init__(self, valori=()):\n        self.prim = self.ultim = None\n        for v in valori:\n            self.la_sfarsit(v)\n\n    def la_sfarsit(self, v):\n        nou = Nod(v)\n        if self.ultim is None:\n            self.prim = self.ultim = nou\n        else:\n            nou.ant = self.ultim\n            self.ultim.urm = nou\n            self.ultim = nou\n        return nou\n\n    def inainte(self):\n        r, p = [], self.prim\n        while p is not None:\n            r.append(p.info)\n            p = p.urm\n        return r\n\n    def inapoi(self):\n        r, p = [], self.ultim\n        while p is not None:\n            r.append(p.info)\n            p = p.ant\n        return r\n\nl = ListaDubla([4, 7, 9])\nprint(l.inainte(), l.inapoi())",
+    "output": "[4, 7, 9] [9, 7, 4]"
+   },
+   {
+    "title": "Ștergerea unui nod cunoscut",
+    "paragraphs": [
+     "Vecinul din stânga este legat de cel din dreapta și invers. Dacă un vecin lipsește, nodul șters era un capăt, deci modificăm prim sau ultim."
+    ],
+    "code": "class Nod:\n    def __init__(self, info):\n        self.info = info\n        self.ant = self.urm = None\n\nclass ListaDubla:\n    def __init__(self):\n        self.prim = self.ultim = None\n\n    def adauga(self, v):\n        nou = Nod(v)\n        nou.ant = self.ultim\n        if self.ultim is None:\n            self.prim = nou\n        else:\n            self.ultim.urm = nou\n        self.ultim = nou\n        return nou\n\n    def sterge(self, p):\n        if p.ant is None:\n            self.prim = p.urm\n        else:\n            p.ant.urm = p.urm\n        if p.urm is None:\n            self.ultim = p.ant\n        else:\n            p.urm.ant = p.ant\n\n    def valori(self):\n        r, p = [], self.prim\n        while p is not None:\n            r.append(p.info)\n            p = p.urm\n        return r\n\nl = ListaDubla()\na, b, c = l.adauga(4), l.adauga(7), l.adauga(9)\nl.sterge(b)\nprint(l.valori(), c.ant.info)\nl.sterge(a)\nprint(l.valori(), l.prim is l.ultim)\nl.sterge(c)\nprint(l.valori(), l.prim, l.ultim)",
+    "output": "[4, 9] 4\n[9] True\n[] None None"
+   },
+   {
+    "title": "Greșeala de evitat: o singură legătură modificată",
+    "paragraphs": [
+     "Dacă modificăm numai urm, parcurgerea înainte pare corectă, dar cea înapoi trece în continuare prin nodul șters."
+    ],
+    "warning": "Rezultat greșit: 7 apare încă la parcurgerea înapoi. Fiecare legătură are pereche în sens invers.",
+    "code": "# PROGRAM GREȘIT\nclass Nod:\n    def __init__(self, info):\n        self.info = info\n        self.ant = self.urm = None\n\na, b, c = Nod(4), Nod(7), Nod(9)\na.urm, b.ant = b, a\nb.urm, c.ant = c, b\n\na.urm = c    # GREȘIT: lipsește c.ant = a\np = c\nwhile p is not None:\n    print(p.info, end=\" \")\n    p = p.ant",
+    "output": "9 7 4"
+   },
+   {
+    "title": "Lista circulară",
+    "paragraphs": [
+     "Într-o listă circulară, ultimul nod este legat de primul. Nu există None la capăt, deci parcurgerea se oprește când revenim la nodul de pornire.",
+     "Dacă reținem ultimul nod, primul este ultim.urm. Astfel, adăugarea la ambele capete se face în O(1)."
+    ],
+    "code": "class Nod:\n    def __init__(self, info):\n        self.info = info\n        self.urm = self\n\ndef adauga(ultim, v):\n    nou = Nod(v)\n    if ultim is not None:\n        nou.urm = ultim.urm\n        ultim.urm = nou\n    return nou\n\ndef valori(ultim):\n    if ultim is None:\n        return []\n    r, p = [], ultim.urm\n    while True:\n        r.append(p.info)\n        p = p.urm\n        if p is ultim.urm:\n            return r\n\nultim = None\nfor v in range(1, 6):\n    ultim = adauga(ultim, v)\nprint(valori(ultim))\nprint(ultim.info, ultim.urm.info)",
+    "output": "[1, 2, 3, 4, 5]\n5 1"
+   },
+   {
+    "title": "O problemă rezolvată: Josephus",
+    "paragraphs": [
+     "n copii stau în cerc și sunt numărați din k în k, începând cu primul. Al k-lea iese, iar numărătoarea continuă cu următorul. În ce ordine ies?",
+     "Lista circulară descrie direct situația. Păstrăm nodul dinaintea celui la care începe numărătoarea, avansăm k - 1 pași și îl eliminăm pe următorul."
+    ],
+    "code": "class Nod:\n    def __init__(self, info):\n        self.info, self.urm = info, self\n\ndef josephus(n, k):\n    ultim = Nod(1)\n    for v in range(2, n + 1):\n        nou = Nod(v)\n        nou.urm, ultim.urm = ultim.urm, nou\n        ultim = nou\n    ordine, p = [], ultim\n    for _ in range(n):\n        for _ in range(k - 1):\n            p = p.urm\n        ordine.append(p.urm.info)\n        p.urm = p.urm.urm\n    return ordine\n\nprint(josephus(5, 2))\nprint(josephus(7, 3))",
+    "output": "[2, 4, 1, 5, 3]\n[3, 6, 2, 7, 5, 1, 4]"
+   },
+   {
+    "title": "Stiva înlănțuită",
+    "paragraphs": [
+     "Stiva lucrează numai la un capăt: ultimul intrat este primul ieșit. Vârful este primul nod al unei liste simplu înlănțuite, deci adăugarea și extragerea au timpul O(1)."
+    ],
+    "code": "class Nod:\n    def __init__(self, info, urm):\n        self.info, self.urm = info, urm\n\nclass Stiva:\n    def __init__(self):\n        self.varf = None\n\n    def pune(self, v):\n        self.varf = Nod(v, self.varf)\n\n    def scoate(self):\n        if self.varf is None:\n            raise IndexError(\"stivă vidă\")\n        v = self.varf.info\n        self.varf = self.varf.urm\n        return v\n\n    def vida(self):\n        return self.varf is None\n\ns = Stiva()\nfor litera in \"ARC\":\n    s.pune(litera)\nwhile not s.vida():\n    print(s.scoate(), end=\"\")",
+    "output": "CRA"
+   },
+   {
+    "title": "Coada înlănțuită",
+    "paragraphs": [
+     "Coada adaugă la un capăt și scoate de la celălalt: primul intrat este primul ieșit. Păstrăm ambele capete. Scoatem de la prim și adăugăm după ultim.",
+     "Când scoatem singurul nod, trebuie să punem și ultim pe None."
+    ],
+    "code": "class Nod:\n    def __init__(self, info):\n        self.info, self.urm = info, None\n\nclass Coada:\n    def __init__(self):\n        self.prim = self.ultim = None\n\n    def adauga(self, v):\n        nou = Nod(v)\n        if self.ultim is None:\n            self.prim = nou\n        else:\n            self.ultim.urm = nou\n        self.ultim = nou\n\n    def scoate(self):\n        if self.prim is None:\n            raise IndexError(\"coadă vidă\")\n        v = self.prim.info\n        self.prim = self.prim.urm\n        if self.prim is None:\n            self.ultim = None\n        return v\n\nc = Coada()\nfor nume in (\"Ana\", \"Dan\", \"Bia\"):\n    c.adauga(nume)\nprint(c.scoate(), c.scoate())\nc.adauga(\"Ion\")\nprint(c.scoate(), c.scoate(), c.prim, c.ultim)",
+    "output": "Ana Dan\nBia Ion None None"
+   },
+   {
+    "title": "Ce folosim în practică",
+    "paragraphs": [
+     "În Python, lista obișnuită este o stivă bună: append și pop() au timpul mediu O(1). Pentru coadă folosim collections.deque, care are operații rapide la ambele capete.",
+     "Clasele din lecție arată ce se întâmplă în interior și pregătesc alte structuri cu legături."
+    ],
+    "code": "from collections import deque\n\nstiva = [1, 2]\nstiva.append(3)\nprint(stiva.pop())\ncoada = deque([1, 2])\ncoada.append(3)\nprint(coada.popleft())\nd = deque([1, 2, 3, 4, 5])\nd.rotate(-2)\nprint(list(d))",
+    "output": "3\n1\n[3, 4, 5, 1, 2]"
+   },
+   {
+    "title": "Exemplu rezolvat: inserare într-o listă dublă",
+    "paragraphs": [
+     "Vrem să inserăm nodul x între nodurile vecine p și q. Avem de stabilit patru legături: x.ant = p, x.urm = q, p.urm = x, q.ant = x.",
+     "Dacă avem și p, și q în variabile, ordinea nu contează. Dacă avem numai p, stabilim întâi x.urm = p.urm, apoi folosim x.urm pentru a modifica legătura lui q."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Modifici urm, dar uiți ant.",
+   "Uiți capetele la ștergere.",
+   "Parcurgi o listă circulară până la None. Bucla nu se oprește.",
+   "Uiți ultim = None când coada devine vidă.",
+   "Scoți dintr-o stivă vidă fără verificare.",
+   "Compari noduri cu == în loc de is la oprirea parcurgerii circulare."
+  ],
+  "exercises": [
+   {
+    "q": "Câte legături se stabilesc la inserarea unui nod între două noduri ale unei liste duble?",
+    "a": "4"
+   },
+   {
+    "q": "Punem în stivă 1, 2, 3, scoatem o valoare, apoi punem 4. Ce valori se scot, în ordine, până la golire?",
+    "a": "Întâi 3, apoi 4, 2, 1."
+   },
+   {
+    "q": "Aceleași operații, dar cu o coadă. În ce ordine se scot valorile?",
+    "a": "1, apoi 2, 3, 4."
+   },
+   {
+    "q": "Care este ultimul rămas pentru n = 5, k = 2 în problema Josephus?",
+    "a": "3"
+   },
+   {
+    "q": "Scrie o funcție care numără nodurile unei liste circulare, cunoscând ultimul nod sau None pentru lista vidă.",
+    "a": "def numar(ultim):\n    if ultim is None:\n        return 0\n    nr, p = 1, ultim.urm\n    while p is not ultim:\n        nr += 1\n        p = p.urm\n    return nr"
+   },
+   {
+    "q": "Ce complexitate are ștergerea ultimului nod la o listă simplu înlănțuită? Dar la una dublă, cu referință la ultim?",
+    "a": "O(n), respectiv O(1)."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Lista dublă poate fi și circulară?",
+    "a": "Da. Ultimul nod este legat de primul în ambele sensuri."
+   },
+   {
+    "q": "Ce este o santinelă?",
+    "a": "Un nod fără informație utilă, folosit pentru a elimina cazurile speciale de la capete."
+   },
+   {
+    "q": "Unde se folosește stiva?",
+    "a": "La apelurile de funcții, la DFS, la evaluarea expresiilor și la operația undo."
+   },
+   {
+    "q": "Unde se folosește coada?",
+    "a": "La BFS și la prelucrarea cererilor în ordinea sosirii."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/liste-simplu-inlantuite",
+    "label": "Liste simplu înlănțuite"
+   },
+   {
+    "to": "/invata/algoritmi-pe-grafuri/parcurgerea-in-latime-bfs",
+    "label": "Parcurgerea BFS"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/incapsulare-niveluri-de-acces",
+    "label": "Încapsulare"
+   }
+  ]
+ },
+ {
+  "slug": "aplicatie-biblioteca",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Aplicație cu clase în Python: gestiunea unei biblioteci",
+  "description": "Un proiect complet cu mai multe clase: cărți, cititori, împrumuturi, reguli, excepții proprii, căutare, salvare în fișier și testare.",
+  "intro": [
+   "Am studiat pe rând constructorul, metodele speciale, încapsularea și moștenirea. Le folosim acum împreună, într-o aplicație mică, dar completă."
+  ],
+  "sections": [
+   {
+    "title": "Cerințele",
+    "paragraphs": [
+     "Biblioteca are cărți și cititori. O carte are cod, titlu, autor și număr de exemplare. Un cititor are nume și cel mult 3 cărți împrumutate. Un profesor poate avea cel mult 10.",
+     "Operațiile sunt: adăugarea unei cărți și a unui cititor, împrumutul, returnarea și căutarea după un fragment din titlu sau autor.",
+     "Reguli: nu împrumutăm o carte fără exemplare disponibile, nu depășim limita cititorului și nu împrumutăm aceeași carte de două ori aceluiași cititor."
+    ]
+   },
+   {
+    "title": "Alegerea claselor",
+    "paragraphs": [
+     "Substantivele din cerințe sugerează clasele: Carte, Cititor, Biblioteca. Verbele sugerează metodele: împrumută, returnează, caută.",
+     "Profesor este un cititor cu altă limită, deci îl derivăm din Cititor. Biblioteca are cărți și cititori, deci folosim compunere, nu moștenire.",
+     "Fiecare clasă răspunde de propriile reguli. Cartea știe câte exemplare are, cititorul își știe limita, iar biblioteca leagă operațiile."
+    ],
+    "figure": {
+     "src": "/images/lectii/biblioteca-clase.svg",
+     "alt": "Clasa Biblioteca are cărți și cititori; Profesor este derivată din Cititor.",
+     "caption": "Figura 1. Clasele și relațiile dintre ele.",
+     "width": 720,
+     "height": 360
+    }
+   },
+   {
+    "title": "Clasa Carte",
+    "paragraphs": [
+     "Numărul exemplarelor disponibile este protejat și se schimbă numai prin metodele ia și pune. Metoda contine caută fără diferență între litere mari și mici."
+    ],
+    "code": "class Carte:\n    def __init__(self, cod, titlu, autor, exemplare=1):\n        if exemplare < 1:\n            raise ValueError(\"Trebuie cel puțin un exemplar.\")\n        self.cod, self.titlu, self.autor = cod, titlu, autor\n        self.exemplare = exemplare\n        self._disponibile = exemplare\n\n    @property\n    def disponibile(self):\n        return self._disponibile\n\n    def ia(self):\n        if self._disponibile == 0:\n            raise ValueError(\"Nu există exemplare disponibile.\")\n        self._disponibile -= 1\n\n    def pune(self):\n        if self._disponibile == self.exemplare:\n            raise ValueError(\"Toate exemplarele sunt deja în bibliotecă.\")\n        self._disponibile += 1\n\n    def contine(self, text):\n        text = text.lower()\n        return text in self.titlu.lower() or text in self.autor.lower()\n\n    def __str__(self):\n        return f\"{self.titlu}, de {self.autor} ({self._disponibile}/{self.exemplare})\"\n\nc = Carte(\"C1\", \"Amintiri din copilărie\", \"Ion Creangă\", 2)\nc.ia()\nprint(c)\nprint(c.contine(\"creang\"), c.contine(\"poezii\"))",
+    "output": "Amintiri din copilărie, de Ion Creangă (1/2)\nTrue False"
+   },
+   {
+    "title": "Clasele Cititor și Profesor",
+    "paragraphs": [
+     "Limita este un atribut de clasă. Profesor îl redefinește și nu mai are nevoie de alt cod. Metoda poate_imprumuta folosește self.limita, deci găsește valoarea potrivită fiecărui obiect."
+    ],
+    "code": "class Cititor:\n    limita = 3\n\n    def __init__(self, nume):\n        self.nume = nume\n        self.carti = set()\n\n    def poate_imprumuta(self):\n        return len(self.carti) < self.limita\n\nclass Profesor(Cititor):\n    limita = 10\n\na, p = Cititor(\"Ana\"), Profesor(\"Dna Pop\")\nfor cod in (\"C1\", \"C2\", \"C3\"):\n    a.carti.add(cod)\n    p.carti.add(cod)\nprint(a.poate_imprumuta(), p.poate_imprumuta())",
+    "output": "False True"
+   },
+   {
+    "title": "Greșeala de evitat: starea schimbată înainte de verificare",
+    "paragraphs": [
+     "Dacă scădem exemplarul și abia apoi verificăm limita, o operație respinsă lasă datele modificate. Exemplarul pare împrumutat, dar nu este la nimeni."
+    ],
+    "warning": "Rezultat greșit: împrumutul a fost respins, dar exemplarul a dispărut. Verifică întâi toate condițiile, apoi modifică.",
+    "code": "# PROGRAM GREȘIT\ndisponibile = {\"C1\": 1}\ncarti_ana = [\"C5\", \"C6\", \"C7\"]\n\ndef imprumuta(cod):\n    disponibile[cod] -= 1    # GREȘIT: modificare înainte de verificare\n    if len(carti_ana) >= 3:\n        raise ValueError(\"limită depășită\")\n    carti_ana.append(cod)\n\ntry:\n    imprumuta(\"C1\")\nexcept ValueError as e:\n    print(e)\nprint(disponibile)",
+    "output": "limită depășită\n{'C1': 0}"
+   },
+   {
+    "title": "Clasa Biblioteca",
+    "paragraphs": [
+     "Cărțile și cititorii sunt păstrați în dicționare, după cod și după nume. Excepția proprie EroareBiblioteca separă greșelile de utilizare de erorile de programare.",
+     "Metoda imprumuta verifică toate condițiile, apoi face modificările."
+    ],
+    "code": "class EroareBiblioteca(Exception):\n    pass\n\nclass Carte:\n    def __init__(self, cod, titlu, exemplare):\n        self.cod, self.titlu, self.disponibile = cod, titlu, exemplare\n\nclass Cititor:\n    limita = 3\n\n    def __init__(self, nume):\n        self.nume, self.carti = nume, set()\n\nclass Biblioteca:\n    def __init__(self):\n        self._carti = {}\n        self._cititori = {}\n\n    def adauga_carte(self, carte):\n        if carte.cod in self._carti:\n            raise EroareBiblioteca(f\"Codul {carte.cod} există deja.\")\n        self._carti[carte.cod] = carte\n\n    def adauga_cititor(self, cititor):\n        if cititor.nume in self._cititori:\n            raise EroareBiblioteca(f\"Cititorul {cititor.nume} există deja.\")\n        self._cititori[cititor.nume] = cititor\n\n    def _gaseste(self, nume, cod):\n        if nume not in self._cititori:\n            raise EroareBiblioteca(f\"Cititor necunoscut: {nume}\")\n        if cod not in self._carti:\n            raise EroareBiblioteca(f\"Carte necunoscută: {cod}\")\n        return self._cititori[nume], self._carti[cod]\n\n    def imprumuta(self, nume, cod):\n        cititor, carte = self._gaseste(nume, cod)\n        if cod in cititor.carti:\n            raise EroareBiblioteca(f\"{nume} are deja cartea {cod}.\")\n        if len(cititor.carti) >= cititor.limita:\n            raise EroareBiblioteca(f\"{nume} a atins limita.\")\n        if carte.disponibile == 0:\n            raise EroareBiblioteca(f\"Cartea {cod} nu este disponibilă.\")\n        carte.disponibile -= 1\n        cititor.carti.add(cod)\n\n    def returneaza(self, nume, cod):\n        cititor, carte = self._gaseste(nume, cod)\n        if cod not in cititor.carti:\n            raise EroareBiblioteca(f\"{nume} nu are cartea {cod}.\")\n        cititor.carti.remove(cod)\n        carte.disponibile += 1\n\nb = Biblioteca()\nb.adauga_carte(Carte(\"C1\", \"Atlas\", 1))\nb.adauga_cititor(Cititor(\"Ana\"))\nb.adauga_cititor(Cititor(\"Dan\"))\nb.imprumuta(\"Ana\", \"C1\")\nfor nume, cod in (\"Dan\", \"C1\"), (\"Ana\", \"C1\"), (\"Ion\", \"C1\"), (\"Dan\", \"C9\"):\n    try:\n        b.imprumuta(nume, cod)\n    except EroareBiblioteca as e:\n        print(e)\nb.returneaza(\"Ana\", \"C1\")\nb.imprumuta(\"Dan\", \"C1\")\nprint(\"Dan a primit cartea\")",
+    "output": "Cartea C1 nu este disponibilă.\nAna are deja cartea C1.\nCititor necunoscut: Ion\nCarte necunoscută: C9\nDan a primit cartea"
+   },
+   {
+    "title": "Căutarea și statisticile",
+    "paragraphs": [
+     "Căutarea parcurge toate cărțile. Pentru câteva mii de cărți este suficient de rapidă.",
+     "Statistica numără împrumuturile fiecărei cărți cu Counter, dintr-un istoric al operațiilor."
+    ],
+    "code": "from collections import Counter\n\ncarti = {\"C1\": \"Atlas geografic\", \"C2\": \"Algoritmi în Python\", \"C3\": \"Geografia României\"}\nistoric = [\"C2\", \"C1\", \"C2\", \"C3\", \"C2\"]\n\ndef cauta(text):\n    return [cod for cod, titlu in carti.items() if text.lower() in titlu.lower()]\n\nprint(cauta(\"GEOGRAF\"))\nfor cod, nr in Counter(istoric).most_common(2):\n    print(carti[cod], nr)",
+    "output": "['C1', 'C3']\nAlgoritmi în Python 3\nAtlas geografic 1"
+   },
+   {
+    "title": "Salvarea în fișier",
+    "paragraphs": [
+     "Datele din memorie dispar la închiderea programului. Le salvăm în format JSON. Obiectele nu pot fi scrise direct, deci construim dicționare cu atributele lor, iar la citire refacem obiectele.",
+     "Metoda de clasă din_dict primește clasa ca prim parametru și construiește un obiect nou."
+    ],
+    "code": "import json\n\nclass Carte:\n    def __init__(self, cod, titlu, exemplare):\n        self.cod, self.titlu, self.exemplare = cod, titlu, exemplare\n\n    def ca_dict(self):\n        return {\"cod\": self.cod, \"titlu\": self.titlu, \"exemplare\": self.exemplare}\n\n    @classmethod\n    def din_dict(cls, d):\n        return cls(d[\"cod\"], d[\"titlu\"], d[\"exemplare\"])\n\ncarti = [Carte(\"C1\", \"Atlas\", 2), Carte(\"C2\", \"Poezii\", 1)]\nwith open(\"carti.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump([c.ca_dict() for c in carti], f, ensure_ascii=False)\n\nwith open(\"carti.json\", encoding=\"utf-8\") as f:\n    citite = [Carte.din_dict(d) for d in json.load(f)]\nprint([(c.titlu, c.exemplare) for c in citite])",
+    "output": "[('Atlas', 2), ('Poezii', 1)]"
+   },
+   {
+    "title": "Testarea regulilor",
+    "paragraphs": [
+     "Pentru fiecare regulă scriem un test scurt. Testele normale verifică rezultatul, iar cele de eroare verifică dacă apare excepția.",
+     "O proprietate utilă: exemplarele disponibile plus cele împrumutate trebuie să fie egale cu totalul, după orice șir de operații. Verificăm pe 1000 de operații aleatoare, cu un model simplificat."
+    ],
+    "code": "import random\n\nrandom.seed(2)\ntotal = {\"C1\": 2, \"C2\": 1}\ndisponibile = dict(total)\ncititori = {\"Ana\": set(), \"Dan\": set(), \"Bia\": set()}\nok = True\nfor _ in range(1000):\n    nume, cod = random.choice(list(cititori)), random.choice(list(total))\n    if cod in cititori[nume]:\n        cititori[nume].remove(cod)\n        disponibile[cod] += 1\n    elif disponibile[cod] > 0:\n        cititori[nume].add(cod)\n        disponibile[cod] -= 1\n    for c in total:\n        la_cititori = sum(c in carti for carti in cititori.values())\n        ok = ok and disponibile[c] >= 0 and disponibile[c] + la_cititori == total[c]\nprint(ok)",
+    "output": "True"
+   },
+   {
+    "title": "Cum continui",
+    "paragraphs": [
+     "Adaugă data împrumutului și calculează întârzierile cu modulul datetime. Adaugă o interfață grafică tkinter care apelează metodele bibliotecii.",
+     "Dacă regulile sunt în clase, interfața nu trebuie să le repete. Aceleași clase pot fi folosite dintr-o fereastră, dintr-un meniu în consolă sau dintr-un site."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Pui toate operațiile într-o singură clasă uriașă.",
+   "Modifici datele înainte să verifici toate condițiile.",
+   "Folosești print în clase în loc de excepții și valori returnate.",
+   "Derivezi Biblioteca din Carte. O bibliotecă are cărți, nu este o carte.",
+   "Prinzi toate excepțiile cu except: și ascunzi greșelile din program.",
+   "Salvezi obiectul direct cu json.dump, fără transformare."
+  ],
+  "exercises": [
+   {
+    "q": "Ce relație există între Profesor și Cititor?",
+    "a": "Moștenire: un profesor este un cititor."
+   },
+   {
+    "q": "Ce relație există între Biblioteca și Carte?",
+    "a": "Compunere: biblioteca are cărți."
+   },
+   {
+    "q": "Unde pui regula „cel mult 3 cărți”?",
+    "a": "În clasa Cititor, ca atribut și metodă de verificare."
+   },
+   {
+    "q": "Scrie clasa Elev derivată din Cititor, cu limita 5 și atributul clasa.",
+    "a": "class Cititor:\n    limita = 3\n\n    def __init__(self, nume):\n        self.nume = nume\n        self.carti = set()\n\nclass Elev(Cititor):\n    limita = 5\n\n    def __init__(self, nume, clasa):\n        super().__init__(nume)\n        self.clasa = clasa"
+   },
+   {
+    "q": "De ce este EroareBiblioteca o clasă separată?",
+    "a": "Putem trata numai greșelile de utilizare, fără să ascundem alte erori."
+   },
+   {
+    "q": "O carte are 4 exemplare și 3 sunt împrumutate. Câte returnări sunt posibile?",
+    "a": "3"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De câte clase am nevoie?",
+    "a": "Atâtea câte responsabilități clare ai. Nu orice substantiv cere o clasă."
+   },
+   {
+    "q": "Unde pun meniul programului?",
+    "a": "În afara claselor, într-o funcție principală sau într-un modul separat."
+   },
+   {
+    "q": "JSON sau text simplu?",
+    "a": "JSON păstrează ușor liste și dicționare. Textul simplu este potrivit pentru date foarte simple."
+   },
+   {
+    "q": "Pot folosi o bază de date?",
+    "a": "Da. Pentru multe date este soluția potrivită, iar clasele pot rămâne aproape neschimbate."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/mostenirea",
+    "label": "Moștenire"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/incapsulare-niveluri-de-acces",
+    "label": "Încapsulare"
+   },
+   {
+    "to": "/invata/fisiere-interfete/tkinter-fereastra-etichete-butoane",
+    "label": "Interfețe cu tkinter"
+   }
+  ]
+ },
+ {
+  "slug": "paradigme-de-programare",
+  "chapterSlug": "clase-si-obiecte",
+  "title": "Paradigme de programare în Python: procedurală, obiectuală, declarativă",
+  "description": "Ce este o paradigmă de programare și cum arată aceeași problemă rezolvată imperativ, procedural, obiectual, funcțional și declarativ.",
+  "intro": [
+   "Aceeași masă poate fi construită urmând pașii din instrucțiuni sau arătând unui meșter desenul. În primul caz spunem cum se face, în al doilea spunem ce vrem.",
+   "O paradigmă de programare este un mod de a organiza rezolvarea unei probleme."
+  ],
+  "sections": [
+   {
+    "title": "Privire de ansamblu",
+    "paragraphs": [
+     "Paradigma imperativă descrie pașii care modifică starea programului: atribuiri, decizii, bucle. Paradigma declarativă descrie rezultatul dorit, iar sistemul alege pașii.",
+     "Programarea procedurală și cea orientată pe obiecte sunt, de obicei, forme de programare imperativă. Programarea funcțională și interogările SQL sunt apropiate de stilul declarativ.",
+     "Python este un limbaj multiparadigmă: putem combina stilurile în același program."
+    ],
+    "figure": {
+     "src": "/images/lectii/paradigme.svg",
+     "alt": "Schemă: imperativă, cu procedurală și obiectuală; declarativă, cu funcțională și interogări.",
+     "caption": "Figura 1. O clasificare simplă a paradigmelor.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Problema comună",
+    "paragraphs": [
+     "Avem elevi cu nume, clasă și medie. Vrem numele elevilor din clasa XI A cu media cel puțin 9, în ordine alfabetică.",
+     "Rezolvăm problema în mai multe stiluri. Rezultatul este mereu același, dar organizarea diferă."
+    ]
+   },
+   {
+    "title": "Stilul imperativ, fără funcții",
+    "paragraphs": [
+     "Scriem direct pașii. Este rapid pentru un program scurt, dar greu de refolosit. Dacă schimbăm clasa sau media, modificăm interiorul programului."
+    ],
+    "code": "elevi = [(\"Dan\", \"XI A\", 9.2), (\"Ana\", \"XI A\", 9.8), (\"Ion\", \"XI B\", 9.9), (\"Bia\", \"XI A\", 8.1)]\nrezultat = []\nfor nume, clasa, media in elevi:\n    if clasa == \"XI A\" and media >= 9:\n        rezultat.append(nume)\nrezultat.sort()\nprint(rezultat)",
+    "output": "['Ana', 'Dan']"
+   },
+   {
+    "title": "Programarea procedurală",
+    "paragraphs": [
+     "Împărțim rezolvarea în subprograme cu parametri. Fiecare subprogram are o sarcină clară, poate fi testat separat și refolosit cu alte valori.",
+     "Datele și funcțiile sunt separate: funcția primește lista ca parametru."
+    ],
+    "code": "def alege(elevi, clasa, minim):\n    rezultat = []\n    for nume, c, media in elevi:\n        if c == clasa and media >= minim:\n            rezultat.append(nume)\n    return sorted(rezultat)\n\nelevi = [(\"Dan\", \"XI A\", 9.2), (\"Ana\", \"XI A\", 9.8), (\"Ion\", \"XI B\", 9.9), (\"Bia\", \"XI A\", 8.1)]\nprint(alege(elevi, \"XI A\", 9))\nprint(alege(elevi, \"XI B\", 9.5))",
+    "output": "['Ana', 'Dan']\n['Ion']"
+   },
+   {
+    "title": "Programarea orientată pe obiecte",
+    "paragraphs": [
+     "Datele și operațiile stau împreună. Un obiect Catalog păstrează elevii și oferă metoda de selecție.",
+     "Stilul este potrivit când există mai multe entități cu stare proprie și reguli de protejat. Pentru o problemă atât de mică aduce mai mult cod decât este necesar."
+    ],
+    "code": "class Elev:\n    def __init__(self, nume, clasa, media):\n        self.nume, self.clasa, self.media = nume, clasa, media\n\n    def premiant(self, minim):\n        return self.media >= minim\n\nclass Catalog:\n    def __init__(self):\n        self._elevi = []\n\n    def adauga(self, elev):\n        self._elevi.append(elev)\n\n    def premianti(self, clasa, minim=9):\n        return sorted(e.nume for e in self._elevi if e.clasa == clasa and e.premiant(minim))\n\nc = Catalog()\nfor date in [(\"Dan\", \"XI A\", 9.2), (\"Ana\", \"XI A\", 9.8), (\"Ion\", \"XI B\", 9.9), (\"Bia\", \"XI A\", 8.1)]:\n    c.adauga(Elev(*date))\nprint(c.premianti(\"XI A\"))",
+    "output": "['Ana', 'Dan']"
+   },
+   {
+    "title": "Programarea funcțională",
+    "paragraphs": [
+     "Construim rezultatul prin funcții aplicate unor date, fără să modificăm variabile. O funcție pură returnează mereu același rezultat pentru aceleași argumente și nu are efecte asupra exteriorului.",
+     "În Python folosim map, filter, sorted, sum și expresii generatoare. Lista inițială rămâne neschimbată."
+    ],
+    "code": "elevi = ((\"Dan\", \"XI A\", 9.2), (\"Ana\", \"XI A\", 9.8), (\"Ion\", \"XI B\", 9.9), (\"Bia\", \"XI A\", 8.1))\nalesi = filter(lambda e: e[1] == \"XI A\" and e[2] >= 9, elevi)\nprint(sorted(map(lambda e: e[0], alesi)))\nprint(sum(x * x for x in range(1, 6)))",
+    "output": "['Ana', 'Dan']\n55"
+   },
+   {
+    "title": "Greșeala de evitat: efectul ascuns",
+    "paragraphs": [
+     "Funcția pare să calculeze numai rezultatul, dar sortează chiar lista primită. După apel, ordinea inițială s-a pierdut. Un astfel de efect este greu de observat într-un program mare."
+    ],
+    "warning": "Ordinea inițială s-a pierdut. Folosește sorted(note, reverse=True), care creează o listă nouă.",
+    "code": "# PROGRAM GREȘIT\ndef maxime(note):\n    note.sort(reverse=True)    # GREȘIT: modifică lista apelantului\n    return note[:2]\n\nnote = [7, 10, 4, 9]\nprint(maxime(note))\nprint(note)",
+    "output": "[10, 9]\n[10, 9, 7, 4]"
+   },
+   {
+    "title": "Stilul declarativ",
+    "paragraphs": [
+     "Spunem ce vrem, nu cum se caută. O expresie de tip listă este apropiată de acest stil: descrie elementele rezultatului.",
+     "Exemplul clasic este SQL, limbajul bazelor de date. Interogarea descrie condiția și ordinea, iar sistemul decide cum parcurge datele. Modulul sqlite3 este inclus în Python."
+    ],
+    "code": "import sqlite3\n\nelevi = [(\"Dan\", \"XI A\", 9.2), (\"Ana\", \"XI A\", 9.8), (\"Ion\", \"XI B\", 9.9), (\"Bia\", \"XI A\", 8.1)]\nprint(sorted(n for n, c, m in elevi if c == \"XI A\" and m >= 9))\n\nbd = sqlite3.connect(\":memory:\")\nbd.execute(\"CREATE TABLE elevi (nume TEXT, clasa TEXT, media REAL)\")\nbd.executemany(\"INSERT INTO elevi VALUES (?, ?, ?)\", elevi)\ncerere = \"SELECT nume FROM elevi WHERE clasa = ? AND media >= ? ORDER BY nume\"\nprint([r[0] for r in bd.execute(cerere, (\"XI A\", 9))])\nbd.close()",
+    "output": "['Ana', 'Dan']\n['Ana', 'Dan']"
+   },
+   {
+    "title": "Cum alegem",
+    "paragraphs": [
+     "Program scurt, cu un singur scop: stil procedural, cu câteva funcții.",
+     "Aplicație cu multe entități, reguli și stare: programare orientată pe obiecte.",
+     "Prelucrări de date în mai multe etape: stil funcțional sau declarativ.",
+     "Paradigmele nu se exclud. O aplicație poate avea clase, iar metodele lor pot folosi expresii de tip listă. Alegem varianta pe care o putem înțelege și verifica cel mai ușor."
+    ]
+   },
+   {
+    "title": "Exemplu rezolvat: suma pătratelor impare",
+    "paragraphs": [
+     "Trei variante pentru suma pătratelor numerelor impare de la 1 la 9. Prima descrie pașii, a doua îi ascunde într-o funcție, a treia descrie valorile adunate."
+    ],
+    "code": "s = 0\nfor x in range(1, 10):\n    if x % 2 == 1:\n        s += x * x\n\ndef suma(n):\n    total = 0\n    for x in range(1, n + 1, 2):\n        total += x * x\n    return total\n\nprint(s, suma(9), sum(x * x for x in range(1, 10) if x % 2))",
+    "output": "165 165 165"
+   }
+  ],
+  "pitfalls": [
+   "Crezi că o paradigmă este întotdeauna mai bună.",
+   "Folosești clase pentru un program de zece rânduri, fără un motiv.",
+   "Numești procedural orice program care are funcții, chiar dacă funcțiile comunică numai prin variabile globale.",
+   "Consideri funcțional un program numai pentru că folosește lambda.",
+   "Modifici parametrii fără să anunți în numele sau descrierea funcției.",
+   "Construiești cereri SQL prin lipirea textelor. Folosește parametri cu semnul ?."
+  ],
+  "exercises": [
+   {
+    "q": "Ce paradigmă grupează datele și operațiile în clase?",
+    "a": "Programarea orientată pe obiecte."
+   },
+   {
+    "q": "O cerere SQL arată cum se parcurge tabelul?",
+    "a": "Nu. Arată ce date dorim, deci este declarativă."
+   },
+   {
+    "q": "Funcția f(x) = x + 1 este pură?",
+    "a": "Da. Rezultatul depinde numai de x, fără efecte asupra exteriorului."
+   },
+   {
+    "q": "Rescrie funcțional: lista pătratelor numerelor pozitive din l.",
+    "a": "def patrate(l):\n    return [x * x for x in l if x > 0]"
+   },
+   {
+    "q": "Ce paradigme permite Python?",
+    "a": "Procedurală, orientată pe obiecte și funcțională, cu elemente declarative."
+   },
+   {
+    "q": "Funcția care citește de la tastatură este pură?",
+    "a": "Nu. Rezultatul depinde de ce scrie utilizatorul."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Imperativ și procedural înseamnă același lucru?",
+    "a": "Nu chiar. Procedural înseamnă imperativ, organizat în subprograme."
+   },
+   {
+    "q": "Programarea obiectuală este imperativă?",
+    "a": "De obicei, da: metodele modifică starea obiectelor prin instrucțiuni."
+   },
+   {
+    "q": "Ce limbaje sunt funcționale?",
+    "a": "De exemplu Haskell. Multe limbaje, printre care Python, preiau numai unele idei."
+   },
+   {
+    "q": "Trebuie să folosesc o singură paradigmă într-un proiect?",
+    "a": "Nu. Important este ca alegerea să fie clară și constantă în fiecare parte."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/clase-si-obiecte/clase-obiecte-constructor",
+    "label": "Clase și obiecte"
+   },
+   {
+    "to": "/invata/clase-si-obiecte/aplicatie-biblioteca",
+    "label": "Aplicație: biblioteca"
+   },
+   {
+    "to": "/invata/subprograme",
+    "label": "Subprograme și funcții"
+   }
+  ]
  }
 ]

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>Listă simplu înlănțuită</title>
+  <desc>inserarea lui 8</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="70" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">prim</text>
+  <path d="M98 88 L134 88 M123 83 L134 88 L123 93" fill="none" stroke="#eef0f6" stroke-width="2"/>
+  <rect x="140" y="64" width="48" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="164" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <rect x="188" y="64" width="40" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="208" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">•</text>
+  <path d="M212 88 L304 88 M293 83 L304 88 L293 93" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <rect x="310" y="64" width="48" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="334" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <rect x="358" y="64" width="40" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="378" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">•</text>
+  <path d="M382 88 L474 88 M463 83 L474 88 L463 93" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <rect x="480" y="64" width="48" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="504" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">9</text>
+  <rect x="528" y="64" width="40" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="548" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">•</text>
+  <path d="M552 88 L622 88 M611 83 L622 88 L611 93" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <text x="655" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">None</text>
+  <path d="M60 140 L660 140" stroke="#262b40" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <text x="70" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">prim</text>
+  <path d="M98 198 L134 198 M123 193 L134 198 L123 203" fill="none" stroke="#eef0f6" stroke-width="2"/>
+  <rect x="140" y="174" width="48" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="164" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <rect x="188" y="174" width="40" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="208" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">•</text>
+  <rect x="310" y="174" width="48" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="334" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <rect x="358" y="174" width="40" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="378" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">•</text>
+  <rect x="480" y="174" width="48" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="504" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">9</text>
+  <rect x="528" y="174" width="40" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="548" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">•</text>
+  <path d="M212 198 L304 198 M293 193 L304 198 L293 203" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M382 198 L474 198" stroke="#4a5270" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M552 198 L622 198 M611 193 L622 198 L611 203" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <text x="655" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">None</text>
+  <rect x="395" y="254" width="48" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="419" y="284" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#00e5a0" text-anchor="middle">8</text>
+  <rect x="443" y="254" width="40" height="48" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="463" y="284" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">•</text>
+  <path d="M378 204 L408 248 M406 236 L408 248 L398 242" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M467 270 L492 226 M482 233 L492 226 L491 238" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="300" y="284" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">nod nou</text>
+  <text x="360" y="336" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Întâi 8 este legat de 9, apoi 7 este legat de 8.</text>
+</svg>

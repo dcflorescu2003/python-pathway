@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>Clasă și obiecte</title>
+  <desc>Elev, Ana, Dan</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="150" y="50" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">clasa</text>
+  <rect x="50" y="66" width="200" height="38" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="150" y="90" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">Elev</text>
+  <rect x="50" y="108" width="200" height="62" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="64" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="start">nume</text>
+  <text x="64" y="156" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="start">note</text>
+  <rect x="50" y="174" width="200" height="62" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="64" y="198" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="start">adauga(nota)</text>
+  <text x="64" y="222" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="start">media()</text>
+  <text x="540" y="50" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">obiectele</text>
+  <rect x="430" y="66" width="220" height="38" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="540" y="90" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">ana</text>
+  <rect x="430" y="108" width="220" height="62" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="444" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="start">nume = Ana</text>
+  <text x="444" y="156" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="start">note = [9, 10]</text>
+  <rect x="430" y="196" width="220" height="38" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="540" y="220" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">dan</text>
+  <rect x="430" y="238" width="220" height="62" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="444" y="262" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="start">nume = Dan</text>
+  <text x="444" y="286" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="start">note = [7]</text>
+  <path d="M262 150 L418 110 M406 108 L418 110 L409 118" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M262 170 L418 230 M410 221 L418 230 L406 231" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="330" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Metodele sunt comune. Fiecare obiect are propriile valori.</text>
+</svg>

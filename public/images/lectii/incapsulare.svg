@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Încapsulare</title>
+  <desc>acces prin metode</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="250" y="56" width="330" height="216" rx="10" fill="#10141f" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="415" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7cc4ff" text-anchor="middle">obiect Cont</text>
+  <rect x="445" y="132" width="115" height="64" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="502" y="156" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">__sold</text>
+  <text x="502" y="182" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">120</text>
+  <rect x="268" y="104" width="140" height="42" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="338" y="130" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">depune(50)</text>
+  <path d="M150 125 L262 125 M251 120 L262 125 L251 130" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M412 125 L441 148 M436 137 L441 148 L429 145" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="268" y="158" width="140" height="42" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="338" y="184" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">retrage(30)</text>
+  <path d="M150 179 L262 179 M251 174 L262 179 L251 184" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M412 179 L441 164 M429 164 L441 164 L434 174" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="268" y="212" width="140" height="42" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="338" y="238" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">sold()</text>
+  <path d="M150 233 L262 233 M251 228 L262 233 L251 238" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M412 233 L441 180 M431 187 L441 180 L440 192" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="90" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">exterior</text>
+  <path d="M680 164 L592 164 M603 169 L592 164 L603 159" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="650" y="130" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">c.__sold</text>
+  <path d="M622 152 L646 176" stroke="#ffb84d" stroke-width="3"/>
+  <path d="M646 152 L622 176" stroke="#ffb84d" stroke-width="3"/>
+  <text x="360" y="316" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Metodele verifică sumele înainte să schimbe soldul.</text>
+</svg>

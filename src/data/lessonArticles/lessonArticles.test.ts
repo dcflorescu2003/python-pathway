@@ -237,6 +237,15 @@ describe("lesson articles", () => {
       "parcurgerea-arborilor-binari · Greșeala de evitat: rădăcina în locul greșit",
       "arbori-binari-de-cautare · Greșeala de evitat: verificarea numai a fiilor",
       "heap-si-heapsort · Greșeala de evitat: coborârea spre fiul mai mare",
+      "clase-obiecte-constructor · Greșeala de evitat: self uitat",
+      "clase-obiecte-constructor · Greșeala de evitat: lista comună",
+      "metode-speciale · Greșeala de evitat: print în __str__",
+      "incapsulare-niveluri-de-acces · Problema accesului direct",
+      "mostenirea · Greșeala de evitat: super uitat",
+      "liste-simplu-inlantuite · Greșeala de evitat: pierderea restului listei",
+      "liste-dublu-inlantuite-si-circulare · Greșeala de evitat: o singură legătură modificată",
+      "aplicatie-biblioteca · Greșeala de evitat: starea schimbată înainte de verificare",
+      "paradigme-de-programare · Greșeala de evitat: efectul ascuns",
     ]);
   });
 

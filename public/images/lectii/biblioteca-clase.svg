@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>Clasele aplicației</title>
+  <desc>relații</desc>
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="260" y="56" width="200" height="64" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">Biblioteca</text>
+  <rect x="70" y="196" width="180" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="160" y="232" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">Carte</text>
+  <rect x="460" y="196" width="180" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="550" y="232" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">Cititor</text>
+  <rect x="460" y="296" width="180" height="46" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="550" y="324" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">Profesor</text>
+  <path d="M310 124 L190 192 M202 191 L190 192 L197 182" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M410 124 L530 192 M523 182 L530 192 L518 191" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <text x="190" y="154" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="end">are cărți</text>
+  <text x="530" y="154" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="start">are cititori</text>
+  <path d="M550 292 L550 260 M545 271 L550 260 L555 271" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="570" y="282" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="start">este un</text>
+  <path d="M454 226 L256 226 M267 231 L256 226 L267 221" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <text x="356" y="216" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">împrumută</text>
+  <text x="240" y="326" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Compunere: are. Moștenire: este un.</text>
+</svg>

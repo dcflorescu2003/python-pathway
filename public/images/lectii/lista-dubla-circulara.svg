@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" role="img">
+  <title>Listă dublă și listă circulară</title>
+  <desc>legături</desc>
+  <rect x="0" y="0" width="720" height="390" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="80" y="105" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">dublă</text>
+  <rect x="200" y="74" width="80" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="240" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <path d="M284 90 L356 90 M345 85 L356 90 L345 95" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M356 110 L284 110 M295 115 L284 110 L295 105" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="360" y="74" width="80" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="400" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <path d="M444 90 L516 90 M505 85 L516 90 L505 95" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M516 110 L444 110 M455 115 L444 110 L455 105" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="520" y="74" width="80" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="560" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">9</text>
+  <path d="M196 100 L160 100 M171 105 L160 100 L171 95" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="135" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#7f869e" text-anchor="middle">None</text>
+  <path d="M604 100 L640 100 M629 95 L640 100 L629 105" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="668" y="105" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#7f869e" text-anchor="middle">None</text>
+  <text x="440" y="154" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">verde: urm</text>
+  <text x="280" y="154" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#ffb84d" text-anchor="middle">portocaliu: ant</text>
+  <text x="110" y="275" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">circulară</text>
+  <path d="M423 198 L520 235 M512 226 L520 235 L508 236" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M530 263 L501 307 M511 301 L501 307 L503 295" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M464 327 L336 327 M347 332 L336 327 L347 322" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M299 307 L270 263 M272 275 L270 263 L280 269" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M280 235 L377 198 M365 197 L377 198 L369 207" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <circle cx="400" cy="190" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="400" y="196" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <circle cx="543" cy="243" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="543" y="249" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">2</text>
+  <circle cx="488" cy="327" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="488" y="333" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">3</text>
+  <circle cx="312" cy="327" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="312" y="333" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <circle cx="257" cy="243" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="257" y="249" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">5</text>
+  <text x="400" y="376" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">După 5 urmează din nou 1.</text>
+</svg>
