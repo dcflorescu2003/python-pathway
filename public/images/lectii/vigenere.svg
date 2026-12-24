@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>Cifrul Vigenère</title>
+  <desc>pyro cu cheia cod devine rmuq.</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="150" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#aeb4c8" text-anchor="end">text</text>
+  <text x="150" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#aeb4c8" text-anchor="end">cheie</text>
+  <text x="150" y="266" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#aeb4c8" text-anchor="end">rezultat</text>
+  <rect x="180" y="48" width="100" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="230" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">p</text>
+  <rect x="180" y="140" width="100" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="230" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">c: +2</text>
+  <path d="M230 200 L230 228 M235 217 L230 228 L225 217" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="180" y="232" width="100" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="230" y="268" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">r</text>
+  <rect x="305" y="48" width="100" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="355" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">y</text>
+  <rect x="305" y="140" width="100" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="355" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">o: +14</text>
+  <path d="M355 200 L355 228 M360 217 L355 228 L350 217" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="305" y="232" width="100" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="355" y="268" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">m</text>
+  <rect x="430" y="48" width="100" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="480" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">r</text>
+  <rect x="430" y="140" width="100" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="480" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">d: +3</text>
+  <path d="M480 200 L480 228 M485 217 L480 228 L475 217" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="430" y="232" width="100" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="480" y="268" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">u</text>
+  <rect x="555" y="48" width="100" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="605" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">o</text>
+  <rect x="555" y="140" width="100" height="56" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="605" y="174" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">c: +2</text>
+  <path d="M605 200 L605 228 M610 217 L605 228 L600 217" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="555" y="232" width="100" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="605" y="268" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">q</text>
+  <text x="360" y="322" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Cheia „cod” se repetă. y + 14 trece de z și ajunge la m.</text>
+</svg>

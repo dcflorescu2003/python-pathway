@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+  <title>Cifrul lui Cezar cu cheia 3</title>
+  <desc>a devine d, x devine a.</desc>
+  <rect x="0" y="0" width="720" height="300" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="30" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="61" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">a</text>
+  <path d="M61 116 L61 162 M66 151 L61 162 L56 151" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="30" y="168" width="62" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="61" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">d</text>
+  <rect x="105" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="136" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">b</text>
+  <path d="M136 116 L136 162 M141 151 L136 162 L131 151" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="105" y="168" width="62" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="136" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">e</text>
+  <rect x="180" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="211" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">c</text>
+  <path d="M211 116 L211 162 M216 151 L211 162 L206 151" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="180" y="168" width="62" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="211" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">f</text>
+  <rect x="255" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="286" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">d</text>
+  <path d="M286 116 L286 162 M291 151 L286 162 L281 151" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="255" y="168" width="62" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="286" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">g</text>
+  <text x="360" y="92" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#aeb4c8" text-anchor="middle">...</text>
+  <text x="360" y="204" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#aeb4c8" text-anchor="middle">...</text>
+  <rect x="405" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="436" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">w</text>
+  <path d="M436 116 L436 162 M441 151 L436 162 L431 151" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="405" y="168" width="62" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="436" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">z</text>
+  <rect x="480" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="511" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">x</text>
+  <path d="M511 116 L511 162 M516 151 L511 162 L506 151" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="480" y="168" width="62" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="511" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#ffb84d" text-anchor="middle">a</text>
+  <rect x="555" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="586" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">y</text>
+  <path d="M586 116 L586 162 M591 151 L586 162 L581 151" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="555" y="168" width="62" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="586" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#ffb84d" text-anchor="middle">b</text>
+  <rect x="630" y="58" width="62" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="661" y="93" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#eef0f6" text-anchor="middle">z</text>
+  <path d="M661 116 L661 162 M666 151 L661 162 L656 151" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="630" y="168" width="62" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="661" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#ffb84d" text-anchor="middle">c</text>
+  <text x="360" y="36" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">textul clar</text>
+  <text x="360" y="248" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">textul cifrat</text>
+  <text x="360" y="276" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Portocaliu: litere care se întorc la începutul alfabetului.</text>
+</svg>

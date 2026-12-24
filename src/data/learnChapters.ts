@@ -90,7 +90,7 @@ export const learnChapters: LearnChapter[] = [
     grade: 10,
     title: "Șiruri de caractere",
     description:
-      "Lucrul cu text în Python: indici pozitivi și negativi, slicing, metode str (split, join, strip, find, replace), ord și chr, cifrul lui Cezar și formatare cu f-strings.",
+      "Lucrul cu text în Python: indici pozitivi și negativi, slicing, metode str (split, join, strip, find, replace), ord și chr, f-strings, validarea datelor, criptare și analiza unui text.",
   },
   {
     slug: "tupluri-dictionare-multimi",

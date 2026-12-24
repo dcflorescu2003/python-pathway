@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Etapele analizei unui text</title>
+  <desc>text, normalizare, split, statistici.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="150" y="64" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="end">text</text>
+  <rect x="170" y="28" width="520" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="430" y="63" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">Marea e mare. Marea e rece!</text>
+  <path d="M430 88 L430 116 M435 105 L430 116 L425 105" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="150" y="154" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="end">normalizare</text>
+  <rect x="170" y="118" width="520" height="58" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="430" y="153" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">marea e mare  marea e rece</text>
+  <path d="M430 178 L430 206 M435 195 L430 206 L425 195" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="150" y="244" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="end">cuvinte</text>
+  <rect x="170" y="208" width="520" height="58" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="430" y="243" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">marea | e | mare | marea | e | rece</text>
+  <path d="M430 268 L430 296 M435 285 L430 296 L425 285" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="150" y="334" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="end">statistici</text>
+  <rect x="170" y="298" width="520" height="58" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="430" y="333" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">6 cuvinte, 4 distincte, marea: 2</text>
+  <text x="360" y="384" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Fără normalizare, „Marea” și „marea” ar fi cuvinte diferite.</text>
+</svg>

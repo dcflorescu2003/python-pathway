@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Metodele șirurilor, pe grupe</title>
+  <desc>Căutare, înlocuire, transformare, verificare.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="95" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">scop</text>
+  <text x="356" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">metode</text>
+  <text x="621" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">rezultat</text>
+  <rect x="20" y="48" width="150" height="58" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="95" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">căutare</text>
+  <rect x="178" y="48" width="356" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="356" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">find  rfind  index  count</text>
+  <rect x="542" y="48" width="158" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="621" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">număr</text>
+  <rect x="20" y="114" width="150" height="58" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="95" y="148" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">înlocuire</text>
+  <rect x="178" y="114" width="356" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="356" y="148" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">replace</text>
+  <rect x="542" y="114" width="158" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="621" y="148" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">șir nou</text>
+  <rect x="20" y="180" width="150" height="58" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="95" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">transformare</text>
+  <rect x="178" y="180" width="356" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="356" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">upper  lower  capitalize  title</text>
+  <rect x="542" y="180" width="158" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="621" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">șir nou</text>
+  <rect x="20" y="246" width="150" height="58" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="95" y="280" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">verificare</text>
+  <rect x="178" y="246" width="356" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="356" y="280" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">isdigit isalpha isalnum isupper</text>
+  <rect x="542" y="246" width="158" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="621" y="280" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">True / False</text>
+  <rect x="20" y="312" width="150" height="58" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="95" y="346" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">capete</text>
+  <rect x="178" y="312" width="356" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="356" y="346" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">startswith  endswith</text>
+  <rect x="542" y="312" width="158" height="58" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="621" y="346" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">True / False</text>
+  <text x="360" y="388" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Nicio metodă nu modifică șirul inițial.</text>
+</svg>

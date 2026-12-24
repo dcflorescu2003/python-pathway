@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>split și join</title>
+  <desc>24;12;2026 devine listă, apoi 24.12.2026.</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="220" y="24" width="280" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="56" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">"24;12;2026"</text>
+  <path d="M360 80 L360 120 M365 109 L360 120 L355 109" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="376" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="start">split(";")</text>
+  <rect x="150" y="126" width="130" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="215" y="160" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">"24"</text>
+  <rect x="295" y="126" width="130" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="160" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">"12"</text>
+  <rect x="440" y="126" width="130" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="505" y="160" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">"2026"</text>
+  <path d="M360 186 L360 226 M365 215 L360 226 L355 215" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="376" y="212" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="start">".".join(L)</text>
+  <rect x="220" y="232" width="280" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="264" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">"24.12.2026"</text>
+  <text x="360" y="312" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Elementele listei sunt șiruri, nu numere.</text>
+</svg>

@@ -147,6 +147,22 @@ describe("lesson articles", () => {
       "operatii-cu-multimi · Greșeala de evitat: operator cu o listă",
       "operatii-cu-multimi · Greșeala de evitat: A <= B nu compară mărimea",
       "multimi-aplicatii · Greșeala de evitat: mulțimea construită în buclă",
+      "indici-si-slicing · Greșeala de evitat: indicele egal cu lungimea",
+      "indici-si-slicing · Greșeala de evitat: modificarea unui caracter",
+      "operatori-si-parcurgerea-sirurilor · Greșeala de evitat: șir + număr",
+      "operatori-si-parcurgerea-sirurilor · Greșeala de evitat: numere comparate ca texte",
+      "ord-chr-si-cifrul-lui-cezar · Greșeala de evitat: cifra și codul ei",
+      "ord-chr-si-cifrul-lui-cezar · Greșeala de evitat: deplasarea fără rest",
+      "metode-str-cautare-si-transformare · Greșeala de evitat: find folosit ca o condiție",
+      "metode-str-cautare-si-transformare · Greșeala de evitat: rezultatul nesalvat",
+      'split-join-strip · Greșeala de evitat: split(" ") în loc de split()',
+      "split-join-strip · Greșeala de evitat: join cu numere",
+      "split-join-strip · Greșeala de evitat: strip pentru extensii",
+      "formatarea-sirurilor-f-strings · Greșeala de evitat: lipsa literei f",
+      "validarea-datelor · Greșeala de evitat: conversia înaintea verificării",
+      "criptarea-textelor · Greșeala de evitat: contorul care avansează la spații",
+      "analiza-unui-text · Greșeala de evitat: punctuația ștearsă",
+      "probleme-rezolvate-siruri · Greșeala de evitat: ultimul număr pierdut",
     ]);
   });
 

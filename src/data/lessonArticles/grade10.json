@@ -1492,558 +1492,1872 @@
   "slug": "indici-si-slicing",
   "chapterSlug": "siruri-de-caractere",
   "title": "Șiruri de caractere în Python: indici, slicing și imutabilitate",
-  "description": "Cum accesezi caracterele unui șir, cum extragi subșiruri cu slicing și de ce șirurile nu pot fi modificate pe loc.",
+  "description": "Cum accesezi caracterele unui șir, cum extragi secvențe cu slicing, ce înseamnă pasul negativ și de ce un șir nu poate fi modificat pe loc.",
   "intro": [
-   "Un șir de caractere (tipul str) este o secvență ordonată de caractere: litere, cifre, spații, semne de punctuație. Orice text citit de la tastatură cu input() este un șir, chiar dacă utilizatorul a tastat cifre.",
-   "În acest articol învățăm cum numerotează Python pozițiile, cum extragem bucăți dintr-un text și de ce un șir nu poate fi schimbat caracter cu caracter."
+   "Un nume, o parolă, un mesaj, o adresă web: toate sunt texte. În informatică, un text este un șir de caractere, adică o succesiune de litere, cifre, spații și semne, fiecare pe locul lui.",
+   "În Python, șirurile aparțin clasei str. Multe operații seamănă cu cele de la liste, dar există o diferență importantă: un șir nu poate fi modificat după ce a fost creat."
   ],
   "sections": [
    {
-    "title": "1. Indici pozitivi și negativi",
+    "title": "Șirul ca model liniar",
     "paragraphs": [
-     "Primul caracter are indicele 0, iar ultimul are indicele len(s) - 1. Python acceptă și indici negativi: -1 este ultimul caracter, -2 penultimul și așa mai departe.",
-     "Un indice în afara intervalului produce eroarea IndexError, deci verifică lungimea înainte de acces."
+     "Un șir este o structură liniară: există un prim caracter, un ultim caracter, iar fiecare dintre celelalte are un predecesor și un succesor. Ordinea contează, iar caracterele se pot repeta.",
+     "Spațiul este și el un caracter. Șirul vid, scris \"\", are lungimea 0 și este diferit de șirul \" \", care conține un spațiu.",
+     "Funcția len returnează numărul de caractere. În Python nu există un tip separat pentru un singur caracter: \"a\" este un șir cu lungimea 1."
     ],
-    "code": "s = \"Python\"\nprint(len(s))\nprint(s[0], s[5])\nprint(s[-1], s[-6])",
-    "output": "6\nP n\nn P"
+    "code": "print(len(\"Python\"), len(\"clasa a X-a\"))\nprint(len(\"\"), len(\" \"))\nprint(type(\"a\"))",
+    "output": "6 11\n0 1\n<class 'str'>"
    },
    {
-    "title": "2. Slicing: s[start:stop:pas]",
+    "title": "Cum scriem un șir",
     "paragraphs": [
-     "Expresia s[a:b] extrage caracterele de la poziția a inclusiv până la b exclusiv. Dacă lipsește a, se pornește de la început; dacă lipsește b, se merge până la final.",
-     "Al treilea parametru este pasul. Un pas negativ parcurge șirul de la dreapta la stânga, de aceea s[::-1] produce șirul inversat. Spre deosebire de indexare, slicing-ul nu dă eroare când limitele depășesc lungimea."
+     "Folosim ghilimele duble sau apostrofuri, cu același efect. Dacă textul conține un fel de ghilimele, îl delimităm cu celălalt.",
+     "Caracterele speciale se scriu cu ajutorul lui \\: \\n înseamnă trecere la rând nou, \\t tabulator, \\\\ o singură bară. Fiecare este un singur caracter.",
+     "Pentru texte pe mai multe rânduri folosim trei ghilimele la început și la sfârșit."
     ],
-    "code": "s = \"informatica\"\nprint(s[2:6])\nprint(s[:4], s[7:])\nprint(s[::2])\nprint(s[::-1])\nprint(s[3:100])",
-    "output": "form\ninfo tica\nifraia\nacitamrofni\normatica"
+    "code": "print(\"Titlu: 'Ion'\")\nprint(\"rând 1\\nrând 2\")\nprint(len(\"a\\nb\"), len(\"\\\\\"))",
+    "output": "Titlu: 'Ion'\nrând 1\nrând 2\n3 1"
    },
    {
-    "title": "3. Șirurile sunt imutabile",
+    "title": "Indici pozitivi și negativi",
     "paragraphs": [
-     "O instrucțiune ca s[0] = \"P\" produce TypeError. Pentru a „modifica” un șir construim unul nou, de exemplu prin concatenare și slicing, apoi îl atribuim aceleiași variabile."
+     "Primul caracter are indicele 0, iar ultimul len(s) - 1. Indicii negativi se numără de la sfârșit: -1 este ultimul, -len(s) este primul.",
+     "Ambele numerotări se referă la aceleași caractere: s[-k] este același caracter cu s[len(s) - k]. Figura 1 le arată împreună."
     ],
-    "code": "s = \"python\"\ns = \"P\" + s[1:]\nprint(s)\nt = s[:2] + \"-\" + s[2:]\nprint(t)",
-    "output": "Python\nPy-thon"
+    "figure": {
+     "src": "/images/lectii/siruri-indici.svg",
+     "alt": "Șirul Python cu indicii pozitivi 0-5 deasupra și indicii negativi de la -6 la -1 dedesubt. Secvența s[1:4] acoperă literele y, t, h.",
+     "caption": "Figura 1. Fiecare caracter are doi indici. Secvența s[1:4] se oprește înaintea poziției 4.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "s = \"Python\"\nprint(s[0], s[5])\nprint(s[-1], s[-6])\nprint(s[-2] == s[len(s) - 2])",
+    "output": "P n\nn P\nTrue"
    },
    {
-    "title": "4. Concatenare, repetare și apartenență",
+    "title": "Greșeala de evitat: indicele egal cu lungimea",
     "paragraphs": [
-     "Operatorul + lipește două șiruri, iar * repetă un șir de un număr întreg de ori. Operatorul in verifică dacă un subșir apare în alt șir și întoarce True sau False."
+     "Pentru un șir cu 6 caractere, ultimul indice este 5. Accesul la s[6] produce IndexError.",
+     "Aceeași eroare apare pentru s[0], dacă șirul este vid. Verificăm întâi că șirul are caractere."
     ],
-    "code": "a, b = \"ab\", \"cd\"\nprint(a + b)\nprint(a * 3)\nprint(\"ma\" in \"informatica\", \"xy\" in \"informatica\")\nprint(\"-\" * 10)",
-    "output": "abcd\nababab\nTrue False\n----------"
+    "warning": "Program greșit. Ultimul caracter este s[len(s) - 1] sau, mai scurt, s[-1].",
+    "code": "# PROGRAM GREȘIT\ns = \"Python\"\nprint(s[len(s)])    # GREȘIT: ultimul indice este len(s) - 1",
+    "output": "IndexError: string index out of range"
    },
    {
-    "title": "5. Parcurgerea unui șir",
+    "title": "Secvențe: s[start:stop]",
     "paragraphs": [
-     "Putem parcurge direct caracterele cu for c in s, sau pozițiile cu for i in range(len(s)) când avem nevoie de indice. enumerate oferă ambele simultan."
+     "Expresia s[a:b] returnează caracterele de la poziția a până la b - 1. Poziția b nu este inclusă, deci, pentru 0 ≤ a ≤ b ≤ len(s), lungimea rezultatului este b - a.",
+     "Dacă lipsește a, începem de la primul caracter. Dacă lipsește b, mergem până la sfârșit.",
+     "Spre deosebire de indexarea simplă, o secvență care depășește șirul nu produce eroare: se iau caracterele care există."
     ],
-    "code": "s = \"bac\"\nfor i, c in enumerate(s):\n    print(i, c)\nnr = 0\nfor c in \"examen de bacalaureat\":\n    if c in \"aeiou\":\n        nr += 1\nprint(\"vocale:\", nr)",
-    "output": "0 b\n1 a\n2 c\nvocale: 10"
+    "code": "s = \"informatica\"\nprint(s[2:6])\nprint(s[:4], s[7:])\nprint(s[-4:])\nprint(s[3:100], \"[\" + s[50:60] + \"]\")",
+    "output": "form\ninfo tica\ntica\normatica []"
+   },
+   {
+    "title": "Pasul",
+    "paragraphs": [
+     "Al treilea număr este pasul. s[::2] ia caracterele de pe pozițiile pare, iar s[1::2] pe cele de pe pozițiile impare.",
+     "Cu pas negativ parcurgem de la dreapta la stânga. s[::-1] este șirul inversat, iar s[5:2:-1] conține pozițiile 5, 4 și 3."
+    ],
+    "code": "s = \"informatica\"\nprint(s[::2], s[1::2])\nprint(s[::-1])\nprint(s[5:2:-1])\nprint(\"[\" + s[2:5:-1] + \"]\")",
+    "output": "ifraia nomtc\nacitamrofni\nmro\n[]"
+   },
+   {
+    "title": "Greșeala de evitat: modificarea unui caracter",
+    "paragraphs": [
+     "Șirurile sunt imutabile: nu putem schimba, adăuga sau șterge caractere în șirul existent.",
+     "La o listă, L[0] = x este permis. La un șir, aceeași instrucțiune produce TypeError."
+    ],
+    "warning": "Program greșit. Construiește un șir nou: s = \"P\" + s[1:].",
+    "code": "# PROGRAM GREȘIT\ns = \"python\"\ns[0] = \"P\"    # GREȘIT: un șir nu poate fi modificat",
+    "output": "TypeError: 'str' object does not support item assignment"
+   },
+   {
+    "title": "Construirea unui șir modificat",
+    "paragraphs": [
+     "Orice modificare înseamnă, de fapt, un șir nou, format din bucăți ale celui vechi. Apoi putem lega numele s de noul șir.",
+     "Cu trei tipare rezolvăm majoritatea cerințelor: înlocuirea caracterului de pe poziția i, inserarea înaintea poziției i și ștergerea lui."
+    ],
+    "code": "s = \"carte\"\ni = 2\nprint(s[:i] + \"s\" + s[i + 1:])\nprint(s[:i] + \"x\" + s[i:])\nprint(s[:i] + s[i + 1:])\nprint(s)",
+    "output": "caste\ncaxrte\ncate\ncarte"
+   },
+   {
+    "title": "Transformarea în listă și înapoi",
+    "paragraphs": [
+     "Dacă avem de făcut multe modificări, transformăm șirul într-o listă de caractere cu list(s). Modificăm lista, apoi o lipim cu \"\".join(L).",
+     "Exemplul interschimbă caracterele vecine, două câte două. Ultimul caracter rămâne pe loc dacă lungimea este impară."
+    ],
+    "code": "s = \"algoritmi\"\nL = list(s)\nfor i in range(0, len(L) - 1, 2):\n    L[i], L[i + 1] = L[i + 1], L[i]\nprint(\"\".join(L))",
+    "output": "laogirmti"
+   },
+   {
+    "title": "O problemă rezolvată: palindrom",
+    "paragraphs": [
+     "Un cuvânt este palindrom dacă se citește la fel în ambele sensuri. Cea mai scurtă verificare compară șirul cu inversul lui.",
+     "A doua variantă compară caracterele simetrice, s[i] cu s[len(s) - 1 - i], și se oprește la prima diferență. Este suficient să parcurgem jumătate din șir."
+    ],
+    "code": "def palindrom(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n\nfor s in \"radar\", \"elev\", \"abba\", \"a\":\n    print(s, palindrom(s), s == s[::-1])",
+    "output": "radar True True\nelev False False\nabba True True\na True True"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Șirul „programare” are 10 caractere. s[3:7] conține pozițiile 3-6: g, r, a, m. s[-3:] conține ultimele trei caractere: a, r, e.",
+     "s[::3] ia pozițiile 0, 3, 6 și 9: p, g, m, e."
+    ],
+    "code": "s = \"programare\"\nprint(s[3:7], s[-3:], s[::3])",
+    "output": "gram are pgme"
    }
   ],
   "pitfalls": [
-   "Ultimul caracter este s[len(s)-1], nu s[len(s)].",
-   "În s[a:b] caracterul de pe poziția b nu este inclus.",
-   "Șirurile nu se modifică pe loc: s[0] = 'x' produce TypeError.",
-   "input() întoarce mereu str; pentru calcule convertește cu int()."
+   "Uiți că numerotarea începe de la 0.",
+   "Consideri că poziția stop este inclusă în secvență.",
+   "Încerci să modifici un caracter prin atribuire.",
+   "Scrii s[2:5:-1] și te aștepți la caractere. Cu pas negativ, start trebuie să fie mai mare decât stop.",
+   "Confunzi șirul vid cu un spațiu.",
+   "Scrii s[1:] fără să salvezi rezultatul. Șirul s rămâne neschimbat."
   ],
   "exercises": [
    {
-    "q": "Ce afișează print(\"algoritm\"[2:5])?",
-    "a": "gor (pozițiile 2, 3, 4)."
-   },
-   {
-    "q": "Cum verifici dacă un cuvânt s este palindrom?",
-    "a": "s == s[::-1]."
+    "q": "Ce valoare are \"algoritm\"[2:5]?",
+    "a": "\"gor\""
    },
    {
     "q": "Scrie expresia care elimină primul și ultimul caracter din s.",
-    "a": "s[1:-1]."
+    "a": "s[1:-1]"
    },
    {
-    "q": "Ce afișează \"ab\" * 2 + \"c\"?",
-    "a": "ababc, deoarece * are prioritate față de +."
+    "q": "Cum obții ultimele k caractere din s, pentru 1 ≤ k ≤ len(s)?",
+    "a": "s[-k:] sau s[len(s) - k:]. Prima nu merge pentru k = 0, deoarece s[-0:] este tot șirul."
    },
    {
-    "q": "Ce se întâmplă la s = 'abc'; s[1] = 'x'?",
-    "a": "TypeError: 'str' object does not support item assignment."
+    "q": "Scrie expresia care mută primul caracter la sfârșit.",
+    "a": "s[1:] + s[0], pentru un șir nevid."
+   },
+   {
+    "q": "Pentru s cu lungime pară, cum interschimbi cele două jumătăți?",
+    "a": "m = len(s) // 2\ns = s[m:] + s[:m]"
+   },
+   {
+    "q": "Afișează toate prefixele cuvântului „info”.",
+    "a": "s = \"info\"\nfor i in range(1, len(s) + 1):\n    print(s[:i])"
    }
   ],
   "faq": [
    {
-    "q": "De ce slicing-ul nu dă eroare la depășire?",
-    "a": "Limitele se ajustează automat la lungimea șirului; doar accesul la un singur indice verifică intervalul."
+    "q": "De ce sunt șirurile imutabile?",
+    "a": "Astfel, un șir poate fi folosit în siguranță ca element de mulțime sau cheie de dicționar, deoarece valoarea lui nu se schimbă."
    },
    {
-    "q": "Există tipul char în Python?",
-    "a": "Nu. Un caracter este un șir de lungime 1."
+    "q": "Este vreo diferență între apostrof și ghilimele?",
+    "a": "Nu. 'ana' și \"ana\" sunt același șir."
+   },
+   {
+    "q": "De ce s[100] dă eroare, dar s[50:100] nu?",
+    "a": "Indexarea cere un caracter care trebuie să existe. O secvență poate fi și vidă."
+   },
+   {
+    "q": "Diacriticele se numără ca un singur caracter?",
+    "a": "În mod obișnuit, da: len(\"școală\") este 6."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/operatori-si-parcurgerea-sirurilor",
+    "label": "Operatori și parcurgerea șirurilor"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/metode-str-cautare-si-transformare",
+    "label": "Metodele șirurilor"
+   },
+   {
+    "to": "/invata/liste-organizare/liste-creare-indici-slicing",
+    "label": "Indici și secvențe la liste"
    }
   ]
  },
  {
-  "slug": "metode-str-cautare-si-transformare",
+  "slug": "operatori-si-parcurgerea-sirurilor",
   "chapterSlug": "siruri-de-caractere",
-  "title": "Metodele șirurilor: find, count, replace, upper, lower și verificări",
-  "description": "Funcțiile specifice tipului str pentru căutare, numărare, înlocuire, schimbarea literelor și testarea conținutului, cu exemple.",
+  "title": "Operatori și parcurgerea șirurilor în Python: +, *, in și comparare",
+  "description": "Concatenarea, multiplicarea, apartenența, compararea lexicografică și parcurgerea unui șir pe caractere sau pe poziții, cu probleme rezolvate.",
   "intro": [
-   "Tipul str vine cu zeci de metode gata făcute. O metodă se apelează cu punct: s.upper(). Deoarece șirurile sunt imutabile, metodele nu schimbă s, ci întorc un șir nou.",
-   "Cunoașterea lor scurtează mult rezolvările de la bacalaureat și olimpiadă."
+   "Cu câțiva operatori putem lipi șiruri, le putem repeta, putem afla dacă un text conține un cuvânt și putem stabili care nume este primul în catalog.",
+   "A doua unealtă este parcurgerea. Multe probleme cer să trecem o singură dată prin șir și să reținem ceva despre caracterele întâlnite."
   ],
   "sections": [
    {
-    "title": "1. Căutare: find, index, count",
+    "title": "Concatenarea și multiplicarea",
     "paragraphs": [
-     "s.find(x) întoarce poziția primei apariții a lui x sau -1 dacă nu există. s.index(x) face același lucru, dar dă ValueError la lipsă. s.rfind(x) caută ultima apariție. s.count(x) numără aparițiile care nu se suprapun."
+     "Operatorul + lipește două șiruri și returnează un șir nou. Nu adaugă singur un spațiu între ele.",
+     "Operatorul * repetă un șir de un număr întreg de ori. Pentru 0 sau un număr negativ se obține șirul vid."
     ],
-    "code": "s = \"banana\"\nprint(s.find(\"an\"), s.rfind(\"an\"), s.find(\"x\"))\nprint(s.count(\"a\"), s.count(\"ana\"))\nprint(s.find(\"a\", 2))",
-    "output": "1 3 -1\n3 1\n3"
+    "code": "nume, prenume = \"Pop\", \"Ana\"\nprint(nume + prenume)\nprint(nume + \" \" + prenume)\nprint(\"ab\" * 3, \"-\" * 10)\nprint(len(\"abc\" * 0))",
+    "output": "PopAna\nPop Ana\nababab ----------\n0"
    },
    {
-    "title": "2. Înlocuire: replace",
+    "title": "Greșeala de evitat: șir + număr",
     "paragraphs": [
-     "s.replace(vechi, nou) înlocuiește toate aparițiile; un al treilea argument limitează numărul de înlocuiri. Pentru a șterge un subșir, îl înlocuim cu șirul vid."
+     "Python nu transformă automat un număr în text. Expresia \"Nota: \" + 10 produce TypeError.",
+     "Avem trei soluții: str(10), mai multe argumente la print sau un f-string.",
+     "Dacă ambele valori sunt șiruri, \"2\" + \"3\" este \"23\", nu 5."
     ],
-    "code": "s = \"ana are mere\"\nprint(s.replace(\"a\", \"A\"))\nprint(s.replace(\"a\", \"A\", 1))\nprint(s.replace(\" \", \"\"))",
-    "output": "AnA Are mere\nAna are mere\nanaaremere"
+    "warning": "Program greșit. Scrie \"Nota: \" + str(nota) sau f\"Nota: {nota}\".",
+    "code": "# PROGRAM GREȘIT\nnota = 10\nprint(\"2\" + \"3\")\nprint(\"Nota: \" + nota)    # GREȘIT: nota este număr",
+    "output": "23\nTypeError: can only concatenate str (not \"int\") to str"
    },
    {
-    "title": "3. Litere mari și mici",
+    "title": "Apartenența: in și not in",
     "paragraphs": [
-     "upper() și lower() transformă toate literele; capitalize() face mare doar prima literă a textului; title() pe a fiecărui cuvânt; swapcase() inversează. Pentru comparații fără a ține cont de majuscule, comparăm variantele lower()."
+     "La liste, in caută un element. La șiruri, caută o secvență de caractere consecutive: \"form\" in \"informatica\" este True.",
+     "Literele mari și mici sunt diferite. Șirul vid aparține oricărui șir.",
+     "Literele trebuie să fie alăturate: \"ifo\" nu apare în „informatica”, deși literele există."
     ],
-    "code": "s = \"liceul de INFORMATICA\"\nprint(s.upper())\nprint(s.lower())\nprint(s.capitalize())\nprint(s.title())\nprint(\"Ana\".lower() == \"ANA\".lower())",
-    "output": "LICEUL DE INFORMATICA\nliceul de informatica\nLiceul de informatica\nLiceul De Informatica\nTrue"
+    "code": "s = \"informatica\"\nprint(\"form\" in s, \"ifo\" in s)\nprint(\"Info\" in s, \"\" in s)\nprint(\"z\" not in s)",
+    "output": "True False\nFalse True\nTrue"
    },
    {
-    "title": "4. Verificări: isdigit, isalpha, isupper",
+    "title": "Compararea lexicografică",
     "paragraphs": [
-     "Metodele is...() întorc True sau False: isdigit() — doar cifre, isalpha() — doar litere, isalnum() — litere sau cifre, isspace() — doar spații albe, isupper()/islower(). startswith() și endswith() verifică începutul și sfârșitul."
+     "Șirurile se compară ca în dicționar: caracter cu caracter, de la stânga. Prima poziție în care diferă decide rezultatul.",
+     "Dacă unul se termină, iar până acolo sunt egale, cel mai scurt este mai mic: \"car\" < \"carte\".",
+     "Se compară codurile caracterelor. Cifrele sunt înaintea literelor mari, iar acestea înaintea literelor mici. Figura 1 urmărește comparația."
     ],
-    "code": "for t in [\"2025\", \"abc\", \"a1\", \"ABC\"]:\n    print(t, t.isdigit(), t.isalpha(), t.isalnum(), t.isupper())\nprint(\"fisier.txt\".endswith(\".txt\"), \"Python\".startswith(\"Py\"))",
-    "output": "2025 True False True False\nabc False True True False\na1 False False True False\nABC False True True True\nTrue True"
+    "figure": {
+     "src": "/images/lectii/siruri-comparare.svg",
+     "alt": "Comparația dintre carte și casa: c = c, a = a, apoi r este mai mic decât s, deci carte este mai mic decât casa.",
+     "caption": "Figura 1. Decide prima poziție în care caracterele diferă.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "print(\"carte\" < \"casa\")\nprint(\"car\" < \"carte\")\nprint(\"Zebra\" < \"ana\")\nprint(\"ana\" == \"Ana\")",
+    "output": "True\nTrue\nTrue\nFalse"
    },
    {
-    "title": "5. Aplicație: numărarea categoriilor de caractere",
+    "title": "Greșeala de evitat: numere comparate ca texte",
     "paragraphs": [
-     "Combinând parcurgerea cu verificările putem clasifica fiecare caracter dintr-un text."
+     "Funcția input returnează un șir. Dacă uităm conversia, numerele sunt comparate lexicografic, iar \"10\" este mai mic decât \"9\", deoarece caracterul 1 este înaintea lui 9.",
+     "Programul nu dă eroare, ci un rezultat greșit. Transformăm valorile cu int înainte de comparare."
     ],
-    "code": "s = \"Bac 2025: Info!\"\nlit = cif = alt = 0\nfor c in s:\n    if c.isalpha():\n        lit += 1\n    elif c.isdigit():\n        cif += 1\n    else:\n        alt += 1\nprint(lit, cif, alt)",
-    "output": "7 4 4"
+    "warning": "Rezultat greșit pentru prima afișare. Maximul numeric este 25, nu 9.",
+    "code": "# PROGRAM GREȘIT\nvalori = [\"9\", \"10\", \"25\"]    # citite de la tastatură, fără int\nprint(max(valori))    # GREȘIT: compară texte\nprint(max(int(x) for x in valori))",
+    "output": "9\n25"
+   },
+   {
+    "title": "Parcurgerea pe caractere",
+    "paragraphs": [
+     "Când ne interesează numai caracterele, scriem for c in s. La fiecare pas, c este un șir cu un singur caracter.",
+     "Tiparele de la liste se păstrează: numărare, căutare, verificarea tuturor elementelor. Exemplul numără vocalele. Convertim întâi textul la litere mici, ca să tratăm la fel „E” și „e”."
+    ],
+    "code": "text = \"Examen de Informatica\"\nnr = 0\nfor c in text.lower():\n    if c in \"aeiou\":\n        nr += 1\nprint(nr)",
+    "output": "9"
+   },
+   {
+    "title": "Parcurgerea pe poziții",
+    "paragraphs": [
+     "Folosim indici când avem nevoie de poziție sau de caracterele vecine. Pentru perechi vecine, i merge până la len(s) - 2, deci scriem range(len(s) - 1).",
+     "Funcția enumerate oferă simultan poziția și caracterul."
+    ],
+    "code": "s = \"balloon\"\nfor i in range(len(s) - 1):\n    if s[i] == s[i + 1]:\n        print(\"literă dublă:\", s[i], \"pe pozițiile\", i, \"și\", i + 1)\nfor i, c in enumerate(\"bac\"):\n    print(i, c, end=\"; \")",
+    "output": "literă dublă: l pe pozițiile 2 și 3\nliteră dublă: o pe pozițiile 4 și 5\n0 b; 1 a; 2 c;"
+   },
+   {
+    "title": "Construirea unui rezultat",
+    "paragraphs": [
+     "Pornim de la șirul vid și adăugăm caractere cu +=. Așa filtrăm sau transformăm un text.",
+     "Deoarece șirurile sunt imutabile, += poate copia tot rezultatul de până atunci. Pentru texte lungi, punem bucățile într-o listă și le lipim la final cu join.",
+     "Ordinea contează: r = c + r așază fiecare caracter în față, deci inversează șirul."
+    ],
+    "code": "s = \"a1b22c\"\nlitere = \"\"\ninvers = \"\"\nfor c in s:\n    if c not in \"0123456789\":\n        litere += c\n    invers = c + invers\nprint(litere, invers)\nprint(\"\".join([c for c in s if c in \"0123456789\"]))",
+    "output": "abc c22b1a\n122"
+   },
+   {
+    "title": "O problemă rezolvată: cea mai lungă secvență de caractere egale",
+    "paragraphs": [
+     "În șirul „aabbbbcaa”, cea mai lungă secvență formată din același caracter este „bbbb”.",
+     "Reținem lungimea secvenței curente. Dacă s[i] este egal cu s[i - 1], ea crește. Altfel începe o secvență nouă, cu lungimea 1. După fiecare pas actualizăm maximul.",
+     "Pentru lungimi egale păstrăm prima secvență, deoarece comparația este strictă."
+    ],
+    "code": "def secventa(s):\n    if s == \"\":\n        return \"\"\n    lung = maxim = 1\n    litera = s[0]\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            lung += 1\n        else:\n            lung = 1\n        if lung > maxim:\n            maxim = lung\n            litera = s[i]\n    return litera * maxim\n\nprint(secventa(\"aabbbbcaa\"), secventa(\"xyz\"))",
+    "output": "bbbb x"
+   },
+   {
+    "title": "O problemă rezolvată: aparițiile unui subșir",
+    "paragraphs": [
+     "De câte ori apare t în s, dacă aparițiile se pot suprapune? În „banana”, „ana” apare de două ori: pe pozițiile 1 și 3.",
+     "Pentru fiecare poziție de început comparăm secvența s[i:i + len(t)] cu t. Ultima poziție posibilă este len(s) - len(t)."
+    ],
+    "code": "def aparitii(s, t):\n    poz = []\n    for i in range(len(s) - len(t) + 1):\n        if s[i:i + len(t)] == t:\n            poz.append(i)\n    return poz\n\nprint(aparitii(\"banana\", \"ana\"))\nprint(aparitii(\"aaaa\", \"aa\"))\nprint(aparitii(\"bac\", \"bacalaureat\"))",
+    "output": "[1, 3]\n[0, 1, 2]\n[]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Programul adaugă fiecare caracter care nu se află deja în r. Pentru „barbar” se păstrează b, a, r. Restul caracterelor există deja.",
+     "Rezultatul, „bar”, conține caracterele distincte în ordinea primei apariții."
+    ],
+    "code": "s = \"barbar\"\nr = \"\"\nfor c in s:\n    if c not in r:\n        r += c\nprint(r, r < s, r * 2 == s)",
+    "output": "bar True True"
    }
   ],
   "pitfalls": [
-   "s.upper() nu modifică s; scrie s = s.upper().",
-   "find întoarce -1 la lipsă, iar -1 este un indice valid în Python: verifică rezultatul înainte să-l folosești ca poziție.",
-   "count nu numără aparițiile suprapuse: 'aaa'.count('aa') este 1.",
-   "isdigit() pe '-5' întoarce False, din cauza semnului."
+   "Uiți spațiul la concatenare.",
+   "Aduni un șir cu un număr.",
+   "Compari numere citite, fără să le transformi cu int.",
+   "Scrii if c == \"a\" or \"e\". Condiția este mereu adevărată. Corect: c in \"ae\", pentru un singur caracter c.",
+   "Depășești șirul când compari s[i] cu s[i + 1].",
+   "Uiți că literele mari sunt diferite de cele mici."
   ],
   "exercises": [
    {
-    "q": "Ce întoarce 'programare'.find('ra')?",
-    "a": "4 (prima apariție)."
+    "q": "Ce valoare are \"ab\" * 2 + \"c\"?",
+    "a": "\"ababc\""
    },
    {
-    "q": "Cum ștergi toate cifrele 0 dintr-un șir s?",
-    "a": "s = s.replace('0', '')."
+    "q": "Ordonează lexicografic: \"mare\", \"mar\", \"Mare\", \"marea\".",
+    "a": "\"Mare\", \"mar\", \"mare\", \"marea\""
    },
    {
-    "q": "Ce afișează 'mama'.count('ma')?",
-    "a": "2."
+    "q": "Scrie o funcție care numără consoanele dintr-un șir cu litere mici ale alfabetului englez.",
+    "a": "def consoane(s):\n    nr = 0\n    for c in s:\n        if c not in \"aeiou\":\n            nr += 1\n    return nr"
    },
    {
-    "q": "Cum verifici că un șir conține doar litere mici?",
-    "a": "s.isalpha() and s.islower()."
+    "q": "Afișează cuvântul „info” pe diagonală.",
+    "a": "s = \"info\"\nfor i in range(len(s)):\n    print(\" \" * i + s[i])"
    },
    {
-    "q": "Ce întoarce 'ab'.index('c')?",
-    "a": "Nu întoarce nimic: produce ValueError."
+    "q": "Cum verifici dacă t este prefix al lui s, fără metode?",
+    "a": "s[:len(t)] == t"
+   },
+   {
+    "q": "Un șir este obținut prin repetarea lui „ab”. Cum verifici, dacă are lungimea pară?",
+    "a": "s == \"ab\" * (len(s) // 2)"
    }
   ],
   "faq": [
    {
-    "q": "find sau index?",
-    "a": "find când lipsa e un caz normal, index când lipsa e o eroare."
+    "q": "Pot scădea două șiruri?",
+    "a": "Nu. Pentru a elimina caractere folosești replace sau construiești un șir nou."
    },
    {
-    "q": "Funcționează upper() cu diacritice?",
-    "a": "Da, 'ăîșț'.upper() dă 'ĂÎȘȚ'."
-   }
-  ]
- },
- {
-  "slug": "split-join-strip",
-  "chapterSlug": "siruri-de-caractere",
-  "title": "split, join și strip: împărțirea și asamblarea textului",
-  "description": "Cum desparți un text în cuvinte, cum lipești o listă de șiruri și cum cureți spațiile, cu aplicații pe propoziții.",
-  "intro": [
-   "Multe probleme cu text cer să lucrăm pe cuvinte: numărăm cuvintele, găsim cel mai lung, inversăm ordinea lor. Metodele split și join fac trecerea între șir și listă, iar strip curăță marginile."
-  ],
-  "sections": [
-   {
-    "title": "1. split",
-    "paragraphs": [
-     "s.split() fără argument împarte după orice secvență de spații albe și ignoră spațiile de la margini. s.split(sep) împarte după separatorul dat și păstrează bucățile goale."
-    ],
-    "code": "s = \"  ana  are   mere \"\nprint(s.split())\nprint(\"a,b,,c\".split(\",\"))\nprint(\"12 7 30\".split())",
-    "output": "['ana', 'are', 'mere']\n['a', 'b', '', 'c']\n['12', '7', '30']"
+    "q": "Cum compar două nume fără să conteze majusculele?",
+    "a": "Le compari după conversie: a.lower() == b.lower()."
    },
    {
-    "title": "2. Citirea mai multor numere pe o linie",
-    "paragraphs": [
-     "Combinația split + map(int, ...) este modul standard de a citi numere separate prin spații dintr-o singură linie."
-    ],
-    "code": "linie = \"4 15 8 23\"\nv = list(map(int, linie.split()))\nprint(v, sum(v))",
-    "output": "[4, 15, 8, 23] 50"
+    "q": "De ce „ă” apare după „z” la sortare?",
+    "a": "Codul lui „ă” este 259, iar al lui „z” este 122. Ordinea codurilor nu este ordinea alfabetului românesc."
    },
    {
-    "title": "3. join",
-    "paragraphs": [
-     "sep.join(lista) lipește elementele listei, punând sep între ele. Toate elementele trebuie să fie șiruri; numerele se convertesc cu str."
-    ],
-    "code": "cuv = [\"ana\", \"are\", \"mere\"]\nprint(\" \".join(cuv))\nprint(\"-\".join(cuv))\nprint(\"\".join(cuv))\nprint(\", \".join(str(x) for x in [1, 2, 3]))",
-    "output": "ana are mere\nana-are-mere\nanaaremere\n1, 2, 3"
-   },
-   {
-    "title": "4. strip, lstrip, rstrip",
-    "paragraphs": [
-     "strip() elimină spațiile albe (inclusiv \\n) de la ambele capete; lstrip doar din stânga, rstrip doar din dreapta. Cu argument, elimină orice caracter din setul dat."
-    ],
-    "code": "s = \"   text   \\n\"\nprint(\"[\" + s.strip() + \"]\")\nprint(\"[\" + s.rstrip() + \"]\")\nprint(\"...stop!!!\".strip(\".!\"))",
-    "output": "[text]\n[   text]\nstop"
-   },
-   {
-    "title": "5. Aplicații pe cuvinte",
-    "paragraphs": [
-     "Inversăm ordinea cuvintelor, găsim cel mai lung cuvânt și eliminăm spațiile multiple."
-    ],
-    "code": "s = \"  programarea  in   Python este   frumoasa \"\ncuv = s.split()\nprint(\" \".join(cuv[::-1]))\nprint(max(cuv, key=len))\nprint(\" \".join(cuv))\nprint(len(cuv), \"cuvinte\")",
-    "output": "frumoasa este Python in programarea\nprogramarea\nprogramarea in Python este frumoasa\n5 cuvinte"
+    "q": "Cât costă verificarea t in s?",
+    "a": "În cazuri obișnuite, timpul crește proporțional cu lungimea lui s. Ascunde o parcurgere, deci atenție când o folosești în bucle."
    }
   ],
-  "pitfalls": [
-   "s.split(' ') nu e la fel cu s.split(): primul produce elemente goale la spații multiple.",
-   "join se apelează pe separator, nu pe listă: ' '.join(lista).",
-   "join cu numere dă TypeError; convertește-le cu str.",
-   "strip nu elimină spațiile din interiorul textului."
-  ],
-  "exercises": [
+  "related": [
    {
-    "q": "Ce afișează len('  a  b '.split())?",
-    "a": "2."
+    "to": "/invata/siruri-de-caractere/ord-chr-si-cifrul-lui-cezar",
+    "label": "Codurile caracterelor"
    },
    {
-    "q": "Cum transformi '2025-06-15' în ['2025','06','15']?",
-    "a": "'2025-06-15'.split('-')."
+    "to": "/invata/siruri-de-caractere/indici-si-slicing",
+    "label": "Indici și secvențe"
    },
    {
-    "q": "Scrie o expresie care face prima literă a fiecărui cuvânt mare, fără title().",
-    "a": "' '.join(c[0].upper() + c[1:] for c in s.split())."
-   },
-   {
-    "q": "Cum numeri cuvintele dintr-o propoziție?",
-    "a": "len(s.split())."
-   },
-   {
-    "q": "Ce afișează '*'.join('abc')?",
-    "a": "a*b*c, deoarece un șir este iterabil pe caractere."
-   }
-  ],
-  "faq": [
-   {
-    "q": "De ce linia citită din fișier are \\n?",
-    "a": "Fiecare linie se termină cu caracterul de linie nouă; elimină-l cu strip() sau rstrip('\\n')."
-   },
-   {
-    "q": "Ce face split() fără argument față de split(' ')?",
-    "a": "Fără argument împarte la orice grup de spații, taburi sau linii noi și ignoră spațiile de la capete; split(' ') împarte la fiecare spațiu și poate produce șiruri goale."
-   },
-   {
-    "q": "De ce join() dă eroare la o listă de numere?",
-    "a": "join lipește doar șiruri; convertește mai întâi: ' '.join(map(str, lista))."
+    "to": "/invata/siruri-de-caractere/probleme-rezolvate-siruri",
+    "label": "Probleme rezolvate cu șiruri"
    }
   ]
  },
  {
   "slug": "ord-chr-si-cifrul-lui-cezar",
   "chapterSlug": "siruri-de-caractere",
-  "title": "ord și chr: coduri de caractere și cifrul lui Cezar",
-  "description": "Codurile ASCII/Unicode ale caracterelor, conversii literă–număr și criptarea prin deplasare, cu exemple rezolvate.",
+  "title": "Codul ASCII în Python: ord, chr și cifrul lui Cezar",
+  "description": "Cum sunt reprezentate caracterele prin numere, cum folosești ord și chr pentru litere și cifre și cum funcționează cifrul lui Cezar.",
   "intro": [
-   "Fiecare caracter are un cod numeric. ord(c) îl întoarce, iar chr(n) face conversia inversă. Literele mici 'a'–'z' au coduri consecutive între 97 și 122, iar cele mari 'A'–'Z' între 65 și 90, iar cifrele '0'–'9' între 48 și 57."
+   "Memoria calculatorului păstrează numere, nu litere. De aceea, fiecărui caracter îi corespunde un cod. Când apăsăm tasta A, programul lucrează cu numărul 65.",
+   "Dacă știm cum sunt așezate codurile, putem transforma o literă mică în una mare, putem afla a câta este în alfabet și putem cripta un mesaj."
   ],
   "sections": [
    {
-    "title": "1. ord și chr",
+    "title": "Tabela ASCII",
     "paragraphs": [
-     "Deoarece codurile sunt consecutive, poziția unei litere în alfabet este ord(c) - ord('a'). Valoarea unei cifre caracter este ord(c) - ord('0')."
+     "Codul ASCII conține 128 de caractere, cu coduri de la 0 la 127. Codurile 32-126 sunt caractere afișabile: spațiul, cifrele, literele și semnele. Celelalte sunt coduri de control, precum trecerea la rând nou, 10.",
+     "Trei grupe sunt așezate consecutiv: cifrele 0-9 la 48-57, literele mari A-Z la 65-90 și literele mici a-z la 97-122. Figura 1 le arată.",
+     "Nu trebuie să memorezi tabela. Reține ordinea grupelor și faptul că fiecare este continuă."
     ],
-    "code": "print(ord(\"a\"), ord(\"z\"), ord(\"A\"), ord(\"0\"))\nprint(chr(97), chr(66))\nprint(ord(\"e\") - ord(\"a\"))\nprint(ord(\"7\") - ord(\"0\"))",
-    "output": "97 122 65 48\na B\n4\n7"
+    "figure": {
+     "src": "/images/lectii/ascii-grupe.svg",
+     "alt": "Trei grupe de coduri ASCII: cifrele 0-9 la 48-57, literele mari A-Z la 65-90, literele mici a-z la 97-122. Diferența dintre a și A este 32.",
+     "caption": "Figura 1. Grupele consecutive din tabela ASCII.",
+     "width": 720,
+     "height": 330
+    }
    },
    {
-    "title": "2. Transformări manuale de litere",
+    "title": "Funcțiile ord și chr",
     "paragraphs": [
-     "Diferența dintre o literă mică și perechea ei mare este 32. Astfel putem transforma literele fără upper(), un exercițiu clasic."
+     "Funcția ord primește un șir cu un singur caracter și îi returnează codul. Funcția chr face transformarea inversă.",
+     "Python folosește standardul Unicode, care păstrează codurile ASCII și adaugă caractere din aproape toate sistemele de scriere. De exemplu, ă are codul 259, iar ș codul 537."
     ],
-    "code": "s = \"Bac Info\"\nr = \"\"\nfor c in s:\n    if \"a\" <= c <= \"z\":\n        r += chr(ord(c) - 32)\n    else:\n        r += c\nprint(r)",
-    "output": "BAC INFO"
+    "code": "print(ord(\"A\"), ord(\"a\"), ord(\"0\"), ord(\" \"))\nprint(chr(66), chr(98))\nprint(chr(ord(\"m\")) == \"m\")\nprint(ord(\"ă\"), ord(\"ș\"))",
+    "output": "65 97 48 32\nB b\nTrue\n259 537"
    },
    {
-    "title": "3. Cifrul lui Cezar",
+    "title": "A câta literă este?",
     "paragraphs": [
-     "Fiecare literă se deplasează cu k poziții în alfabet, circular. Folosim restul împărțirii la 26 ca după 'z' să revenim la 'a'. Decriptarea înseamnă deplasarea cu -k."
+     "Deoarece literele mici sunt consecutive, ord(c) - ord(\"a\") este poziția lui c în alfabetul englez, numărată de la 0. Astfel, a are poziția 0, iar z poziția 25.",
+     "Transformarea inversă este chr(ord(\"a\") + k). Scriem ord(\"a\"), nu 97: codul devine mai clar.",
+     "Pentru cifre, ord(c) - ord(\"0\") este valoarea cifrei."
     ],
-    "code": "def cezar(s, k):\n    r = \"\"\n    for c in s:\n        if c.islower():\n            r += chr((ord(c) - 97 + k) % 26 + 97)\n        elif c.isupper():\n            r += chr((ord(c) - 65 + k) % 26 + 65)\n        else:\n            r += c\n    return r\nm = cezar(\"Atac la zori!\", 3)\nprint(m)\nprint(cezar(m, -3))",
+    "code": "print(ord(\"e\") - ord(\"a\"))\nprint(chr(ord(\"a\") + 25))\nprint(ord(\"7\") - ord(\"0\"))\nfor k in range(5):\n    print(chr(ord(\"A\") + k), end=\" \")",
+    "output": "4\nz\n7\nA B C D E"
+   },
+   {
+    "title": "Greșeala de evitat: cifra și codul ei",
+    "paragraphs": [
+     "Caracterul \"7\" nu este numărul 7. Codul lui este 55. Dacă adunăm codurile în locul valorilor, suma cifrelor iese greșită.",
+     "Pentru valoare folosim int(c) sau ord(c) - ord(\"0\")."
+    ],
+    "warning": "Rezultat greșit pentru prima sumă: 49 + 50 + 51 = 150. Suma cifrelor este 6.",
+    "code": "# PROGRAM GREȘIT\ns = 0\nfor c in \"123\":\n    s += ord(c)    # GREȘIT: adună coduri, nu cifre\nprint(s)\nprint(sum(int(c) for c in \"123\"))",
+    "output": "150\n6"
+   },
+   {
+    "title": "Litere mici și litere mari",
+    "paragraphs": [
+     "Diferența dintre codul unei litere mici și al celei mari corespunzătoare este 32 pentru toate literele alfabetului englez. Scăzând 32 obținem litera mare.",
+     "Verificăm întâi că avem o literă mică: \"a\" <= c <= \"z\". Altfel am modifica și cifrele sau semnele.",
+     "În programe folosim metodele upper și lower, care tratează corect și diacriticele. Aici vedem mecanismul."
+    ],
+    "code": "def mari(s):\n    r = \"\"\n    for c in s:\n        if \"a\" <= c <= \"z\":\n            r += chr(ord(c) - 32)\n        else:\n            r += c\n    return r\n\nprint(ord(\"a\") - ord(\"A\"))\nprint(mari(\"Bac 2027: info!\"))\nprint(mari(\"școală\"), \"școală\".upper())",
+    "output": "32\nBAC 2027: INFO!\nșCOALă ȘCOALĂ"
+   },
+   {
+    "title": "Cifrul lui Cezar",
+    "paragraphs": [
+     "Fiecare literă este înlocuită cu cea aflată la k poziții după ea. Pentru k = 3, a devine d, b devine e. După z se continuă cu a: x devine a.",
+     "Calculăm poziția p a literei, apoi noua poziție (p + k) % 26. Restul împărțirii la 26 realizează întoarcerea la începutul alfabetului.",
+     "Semnele, cifrele și spațiile rămân neschimbate. Pentru literele mari pornim de la ord(\"A\")."
+    ],
+    "figure": {
+     "src": "/images/lectii/cezar-deplasare.svg",
+     "alt": "Alfabetul de sus: a, b, c, ..., x, y, z. Alfabetul de jos, deplasat cu 3: d, e, f, ..., a, b, c.",
+     "caption": "Figura 2. Cifrul lui Cezar cu cheia 3. Ultimele trei litere se întorc la începutul alfabetului.",
+     "width": 720,
+     "height": 300
+    },
+    "code": "def cezar(s, k):\n    r = \"\"\n    for c in s:\n        if \"a\" <= c <= \"z\":\n            r += chr((ord(c) - ord(\"a\") + k) % 26 + ord(\"a\"))\n        elif \"A\" <= c <= \"Z\":\n            r += chr((ord(c) - ord(\"A\") + k) % 26 + ord(\"A\"))\n        else:\n            r += c\n    return r\n\nm = cezar(\"Atac la zori!\", 3)\nprint(m)\nprint(cezar(m, -3))",
     "output": "Dwdf od crul!\nAtac la zori!"
    },
    {
-    "title": "4. Frecvența literelor",
+    "title": "Decriptarea și restul pentru numere negative",
     "paragraphs": [
-     "Un vector de 26 de contoare indexat cu ord(c) - ord('a') numără aparițiile fiecărei litere."
+     "Decriptarea este o deplasare cu -k. În Python, restul la împărțirea cu 26 este mereu între 0 și 25, chiar dacă deîmpărțitul este negativ: (0 - 3) % 26 este 23.",
+     "În alte limbaje, de exemplu în C++, restul poate fi negativ, deci se scrie (p - k + 26) % 26, pentru k între 0 și 25.",
+     "Deplasarea cu 26 nu schimbă nimic, iar k și k + 26 dau același rezultat."
     ],
-    "code": "s = \"abracadabra\"\nf = [0] * 26\nfor c in s:\n    f[ord(c) - ord(\"a\")] += 1\nfor i in range(26):\n    if f[i]:\n        print(chr(97 + i), f[i])",
-    "output": "a 5\nb 2\nc 1\nd 1\nr 2"
+    "code": "print((0 - 3) % 26)\nprint(chr((ord(\"a\") - ord(\"a\") - 3) % 26 + ord(\"a\")))\nprint((5 + 26) % 26)",
+    "output": "23\nx\n5"
    },
    {
-    "title": "5. Comparația șirurilor",
+    "title": "Greșeala de evitat: deplasarea fără rest",
     "paragraphs": [
-     "Șirurile se compară lexicografic, caracter cu caracter, după cod. De aceea orice literă mare este „mai mică” decât orice literă mică."
+     "Dacă uităm % 26, literele de la sfârșitul alfabetului devin alte semne: z are codul 122, iar 122 + 3 = 125 este codul acoladei }.",
+     "Programul pare corect pentru multe mesaje, de aceea îl testăm și cu literele x, y, z."
     ],
-    "code": "print(\"abc\" < \"abd\", \"Zebra\" < \"ana\", \"10\" < \"9\")\nprint(sorted([\"pere\", \"Mere\", \"ana\"]))\nprint(sorted([\"pere\", \"Mere\", \"ana\"], key=str.lower))",
-    "output": "True True True\n['Mere', 'ana', 'pere']\n['ana', 'Mere', 'pere']"
+    "warning": "Rezultat greșit pentru „xyz”. Corect este „abc”: folosește (poziție + k) % 26.",
+    "code": "# PROGRAM GREȘIT\ndef cezar(s, k):\n    r = \"\"\n    for c in s:\n        r += chr(ord(c) + k)    # GREȘIT: lipsește întoarcerea la a\n    return r\n\nprint(cezar(\"abc\", 3), cezar(\"xyz\", 3))",
+    "output": "def {|}"
+   },
+   {
+    "title": "O problemă rezolvată: frecvența literelor",
+    "paragraphs": [
+     "Avem un text cu litere mici și vrem de câte ori apare fiecare literă. Folosim o listă cu 26 de contoare. Litera c corespunde poziției ord(c) - ord(\"a\").",
+     "Verificăm că este literă. Pentru un spațiu, indicele ar fi 32 - 97 = -65, în afara listei, iar programul s-ar opri cu IndexError.",
+     "La afișare refacem litera cu chr."
+    ],
+    "code": "text = \"ana are mere\"\nf = [0] * 26\nfor c in text:\n    if \"a\" <= c <= \"z\":\n        f[ord(c) - ord(\"a\")] += 1\nfor k in range(26):\n    if f[k] > 0:\n        print(chr(ord(\"a\") + k), f[k], end=\"; \")",
+    "output": "a 3; e 3; m 1; n 1; r 2;"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Pentru fiecare literă se adună poziția ei din alfabet, numărată de la 1. Pentru „bac”: 2 + 1 + 3 = 6.",
+     "A doua expresie construiește litera de pe poziția 6, adică f."
+    ],
+    "code": "s = 0\nfor c in \"bac\":\n    s += ord(c) - ord(\"a\") + 1\nprint(s, chr(ord(\"a\") + s - 1))",
+    "output": "6 f"
    }
   ],
   "pitfalls": [
-   "Fără % 26, deplasarea lui 'z' iese din alfabet.",
-   "'10' < '9' este True la comparația de șiruri; pentru numere convertește cu int.",
-   "Diacriticele (ă, ș) nu sunt în intervalul 'a'–'z'."
+   "Folosești ord pentru un șir cu mai multe caractere. Apare TypeError.",
+   "Confunzi caracterul \"0\", cu codul 48, cu numărul 0.",
+   "Uiți % 26 la deplasare.",
+   "Aplici deplasarea și spațiilor sau semnelor.",
+   "Folosești aceeași bază pentru literele mari și mici.",
+   "Presupui că diacriticele se află între a și z."
   ],
   "exercises": [
    {
-    "q": "Ce afișează chr(ord('c') + 2)?",
-    "a": "e."
+    "q": "Ce valoare are chr(ord(\"c\") + 2)?",
+    "a": "\"e\""
    },
    {
-    "q": "Criptează 'xyz' cu k = 2.",
-    "a": "zab."
+    "q": "Criptează „xyz” cu cheia 2.",
+    "a": "„zab”"
    },
    {
-    "q": "Cum obții numărul 5 din caracterul '5' fără int?",
-    "a": "ord('5') - ord('0')."
+    "q": "Un mesaj a fost criptat cu cheia 10. Ce cheie, între 0 și 25, îl decriptează cu aceeași funcție?",
+    "a": "16, deoarece 10 + 16 = 26."
    },
    {
-    "q": "Ce întoarce 'Ana' < 'ana'?",
-    "a": "True, deoarece ord('A') = 65 < 97."
+    "q": "Scrie o funcție care transformă un caracter-cifră în număr fără int.",
+    "a": "def cifra(c):\n    return ord(c) - ord(\"0\")"
    },
    {
-    "q": "Câte litere distincte are 'abracadabra'?",
-    "a": "5: a, b, c, d, r."
+    "q": "Afișează alfabetul de la z la a, pe un singur rând.",
+    "a": "for k in range(25, -1, -1):\n    print(chr(ord(\"a\") + k), end=\"\")"
+   },
+   {
+    "q": "Scrie o funcție care numără literele mari ale alfabetului englez dintr-un șir.",
+    "a": "def nr_mari(s):\n    nr = 0\n    for c in s:\n        if \"A\" <= c <= \"Z\":\n            nr += 1\n    return nr"
    }
   ],
   "faq": [
    {
-    "q": "ord funcționează și pentru diacritice?",
-    "a": "Da, întoarce codul Unicode, de exemplu ord('ă') = 259."
+    "q": "Ce legătură este între ASCII și Unicode?",
+    "a": "Primele 128 de coduri Unicode sunt identice cu cele ASCII. Unicode continuă cu diacritice, alte alfabete și simboluri."
    },
    {
-    "q": "Ce cod au literele mari și mici?",
-    "a": "'A'..'Z' au codurile 65..90, iar 'a'..'z' 97..122; diferența dintre o literă mică și perechea ei mare este 32."
+    "q": "Cifrul lui Cezar este sigur?",
+    "a": "Nu. Există numai 25 de deplasări care schimbă textul, deci toate pot fi încercate imediat."
    },
    {
-    "q": "Cum transform caracterul '7' în numărul 7?",
-    "a": "int('7') sau ord('7') - ord('0'); ambele dau 7."
+    "q": "De ce literele mari sunt înaintea celor mici la comparare?",
+    "a": "Codurile lor sunt mai mici: 65-90 față de 97-122."
+   },
+   {
+    "q": "Trebuie să știu codurile pe de rost?",
+    "a": "Nu. Scrie ord(\"a\") sau ord(\"0\") în program."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/criptarea-textelor",
+    "label": "Criptarea textelor: Atbash și Vigenère"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/metode-str-cautare-si-transformare",
+    "label": "Metodele șirurilor"
+   },
+   {
+    "to": "/invata/liste-organizare/liste-de-frecvente",
+    "label": "Liste de frecvențe"
+   }
+  ]
+ },
+ {
+  "slug": "metode-str-cautare-si-transformare",
+  "chapterSlug": "siruri-de-caractere",
+  "title": "Metodele șirurilor în Python: find, count, replace, upper, lower, isdigit",
+  "description": "Metodele clasei str pentru căutare, numărare, înlocuire, schimbarea literelor și verificare, cu situații-limită și probleme rezolvate.",
+  "intro": [
+   "Clasa str are zeci de metode. Nu le memorăm pe toate, ci le grupăm după scop: căutare, înlocuire, transformare și verificare.",
+   "O regulă este comună: șirul fiind imutabil, nicio metodă nu îl modifică. Fiecare returnează un rezultat nou, pe care trebuie să îl folosim sau să îl salvăm."
+  ],
+  "sections": [
+   {
+    "title": "Privire de ansamblu",
+    "paragraphs": [
+     "Figura 1 grupează metodele din această lecție. Metodele de separare și curățare (split, join, strip) au o lecție a lor.",
+     "Apelul are forma s.metoda(argumente). Rezultatul poate fi un șir nou, un număr sau o valoare logică."
+    ],
+    "figure": {
+     "src": "/images/lectii/metode-siruri.svg",
+     "alt": "Căutare: find, rfind, index, count. Înlocuire: replace. Transformare: upper, lower, capitalize, title. Verificare: isdigit, isalpha, isalnum, islower, isupper, startswith, endswith.",
+     "caption": "Figura 1. Metodele grupate după rezultat.",
+     "width": 720,
+     "height": 400
+    }
+   },
+   {
+    "title": "Căutarea: find, rfind, index",
+    "paragraphs": [
+     "Metoda find returnează poziția primei apariții sau -1. Metoda rfind returnează poziția ultimei apariții. Al doilea argument, opțional, arată de unde începe căutarea.",
+     "Metoda index face același lucru ca find, dar produce ValueError dacă textul nu există.",
+     "Cu un while putem găsi toate aparițiile: după fiecare reluăm căutarea de la poziția următoare."
+    ],
+    "code": "s = \"banana\"\nprint(s.find(\"an\"), s.rfind(\"an\"), s.find(\"x\"))\np = s.find(\"ana\")\nwhile p != -1:\n    print(\"apare la\", p)\n    p = s.find(\"ana\", p + 1)",
+    "output": "1 3 -1\napare la 1\napare la 3"
+   },
+   {
+    "title": "Greșeala de evitat: find folosit ca o condiție",
+    "paragraphs": [
+     "Dacă textul se află chiar la început, find returnează 0, considerat fals. Dacă lipsește, returnează -1, considerat adevărat. Condiția if s.find(t) este deci greșită în ambele situații.",
+     "Pentru o întrebare cu răspuns da sau nu folosim operatorul in."
+    ],
+    "warning": "Rezultate greșite. Scrie if t in s sau if s.find(t) != -1.",
+    "code": "# PROGRAM GREȘIT\ns = \"python\"\nfor t in \"py\", \"java\":\n    if s.find(t):    # GREȘIT: 0 este fals, -1 este adevărat\n        print(t, \"există\")\n    else:\n        print(t, \"nu există\")",
+    "output": "py nu există\njava există"
+   },
+   {
+    "title": "Numărarea: count",
+    "paragraphs": [
+     "Metoda count returnează numărul de apariții care nu se suprapun. După ce găsește o apariție, continuă căutarea de la sfârșitul ei.",
+     "În „banana”, „ana” este numărat o singură dată, deși apare pe pozițiile 1 și 3. Pentru apariții suprapuse folosim bucla cu find.",
+     "Pentru un singur caracter, suprapunerea nu este posibilă, deci count dă mereu numărul total."
+    ],
+    "code": "s = \"banana\"\nprint(s.count(\"a\"), s.count(\"ana\"))\nprint(\"aaaa\".count(\"aa\"))",
+    "output": "3 1\n2"
+   },
+   {
+    "title": "Înlocuirea: replace",
+    "paragraphs": [
+     "Metoda replace(vechi, nou) înlocuiește toate aparițiile care nu se suprapun. Al treilea argument limitează numărul lor.",
+     "Dacă înlocuim cu șirul vid, ștergem. Dacă textul vechi nu există, rezultatul este egal cu șirul inițial."
+    ],
+    "code": "s = \"ana are mere\"\nprint(s.replace(\"a\", \"A\"))\nprint(s.replace(\"a\", \"A\", 1))\nprint(s.replace(\" \", \"\"))\nprint(s)",
+    "output": "AnA Are mere\nAna are mere\nanaaremere\nana are mere"
+   },
+   {
+    "title": "Greșeala de evitat: rezultatul nesalvat",
+    "paragraphs": [
+     "Instrucțiunea s.replace(...) scrisă singură pe un rând nu are niciun efect vizibil: șirul nou este creat, apoi pierdut.",
+     "La liste, L.sort() și L.append(x) modifică lista. La șiruri trebuie să atribuim rezultatul."
+    ],
+    "warning": "Șirul a rămas neschimbat. Scrie s = s.upper() sau s = s.replace(\"a\", \"o\").",
+    "code": "# PROGRAM GREȘIT\ns = \"ana\"\ns.upper()              # GREȘIT: rezultatul se pierde\ns.replace(\"a\", \"o\")    # GREȘIT: rezultatul se pierde\nprint(s)",
+    "output": "ana"
+   },
+   {
+    "title": "Litere mari și litere mici",
+    "paragraphs": [
+     "upper și lower schimbă toate literele, inclusiv diacriticele. capitalize scrie prima literă mare și restul mici. title face același lucru pentru fiecare cuvânt.",
+     "Atenție la title: consideră cuvânt orice grup de litere, deci „într-o” devine „Într-O”.",
+     "Pentru compararea unor texte fără a ține cont de majuscule, le aducem pe ambele la lower."
+    ],
+    "code": "s = \"liceul de INFORMATICĂ\"\nprint(s.upper())\nprint(s.lower())\nprint(s.capitalize())\nprint(\"într-o zi\".title())\nprint(\"Ana\".lower() == \"ANA\".lower())",
+    "output": "LICEUL DE INFORMATICĂ\nliceul de informatică\nLiceul de informatică\nÎntr-O Zi\nTrue"
+   },
+   {
+    "title": "Verificarea conținutului",
+    "paragraphs": [
+     "isdigit, isalpha și isalnum returnează True dacă toate caracterele sunt cifre, litere, respectiv litere sau cifre. Pentru șirul vid, toate returnează False.",
+     "islower și isupper se uită numai la litere: „a1!” este considerat cu litere mici. Trebuie să existe cel puțin o literă.",
+     "\"-5\".isdigit() este False, deoarece minusul nu este cifră. La fel pentru „3.14”."
+    ],
+    "code": "for t in \"2027\", \"abc\", \"a1\", \"ABC\", \"-5\", \"\":\n    print([t], t.isdigit(), t.isalpha(), t.isalnum(), t.isupper())\nprint(\"a1!\".islower())",
+    "output": "['2027'] True False True False\n['abc'] False True True False\n['a1'] False False True False\n['ABC'] False True True True\n['-5'] False False False False\n[''] False False False False\nTrue"
+   },
+   {
+    "title": "Începutul și sfârșitul",
+    "paragraphs": [
+     "startswith și endswith verifică dacă șirul începe sau se termină cu un anumit text. Sunt mai clare decât compararea unei secvențe.",
+     "Pot primi și un tuplu de variante, caz în care este suficient să se potrivească una."
+    ],
+    "code": "fisiere = [\"date.txt\", \"poza.png\", \"lectie.py\", \"logo.jpg\"]\nfor f in fisiere:\n    if f.endswith((\".png\", \".jpg\")):\n        print(f, \"este imagine\")\nprint(\"https://pyroskill.info\".startswith(\"https://\"))",
+    "output": "poza.png este imagine\nlogo.jpg este imagine\nTrue"
+   },
+   {
+    "title": "O problemă rezolvată: categorii de caractere",
+    "paragraphs": [
+     "Pentru un text dat, numărăm literele, cifrele, spațiile și celelalte semne. Fiecare caracter intră într-o singură categorie, deci folosim if, elif, else.",
+     "Verificare: suma celor patru numere trebuie să fie egală cu lungimea textului."
+    ],
+    "code": "s = \"Bac 2027: Info!\"\nlitere = cifre = spatii = semne = 0\nfor c in s:\n    if c.isalpha():\n        litere += 1\n    elif c.isdigit():\n        cifre += 1\n    elif c == \" \":\n        spatii += 1\n    else:\n        semne += 1\nprint(litere, cifre, spatii, semne)\nprint(litere + cifre + spatii + semne == len(s))",
+    "output": "7 4 2 2\nTrue"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "replace(\"ss\", \"s\") înlocuiește aparițiile care nu se suprapun. În „sssss” există două perechi și rămâne un s, deci se obțin 3 caractere.",
+     "A doua înlocuire transformă „sss” în „ss”. Pentru a rămâne un singur s, repetăm cât timp „ss” există."
+    ],
+    "code": "s = \"asssssb\"\ns = s.replace(\"ss\", \"s\")\nprint(s)\ns = s.replace(\"ss\", \"s\")\nprint(s)\nwhile \"ss\" in s:\n    s = s.replace(\"ss\", \"s\")\nprint(s)",
+    "output": "asssb\nassb\nasb"
+   }
+  ],
+  "pitfalls": [
+   "Nu salvezi rezultatul metodei.",
+   "Folosești find direct într-o condiție.",
+   "Uiți parantezele: s.upper este metoda, s.upper() este rezultatul ei.",
+   "Te aștepți ca count să numere aparițiile suprapuse.",
+   "Verifici cu isdigit numere negative sau reale.",
+   "Folosești index pentru un text care poate lipsi, fără să tratezi eroarea."
+  ],
+  "exercises": [
+   {
+    "q": "Ce valoare are \"programare\".find(\"ra\")?",
+    "a": "4"
+   },
+   {
+    "q": "Cum ștergi toate cifrele 0 dintr-un șir s?",
+    "a": "s = s.replace(\"0\", \"\")"
+   },
+   {
+    "q": "Ce valoare are \"mama\".count(\"ma\")?",
+    "a": "2"
+   },
+   {
+    "q": "Interschimbă literele a și e din s cu replace.",
+    "a": "s = s.replace(\"a\", \"#\").replace(\"e\", \"a\").replace(\"#\", \"e\"), dacă # nu apare în s."
+   },
+   {
+    "q": "De ce nu este corect s.replace(\"a\", \"e\").replace(\"e\", \"a\") la exercițiul anterior?",
+    "a": "După prima înlocuire nu mai știm care e provine din a. A doua transformă toate literele e în a."
+   },
+   {
+    "q": "Scrie o funcție care returnează numele unui fișier fără extensie, adică fără ultimul punct și ce urmează.",
+    "a": "def fara_extensie(f):\n    p = f.rfind(\".\")\n    if p == -1:\n        return f\n    return f[:p]"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Care este diferența dintre o funcție și o metodă?",
+    "a": "Funcția se apelează direct, ca len(s). Metoda aparține unui obiect și se apelează prin el, ca s.upper()."
+   },
+   {
+    "q": "Pot apela mai multe metode la rând?",
+    "a": "Da: s.lower().replace(\" \", \"\"). Se execută de la stânga la dreapta."
+   },
+   {
+    "q": "Cum văd toate metodele clasei str?",
+    "a": "Cu dir(str), iar explicația uneia cu help(str.find)."
+   },
+   {
+    "q": "Este isdigit suficient înainte de int?",
+    "a": "Pentru cifrele obișnuite 0-9, da. Există și semne precum ² pentru care isdigit este True, dar int produce eroare. Metoda isdecimal evită situația."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/split-join-strip",
+    "label": "split, join și strip"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/validarea-datelor",
+    "label": "Validarea datelor"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/operatori-si-parcurgerea-sirurilor",
+    "label": "Operatori și parcurgere"
+   }
+  ]
+ },
+ {
+  "slug": "split-join-strip",
+  "chapterSlug": "siruri-de-caractere",
+  "title": "split, join și strip în Python: împărțirea și asamblarea textului",
+  "description": "Cum desparți un text în cuvinte sau câmpuri, cum lipești o listă de șiruri, cum elimini spațiile de la capete și ce capcane apar.",
+  "intro": [
+   "O linie dintr-un fișier, „Pop Ana;10;9.50”, conține trei informații. Ca să le folosim, trebuie să despărțim textul, să curățăm bucățile, iar la final să le lipim într-o formă nouă.",
+   "Metodele split, strip și join fac exact acești pași. Împreună rezolvă majoritatea problemelor de citire a datelor."
+  ],
+  "sections": [
+   {
+    "title": "split fără argumente: cuvintele",
+    "paragraphs": [
+     "Apelul s.split() desparte textul după spații, tabulatoare și treceri la rând nou. Oricâte ar fi la rând, sunt considerate un singur separator, iar cele de la capete sunt ignorate.",
+     "Rezultatul este o listă de șiruri. Pentru un text vid sau numai cu spații se obține lista vidă."
+    ],
+    "code": "s = \"  ana  are   mere \"\nprint(s.split())\nprint(len(s.split()))\nprint(\"   \".split())",
+    "output": "['ana', 'are', 'mere']\n3\n[]"
+   },
+   {
+    "title": "split cu separator",
+    "paragraphs": [
+     "Apelul s.split(\";\") desparte textul la fiecare apariție a separatorului. Doi separatori alăturați înseamnă un câmp gol, deci în listă apare șirul vid.",
+     "Separatorul poate avea mai multe caractere. Al doilea argument limitează numărul de despărțiri: restul textului rămâne în ultima bucată."
+    ],
+    "code": "print(\"Pop Ana;10;9.50\".split(\";\"))\nprint(\"a,b,,c\".split(\",\"))\nprint(\"cheie=a=b\".split(\"=\", 1))",
+    "output": "['Pop Ana', '10', '9.50']\n['a', 'b', '', 'c']\n['cheie', 'a=b']"
+   },
+   {
+    "title": "Greșeala de evitat: split(\" \") în loc de split()",
+    "paragraphs": [
+     "Cu argumentul \" \", fiecare spațiu separă. Dacă între cuvinte sunt două spații, apare un șir vid, iar numărul de cuvinte iese greșit.",
+     "Pentru cuvinte folosim split() fără argumente. Varianta cu separator este potrivită pentru date cu format fix."
+    ],
+    "warning": "Rezultat greșit: sunt 3 cuvinte, nu 4. Scrie s.split().",
+    "code": "# PROGRAM GREȘIT\ns = \"ana  are mere\"\nprint(s.split(\" \"))    # GREȘIT: două spații produc un șir vid\nprint(len(s.split(\" \")), len(s.split()))",
+    "output": "['ana', '', 'are', 'mere']\n4 3"
+   },
+   {
+    "title": "Numere de pe aceeași linie",
+    "paragraphs": [
+     "split returnează șiruri, chiar dacă arată ca niște numere. Le transformăm cu int, printr-o comprehensiune sau cu map.",
+     "Dacă știm câte valori sunt, le putem atribui direct unor variabile. Numărul lor trebuie să fie același, altfel apare ValueError."
+    ],
+    "code": "linie = \"4 15 8 23\"\nv = [int(x) for x in linie.split()]\nprint(v, sum(v))\na, b = map(int, \"12 30\".split())\nprint(a + b)",
+    "output": "[4, 15, 8, 23] 50\n42"
+   },
+   {
+    "title": "join: lipirea unei liste",
+    "paragraphs": [
+     "Metoda join se apelează pentru separator și primește colecția de șiruri: \" \".join(L). Separatorul se așază numai între elemente, nu și la sfârșit.",
+     "Cu separatorul vid, \"\".join(L) lipește elementele fără nimic între ele.",
+     "Pentru orice separator nevid sep, sep.join(s.split(sep)) reface textul inițial. Figura 1 arată cele două operații."
+    ],
+    "figure": {
+     "src": "/images/lectii/split-join.svg",
+     "alt": "Textul 24;12;2026 este despărțit de split în lista 24, 12, 2026, iar join o lipește cu puncte: 24.12.2026.",
+     "caption": "Figura 1. split desparte textul într-o listă, iar join lipește lista într-un text.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "cuvinte = [\"ana\", \"are\", \"mere\"]\nprint(\" \".join(cuvinte))\nprint(\"-\".join(cuvinte))\nprint(\"\".join(cuvinte))\nprint(\"*\".join(\"abc\"))",
+    "output": "ana are mere\nana-are-mere\nanaaremere\na*b*c"
+   },
+   {
+    "title": "Greșeala de evitat: join cu numere",
+    "paragraphs": [
+     "Metoda join acceptă numai șiruri. Pentru o listă de numere întregi apare TypeError.",
+     "Transformăm fiecare număr cu str. Pentru afișare putem folosi și print(*L, sep=\", \")."
+    ],
+    "warning": "Program greșit. Scrie \", \".join(str(x) for x in L).",
+    "code": "# PROGRAM GREȘIT\nL = [1, 2, 3]\nprint(\", \".join(str(x) for x in L))\nprint(\", \".join(L))    # GREȘIT: elementele nu sunt șiruri",
+    "output": "1, 2, 3\nTypeError: sequence item 0: expected str instance, int found"
+   },
+   {
+    "title": "strip, lstrip, rstrip",
+    "paragraphs": [
+     "Fără argumente, strip elimină spațiile, tabulatoarele și trecerile la rând nou de la ambele capete. lstrip lucrează numai la stânga, rstrip numai la dreapta. Interiorul textului nu se schimbă.",
+     "La citirea dintr-un fișier, strip elimină caracterul \\n de la sfârșitul liniei.",
+     "Dacă primește un argument, strip elimină de la capete orice caracter care apare în el, în orice ordine."
+    ],
+    "code": "s = \"  ana  are \\n\"\nprint(\"[\" + s.strip() + \"]\")\nprint(\"[\" + s.rstrip() + \"]\")\nprint(\"...stop!!!\".strip(\".!\"))\nprint(\"abcba\".strip(\"ab\"))",
+    "output": "[ana  are]\n[  ana  are]\nstop\nc"
+   },
+   {
+    "title": "Greșeala de evitat: strip pentru extensii",
+    "paragraphs": [
+     "Argumentul lui strip este o mulțime de caractere, nu un cuvânt. rstrip(\".txt\") elimină de la sfârșit toate caracterele care sunt punct, t sau x.",
+     "Pentru „text.txt” se șterge și t-ul din numele fișierului. Metoda potrivită este removesuffix, disponibilă de la Python 3.9."
+    ],
+    "warning": "Rezultat greșit pentru prima afișare: „te” în loc de „text”.",
+    "code": "# PROGRAM GREȘIT\nf = \"text.txt\"\nprint(f.rstrip(\".txt\"))    # GREȘIT: elimină caractere, nu sufixul\nprint(f.removesuffix(\".txt\"))",
+    "output": "te\ntext"
+   },
+   {
+    "title": "O problemă rezolvată: curățarea și inversarea unui text",
+    "paragraphs": [
+     "Se dă o propoziție cu spații în plus. Vrem propoziția cu un singur spațiu între cuvinte, apoi cuvintele în ordine inversă și cel mai lung cuvânt.",
+     "Combinația \" \".join(s.split()) elimină toate spațiile inutile dintr-o singură instrucțiune. Pentru cel mai lung cuvânt folosim max cu key=len. La egalitate se alege primul."
+    ],
+    "code": "s = \"  programarea  in   Python este   frumoasa \"\nL = s.split()\nprint(\" \".join(L))\nprint(\" \".join(L[::-1]))\nprint(max(L, key=len))",
+    "output": "programarea in Python este frumoasa\nfrumoasa este Python in programarea\nprogramarea"
+   },
+   {
+    "title": "O problemă rezolvată: date din fișier",
+    "paragraphs": [
+     "Fișierul elevi.txt conține pe fiecare linie numele, clasa și media, separate prin punct și virgulă, cu spații în plus. Afișăm elevii cu media cel puțin 9.",
+     "Curățăm fiecare câmp după despărțire. Media se transformă cu float. Liniile goale sunt sărite."
+    ],
+    "code": "# fișierul elevi.txt conține:\n# Pop Ana ; 10 A ; 9.50\n# Rus Dan; 10 B; 8.75\n# Moldovan Ioana ;10 A;10\n\nwith open(\"elevi.txt\", encoding=\"utf-8\") as f:\n    for linie in f:\n        if linie.strip() == \"\":\n            continue\n        nume, clasa, media = [x.strip() for x in linie.split(\";\")]\n        if float(media) >= 9:\n            print(nume, \"-\", clasa)",
+    "output": "Pop Ana - 10 A\nMoldovan Ioana - 10 A"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Textul are trei separatori „-”, deci split returnează 4 bucăți. Prima și ultima sunt șiruri vide, deoarece textul începe și se termină cu separatorul.",
+     "După strip(\"-\") rămân două bucăți."
+    ],
+    "code": "s = \"-a-b-\"\nprint(s.split(\"-\"), len(s.split(\"-\")))\nprint(s.strip(\"-\").split(\"-\"))",
+    "output": "['', 'a', 'b', ''] 4\n['a', 'b']"
+   }
+  ],
+  "pitfalls": [
+   "Scrii split(\" \") pentru cuvinte.",
+   "Uiți conversia la int după split.",
+   "Scrii L.join(\" \") în loc de \" \".join(L).",
+   "Aplici join unei liste de numere.",
+   "Folosești strip pentru a elimina spațiile din interior.",
+   "Uiți că strip nu modifică șirul inițial."
+  ],
+  "exercises": [
+   {
+    "q": "Ce valoare are len(\"  a  b \".split())?",
+    "a": "2"
+   },
+   {
+    "q": "Cum obții din „2026-12-24” anul, luna și ziua, ca numere?",
+    "a": "an, luna, zi = map(int, \"2026-12-24\".split(\"-\"))"
+   },
+   {
+    "q": "Transformă „24.12.2026” în „2026-12-24”.",
+    "a": "\"-\".join(\"24.12.2026\".split(\".\")[::-1])"
+   },
+   {
+    "q": "Scrie cu literă mare prima literă a fiecărui cuvânt din s, fără title.",
+    "a": "\" \".join(c[0].upper() + c[1:] for c in s.split())"
+   },
+   {
+    "q": "Ce valoare are \"\".split(\",\")? Dar \"\".split()?",
+    "a": "[''] și []. Cu separator, un text vid are un singur câmp, gol."
+   },
+   {
+    "q": "Scrie o funcție care inversează literele fiecărui cuvânt, dar păstrează ordinea cuvintelor.",
+    "a": "def inverseaza(s):\n    return \" \".join(c[::-1] for c in s.split())"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce se scrie separatorul în fața lui join?",
+    "a": "join este o metodă a clasei str. Separatorul este șirul pentru care o apelăm."
+   },
+   {
+    "q": "Cum despart un text în linii?",
+    "a": "Cu s.splitlines() sau, dacă folosești numai \\n, cu s.split(\"\\n\")."
+   },
+   {
+    "q": "Cum despart un text în caractere?",
+    "a": "Cu list(s). Metoda split nu acceptă separatorul vid."
+   },
+   {
+    "q": "Pot despărți după mai mulți separatori diferiți?",
+    "a": "Înlocuiești întâi separatorii cu unul singur, cu replace, apoi aplici split."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/formatarea-sirurilor-f-strings",
+    "label": "Formatarea cu f-strings"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/analiza-unui-text",
+    "label": "Analiza unui text"
+   },
+   {
+    "to": "/invata/fisiere-interfete/citirea-numerelor-din-fisier",
+    "label": "Citirea numerelor din fișier"
    }
   ]
  },
  {
   "slug": "formatarea-sirurilor-f-strings",
   "chapterSlug": "siruri-de-caractere",
-  "title": "Formatarea textului cu f-strings: zecimale, aliniere și tabele",
-  "description": "Cum afișezi frumos rezultate cu f-strings: număr de zecimale, lățime, aliniere, zerouri în față și tabele.",
+  "title": "f-strings în Python: zecimale, lățime, aliniere și tabele",
+  "description": "Cum inserezi valori într-un text, cum alegi numărul de zecimale, cum completezi cu zerouri și cum afișezi tabele aliniate, cu exemple.",
   "intro": [
-   "Un f-string începe cu litera f și conține expresii între acolade: f\"{x}\". După două puncte putem adăuga un specificator de format care controlează zecimalele, lățimea și alinierea."
+   "Un program corect poate afișa rezultate greu de citit: 3.3333333333333335 în loc de 3.33 sau o listă de nume și note fără nicio aliniere.",
+   "f-stringurile sunt șiruri în care putem insera valori, cu regulile de afișare scrise lângă ele. Sunt varianta recomandată astăzi în Python pentru formatarea textului."
   ],
   "sections": [
    {
-    "title": "1. Expresii în f-strings",
+    "title": "Primul f-string",
     "paragraphs": [
-     "Între acolade se poate scrie orice expresie. Forma {x=} afișează și numele, util la depanare."
+     "Punem litera f înaintea ghilimelelor și scriem între acolade variabile sau expresii. Python le calculează și așază rezultatele în text.",
+     "Nu mai avem nevoie de str și nici de semnul +. Rezultatul este un șir obișnuit, pe care îl putem afișa, salva sau scrie într-un fișier."
     ],
-    "code": "nume, nota = \"Ana\", 9.5\nprint(f\"{nume} are nota {nota}\")\nprint(f\"Dublul: {nota * 2}\")\nprint(f\"{nota=}\")",
-    "output": "Ana are nota 9.5\nDublul: 19.0\nnota=9.5"
+    "code": "nume, nota = \"Ana\", 9.5\nprint(f\"{nume} are nota {nota}\")\nprint(f\"Dublul: {nota * 2}, litere: {len(nume)}\")\nmesaj = f\"{nume.upper()}!\"\nprint(mesaj, len(mesaj))",
+    "output": "Ana are nota 9.5\nDublul: 19.0, litere: 3\nANA! 4"
    },
    {
-    "title": "2. Zecimale și numere",
+    "title": "Greșeala de evitat: lipsa literei f",
     "paragraphs": [
-     ":.2f afișează două zecimale cu rotunjire; :05d completează cu zerouri până la 5 cifre; :, grupează miile; :% afișează procent."
+     "Fără f, acoladele sunt caractere obișnuite, iar textul se afișează exact cum este scris. Python nu semnalează nimic.",
+     "Dacă vedem acolade în rezultat, verificăm întâi litera f."
     ],
-    "code": "x = 3.14159\nprint(f\"{x:.2f} {x:.0f}\")\nprint(f\"{42:05d}\")\nprint(f\"{1234567:,}\")\nprint(f\"{0.856:.1%}\")",
-    "output": "3.14 3\n00042\n1,234,567\n85.6%"
+    "warning": "Prima afișare este greșită: variabila nu a fost inserată. Scrie f înaintea ghilimelelor.",
+    "code": "# PROGRAM GREȘIT\nx = 7\nprint(\"x are valoarea {x}\")    # GREȘIT: lipsește f\nprint(f\"x are valoarea {x}\")",
+    "output": "x are valoarea {x}\nx are valoarea 7"
    },
    {
-    "title": "3. Lățime și aliniere",
+    "title": "Structura specificației de format",
     "paragraphs": [
-     "< aliniază la stânga, > la dreapta, ^ centrat. Numărul de după indică lățimea. Un caracter înaintea simbolului devine umplutura."
+     "După expresie putem scrie două puncte și o specificație. Părțile ei uzuale, în ordine, sunt: caracterul de umplere, alinierea, lățimea, precizia și tipul. Figura 1 le arată pe un exemplu.",
+     "Toate sunt opționale. De exemplu, .2f precizează numai numărul de zecimale și tipul."
     ],
-    "code": "print(f\"[{'ab':<6}]\")\nprint(f\"[{'ab':>6}]\")\nprint(f\"[{'ab':^6}]\")\nprint(f\"[{'ab':*^6}]\")",
-    "output": "[ab    ]\n[    ab]\n[  ab  ]\n[**ab**]"
+    "figure": {
+     "src": "/images/lectii/fstring-format.svg",
+     "alt": "Specificația *>8.2f: steluța este caracterul de umplere, semnul mai mare aliniază la dreapta, 8 este lățimea, .2 numărul de zecimale, f tipul.",
+     "caption": "Figura 1. Părțile unei specificații de format.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "x = 3.14159\nprint(f\"[{x:*>8.2f}]\")\nprint(f\"[{x:8.2f}]\")\nprint(f\"[{x:.2f}]\")",
+    "output": "[****3.14]\n[    3.14]\n[3.14]"
    },
    {
-    "title": "4. Un tabel aliniat",
+    "title": "Numărul de zecimale",
     "paragraphs": [
-     "Combinând lățimile fixe obținem coloane ordonate."
+     "Specificația .2f afișează exact două zecimale, chiar dacă sunt zerouri. Valoarea variabilei nu se schimbă, ci numai textul afișat.",
+     "Pentru procente folosim tipul %: valoarea se înmulțește cu 100 și se adaugă semnul.",
+     "Notația cu virgulă separă miile în stil englezesc: 1,234,567."
     ],
-    "code": "elevi = [(\"Ana\", 9.5), (\"Bogdan\", 8.25), (\"Ion\", 10)]\nprint(f\"{'Nume':<8}{'Media':>6}\")\nfor n, m in elevi:\n    print(f\"{n:<8}{m:>6.2f}\")",
-    "output": "Nume     Media\nAna       9.50\nBogdan    8.25\nIon      10.00"
+    "code": "x = 10 / 3\nprint(f\"{x:.2f} {x:.0f} {7:.2f}\")\nprint(x)\nprint(f\"{0.856:.1%} {0.25:.0%}\")\nprint(f\"{1234567:,}\")",
+    "output": "3.33 3 7.00\n3.3333333333333335\n85.6% 25%\n1,234,567"
    },
    {
-    "title": "5. Alte funcții utile: zfill, center, ljust",
+    "title": "Rotunjirea la afișare",
     "paragraphs": [
-     "Metodele str fac aceleași alinieri fără f-string: zfill completează cu zerouri, center/ljust/rjust aliniază la o lățime dată."
+     "Numerele reale sunt memorate în baza 2, de cele mai multe ori aproximativ. Valoarea scrisă 2.675 este memorată puțin mai mică, deci cu două zecimale se afișează 2.67.",
+     "Când valoarea memorată se află exact la mijloc, se alege varianta cu ultima cifră pară: 0.5 devine 0, 1.5 și 2.5 devin 2.",
+     "Pentru sume de bani, unde regula de rotunjire contează, lucrăm cu bani întregi în loc de lei cu zecimale."
     ],
-    "code": "print(\"7\".zfill(3), \"ab\".center(6, \"-\"), \"ab\".ljust(4, \".\") + \"|\")",
-    "output": "007 --ab-- ab..|"
+    "code": "print(f\"{2.675:.2f}\")\nprint(f\"{2.675:.20f}\")\nprint(f\"{0.5:.0f} {1.5:.0f} {2.5:.0f}\")\nbani = 1999 * 3\nprint(f\"{bani // 100},{bani % 100:02d} lei\")",
+    "output": "2.67\n2.67499999999999982236\n0 2 2\n59,97 lei"
+   },
+   {
+    "title": "Numere întregi: zerouri în față și baze",
+    "paragraphs": [
+     "Specificația 05d completează numărul cu zerouri până la lățimea 5. Este utilă pentru ore, date și coduri.",
+     "Tipurile b, o și x afișează numărul în baza 2, 8, respectiv 16. Dacă numărul are mai multe cifre decât lățimea, se afișează complet, fără tăiere."
+    ],
+    "code": "ora, minut = 7, 5\nprint(f\"{ora:02d}:{minut:02d}\")\nprint(f\"{42:05d} {123456:03d}\")\nprint(f\"{10:b} {10:08b} {255:x} {64:o}\")",
+    "output": "07:05\n00042 123456\n1010 00001010 ff 100"
+   },
+   {
+    "title": "Lățime și aliniere",
+    "paragraphs": [
+     "Un număr după două puncte este lățimea minimă. Semnele <, > și ^ aliniază la stânga, la dreapta, respectiv la centru.",
+     "Fără semn, textele se aliniază la stânga, iar numerele la dreapta. Înaintea semnului putem scrie un caracter de umplere."
+    ],
+    "code": "print(f\"[{'ab':<6}] [{'ab':>6}] [{'ab':^6}]\")\nprint(f\"[{'ab':6}] [{12:6}]\")\nprint(f\"{' PyRo ':=^20}\")",
+    "output": "[ab    ] [    ab] [  ab  ]\n[ab    ] [    12]\n======= PyRo ======="
+   },
+   {
+    "title": "Lățimi calculate în program",
+    "paragraphs": [
+     "Lățimea și precizia pot fi și ele variabile, scrise între acolade în interiorul specificației.",
+     "Astfel, coloana are exact lățimea celui mai lung nume, oricare ar fi datele."
+    ],
+    "code": "elevi = [\"Ana\", \"Constantin\", \"Ion\"]\nlat = max(len(e) for e in elevi)\nfor e in elevi:\n    print(f\"|{e:<{lat}}|\")\nz = 3\nprint(f\"{2 / 3:.{z}f}\")",
+    "output": "|Ana       |\n|Constantin|\n|Ion       |\n0.667"
+   },
+   {
+    "title": "O problemă rezolvată: tabel cu medii",
+    "paragraphs": [
+     "Afișăm numele elevilor la stânga și mediile la dreapta, cu două zecimale. Capul de tabel folosește aceleași lățimi, ca să se potrivească coloanele.",
+     "Lățimea totală, 10 + 7, este folosită și pentru linia despărțitoare."
+    ],
+    "code": "elevi = [(\"Ana\", 9.5), (\"Bogdan\", 8.25), (\"Ioana\", 10)]\nprint(f\"{'Nume':<10}{'Media':>7}\")\nprint(\"-\" * 17)\nfor nume, media in elevi:\n    print(f\"{nume:<10}{media:>7.2f}\")\ntotal = sum(m for n, m in elevi) / len(elevi)\nprint(f\"{'Clasa':<10}{total:>7.2f}\")",
+    "output": "Nume        Media\n-----------------\nAna          9.50\nBogdan       8.25\nIoana       10.00\nClasa        9.25"
+   },
+   {
+    "title": "Depanare rapidă: {x=}",
+    "paragraphs": [
+     "Dacă scriem semnul egal după expresie, se afișează atât expresia, cât și valoarea ei. Este util când căutăm o greșeală.",
+     "Pentru șiruri apar și apostrofurile, deci se văd spațiile de la capete."
+    ],
+    "code": "a, b = 7, 3\ns = \"ana \"\nprint(f\"{a=} {b=} {a % b=}\")\nprint(f\"{s=} {len(s)=}\")",
+    "output": "a=7 b=3 a % b=1\ns='ana ' len(s)=4"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Prima valoare se afișează cu o zecimală, 12.3, pe 6 poziții. Are 4 caractere, deci se adaugă două spații în stânga.",
+     "Textul „cod” este aliniat la stânga și completat cu trei puncte. Ultima linie lipește textul 005 de textul 1."
+    ],
+    "code": "print(f\"[{12.34:6.1f}]\")\nprint(f\"[{'cod':.<6}]\")\nprint(f\"{5:03d}\" + \"1\")",
+    "output": "[  12.3]\n[cod...]\n0051"
    }
   ],
   "pitfalls": [
-   "Lipsa literei f afișează acoladele ca text.",
-   "Ghilimelele din interiorul acoladelor trebuie să difere de cele exterioare (înainte de Python 3.12).",
-   ":.2f rotunjește doar la afișare; valoarea variabilei rămâne aceeași."
+   "Uiți litera f.",
+   "Scrii {x:2f} în loc de {x:.2f}. Primul înseamnă lățimea 2, cu șase zecimale.",
+   "Folosești .2f pentru un șir. Apare ValueError.",
+   "Crezi că formatarea rotunjește și variabila.",
+   "Uiți că zerourile din față există numai în text, nu și în număr.",
+   "Pui aceleași ghilimele în interiorul acoladelor. În versiunile dinainte de Python 3.12 apare o eroare de sintaxă."
   ],
   "exercises": [
    {
-    "q": "Ce afișează f'{2/3:.3f}'?",
-    "a": "0.667."
-   },
-   {
-    "q": "Cum afișezi ora 7:5 ca 07:05?",
-    "a": "f'{h:02d}:{m:02d}'."
-   },
-   {
-    "q": "Ce afișează f'{5:>3}'?",
-    "a": "Două spații urmate de 5."
+    "q": "Ce afișează print(f\"{2/3:.3f}\")?",
+    "a": "0.667"
    },
    {
     "q": "Cum afișezi 0.25 ca 25%?",
-    "a": "f'{0.25:.0%}'."
+    "a": "print(f\"{0.25:.0%}\")"
    },
    {
-    "q": "Ce face f'{x=}' pentru x = 3?",
-    "a": "Afișează x=3."
+    "q": "Afișează numerele de la 1 la 3 și pătratele lor, pe coloane cu lățimea 4.",
+    "a": "for i in range(1, 4):\n    print(f\"{i:4}{i * i:4}\")"
+   },
+   {
+    "q": "Ce afișează print(f\"[{5:>3}]\")? Dar print(f\"[{5:<3}]\")?",
+    "a": "[  5] și [5  ]"
+   },
+   {
+    "q": "Transformă 135 de minute în textul „02:15”.",
+    "a": "m = 135\nprint(f\"{m // 60:02d}:{m % 60:02d}\")"
+   },
+   {
+    "q": "Cum afișezi numele s centrat într-un rând de 30 de caractere, completat cu steluțe?",
+    "a": "print(f\"{s:*^30}\")"
    }
   ],
   "faq": [
    {
-    "q": "f-string sau format()?",
-    "a": "f-string-urile sunt mai scurte și mai rapide; format() e util când șablonul e stocat separat."
+    "q": "Cum scriu o acoladă într-un f-string?",
+    "a": "O dublezi: f\"{{x}}\" afișează {x}."
    },
    {
-    "q": "Cum afișez un număr cu exact două zecimale?",
-    "a": "f'{x:.2f}' rotunjește și afișează două zecimale, de exemplu 3.14159 devine 3.14."
+    "q": "Mai este folosită metoda format?",
+    "a": "Da, o vei întâlni în programe mai vechi: \"{:.2f}\".format(x). Specificațiile sunt aceleași."
    },
    {
-    "q": "Cum aliniez textul într-o coloană?",
-    "a": "Cu lățime și aliniere: f'{nume:<10}' la stânga, f'{nume:>10}' la dreapta, f'{nume:^10}' centrat."
+    "q": "Ce fac zfill, ljust și center?",
+    "a": "Sunt metode pentru același scop: \"7\".zfill(3) este \"007\", iar \"ab\".center(6, \"-\") este \"--ab--\"."
+   },
+   {
+    "q": "Cum afișez cu virgulă în loc de punct?",
+    "a": "Înlocuiești în textul obținut: f\"{x:.2f}\".replace(\".\", \",\")."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/split-join-strip",
+    "label": "split, join și strip"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/analiza-unui-text",
+    "label": "Analiza unui text"
+   },
+   {
+    "to": "/invata/fisiere-interfete/fisiere-text-citire-si-scriere",
+    "label": "Scrierea în fișiere"
+   }
+  ]
+ },
+ {
+  "slug": "validarea-datelor",
+  "chapterSlug": "siruri-de-caractere",
+  "title": "Validarea datelor în Python: numere, ore, parole și coduri",
+  "description": "Cum verifici dacă un text citit respectă un format: număr întreg, oră, parolă, cod cu cifră de control. Funcții clare și cazuri de test.",
+  "intro": [
+   "Un utilizator scrie „9,5” în loc de 9.5, lasă un câmp gol sau introduce ora 25:70. Un program bun nu se oprește cu o eroare, ci observă problema și cere din nou datele.",
+   "Validarea înseamnă verificarea datelor înainte de folosire. Datele citite sunt șiruri, deci metodele clasei str sunt exact ce ne trebuie."
+  ],
+  "sections": [
+   {
+    "title": "Schema unei funcții de validare",
+    "paragraphs": [
+     "Scriem câte o funcție pentru fiecare format. Ea primește textul și returnează True sau False, fără să afișeze nimic.",
+     "Verificăm condițiile pe rând. La prima încălcată returnăm False. Dacă am trecut de toate, returnăm True.",
+     "Ordinea este importantă: întâi lungimea și tipul caracterelor, apoi conversia la număr, la final limitele. Figura 1 arată pașii pentru o oră."
+    ],
+    "figure": {
+     "src": "/images/lectii/validare-pasi.svg",
+     "alt": "Pașii validării unei ore: lungimea este 5, pe poziția 2 se află două puncte, celelalte sunt cifre, ora este cel mult 23 și minutul cel mult 59. La orice răspuns nu, rezultatul este False.",
+     "caption": "Figura 1. Fiecare verificare o protejează pe următoarea.",
+     "width": 720,
+     "height": 430
+    }
+   },
+   {
+    "title": "Un număr natural",
+    "paragraphs": [
+     "Textul trebuie să conțină numai cifrele de la 0 la 9 și să nu fie vid. Metoda isdigit returnează False pentru șirul vid, dar acceptă și unele semne speciale, precum ².",
+     "De aceea folosim împreună isascii și isdigit. Prima acceptă numai caractere din tabela ASCII.",
+     "După validare, int(s) nu mai poate produce eroare pentru numere de lungime obișnuită."
+    ],
+    "code": "def natural(s):\n    return s.isascii() and s.isdigit()\n\nfor s in \"2027\", \"\", \"-5\", \"3.5\", \"12a\", \"²\":\n    print([s], natural(s))\nprint(\"²\".isdigit())",
+    "output": "['2027'] True\n[''] False\n['-5'] False\n['3.5'] False\n['12a'] False\n['²'] False\nTrue"
+   },
+   {
+    "title": "Un număr întreg, cu semn",
+    "paragraphs": [
+     "Un întreg poate avea în față + sau -. Dacă primul caracter este semn, îl eliminăm și verificăm restul.",
+     "Dacă textul este numai „-”, după eliminare rămâne șirul vid, iar rezultatul este False.",
+     "Condiția s[:1] in (\"+\", \"-\") nu produce eroare pentru șirul vid, spre deosebire de s[0]."
+    ],
+    "code": "def intreg(s):\n    if s[:1] in (\"+\", \"-\"):\n        s = s[1:]\n    return s.isascii() and s.isdigit()\n\nfor s in \"-17\", \"+4\", \"-\", \"--3\", \"5-2\", \"\":\n    print([s], intreg(s), end=\"; \")",
+    "output": "['-17'] True; ['+4'] True; ['-'] False; ['--3'] False; ['5-2'] False; [''] False;"
+   },
+   {
+    "title": "Greșeala de evitat: conversia înaintea verificării",
+    "paragraphs": [
+     "Dacă scriem întâi int(s), programul se oprește la primul text care nu este număr. Verificarea scrisă după conversie nu mai ajunge să fie executată.",
+     "Validăm textul, apoi îl transformăm. O altă variantă este try-except, studiată în clasa a IX-a."
+    ],
+    "warning": "Program greșit. Verifică întâi dacă textul este număr, apoi apelează int(s).",
+    "code": "# PROGRAM GREȘIT\ns = \"9,5\"\nn = int(s)    # GREȘIT: textul nu a fost verificat\nif n >= 1 and n <= 10:\n    print(\"notă corectă\")",
+    "output": "ValueError: invalid literal for int() with base 10: '9,5'"
+   },
+   {
+    "title": "O oră în formatul hh:mm",
+    "paragraphs": [
+     "Aplicăm schema din figură. Lungimea trebuie să fie 5, iar pe poziția 2 să fie „:”. Celelalte patru caractere trebuie să fie cifre.",
+     "Abia apoi transformăm ora și minutul în numere și verificăm limitele. Limitele inferioare sunt sigur respectate, deoarece am acceptat numai cifre."
+    ],
+    "code": "def ora_valida(s):\n    if len(s) != 5 or s[2] != \":\":\n        return False\n    h, m = s[:2], s[3:]\n    if not ((h + m).isascii() and (h + m).isdigit()):\n        return False\n    return int(h) <= 23 and int(m) <= 59\n\nfor s in \"07:45\", \"24:00\", \"7:45\", \"12:6a\", \"23:59\", \"\":\n    print([s], ora_valida(s))",
+    "output": "['07:45'] True\n['24:00'] False\n['7:45'] False\n['12:6a'] False\n['23:59'] True\n[''] False"
+   },
+   {
+    "title": "O dată calendaristică",
+    "paragraphs": [
+     "Formatul este zz.ll.aaaa. Pe lângă cifre și puncte, trebuie să verificăm numărul de zile al lunii, inclusiv februarie în anii bisecți.",
+     "Un an este bisect dacă se împarte la 4 și nu la 100 sau dacă se împarte la 400. Astfel, 2000 a fost bisect, iar 2100 nu va fi."
+    ],
+    "code": "def data_valida(s):\n    p = s.split(\".\")\n    if [len(x) for x in p] != [2, 2, 4]:\n        return False\n    if not (\"\".join(p).isascii() and \"\".join(p).isdigit()):\n        return False\n    z, l, a = [int(x) for x in p]\n    zile = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n    if a % 4 == 0 and a % 100 != 0 or a % 400 == 0:\n        zile[1] = 29\n    return 1 <= l <= 12 and 1 <= z <= zile[l - 1]\n\nfor s in \"24.12.2026\", \"29.02.2028\", \"29.02.2027\", \"31.04.2027\", \"1.1.2027\":\n    print(s, data_valida(s))",
+    "output": "24.12.2026 True\n29.02.2028 True\n29.02.2027 False\n31.04.2027 False\n1.1.2027 False"
+   },
+   {
+    "title": "Regulile unei parole",
+    "paragraphs": [
+     "Cerem cel puțin 10 caractere, o literă mare, o literă mică și o cifră. Este mai util să spunem ce lipsește decât să returnăm numai False.",
+     "Funcția construiește lista problemelor. Dacă lista este vidă, parola respectă regulile. Funcția any returnează True dacă cel puțin un element este adevărat.",
+     "Regulile de format nu garantează siguranța: „Parola1234” le respectă, dar este ușor de ghicit. Lungimea și unicitatea parolei contează cel mai mult."
+    ],
+    "code": "def probleme(p):\n    L = []\n    if len(p) < 10:\n        L.append(\"prea scurtă\")\n    if not any(c.isupper() for c in p):\n        L.append(\"fără literă mare\")\n    if not any(c.islower() for c in p):\n        L.append(\"fără literă mică\")\n    if not any(c.isdigit() for c in p):\n        L.append(\"fără cifră\")\n    return L\n\nprint(probleme(\"abc\"))\nprint(probleme(\"Parola1234\"))",
+    "output": "['prea scurtă', 'fără literă mare', 'fără cifră']\n[]"
+   },
+   {
+    "title": "Cifra de control a unui cod",
+    "paragraphs": [
+     "Codurile de bare EAN-13 și codurile ISBN-13 ale cărților au 13 cifre. Ultima se calculează din celelalte și permite descoperirea greșelilor de tastare.",
+     "Înmulțim cifrele, de la stânga, alternativ cu 1 și cu 3 și adunăm rezultatele, inclusiv ultima cifră înmulțită cu 1. Codul este corect dacă suma se împarte la 10.",
+     "Dacă o singură cifră este greșită, suma nu se mai împarte la 10, deci orice astfel de greșeală este găsită. Nu toate inversările de cifre vecine sunt descoperite."
+    ],
+    "code": "def ean13(s):\n    if len(s) != 13 or not (s.isascii() and s.isdigit()):\n        return False\n    suma = 0\n    for i in range(13):\n        if i % 2 == 0:\n            suma += int(s[i])\n        else:\n            suma += 3 * int(s[i])\n    return suma % 10 == 0\n\nprint(ean13(\"9780306406157\"))\nprint(ean13(\"9780306406158\"))\nprint(ean13(\"978030640615\"))",
+    "output": "True\nFalse\nFalse"
+   },
+   {
+    "title": "O problemă rezolvată: citirea repetată",
+    "paragraphs": [
+     "Cerem o notă de la 1 la 10 până când utilizatorul scrie una corectă. În exemplu, răspunsurile sunt luate dintr-o listă, ca să putem urmări programul. Într-un program real, funcția ar apela input.",
+     "Curățăm textul cu strip înainte de validare: un spațiu scris din greșeală nu trebuie să ducă la respingerea datelor."
+    ],
+    "code": "raspunsuri = [\"zece\", \"\", \"15\", \" 9 \"]\n\ndef citeste():\n    return raspunsuri.pop(0)\n\ns = citeste().strip()\nwhile not (s.isascii() and s.isdigit() and 1 <= int(s) <= 10):\n    print([s], \"nu este o notă\")\n    s = citeste().strip()\nprint(\"nota:\", int(s))",
+    "output": "['zece'] nu este o notă\n[''] nu este o notă\n['15'] nu este o notă\nnota: 9"
+   },
+   {
+    "title": "Cum testăm o validare",
+    "paragraphs": [
+     "Alegem texte din mai multe categorii: corecte, vide, prea scurte, prea lungi, cu un caracter greșit și cu valori chiar la limită.",
+     "Pentru oră, valorile de la limită sunt 00:00, 23:59, 24:00 și 23:60. Scriem rezultatul așteptat lângă fiecare text, iar programul compară.",
+     "Exemplul verifică o funcție pentru coduri de forma: o literă mare din alfabetul englez urmată de trei cifre."
+    ],
+    "code": "def cod_valid(s):\n    return (len(s) == 4 and \"A\" <= s[0] <= \"Z\"\n            and s[1:].isascii() and s[1:].isdigit())\n\nteste = [(\"A123\", True), (\"Z000\", True), (\"a123\", False), (\"A12\", False),\n         (\"A1234\", False), (\"AB12\", False), (\"\", False)]\nfor s, asteptat in teste:\n    if cod_valid(s) != asteptat:\n        print(\"eroare la\", [s])\nprint(\"teste rulate:\", len(teste))",
+    "output": "teste rulate: 7"
+   }
+  ],
+  "pitfalls": [
+   "Transformi în număr înainte de verificare.",
+   "Folosești s[0] fără să verifici că textul nu este vid.",
+   "Verifici numai formatul și uiți limitele, de exemplu ora 99:99.",
+   "Verifici limitele și uiți formatul.",
+   "Respingi date corecte din cauza unui spațiu la capăt.",
+   "Testezi numai cu date corecte."
+  ],
+  "exercises": [
+   {
+    "q": "Scrie o funcție care verifică dacă un text este o notă întreagă de la 1 la 10.",
+    "a": "def nota(s):\n    return s.isascii() and s.isdigit() and 1 <= int(s) <= 10"
+   },
+   {
+    "q": "Este ora_valida(\"1a:30\") adevărată sau falsă? La ce verificare se oprește?",
+    "a": "Falsă. Se oprește la verificarea cifrelor, deoarece a nu este cifră."
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă un text este număr real cu punct: cifre, un singur punct, cifre.",
+    "a": "def real(s):\n    p = s.split(\".\")\n    return len(p) == 2 and all(x.isascii() and x.isdigit() for x in p)"
+   },
+   {
+    "q": "Un nume conține numai litere, spații și cratime și are cel puțin o literă. Cum îl verifici?",
+    "a": "t = s.replace(\" \", \"\").replace(\"-\", \"\")\nprint(t.isalpha())"
+   },
+   {
+    "q": "Primele 12 cifre ale unui cod EAN-13 au suma ponderată 93. Care este cifra de control?",
+    "a": "7, deoarece 93 + 7 = 100."
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă un text este scris numai cu cifrele 0 și 1.",
+    "a": "def binar(s):\n    return s != \"\" and set(s) <= {\"0\", \"1\"}"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Este mai bine cu try-except sau cu verificări?",
+    "a": "Pentru conversia unui număr, ambele sunt corecte. Pentru formate cu mai multe reguli, verificările explicite sunt mai clare."
+   },
+   {
+    "q": "Cum verific o adresă de e-mail?",
+    "a": "O verificare simplă caută un singur @, cu text înainte și după, și un punct în partea a doua. Existența adresei se confirmă numai prin trimiterea unui mesaj."
+   },
+   {
+    "q": "Ce sunt expresiile regulate?",
+    "a": "Un limbaj pentru descrierea formatelor, disponibil prin modulul re. Este util după ce stăpânești metodele de bază."
+   },
+   {
+    "q": "Pot afișa parola pentru verificare?",
+    "a": "Evită. Un program real nu afișează și nu păstrează parole în clar."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/metode-str-cautare-si-transformare",
+    "label": "Metode de verificare"
+   },
+   {
+    "to": "/invata/fisiere-interfete/tratarea-exceptiilor-try-except",
+    "label": "Tratarea excepțiilor"
+   },
+   {
+    "to": "/invata/fisiere-interfete/tkinter-entry-text-validare",
+    "label": "Validarea într-o fereastră Tkinter"
+   }
+  ]
+ },
+ {
+  "slug": "criptarea-textelor",
+  "chapterSlug": "siruri-de-caractere",
+  "title": "Criptarea textelor în Python: Atbash, substituție și Vigenère",
+  "description": "Cinci metode simple de criptare, implementate pas cu pas, și un program care descoperă singur cheia unui mesaj criptat cu cifrul lui Cezar.",
+  "intro": [
+   "Criptarea transformă un mesaj într-unul care nu poate fi citit fără cheie. Decriptarea face drumul invers. De mii de ani oamenii caută metode mai bune, iar alții încearcă să le spargă.",
+   "Metodele din această lecție sunt istorice și potrivite pentru exersarea lucrului cu șiruri. Nu le folosi pentru date reale: un calculator le sparge foarte repede."
+  ],
+  "sections": [
+   {
+    "title": "Vocabular",
+    "paragraphs": [
+     "Textul clar este mesajul inițial, iar textul cifrat este rezultatul criptării. Cheia este informația secretă cu care se face transformarea.",
+     "O metodă este utilă numai dacă decriptarea reface exact textul clar. De aceea, primul test al oricărui program este: decriptează(criptează(s)) == s.",
+     "Lucrăm cu literele alfabetului englez. Spațiile și semnele rămân neschimbate. În exemple folosim litere mici."
+    ]
+   },
+   {
+    "title": "Cifrul Atbash",
+    "paragraphs": [
+     "Alfabetul este oglindit: a devine z, b devine y și tot așa. Litera de pe poziția p este înlocuită cu cea de pe poziția 25 - p.",
+     "Dacă aplicăm transformarea de două ori, obținem 25 - (25 - p) = p, deci textul inițial. Aceeași funcție criptează și decriptează.",
+     "Nu există cheie: cine cunoaște metoda citește orice mesaj."
+    ],
+    "code": "def atbash(s):\n    r = \"\"\n    for c in s:\n        if \"a\" <= c <= \"z\":\n            r += chr(ord(\"a\") + 25 - (ord(c) - ord(\"a\")))\n        else:\n            r += c\n    return r\n\nm = atbash(\"mesaj secret\")\nprint(m)\nprint(atbash(m))",
+    "output": "nvhzq hvxivg\nmesaj secret"
+   },
+   {
+    "title": "Cifrul lui Cezar, reluat",
+    "paragraphs": [
+     "Fiecare literă este deplasată cu k poziții: p devine (p + k) % 26. Avem 26 de chei posibile, iar cheia 0 nu schimbă nimic.",
+     "Funcția de mai jos este folosită și în secțiunile următoare. Decriptarea se face cu cheia -k."
+    ],
+    "code": "def cezar(s, k):\n    r = \"\"\n    for c in s:\n        if \"a\" <= c <= \"z\":\n            r += chr((ord(c) - ord(\"a\") + k) % 26 + ord(\"a\"))\n        else:\n            r += c\n    return r\n\nm = cezar(\"ne vedem la ora opt\", 7)\nprint(m)\nprint(cezar(m, -7))",
+    "output": "ul clklt sh vyh vwa\nne vedem la ora opt"
+   },
+   {
+    "title": "Spargerea cifrului prin încercarea cheilor",
+    "paragraphs": [
+     "Avem un text cifrat și nu știm cheia. Încercăm toate cele 26 de chei și alegem rezultatul care seamănă cu un text în română.",
+     "Calculatorul are nevoie de un criteriu. Numărăm câte cuvinte din rezultat se află într-o mulțime de cuvinte foarte frecvente: și, la, de, în, scrise fără diacritice. Cheia cu cele mai multe potriviri este cea mai probabilă.",
+     "Metoda se numește forță brută și reușește deoarece numărul cheilor este foarte mic."
+    ],
+    "code": "def cezar(s, k):\n    r = \"\"\n    for c in s:\n        if \"a\" <= c <= \"z\":\n            r += chr((ord(c) - ord(\"a\") + k) % 26 + ord(\"a\"))\n        else:\n            r += c\n    return r\n\nfrecvente = {\"si\", \"la\", \"de\", \"in\", \"cu\", \"pe\", \"este\", \"o\", \"un\", \"nu\"}\ncifrat = cezar(\"comoara este in pod si nu in beci\", 11)\nprint(cifrat)\nbun = 0\nfor k in range(26):\n    t = cezar(cifrat, -k)\n    scor = sum(1 for c in t.split() if c in frecvente)\n    if scor > bun:\n        bun, cheie, text = scor, k, t\nprint(cheie, text)",
+    "output": "nzxzlcl pdep ty azo dt yf ty mpnt\n11 comoara este in pod si nu in beci"
+   },
+   {
+    "title": "Cifrul cu substituție",
+    "paragraphs": [
+     "Folosim un alfabet amestecat: a este înlocuită cu prima literă din cheie, b cu a doua și tot așa. Cheia are 26 de litere, fiecare apărând o singură dată.",
+     "Numărul cheilor este 26!, un număr cu 27 de cifre, deci nu le putem încerca pe toate. Metoda este totuși slabă: literele frecvente din limbă rămân frecvente, doar că au alt aspect.",
+     "Pentru decriptare căutăm litera în cheie, cu find."
+    ],
+    "code": "cheie = \"qwertyuiopasdfghjklzxcvbnm\"\n\ndef cripteaza(s):\n    r = \"\"\n    for c in s:\n        r += cheie[ord(c) - ord(\"a\")] if \"a\" <= c <= \"z\" else c\n    return r\n\ndef decripteaza(s):\n    r = \"\"\n    for c in s:\n        p = cheie.find(c)\n        r += chr(ord(\"a\") + p) if p != -1 else c\n    return r\n\nprint(len(set(cheie)))\nm = cripteaza(\"atac la zori\")\nprint(m, \"|\", decripteaza(m))",
+    "output": "26\nqzqe sq mgko | atac la zori"
+   },
+   {
+    "title": "Cifrul Vigenère",
+    "paragraphs": [
+     "Cheia este un cuvânt. Fiecare literă a lui dă o deplasare, iar deplasările se repetă. Pentru cheia „cod”, deplasările sunt 2, 14, 3, 2, 14, 3 și așa mai departe.",
+     "Aceeași literă din textul clar poate deveni litere diferite, deci frecvențele sunt ascunse mai bine. Figura 1 criptează cuvântul „pyro”.",
+     "Contorul j avansează numai la litere, ca spațiile să nu consume din cheie. Pentru decriptare folosim aceleași deplasări, cu semn schimbat."
+    ],
+    "figure": {
+     "src": "/images/lectii/vigenere.svg",
+     "alt": "Cuvântul pyro cu cheia cod: p plus 2 este r, y plus 14 este m, r plus 3 este u, o plus 2 este q.",
+     "caption": "Figura 1. Fiecare literă are propria deplasare, dată de cheie.",
+     "width": 720,
+     "height": 350
+    },
+    "code": "def vigenere(s, cheie, semn):\n    r = \"\"\n    j = 0\n    for c in s:\n        if \"a\" <= c <= \"z\":\n            k = ord(cheie[j % len(cheie)]) - ord(\"a\")\n            r += chr((ord(c) - ord(\"a\") + semn * k) % 26 + ord(\"a\"))\n            j += 1\n        else:\n            r += c\n    return r\n\nprint(vigenere(\"pyro\", \"cod\", 1))\nm = vigenere(\"attack at dawn\", \"lemon\", 1)\nprint(m, \"|\", vigenere(m, \"lemon\", -1))",
+    "output": "rmuq\nlxfopv ef rnhr | attack at dawn"
+   },
+   {
+    "title": "Greșeala de evitat: contorul care avansează la spații",
+    "paragraphs": [
+     "Dacă folosim poziția din text, i, în loc de un contor separat, fiecare spațiu consumă o literă din cheie. Decriptarea făcută la fel ar funcționa, dar rezultatul nu mai corespunde metodei standard.",
+     "Doi colegi care implementează diferit nu își pot citi mesajele. La criptare, regulile trebuie respectate exact."
+    ],
+    "warning": "Rezultat diferit de cel standard, „lxfopv ef rnhr”. Folosește un contor care crește numai la litere.",
+    "code": "# PROGRAM GREȘIT\ndef vigenere(s, cheie):\n    r = \"\"\n    for i in range(len(s)):\n        if \"a\" <= s[i] <= \"z\":\n            k = ord(cheie[i % len(cheie)]) - ord(\"a\")    # GREȘIT: i numără și spațiile\n            r += chr((ord(s[i]) - ord(\"a\") + k) % 26 + ord(\"a\"))\n        else:\n            r += s[i]\n    return r\n\nprint(vigenere(\"attack at dawn\", \"lemon\"))",
+    "output": "lxfopv mh oeib"
+   },
+   {
+    "title": "Criptarea prin rearanjarea literelor",
+    "paragraphs": [
+     "Alte metode nu schimbă literele, ci ordinea lor. Un exemplu simplu: scriem întâi caracterele de pe pozițiile pare, apoi pe cele de pe pozițiile impare.",
+     "Pentru decriptare, prima jumătate are (n + 1) // 2 caractere. Le așezăm înapoi pe pozițiile pare, iar restul pe cele impare. Lucrăm cu o listă, deoarece un șir nu poate fi modificat."
+    ],
+    "code": "def amesteca(s):\n    return s[::2] + s[1::2]\n\ndef reface(s):\n    m = (len(s) + 1) // 2\n    L = [\"\"] * len(s)\n    L[::2] = s[:m]\n    L[1::2] = s[m:]\n    return \"\".join(L)\n\nm = amesteca(\"informatica\")\nprint(m)\nprint(reface(m), reface(amesteca(\"test\")))",
+    "output": "ifraianomtc\ninformatica test"
+   },
+   {
+    "title": "Ce folosesc aplicațiile reale",
+    "paragraphs": [
+     "Mesageria, plățile și paginile https folosesc algoritmi moderni, precum AES, verificați public de specialiști timp de mulți ani. Siguranța lor stă în cheie, nu în ascunderea metodei.",
+     "Regula practică pentru programatori: nu inventa propriul algoritm pentru date importante. Folosește biblioteci consacrate.",
+     "Numărul de chei arată diferența: Cezar are 26, iar AES cu chei de 128 de biți are 2¹²⁸, un număr cu 39 de cifre."
+    ],
+    "code": "import math\nprint(len(str(math.factorial(26))))\nprint(len(str(2 ** 128)))",
+    "output": "27\n39"
+   },
+   {
+    "title": "Exemplu rezolvat: ce cheie a fost folosită?",
+    "paragraphs": [
+     "Știm că mesajul „elev” a devenit „hohy” cu cifrul lui Cezar. O singură pereche de litere este suficientă: de la e la h sunt 3 poziții, deci k = 3.",
+     "Verificăm și celelalte: l + 3 = o, v + 3 = y. Diferența se calculează modulo 26, ca să fie corectă și când se trece de z."
+    ],
+    "code": "clar, cifrat = \"elev\", \"hohy\"\nk = (ord(cifrat[0]) - ord(clar[0])) % 26\nprint(k)\nprint(all((ord(b) - ord(a)) % 26 == k for a, b in zip(clar, cifrat)))",
+    "output": "3\nTrue"
+   }
+  ],
+  "pitfalls": [
+   "Uiți % 26 și obții semne în loc de litere.",
+   "Criptezi și spațiile sau diacriticele fără să verifici caracterul.",
+   "Folosești pentru substituție o cheie în care o literă se repetă. Decriptarea nu mai este unică.",
+   "Avansezi în cheia Vigenère la fiecare caracter, nu la fiecare literă.",
+   "Testezi numai criptarea, fără să verifici că decriptarea reface textul.",
+   "Folosești aceste metode pentru parole sau date personale."
+  ],
+  "exercises": [
+   {
+    "q": "Criptează „bac” cu Atbash.",
+    "a": "„yzx”"
+   },
+   {
+    "q": "Criptează „zar” cu Cezar, k = 1.",
+    "a": "„abs”"
+   },
+   {
+    "q": "Ce se întâmplă dacă aplici Cezar cu k = 13 de două ori?",
+    "a": "Se obține textul inițial, deoarece 13 + 13 = 26. Metoda se numește ROT13."
+   },
+   {
+    "q": "Criptează „ana” cu Vigenère și cheia „ab”.",
+    "a": "„aoa”: deplasările sunt 0, 1, 0."
+   },
+   {
+    "q": "Cum verifici dacă o cheie este bună pentru cifrul cu substituție?",
+    "a": "sorted(cheie) == list(\"abcdefghijklmnopqrstuvwxyz\")"
+   },
+   {
+    "q": "Ce devine cifrul Vigenère dacă cheia are o singură literă?",
+    "a": "Cifrul lui Cezar, cu deplasarea dată de acea literă."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Care este diferența dintre criptare și codificare?",
+    "a": "Codificarea, de exemplu ASCII, folosește o regulă publică. Criptarea are nevoie de o cheie secretă pentru citire."
+   },
+   {
+    "q": "Cum se sparge cifrul cu substituție?",
+    "a": "Prin analiza frecvențelor: se compară literele frecvente din textul cifrat cu cele frecvente din limbă."
+   },
+   {
+    "q": "Vigenère a fost spart?",
+    "a": "Da. Dacă textul este mult mai lung decât cheia, repetarea ei poate fi descoperită, iar problema se reduce la mai multe cifruri Cezar."
+   },
+   {
+    "q": "Cum criptez și literele mari?",
+    "a": "Tratezi separat cazul \"A\" <= c <= \"Z\", cu baza ord(\"A\"), ca în lecția despre ord și chr."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/ord-chr-si-cifrul-lui-cezar",
+    "label": "ord, chr și cifrul lui Cezar"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/analiza-unui-text",
+    "label": "Analiza unui text"
+   },
+   {
+    "to": "/invata/multimi/multimi-in-python",
+    "label": "Mulțimi în Python"
+   }
+  ]
+ },
+ {
+  "slug": "analiza-unui-text",
+  "chapterSlug": "siruri-de-caractere",
+  "title": "Analiza unui text în Python: cuvinte, propoziții, frecvențe și statistici",
+  "description": "Cum cureți un text de semne de punctuație, cum numeri cuvintele, propozițiile și literele și cum afli cele mai frecvente cuvinte.",
+  "intro": [
+   "Câte cuvinte are un eseu? Ce cuvânt se repetă prea des? Cât durează citirea? Editoarele de text răspund instantaneu, cu operații pe care le cunoaștem deja.",
+   "Construim, pas cu pas, un mic analizor. Partea cea mai importantă nu este numărarea, ci pregătirea textului."
+  ],
+  "sections": [
+   {
+    "title": "Etapele analizei",
+    "paragraphs": [
+     "O analiză are patru etape: citirea textului, normalizarea (litere mici, fără semne de punctuație), despărțirea în cuvinte și calculul statisticilor. Figura 1 le arată pe un exemplu scurt.",
+     "Dacă sărim peste normalizare, „Marea”, „marea” și „marea,” sunt considerate trei cuvinte diferite."
+    ],
+    "figure": {
+     "src": "/images/lectii/analiza-text-etape.svg",
+     "alt": "Textul: Marea e mare. Marea e rece! După normalizare: marea e mare marea e rece. După split: lista cu șase cuvinte. Statistici: 6 cuvinte, 4 distincte, marea de 2 ori.",
+     "caption": "Figura 1. De la text la statistici.",
+     "width": 720,
+     "height": 400
+    }
+   },
+   {
+    "title": "Primele numărători",
+    "paragraphs": [
+     "Lungimea textului include spațiile și semnele. Pentru numărul de litere verificăm fiecare caracter cu isalpha.",
+     "Pentru cuvinte folosim split fără argumente. Aici, un cuvânt este orice grup de caractere fără spații."
+    ],
+    "code": "text = \"Marea e mare. Marea e rece!\"\nprint(\"caractere:\", len(text))\nprint(\"litere:\", sum(1 for c in text if c.isalpha()))\nprint(\"cuvinte:\", len(text.split()))",
+    "output": "caractere: 27\nlitere: 20\ncuvinte: 6"
+   },
+   {
+    "title": "Curățarea semnelor de punctuație",
+    "paragraphs": [
+     "Construim un text nou, în care fiecare caracter care nu este literă, cifră sau cratimă devine spațiu. Îl înlocuim cu spațiu, nu îl ștergem: din „da,nu” trebuie să rezulte două cuvinte.",
+     "Păstrăm cratima, ca „într-o” să rămână un singur cuvânt. O cratimă izolată, folosită ca linie de dialog, este eliminată cu strip.",
+     "Funcția returnează lista cuvintelor, cu litere mici."
+    ],
+    "code": "def cuvinte(text):\n    r = \"\"\n    for c in text.lower():\n        r += c if c.isalnum() or c == \"-\" else \" \"\n    L = [x.strip(\"-\") for x in r.split()]\n    return [x for x in L if x != \"\"]\n\nprint(cuvinte(\"Marea e mare. Marea e rece!\"))\nprint(cuvinte(\"- Da,nu știu... Într-o zi, poate.\"))",
+    "output": "['marea', 'e', 'mare', 'marea', 'e', 'rece']\n['da', 'nu', 'știu', 'într-o', 'zi', 'poate']"
+   },
+   {
+    "title": "Greșeala de evitat: punctuația ștearsă",
+    "paragraphs": [
+     "Dacă ștergem semnele cu replace(semn, \"\"), cuvintele despărțite numai printr-un semn se lipesc.",
+     "Programul nu dă eroare, iar pentru textele scrise corect, cu spațiu după virgulă, greșeala nu se vede. Textele reale conțin însă astfel de situații."
+    ],
+    "warning": "Rezultat greșit: sunt 4 cuvinte, nu 2. Înlocuiește semnul cu un spațiu.",
+    "code": "# PROGRAM GREȘIT\ntext = \"Plouă,ninge,bate vântul.\"\nfor semn in \".,!?\":\n    text = text.replace(semn, \"\")    # GREȘIT: lipește cuvintele vecine\nprint(text.split(), len(text.split()))",
+    "output": "['Plouăningebate', 'vântul'] 2"
+   },
+   {
+    "title": "Frecvența cuvintelor",
+    "paragraphs": [
+     "Mulțimea cuvintelor ne dă cuvintele distincte. Pentru fiecare aflăm numărul de apariții cu metoda count a listei.",
+     "Sortăm perechile descrescător după număr, iar la egalitate alfabetic. Cu cheia (-nr, cuvânt), sorted face ambele lucruri.",
+     "Metoda count parcurge lista pentru fiecare cuvânt distinct. Pentru texte mari, un dicționar face totul într-o singură parcurgere. Îl vei învăța în capitolul următor."
+    ],
+    "code": "L = [\"marea\", \"e\", \"mare\", \"marea\", \"e\", \"rece\", \"marea\"]\nperechi = [(-L.count(c), c) for c in set(L)]\nfor nr, c in sorted(perechi):\n    print(c, -nr)",
+    "output": "marea 3\ne 2\nmare 1\nrece 1"
+   },
+   {
+    "title": "Numărul de propoziții",
+    "paragraphs": [
+     "Considerăm că o propoziție se termină cu punct, semn de întrebare sau semn de exclamare. Punctele de suspensie „...” sunt trei semne alăturate, dar un singur sfârșit.",
+     "Numărăm deci semnele de sfârșit care nu sunt urmate de alt semn de sfârșit. Este o aproximare: abrevierile, precum „etc.”, și numerele cu punct sunt numărate greșit."
+    ],
+    "code": "def propozitii(text):\n    nr = 0\n    for i in range(len(text)):\n        if text[i] in \".!?\" and (i == len(text) - 1 or text[i + 1] not in \".!?\"):\n            nr += 1\n    return nr\n\nprint(propozitii(\"Marea e mare. Marea e rece!\"))\nprint(propozitii(\"Nu știu... Chiar?! Da.\"))",
+    "output": "2\n3"
+   },
+   {
+    "title": "Lungimea medie și timpul de citire",
+    "paragraphs": [
+     "Lungimea medie a cuvintelor este numărul total de litere împărțit la numărul de cuvinte. Verificăm întâi că lista nu este vidă, altfel am împărți la 0.",
+     "Pentru timpul de citire presupunem o viteză, de exemplu 200 de cuvinte pe minut. Valoarea diferă de la un cititor la altul."
+    ],
+    "code": "def raport(L):\n    if not L:\n        return \"text fără cuvinte\"\n    medie = sum(len(c) for c in L) / len(L)\n    secunde = round(len(L) / 200 * 60)\n    return f\"{len(L)} cuvinte, medie {medie:.1f} litere, {secunde} s\"\n\nprint(raport([\"marea\", \"e\", \"mare\", \"marea\", \"e\", \"rece\"]))\nprint(raport([\"cuvânt\"] * 450))\nprint(raport([]))",
+    "output": "6 cuvinte, medie 3.3 litere, 2 s\n450 cuvinte, medie 6.0 litere, 135 s\ntext fără cuvinte"
+   },
+   {
+    "title": "Frecvența literelor, ca procente",
+    "paragraphs": [
+     "Procentul unei litere este numărul aparițiilor ei împărțit la numărul total de litere. Afișăm și câte o steluță pentru fiecare 5 procente, ca un grafic simplu.",
+     "Astfel de statistici arată ce litere sunt frecvente într-o limbă și ajută la spargerea cifrurilor cu substituție. Pentru concluzii corecte este nevoie de un text lung."
+    ],
+    "code": "text = \"ana are mere si pere\"\nlitere = [c for c in text if c.isalpha()]\nfor c in sorted(set(litere)):\n    p = litere.count(c) / len(litere) * 100\n    if p >= 10:\n        print(f\"{c} {p:5.1f}% {'*' * int(p // 5)}\")",
+    "output": "a  18.8% ***\ne  31.2% ******\nr  18.8% ***"
+   },
+   {
+    "title": "O problemă rezolvată: analiza unui fișier",
+    "paragraphs": [
+     "Citim fișierul poveste.txt și afișăm numărul de linii, de cuvinte și cele mai lungi trei cuvinte distincte.",
+     "Precizăm encoding=\"utf-8\", ca diacriticele să fie citite corect. Pentru cele mai lungi cuvinte sortăm după (-lungime, cuvânt) și păstrăm primele trei."
+    ],
+    "code": "# fișierul poveste.txt conține:\n# Iarna, satul doarme.\n# Copiii construiesc un om de zăpadă!\n# Seara, satul doarme din nou.\n\nwith open(\"poveste.txt\", encoding=\"utf-8\") as f:\n    linii = f.read().splitlines()\nL = []\nfor linie in linii:\n    for c in linie.lower().split():\n        c = c.strip(\".,!?\")\n        if c != \"\":\n            L.append(c)\nprint(len(linii), \"linii,\", len(L), \"cuvinte,\", len(set(L)), \"distincte\")\nprint(sorted(set(L), key=lambda c: (-len(c), c))[:3])",
+    "output": "3 linii, 14 cuvinte, 12 distincte\n['construiesc', 'copiii', 'doarme']"
+   },
+   {
+    "title": "Ordonarea alfabetică a cuvintelor cu diacritice",
+    "paragraphs": [
+     "Sortarea obișnuită folosește codurile Unicode, deci „școală” ajunge după „zebră”. Pentru ordinea din dicționarul românesc folosim propriul alfabet.",
+     "Cheia de sortare este lista pozițiilor literelor în acest alfabet. Exemplul funcționează pentru cuvinte cu litere mici, formate numai din literele alfabetului."
+    ],
+    "code": "alfabet = \"aăâbcdefghiîjklmnopqrsștțuvwxyz\"\n\ndef cheie(c):\n    return [alfabet.index(x) for x in c]\n\nL = [\"zebră\", \"școală\", \"sat\", \"țară\", \"tren\", \"ăsta\"]\nprint(sorted(L))\nprint(sorted(L, key=cheie))",
+    "output": "['sat', 'tren', 'zebră', 'ăsta', 'școală', 'țară']\n['ăsta', 'sat', 'școală', 'tren', 'țară', 'zebră']"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Textul are cuvintele „un”, „doi”, „un”, „trei”, „doi”, „un”. Programul reține în r cuvintele care apar de cel puțin două ori, fiecare o singură dată, în ordinea primei apariții."
+    ],
+    "code": "L = \"un doi un trei doi un\".split()\nr = []\nfor c in L:\n    if L.count(c) >= 2 and c not in r:\n        r.append(c)\nprint(r, L.count(\"un\"))",
+    "output": "['un', 'doi'] 3"
+   }
+  ],
+  "pitfalls": [
+   "Uiți să aduci textul la litere mici înainte de comparare.",
+   "Ștergi punctuația în loc să o înlocuiești cu spațiu.",
+   "Folosești text.count(\"un\") pentru cuvântul „un”. Sunt numărate și aparițiile din „unde” sau „bun”.",
+   "Împarți la numărul de cuvinte fără să verifici că este nenul.",
+   "Deschizi fișierul fără encoding=\"utf-8\" și obții caractere ciudate în locul diacriticelor.",
+   "Parcurgi o mulțime pentru afișare și obții altă ordine la fiecare rulare."
+  ],
+  "exercises": [
+   {
+    "q": "De ce este greșit text.count(\"mare\") pentru numărul de apariții ale cuvântului „mare”?",
+    "a": "Se numără și în „marea” sau „maree”. Corect: cuvinte(text).count(\"mare\")."
+   },
+   {
+    "q": "Scrie expresia care dă numărul de cuvinte din lista L cu cel puțin 5 litere.",
+    "a": "sum(1 for c in L if len(c) >= 5)"
+   },
+   {
+    "q": "Cum afli cuvintele comune a două texte, cu funcția cuvinte din lecție?",
+    "a": "set(cuvinte(t1)) & set(cuvinte(t2))"
+   },
+   {
+    "q": "Scrie o funcție care returnează procentul vocalelor dintre literele unui text cu litere mici, fără diacritice.",
+    "a": "def vocale(t):\n    L = [c for c in t if c.isalpha()]\n    if not L:\n        return 0\n    return sum(1 for c in L if c in \"aeiou\") / len(L) * 100"
+   },
+   {
+    "q": "Câte propoziții numără funcția din lecție pentru „Prof. Pop a venit.”? De ce?",
+    "a": "2, deoarece punctul abrevierii este considerat sfârșit de propoziție."
+   },
+   {
+    "q": "Cum afli cel mai frecvent cuvânt, iar la egalitate pe primul alfabetic?",
+    "a": "min(set(L), key=lambda c: (-L.count(c), c))"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce afișează programul meu altă ordine la fiecare rulare?",
+    "a": "Probabil parcurgi o mulțime de șiruri. Ordinea nu este garantată. Folosește sorted."
+   },
+   {
+    "q": "isalpha recunoaște diacriticele?",
+    "a": "Da. „ș”, „ă” și „î” sunt litere pentru isalpha."
+   },
+   {
+    "q": "Cum analizez un text foarte lung?",
+    "a": "Citești fișierul linie cu linie și folosești un dicționar pentru frecvențe."
+   },
+   {
+    "q": "Cum elimin cuvintele de legătură din statistici?",
+    "a": "Păstrezi o mulțime cu ele, de exemplu {\"și\", \"de\", \"la\"}, și le sari la numărare."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/split-join-strip",
+    "label": "split, join și strip"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/probleme-rezolvate-siruri",
+    "label": "Probleme rezolvate cu șiruri"
+   },
+   {
+    "to": "/invata/tupluri-dictionare-multimi/dictionare-in-python",
+    "label": "Dicționare în Python"
    }
   ]
  },
  {
   "slug": "probleme-rezolvate-siruri",
   "chapterSlug": "siruri-de-caractere",
-  "title": "Probleme rezolvate cu șiruri de caractere (stil bacalaureat)",
-  "description": "Palindroame, anagrame, vocale, cuvinte, compresie și extragerea numerelor din text, rezolvate pas cu pas în Python.",
+  "title": "Probleme rezolvate cu șiruri de caractere în Python",
+  "description": "Zece probleme tipice pentru teste și concursuri: palindromuri, anagrame, compresie, numere în text, prefixe, rime și prelucrarea cuvintelor.",
   "intro": [
-   "Problemele cu șiruri de la bacalaureat combină parcurgerea caracterelor, metodele str și lucrul pe cuvinte. Fiecare rezolvare de mai jos este scurtă și poate fi rulată direct."
+   "Problemele cu șiruri folosesc un număr mic de tehnici: parcurgere, contoare, construirea unui rezultat, despărțirea în cuvinte. Dificultatea stă în situațiile-limită: șirul vid, ultimul caracter, spațiile în plus.",
+   "La fiecare problemă spunem întâi ideea, apoi scriem programul. Încearcă să rezolvi singur înainte de a citi codul."
   ],
   "sections": [
    {
-    "title": "1. Palindrom ignorând spațiile și majusculele",
+    "title": "Problema 1: propoziție palindrom",
     "paragraphs": [
-     "Păstrăm doar literele, transformate în mici, apoi comparăm cu inversul."
+     "Se verifică dacă o propoziție se citește la fel în ambele sensuri, ignorând spațiile, semnele și diferența dintre literele mari și mici.",
+     "Păstrăm numai literele, transformate în litere mici, apoi comparăm șirul cu inversul lui. Un text fără litere trebuie tratat separat, dacă enunțul o cere."
     ],
-    "code": "def palindrom(s):\n    t = \"\".join(c.lower() for c in s if c.isalpha())\n    return t == t[::-1]\nprint(palindrom(\"Ele fac cafele\"), palindrom(\"Python\"))",
-    "output": "True False"
+    "code": "def palindrom(s):\n    t = \"\".join(c.lower() for c in s if c.isalpha())\n    return t == t[::-1]\n\nprint(palindrom(\"Ele fac cafele\"))\nprint(palindrom(\"Ene purta patru pene.\"))\nprint(palindrom(\"Python\"))",
+    "output": "True\nTrue\nFalse"
    },
    {
-    "title": "2. Anagrame",
+    "title": "Problema 2: anagrame",
     "paragraphs": [
-     "Două cuvinte sunt anagrame dacă au aceleași litere cu aceleași frecvențe; cel mai simplu le comparăm sortate."
+     "Două cuvinte sunt anagrame dacă au aceleași litere, fiecare de același număr de ori. Dacă ordonăm literele ambelor cuvinte, obținem aceeași listă.",
+     "Pentru a grupa anagramele dintr-o listă, comparăm fiecare cuvânt cu cele de după el."
     ],
-    "code": "def anagrame(a, b):\n    return sorted(a) == sorted(b)\nprint(anagrame(\"roma\", \"amor\"), anagrame(\"abc\", \"abd\"))",
-    "output": "True False"
+    "code": "def anagrame(a, b):\n    return sorted(a) == sorted(b)\n\nL = [\"roma\", \"carte\", \"amor\", \"mora\", \"trece\"]\nfor i in range(len(L)):\n    for j in range(i + 1, len(L)):\n        if anagrame(L[i], L[j]):\n            print(L[i], L[j])",
+    "output": "roma amor\nroma mora\namor mora"
    },
    {
-    "title": "3. Cuvintele care încep și se termină cu vocală",
+    "title": "Problema 3: compresia prin numărare",
     "paragraphs": [
-     "Lucrăm pe lista de cuvinte obținută cu split."
+     "Fiecare secvență de caractere egale este înlocuită cu numărul lor urmat de caracter: „aaabcc” devine „3a1b2c”.",
+     "Indicele i arată începutul secvenței, iar j avansează cât timp caracterele sunt egale. Lungimea este j - i. Apoi i sare la j. Figura 1 urmărește indicii.",
+     "Metoda se numește RLE, run-length encoding. Este utilă numai când există multe repetări: „abc” devine mai lung, „1a1b1c”."
     ],
-    "code": "s = \"ana are o idee usoara despre arta\"\nV = \"aeiou\"\nrez = [w for w in s.split() if w[0] in V and w[-1] in V]\nprint(rez)",
-    "output": "['ana', 'are', 'o', 'idee', 'usoara', 'arta']"
+    "figure": {
+     "src": "/images/lectii/rle-pasi.svg",
+     "alt": "Șirul aaabcc: prima secvență, pozițiile 0-2, dă 3a; a doua, poziția 3, dă 1b; a treia, pozițiile 4-5, dă 2c.",
+     "caption": "Figura 1. Fiecare secvență de caractere egale produce un număr și o literă.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def comprima(s):\n    r = \"\"\n    i = 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        r += str(j - i) + s[i]\n        i = j\n    return r\n\nprint(comprima(\"aaabcc\"), comprima(\"abc\"))\nprint(comprima(\"a\" * 12), comprima(\"\") == \"\")",
+    "output": "3a1b2c 1a1b1c\n12a True"
    },
    {
-    "title": "4. Compresia unui șir (run-length)",
+    "title": "Problema 4: decompresia",
     "paragraphs": [
-     "Grupăm caracterele identice consecutive și scriem caracterul urmat de numărul de repetări."
+     "Pornim de la „3a1b2c” și refacem textul. Numărul poate avea mai multe cifre, deci îl construim cifră cu cifră: nr = nr * 10 + cifra.",
+     "Când întâlnim o literă, adăugăm litera de nr ori și revenim la nr = 0. Presupunem că textul inițial nu conținea cifre, altfel formatul ar fi ambiguu."
     ],
-    "code": "def comprima(s):\n    r, i = \"\", 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        r += s[i] + str(j - i)\n        i = j\n    return r\nprint(comprima(\"aaabccdddd\"))",
-    "output": "a3b1c2d4"
+    "code": "def decomprima(s):\n    r = \"\"\n    nr = 0\n    for c in s:\n        if \"0\" <= c <= \"9\":\n            nr = nr * 10 + int(c)\n        else:\n            r += c * nr\n            nr = 0\n    return r\n\nprint(decomprima(\"3a1b2c\"))\nprint(decomprima(\"12a\"), len(decomprima(\"12a\")))",
+    "output": "aaabcc\naaaaaaaaaaaa 12"
    },
    {
-    "title": "5. Suma numerelor dintr-un text",
+    "title": "Problema 5: suma numerelor dintr-un text",
     "paragraphs": [
-     "Construim numărul cifră cu cifră și îl adunăm când întâlnim un caracter care nu e cifră."
+     "În textul „am 12 mere și 30 de prune” se află numerele 12 și 30. Citim cifrele alăturate ca un singur număr, nu ca cifre separate.",
+     "Când întâlnim o cifră, o adăugăm la numărul curent. La orice alt caracter, numărul s-a încheiat: îl adunăm și îl refacem 0."
     ],
-    "code": "s = \"am 12 mere, 5 pere si 30 de prune\"\nsuma, nr = 0, \"\"\nfor c in s + \" \":\n    if c.isdigit():\n        nr += c\n    elif nr:\n        suma += int(nr)\n        nr = \"\"\nprint(suma)",
-    "output": "47"
+    "code": "def suma_numerelor(s):\n    suma = nr = 0\n    for c in s:\n        if \"0\" <= c <= \"9\":\n            nr = nr * 10 + int(c)\n        else:\n            suma += nr\n            nr = 0\n    return suma + nr\n\nprint(suma_numerelor(\"am 12 mere și 30 de prune\"))\nprint(suma_numerelor(\"a1b22c333\"))",
+    "output": "42\n356"
    },
    {
-    "title": "6. Înlocuirea vocalelor cu majuscule",
+    "title": "Greșeala de evitat: ultimul număr pierdut",
     "paragraphs": [
-     "Construim un șir nou, deoarece cel original nu poate fi modificat."
+     "Dacă textul se termină cu un număr, după el nu mai urmează niciun caracter care să declanșeze adunarea. Ultimul număr se pierde.",
+     "Aceeași problemă apare la orice prelucrare pe grupe: ultima grupă se încheie după buclă. Soluții: adunăm și după buclă sau parcurgem s + \" \"."
     ],
-    "code": "s = \"bacalaureat\"\nprint(\"\".join(c.upper() if c in \"aeiou\" else c for c in s))",
-    "output": "bAcAlAUrEAt"
+    "warning": "Rezultat greșit: suma corectă este 356. Adună nr și după terminarea buclei.",
+    "code": "# PROGRAM GREȘIT\ns = \"a1b22c333\"\nsuma = nr = 0\nfor c in s:\n    if \"0\" <= c <= \"9\":\n        nr = nr * 10 + int(c)\n    else:\n        suma += nr\n        nr = 0\nprint(suma)    # GREȘIT: 333 nu a fost adunat",
+    "output": "23"
+   },
+   {
+    "title": "Problema 6: cel mai lung prefix comun",
+    "paragraphs": [
+     "Pentru cuvintele „informatică”, „informație” și „inform”, prefixul comun este „inform”.",
+     "Pornim de la primul cuvânt, ca prefix candidat. Cât timp un cuvânt nu începe cu el, eliminăm ultimul caracter. În cel mai rău caz ajungem la șirul vid, cu care începe orice cuvânt, deci bucla se oprește sigur."
+    ],
+    "code": "def prefix_comun(L):\n    p = L[0]\n    for c in L[1:]:\n        while not c.startswith(p):\n            p = p[:-1]\n    return p\n\nprint(prefix_comun([\"informatică\", \"informație\", \"inform\"]))\nprint([prefix_comun([\"ana\", \"ion\"])])",
+    "output": "inform\n['']"
+   },
+   {
+    "title": "Problema 7: codul din inițiale",
+    "paragraphs": [
+     "Construim abrevierea unei denumiri: inițialele cuvintelor cu cel puțin 3 litere, scrise cu majuscule. Cuvintele scurte de legătură sunt ignorate.",
+     "„Organizația Națiunilor Unite” devine ONU, iar „Colegiul Național de Informatică” devine CNI."
+    ],
+    "code": "def sigla(s):\n    return \"\".join(c[0].upper() for c in s.split() if len(c) >= 3)\n\nprint(sigla(\"Organizația Națiunilor Unite\"))\nprint(sigla(\"Colegiul Național de Informatică\"))",
+    "output": "ONU\nCNI"
+   },
+   {
+    "title": "Problema 8: rotația unui șir",
+    "paragraphs": [
+     "Este „tecar” o rotație a cuvântului „carte”? O rotație mută un prefix al șirului la sfârșit: „car” trece după „te”.",
+     "Toate rotațiile lui a apar în a + a. Este suficient să verificăm că lungimile sunt egale și că b se află în a + a.",
+     "De exemplu, pentru „carte”, șirul „cartecarte” conține „tecar”."
+    ],
+    "code": "def rotatie(a, b):\n    return len(a) == len(b) and b in a + a\n\nprint(rotatie(\"carte\", \"tecar\"), rotatie(\"carte\", \"tarce\"))\nprint(rotatie(\"carte\", \"cart\"))",
+    "output": "True False\nFalse"
+   },
+   {
+    "title": "Problema 9: parantezele corecte",
+    "paragraphs": [
+     "Verificăm dacă parantezele rotunde dintr-o expresie sunt bine așezate. Un contor crește la „(” și scade la „)”.",
+     "Dacă devine negativ, s-a închis o paranteză care nu fusese deschisă. La final trebuie să fie 0. Ambele condiții sunt necesare: în „)(” numărul lor este egal, dar ordinea este greșită.",
+     "Pentru mai multe tipuri de paranteze este nevoie de o stivă."
+    ],
+    "code": "def corect(s):\n    d = 0\n    for c in s:\n        if c == \"(\":\n            d += 1\n        elif c == \")\":\n            d -= 1\n            if d < 0:\n                return False\n    return d == 0\n\nfor s in \"(a+b)*(c-d)\", \"((a)\", \")(\":\n    print(s, corect(s))",
+    "output": "(a+b)*(c-d) True\n((a) False\n)( False"
+   },
+   {
+    "title": "Problema 10: cuvinte care rimează",
+    "paragraphs": [
+     "Considerăm că două cuvinte rimează dacă au ultimele k litere identice. Dintr-o listă de cuvinte, afișăm perechile care rimează pentru k = 3.",
+     "Pentru cuvinte mai scurte decât k, c[-k:] este tot cuvântul. Cerem ca ambele să aibă cel puțin k litere."
+    ],
+    "code": "def rime(L, k):\n    R = []\n    for i in range(len(L)):\n        for j in range(i + 1, len(L)):\n            a, b = L[i], L[j]\n            if min(len(a), len(b)) >= k and a[-k:] == b[-k:]:\n                R.append((a, b))\n    return R\n\nprint(rime([\"soare\", \"floare\", \"vis\", \"munte\", \"frunte\"], 3))",
+    "output": "[('soare', 'floare'), ('munte', 'frunte')]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Pentru „abcde”, la i = 0 se adaugă a și e, la i = 1 se adaugă b și d. Bucla are len(s) // 2 = 2 pași, deci litera din mijloc nu este adăugată.",
+     "Se afișează „aebd”."
+    ],
+    "code": "s = \"abcde\"\nr = \"\"\nfor i in range(len(s) // 2):\n    r += s[i] + s[len(s) - 1 - i]\nprint(r)",
+    "output": "aebd"
    }
   ],
   "pitfalls": [
-   "La extragerea numerelor nu uita ultimul număr de la finalul textului (de aceea adăugăm un spațiu).",
-   "sorted pe un șir întoarce o listă de caractere, nu un șir.",
-   "w[0] dă IndexError pentru un cuvânt vid; split() fără argument nu produce cuvinte vide."
+   "Pierzi ultima grupă, care se încheie după buclă.",
+   "Tratezi cifrele unui număr separat.",
+   "Compari anagramele cu set și ignori repetările.",
+   "Uiți cazul șirului vid.",
+   "Verifici s[j] înainte de j < len(s).",
+   "Modifici problema: elimini diacritice sau spații fără ca enunțul să o ceară."
   ],
   "exercises": [
    {
-    "q": "Ce întoarce comprima('aab')?",
-    "a": "a2b1."
+    "q": "Ce returnează comprima(\"zzz\")?",
+    "a": "„3z”"
    },
    {
-    "q": "Sunt 'listen' și 'silent' anagrame?",
-    "a": "Da."
+    "q": "Scrie o funcție care verifică dacă un cuvânt are toate literele distincte.",
+    "a": "def distincte(s):\n    return len(set(s)) == len(s)"
    },
    {
-    "q": "Cum afli cel mai frecvent caracter dintr-un șir s?",
-    "a": "max(set(s), key=s.count)."
+    "q": "Scrie o funcție care returnează cel mai mare număr dintr-un text sau −1.",
+    "a": "def maxim(s):\n    m = -1\n    nr = \"\"\n    for c in s + \" \":\n        if \"0\" <= c <= \"9\":\n            nr += c\n        elif nr != \"\":\n            m = max(m, int(nr))\n            nr = \"\"\n    return m"
    },
    {
-    "q": "Cum elimini toate vocalele din s?",
-    "a": "''.join(c for c in s if c not in 'aeiouAEIOU')."
+    "q": "Afișează toate rotațiile cuvântului „abc”.",
+    "a": "s = \"abc\"\nfor i in range(len(s)):\n    print(s[i:] + s[:i])"
    },
    {
-    "q": "Ce sumă dă textul 'a1b22c'?",
-    "a": "23 (1 + 22)."
+    "q": "Câte subșiruri de caractere consecutive, nevide, are un șir cu n caractere, numărate după poziție?",
+    "a": "n(n + 1)/2"
+   },
+   {
+    "q": "Scrie o funcție care elimină vocalele dintr-un text cu litere mici, fără diacritice.",
+    "a": "def fara_vocale(s):\n    return \"\".join(c for c in s if c not in \"aeiou\")"
    }
   ],
   "faq": [
    {
-    "q": "La bacalaureat pot folosi metodele str?",
-    "a": "Da, în Python metodele standard sunt permise; contează corectitudinea și claritatea."
+    "q": "Ce este mai important la aceste probleme?",
+    "a": "Situațiile-limită. Testează cu șirul vid, cu un singur caracter și cu date în care ultima grupă ajunge până la sfârșit."
    },
    {
-    "q": "Cum verific dacă un cuvânt este palindrom?",
-    "a": "Compară șirul cu inversul lui: s == s[::-1]."
+    "q": "Am voie să folosesc metode gata scrise la test?",
+    "a": "De obicei da, dacă enunțul nu interzice. Trebuie totuși să știi să scrii și algoritmul."
    },
    {
-    "q": "Cum număr vocalele dintr-un text?",
-    "a": "sum(1 for c in text.lower() if c in 'aeiou') numără fiecare caracter care este vocală."
+    "q": "De ce verificăm \"0\" <= c <= \"9\" și nu isdigit?",
+    "a": "isdigit acceptă și alte semne, precum ². Pentru cifrele obișnuite, ambele variante sunt corecte."
+   },
+   {
+    "q": "Cum exersez mai departe?",
+    "a": "Rezolvă din nou problemele fără să te uiți la cod și schimbă câte o cerință: alt format, alt tip de grupe, alte limite."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/siruri-de-caractere/analiza-unui-text",
+    "label": "Analiza unui text"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/operatori-si-parcurgerea-sirurilor",
+    "label": "Operatori și parcurgere"
+   },
+   {
+    "to": "/invata/liste-organizare/stiva-si-coada",
+    "label": "Stiva: paranteze corecte"
    }
   ]
  },

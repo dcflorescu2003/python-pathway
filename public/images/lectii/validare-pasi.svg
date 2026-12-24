@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img">
+  <title>Validarea unei ore</title>
+  <desc>lungime, separator, cifre, limite.</desc>
+  <rect x="0" y="0" width="720" height="430" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="60" y="24" width="340" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="230" y="56" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">lungimea este 5?</text>
+  <path d="M230 80 L230 106 M235 95 L230 106 L225 95" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="248" y="99" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">da</text>
+  <path d="M404 51 L520 51 M509 46 L520 51 L509 56" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="462" y="42" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">nu</text>
+  <rect x="526" y="28" width="130" height="46" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="591" y="57" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">False</text>
+  <rect x="60" y="110" width="340" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="230" y="142" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">s[2] este „:”?</text>
+  <path d="M230 166 L230 192 M235 181 L230 192 L225 181" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="248" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">da</text>
+  <path d="M404 137 L520 137 M509 132 L520 137 L509 142" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="462" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">nu</text>
+  <rect x="526" y="114" width="130" height="46" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="591" y="143" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">False</text>
+  <rect x="60" y="196" width="340" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="230" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">celelalte sunt cifre?</text>
+  <path d="M230 252 L230 278 M235 267 L230 278 L225 267" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="248" y="271" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">da</text>
+  <path d="M404 223 L520 223 M509 218 L520 223 L509 228" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="462" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">nu</text>
+  <rect x="526" y="200" width="130" height="46" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="591" y="229" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">False</text>
+  <rect x="60" y="282" width="340" height="54" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="230" y="314" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">ora ≤ 23 și minutul ≤ 59?</text>
+  <path d="M230 338 L230 364 M235 353 L230 364 L225 353" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="248" y="357" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">da</text>
+  <path d="M404 309 L520 309 M509 304 L520 309 L509 314" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="462" y="300" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">nu</text>
+  <rect x="526" y="286" width="130" height="46" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="591" y="315" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">False</text>
+  <rect x="160" y="370" width="140" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="230" y="398" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">True</text>
+</svg>
