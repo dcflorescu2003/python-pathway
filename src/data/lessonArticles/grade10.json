@@ -7389,172 +7389,1289 @@
   ]
  },
  {
-  "slug": "complexitatea-algoritmilor",
-  "chapterSlug": "eficienta-si-sume-partiale",
-  "title": "Complexitatea algoritmilor: O(n), O(n²), O(log n) explicate",
-  "description": "Cum estimezi timpul de execuție al unui algoritm, notația O, comparații între variante și exemple măsurate.",
+  "slug": "metoda-greedy",
+  "chapterSlug": "greedy-divide-et-impera",
+  "title": "Metoda Greedy în Python: optim local, schemă generală și contraexemple",
+  "description": "Cum funcționează metoda Greedy, când alegerea cea mai bună pe moment duce la soluția optimă și cum arăți printr-un contraexemplu că greșește.",
   "intro": [
-   "Doi algoritmi corecți pot diferi enorm ca timp. Complexitatea descrie cum crește numărul de operații când crește dimensiunea datelor n."
+   "Trebuie să dai rest 68 de lei și vrei să folosești cât mai puține bancnote. Aproape sigur începi cu cea de 50, apoi 10, apoi 5. La fiecare pas iei cea mai mare bancnotă care încape, fără să te mai întorci.",
+   "Aceasta este metoda Greedy, în traducere „lacom”. Este simplă și rapidă, dar are o capcană: uneori alegerea cea mai bună acum strică soluția finală."
   ],
   "sections": [
    {
-    "title": "1. Numărarea operațiilor",
+    "title": "Caracteristicile metodei",
     "paragraphs": [
-     "O buclă simplă face n pași: O(n). Două bucle imbricate: O(n²). Înjumătățirea repetată: O(log n)."
+     "Soluția se construiește pas cu pas. La fiecare pas alegem elementul care pare cel mai bun după un criteriu, numit optim local. Alegerea este definitivă: nu revenim asupra ei.",
+     "Scopul este optimul global, adică cea mai bună soluție dintre toate. Metoda îl atinge numai pentru anumite probleme, când se poate demonstra că alegerile locale nu strică rezultatul.",
+     "De obicei algoritmul are două etape: sortarea după criteriu și o parcurgere. Complexitatea este O(n log n)."
     ],
-    "code": "n = 1000\npasi = 0\nfor i in range(n):\n    pasi += 1\nprint(pasi)\npasi = 0\nwhile n > 1:\n    n //= 2\n    pasi += 1\nprint(pasi)",
-    "output": "1000\n9"
+    "figure": {
+     "src": "/images/lectii/greedy-schema.svg",
+     "alt": "Schema metodei: sortează candidații după criteriu, ia următorul candidat, dacă se potrivește îl adaugă, altfel îl respinge definitiv, apoi trece la următorul.",
+     "caption": "Figura 1. Fiecare candidat este analizat o singură dată.",
+     "width": 720,
+     "height": 380
+    }
    },
    {
-    "title": "2. Același rezultat, complexități diferite",
+    "title": "Schema generală",
     "paragraphs": [
-     "Suma 1 + 2 + ... + n se poate calcula în O(n) sau cu formula Gauss în O(1). Verificarea primalității până la √n în loc de n reduce mult timpul."
+     "Pornim de la soluția vidă. Parcurgem candidații în ordinea criteriului. Dacă un candidat poate fi adăugat fără să încalce restricțiile, îl adăugăm. Altfel trecem mai departe.",
+     "Exemplu: avem 100 de lei și vrem să cumpărăm cât mai multe produse diferite. Criteriul este prețul, crescător. Ne oprim când următorul nu mai încape, deoarece celelalte sunt cel puțin la fel de scumpe."
     ],
-    "code": "n = 10**6\nprint(sum(range(1, n + 1)) == n * (n + 1) // 2)\ndef prim(x):\n    if x < 2:\n        return False\n    d = 2\n    while d * d <= x:\n        if x % d == 0:\n            return False\n        d += 1\n    return True\nprint([x for x in range(30) if prim(x)])",
-    "output": "True\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]"
+    "code": "preturi = [45, 12, 30, 25, 60, 18]\nbuget = 100\nalese = []\nfor p in sorted(preturi):\n    if p > buget:\n        break\n    alese.append(p)\n    buget -= p\nprint(alese, \"rest:\", buget)",
+    "output": "[12, 18, 25, 30] rest: 15"
    },
    {
-    "title": "3. Estimare practică",
+    "title": "De ce este corectă alegerea celor mai ieftine",
     "paragraphs": [
-     "Python execută aproximativ 10⁷ operații simple pe secundă. Pentru n = 10⁵, un O(n²) înseamnă 10¹⁰ operații — mult prea lent; un O(n log n) este instantaneu."
+     "Presupunem că există o soluție cu mai multe produse decât a noastră. Le ordonăm după preț. Cel mai ieftin produs al ei costă cel puțin cât primul ales de noi, al doilea cel puțin cât al doilea și tot așa.",
+     "Deci primele k + 1 produse ale ei costă cel puțin cât cele mai ieftine k + 1. Dar noi ne-am oprit tocmai pentru că acestea depășesc bugetul. Contradicție.",
+     "Un astfel de raționament se numește demonstrarea corectitudinii. Fără el, un program Greedy este numai o presupunere."
+    ]
+   },
+   {
+    "title": "Restul în monede",
+    "paragraphs": [
+     "La fiecare pas folosim cea mai mare valoare care încape. Împărțirea întreagă ne spune direct de câte ori.",
+     "Pentru valorile 100, 50, 10, 5 și 1, rezultatul este optim. Motivul: fiecare valoare se împarte exact la următoarea, deci orice grup de bancnote mici care ajunge la o valoare mai mare poate fi înlocuit cu una singură."
     ],
-    "code": "import math\nfor n in [10**3, 10**5]:\n    print(n, n * n, round(n * math.log2(n)))",
-    "output": "1000 1000000 9966\n100000 10000000000 1660964"
+    "code": "def rest(s, valori):\n    R = []\n    for v in sorted(valori, reverse=True):\n        R += [v] * (s // v)\n        s %= v\n    return R\n\nprint(rest(68, [100, 50, 10, 5, 1]))\nprint(rest(186, [100, 50, 10, 5, 1]))",
+    "output": "[50, 10, 5, 1, 1, 1]\n[100, 50, 10, 10, 10, 5, 1]"
+   },
+   {
+    "title": "Greșeala de evitat: același algoritm pentru orice monede",
+    "paragraphs": [
+     "Cu valorile 1, 3 și 4, pentru suma 6 metoda alege 4 + 1 + 1, adică trei monede. Soluția 3 + 3 are numai două. Alegerea lui 4 a părut bună, dar a lăsat un rest greu de completat.",
+     "Un singur contraexemplu este suficient pentru a respinge metoda. Pentru astfel de valori folosim programarea dinamică, studiată în clasa a XI-a."
+    ],
+    "figure": {
+     "src": "/images/lectii/greedy-contraexemplu.svg",
+     "alt": "Suma 6 cu monede 1, 3, 4. Greedy: 4, 1, 1, trei monede. Optim: 3, 3, două monede.",
+     "caption": "Figura 2. Contraexemplul care respinge metoda pentru valorile 1, 3 și 4.",
+     "width": 720,
+     "height": 300
+    },
+    "warning": "Soluție corectă ca sumă, dar nu optimă: 3 monede în loc de 2.",
+    "code": "# PROGRAM GREȘIT pentru aceste monede\ndef rest(s, valori):\n    R = []\n    for v in sorted(valori, reverse=True):\n        R += [v] * (s // v)    # GREȘIT: nu este optim pentru orice valori\n        s %= v\n    return R\n\nprint(rest(6, [1, 3, 4]), \"optim: [3, 3]\")",
+    "output": "[4, 1, 1] optim: [3, 3]"
+   },
+   {
+    "title": "Cum cauți un contraexemplu",
+    "paragraphs": [
+     "Alegem date mici și comparăm rezultatul metodei cu cel obținut prin încercarea tuturor variantelor. Prima diferență este un contraexemplu.",
+     "Programul caută, pentru mai multe seturi de monede, cea mai mică sumă la care metoda greșește. Funcția minim găsește numărul optim, construind răspunsul pentru toate sumele până la s.",
+     "Dacă nu găsim nicio diferență, avem încredere mai mare în metodă, dar nu o demonstrație."
+    ],
+    "code": "def greedy(s, V):\n    nr = 0\n    for v in sorted(V, reverse=True):\n        nr += s // v\n        s %= v\n    return nr\n\ndef minim(s, V):\n    m = [0]\n    for x in range(1, s + 1):\n        m.append(1 + min(m[x - v] for v in V if v <= x))\n    return m[s]\n\nfor V in [1, 5, 10, 50], [1, 3, 4], [1, 5, 8]:\n    gresit = [s for s in range(1, 200) if greedy(s, V) != minim(s, V)]\n    print(V, gresit[:3])",
+    "output": "[1, 5, 10, 50] []\n[1, 3, 4] [6, 10, 14]\n[1, 5, 8] [10, 11, 12]"
+   },
+   {
+    "title": "Alegerea criteriului",
+    "paragraphs": [
+     "Aceeași problemă poate avea mai multe criterii care par rezonabile. Unele sunt corecte, altele nu.",
+     "Exemplu: n persoane așteaptă la un ghișeu, iar fiecare are un timp de servire. Vrem ca suma timpilor de așteptare să fie minimă. Îi servim crescător după timpul de servire: cine durează puțin îi ține pe ceilalți puțin.",
+     "Dacă doi vecini din ordine sunt inversați, cel lung înaintea celui scurt, schimbarea lor micșorează suma. Deci ordinea crescătoare este optimă."
+    ],
+    "code": "def asteptare(T):\n    total = trecut = 0\n    for t in T:\n        total += trecut\n        trecut += t\n    return total\n\nT = [10, 3, 7, 1]\nprint(asteptare(T), asteptare(sorted(T)), asteptare(sorted(T, reverse=True)))",
+    "output": "43 16 47"
+   },
+   {
+    "title": "Greedy pe un drum: alimentarea",
+    "paragraphs": [
+     "O mașină parcurge cel mult 400 km cu un plin. Benzinăriile se află la distanțe date de plecare. Oprim de cât mai puține ori.",
+     "Criteriul: mergem cât mai departe și oprim la ultima benzinărie la care putem ajunge. O oprire mai devreme nu ajută cu nimic, deoarece de la cea mai îndepărtată ajungem cel puțin la fel de departe.",
+     "Dacă între două puncte consecutive distanța depășește 400 km, drumul nu este posibil."
+    ],
+    "code": "def opriri(B, total, plin):\n    puncte = B + [total]\n    R = []\n    ultima = 0\n    for i in range(len(puncte)):\n        if puncte[i] - (puncte[i - 1] if i else 0) > plin:\n            return None\n        if puncte[i] - ultima > plin:\n            ultima = puncte[i - 1]\n            R.append(ultima)\n    return R\n\nprint(opriri([150, 320, 500, 690, 850], 1100, 400))\nprint(opriri([100, 600], 800, 400))",
+    "output": "[320, 690, 850]\nNone"
+   },
+   {
+    "title": "Greedy față de alte metode",
+    "paragraphs": [
+     "Generarea tuturor variantelor găsește sigur optimul, dar pentru n obiecte poate cerceta 2ⁿ posibilități. Greedy cercetează o singură cale.",
+     "Divide et Impera rezolvă subprobleme independente și le combină. Greedy rămâne, după fiecare alegere, cu o singură subproblemă, mai mică.",
+     "Dacă Greedy nu este corect, el poate da totuși o soluție apropiată de optim, foarte repede. În practică, uneori este suficient, cu condiția să spunem că soluția este aproximativă."
+    ]
+   },
+   {
+    "title": "O problemă rezolvată: cel mai mare număr",
+    "paragraphs": [
+     "Avem cifrele unui număr și vrem cel mai mare număr care se poate forma cu toate. Criteriul: cifrele descrescător. O cifră mai mare pe o poziție din stânga valorează mai mult decât orice aranjare a celor din dreapta.",
+     "Pentru cel mai mic număr, ordinea este crescătoare, dar prima cifră nu poate fi 0. Punem întâi cea mai mică cifră nenulă, apoi toate zerourile și restul."
+    ],
+    "code": "def cel_mai_mare(n):\n    return int(\"\".join(sorted(str(n), reverse=True)))\n\ndef cel_mai_mic(n):\n    c = sorted(str(n))\n    k = c.count(\"0\")\n    if k == len(c):\n        return 0\n    c[0], c[k] = c[k], c[0]\n    return int(\"\".join(c))\n\nprint(cel_mai_mare(20260), cel_mai_mic(20260), cel_mai_mic(5311))",
+    "output": "62200 20026 1135"
+   },
+   {
+    "title": "Exemplu rezolvat: este bună alegerea?",
+    "paragraphs": [
+     "Plecăm din vârful unui triunghi de numere și coborâm la fiecare pas la unul dintre cele două numere de dedesubt. Vrem suma maximă. Greedy alege mereu numărul mai mare.",
+     "Pentru liniile 5; 9, 7; 1, 2, 20 alege 5, 9, 2, cu suma 16. Drumul 5, 7, 20 are suma 32. Metoda greșește, deoarece nu vede ce urmează."
+    ],
+    "code": "T = [[5], [9, 7], [1, 2, 20]]\nj = 0\ns = T[0][0]\nfor i in range(1, 3):\n    if T[i][j + 1] > T[i][j]:\n        j += 1\n    s += T[i][j]\nprint(s, \"optim:\", 5 + 7 + 20)",
+    "output": "16 optim: 32"
    }
   ],
   "pitfalls": [
-   "in pe listă este O(n); pe set sau dict este O(1) în medie.",
-   "s = s + c în buclă poate fi lent; adună caracterele într-o listă și folosește join."
+   "Consideri că un exemplu reușit demonstrează metoda.",
+   "Uiți să sortezi candidații.",
+   "Revii asupra unei alegeri. Atunci metoda nu mai este Greedy.",
+   "Alegi primul criteriu care pare bun, fără să cauți contraexemple.",
+   "Folosești metoda pentru restul în monede fără să verifici valorile.",
+   "Uiți cazurile fără soluție."
   ],
   "exercises": [
    {
-    "q": "Ce complexitate are căutarea binară?",
-    "a": "O(log n)."
+    "q": "Cum plătește metoda suma 43 cu valorile 1, 5, 10, 50?",
+    "a": "10, 10, 10, 10, 1, 1, 1: șapte bucăți."
    },
    {
-    "q": "Ce complexitate au două bucle de n imbricate?",
-    "a": "O(n²)."
+    "q": "Dă un contraexemplu pentru monedele 1, 7, 10.",
+    "a": "14: metoda alege 10 + 1 + 1 + 1 + 1, iar optimul este 7 + 7."
    },
    {
-    "q": "Sortarea cu sorted?",
-    "a": "O(n log n)."
+    "q": "Ce persoană este servită ultima dacă vrem suma minimă a așteptărilor?",
+    "a": "Cea cu timpul de servire cel mai mare."
    },
    {
-    "q": "De ce mergem doar până la √x la primalitate?",
-    "a": "Orice divizor mai mare decât √x are pereche mai mică decât √x."
+    "q": "Scrie o funcție care primește greutăți și o limită și returnează numărul maxim de obiecte care pot fi luate.",
+    "a": "def nr_obiecte(G, lim):\n    nr = 0\n    for g in sorted(G):\n        if g > lim:\n            break\n        lim -= g\n        nr += 1\n    return nr"
    },
    {
-    "q": "Pentru n = 10⁶, merge un O(n²)?",
-    "a": "Nu, ar fi 10¹² operații."
+    "q": "De ce nu este corect să alegem obiectele cele mai grele, dacă vrem cât mai multe?",
+    "a": "Ele consumă repede limita. Pentru greutățile 10, 1, 1 și limita 10, am lua un obiect în loc de două."
+   },
+   {
+    "q": "Care este cel mai mic număr format cu cifrele lui 4070?",
+    "a": "4007"
    }
   ],
   "faq": [
    {
-    "q": "Ce înseamnă O(n)?",
-    "a": "Numărul de operații crește proporțional cu dimensiunea datelor: dublezi n, se dublează timpul."
+    "q": "Greedy dă mereu o soluție?",
+    "a": "De obicei da, dar nu mereu cea mai bună. Uneori poate rata chiar și o soluție existentă."
    },
    {
-    "q": "De ce O(log n) e atât de rapid?",
-    "a": "Datele se înjumătățesc la fiecare pas; pentru un milion de elemente sunt doar circa 20 de pași."
+    "q": "Cum știu că metoda este corectă?",
+    "a": "Printr-o demonstrație. Cea mai folosită arată că orice soluție optimă poate fi transformată în cea Greedy fără să devină mai slabă."
    },
    {
-    "q": "Contează constantele din complexitate?",
-    "a": "Pentru n mare contează mai ales ordinul de creștere; constantele fac diferența doar între algoritmi de același ordin."
+    "q": "De ce apare atât de des sortarea?",
+    "a": "Sortarea pune candidații în ordinea criteriului, deci alegerea celui mai bun devine o simplă parcurgere."
+   },
+   {
+    "q": "La test trebuie să demonstrez?",
+    "a": "De obicei se cere explicarea criteriului și un exemplu. Un contraexemplu este cerut când metoda nu este bună."
    }
   ],
   "related": [
    {
-    "to": "/invata/generare-sortare/eficienta-algoritmilor",
-    "label": "Eficiența algoritmilor, pentru clasa a IX-a"
+    "to": "/invata/greedy-divide-et-impera/selectarea-activitatilor",
+    "label": "Selectarea activităților"
+   },
+   {
+    "to": "/simulatoare/greedy-rest-in-monede",
+    "label": "Simulator: restul în monede"
+   },
+   {
+    "to": "/simulatoare/greedy-vs-programare-dinamica",
+    "label": "Simulator: Greedy vs. programare dinamică"
+   }
+  ]
+ },
+ {
+  "slug": "selectarea-activitatilor",
+  "chapterSlug": "greedy-divide-et-impera",
+  "title": "Selectarea activităților și problema spectacolelor în Python, cu metoda Greedy",
+  "description": "Cum alegi cât mai multe spectacole care nu se suprapun, de ce criteriul corect este ora de sfârșit și câte săli sunt necesare pentru toate.",
+  "intro": [
+   "O sală de spectacole primește mai multe cereri pentru aceeași zi, fiecare cu o oră de început și una de sfârșit. Nu pot fi acceptate toate. Cum programăm cât mai multe?",
+   "Problema apare sub multe nume: selectarea activităților, problema spectacolelor, planificarea unei săli. Este exemplul clasic în care criteriul face diferența dintre corect și greșit."
+  ],
+  "sections": [
+   {
+    "title": "Enunțul și datele",
+    "paragraphs": [
+     "Fiecare activitate este un tuplu (nume, început, sfârșit). Două activități sunt compatibile dacă una se termină înainte sau exact când începe cealaltă: sfârșit₁ ≤ început₂.",
+     "Vrem numărul maxim de activități compatibile două câte două. Nu contează durata lor totală, ci câte sunt.",
+     "Precizează din enunț dacă o activitate poate începe exact la sfârșitul alteia. Aici acceptăm."
+    ]
+   },
+   {
+    "title": "Criteriul corect: ora de sfârșit",
+    "paragraphs": [
+     "Alegem activitatea care se termină cel mai devreme, apoi, dintre cele care încep după ea, din nou pe cea care se termină prima.",
+     "Astfel sala rămâne liberă cât mai mult timp pentru celelalte. Figura 1 arată alegerile pe axa timpului."
+    ],
+    "figure": {
+     "src": "/images/lectii/spectacole-axa.svg",
+     "alt": "Axa timpului 8-18. Alese: film 8-10, dans 10-12, balet 12-14, operă 14-18. Respinse: teatru 9-13 și concert 11-15.",
+     "caption": "Figura 1. Verde: spectacolele alese. Cele estompate se suprapun cu ele.",
+     "width": 720,
+     "height": 400
+    },
+    "code": "cereri = [(\"teatru\", 9, 13), (\"film\", 8, 10), (\"dans\", 10, 12),\n          (\"concert\", 11, 15), (\"balet\", 12, 14), (\"operă\", 14, 18)]\n\ndef selecteaza(A):\n    ales = []\n    liber = 0\n    for nume, inc, sf in sorted(A, key=lambda a: a[2]):\n        if inc >= liber:\n            ales.append(nume)\n            liber = sf\n    return ales\n\nprint(selecteaza(cereri))",
+    "output": "['film', 'dans', 'balet', 'operă']"
+   },
+   {
+    "title": "De ce este corect",
+    "paragraphs": [
+     "Fie P activitatea care se termină prima dintre toate. Luăm o soluție optimă oarecare și înlocuim prima ei activitate cu P. Deoarece P se termină cel mai târziu odată cu ea, nu se suprapune cu următoarele.",
+     "Soluția are același număr de activități, deci există o soluție optimă care conține P. După alegerea lui P, rămâne aceeași problemă pentru activitățile care încep după sfârșitul lui, deci raționamentul se repetă.",
+     "Verificăm și cu programul: comparăm rezultatul cu cel obținut prin încercarea tuturor submulțimilor, pentru date mici generate."
+    ],
+    "code": "from itertools import combinations\nfrom random import Random\n\ndef greedy(A):\n    nr = liber = 0\n    for inc, sf in sorted(A, key=lambda a: a[1]):\n        if inc >= liber:\n            nr += 1\n            liber = sf\n    return nr\n\ndef toate(A):\n    A = sorted(A)\n    for k in range(len(A), 0, -1):\n        for S in combinations(A, k):\n            if all(S[i][1] <= S[i + 1][0] for i in range(k - 1)):\n                return k\n\nr = Random(1)\nok = True\nfor _ in range(200):\n    A = [(x, x + r.randint(1, 6)) for x in (r.randint(0, 15) for _ in range(8))]\n    ok = ok and greedy(A) == toate(A)\nprint(ok)",
+    "output": "True"
+   },
+   {
+    "title": "Greșeala de evitat: ora de început",
+    "paragraphs": [
+     "Pare firesc să luăm activitățile în ordinea începerii. O activitate care începe prima, dar durează toată ziua, le blochează însă pe toate celelalte.",
+     "Contraexemplu: (1, 10), (2, 3), (4, 5). Ordonarea după început alege numai prima activitate. Optimul este 2."
+    ],
+    "warning": "Soluție greșită: se puteau alege (2, 3) și (4, 5). Sortează după ora de sfârșit.",
+    "code": "# PROGRAM GREȘIT\ndef selecteaza(A):\n    ales = []\n    liber = 0\n    for inc, sf in sorted(A):    # GREȘIT: ordonează după ora de început\n        if inc >= liber:\n            ales.append((inc, sf))\n            liber = sf\n    return ales\n\nprint(selecteaza([(1, 10), (2, 3), (4, 5)]))",
+    "output": "[(1, 10)]"
+   },
+   {
+    "title": "Greșeala de evitat: durata cea mai mică",
+    "paragraphs": [
+     "Alegerea celor mai scurte activități pare și ea bună. O activitate scurtă aflată la granița dintre două lungi le poate bloca pe amândouă.",
+     "Contraexemplu: (1, 5), (4, 7), (6, 10). Cea mai scurtă este (4, 7), dar se suprapune cu ambele. Optimul este (1, 5) și (6, 10)."
+    ],
+    "warning": "Soluție greșită: o activitate în loc de două. Durata nu este un criteriu corect.",
+    "code": "# PROGRAM GREȘIT\ndef selecteaza(A):\n    ales = []\n    for inc, sf in sorted(A, key=lambda a: a[1] - a[0]):    # GREȘIT: după durată\n        if all(sf <= x or inc >= y for x, y in ales):\n            ales.append((inc, sf))\n    return ales\n\nprint(selecteaza([(1, 5), (4, 7), (6, 10)]))",
+    "output": "[(4, 7)]"
+   },
+   {
+    "title": "Ore și minute, citire din fișier",
+    "paragraphs": [
+     "Orele scrise hh:mm se transformă în minute de la miezul nopții: 60 · h + m. Astfel le putem compara și scădea ca pe numere.",
+     "Fișierul conține pe fiecare linie începutul, sfârșitul și numele, care poate avea mai multe cuvinte. De aceea limităm split la primele două despărțiri."
+    ],
+    "code": "# fișierul spectacole.txt conține:\n# 10:00 11:20 Povestea vântului\n# 09:30 12:15 Marele turneu\n# 11:30 12:35 Clovnii\n# 12:30 14:00 Gala tinerilor\n# 12:40 13:50 Umbre și lumini\n\ndef minute(t):\n    h, m = t.split(\":\")\n    return int(h) * 60 + int(m)\n\nA = []\nwith open(\"spectacole.txt\", encoding=\"utf-8\") as f:\n    for linie in f:\n        inc, sf, nume = linie.strip().split(\" \", 2)\n        A.append((minute(sf), minute(inc), inc, sf, nume))\nliber = 0\nfor s, i, inc, sf, nume in sorted(A):\n    if i >= liber:\n        print(f\"{inc}-{sf} {nume}\")\n        liber = s",
+    "output": "10:00-11:20 Povestea vântului\n11:30-12:35 Clovnii\n12:40-13:50 Umbre și lumini"
+   },
+   {
+    "title": "O variantă: câte săli sunt necesare",
+    "paragraphs": [
+     "Acum acceptăm toate cererile și vrem numărul minim de săli. El este egal cu numărul maxim de activități care se desfășoară în același timp.",
+     "Transformăm fiecare activitate în două evenimente: +1 la început, -1 la sfârșit. Parcurgem evenimentele în ordinea timpului și urmărim câte activități sunt în desfășurare.",
+     "La aceeași oră, sfârșiturile trebuie prelucrate înaintea începuturilor. Sortarea tuplurilor face acest lucru singură, deoarece -1 este mai mic decât 1."
+    ],
+    "code": "def sali(A):\n    E = []\n    for inc, sf in A:\n        E.append((inc, 1))\n        E.append((sf, -1))\n    acum = maxim = 0\n    for ora, d in sorted(E):\n        acum += d\n        maxim = max(maxim, acum)\n    return maxim\n\nprint(sali([(9, 13), (8, 10), (10, 12), (11, 15), (12, 14), (14, 18)]))\nprint(sali([(8, 10), (10, 12)]))",
+    "output": "3\n1"
+   },
+   {
+    "title": "Repartizarea pe săli",
+    "paragraphs": [
+     "Pentru orarul complet parcurgem activitățile după ora de început. Dacă există o sală care s-a eliberat, o folosim. Altfel deschidem una nouă.",
+     "Pentru fiecare sală reținem ora la care se eliberează. Numărul sălilor deschise este chiar minimul calculat anterior: deschidem o sală numai când toate celelalte sunt ocupate în acel moment."
+    ],
+    "code": "def repartizeaza(A):\n    sali = []\n    for inc, sf in sorted(A):\n        for s in sali:\n            if s[-1][1] <= inc:\n                s.append((inc, sf))\n                break\n        else:\n            sali.append([(inc, sf)])\n    return sali\n\nfor i, s in enumerate(repartizeaza([(9, 13), (8, 10), (10, 12), (11, 15), (12, 14), (14, 18)]), 1):\n    print(\"sala\", i, s)",
+    "output": "sala 1 [(8, 10), (10, 12), (12, 14), (14, 18)]\nsala 2 [(9, 13)]\nsala 3 [(11, 15)]"
+   },
+   {
+    "title": "O problemă înrudită: cuiele",
+    "paragraphs": [
+     "Avem mai multe scânduri așezate pe o axă, fiecare acoperind un interval [a, b]. Un cui bătut în poziția x prinde toate scândurile cu a ≤ x ≤ b. Câte cuie ajung pentru toate?",
+     "Sortăm după capătul din dreapta. Prima scândură trebuie prinsă undeva, iar cea mai bună poziție este capătul ei din dreapta: prinde cele mai multe dintre următoarele. Batem un cui nou numai când scândura curentă începe după ultimul cui.",
+     "Criteriul este același ca la spectacole. Diferența este că aici capetele sunt incluse, deci comparăm strict."
+    ],
+    "code": "def cuie(S):\n    R = []\n    for a, b in sorted(S, key=lambda s: s[1]):\n        if not R or a > R[-1]:\n            R.append(b)\n    return R\n\nprint(cuie([(1, 4), (3, 6), (5, 8), (7, 9), (2, 5)]))\nprint(cuie([(1, 3), (3, 5)]))",
+    "output": "[4, 8]\n[3]"
+   },
+   {
+    "title": "O problemă rezolvată: proiecte cu termen limită",
+    "paragraphs": [
+     "Fiecare proiect durează o zi, are un termen limită și un câștig. În fiecare zi se lucrează la un singur proiect. Vrem câștigul total maxim.",
+     "Parcurgem proiectele descrescător după câștig și îl punem pe fiecare în cea mai târzie zi liberă până la termenul lui. Zilele de la început rămân astfel disponibile pentru proiecte mai urgente.",
+     "Dacă nu mai există zi liberă, proiectul este abandonat."
+    ],
+    "code": "def planifica(P):\n    zile = {}\n    for castig, termen, nume in sorted(P, reverse=True):\n        z = termen\n        while z > 0 and z in zile:\n            z -= 1\n        if z > 0:\n            zile[z] = (nume, castig)\n    return [zile[z][0] for z in sorted(zile)], sum(c for _, c in zile.values())\n\nprint(planifica([(100, 2, \"A\"), (19, 1, \"B\"), (27, 2, \"C\"), (25, 1, \"D\"), (15, 3, \"E\")]))",
+    "output": "(['C', 'A', 'E'], 142)"
+   },
+   {
+    "title": "Exemplu rezolvat: urmărirea pe hârtie",
+    "paragraphs": [
+     "Activitățile (3, 5), (1, 4), (5, 7), (4, 6), (6, 9), sortate după sfârșit: (1, 4), (3, 5), (4, 6), (5, 7), (6, 9).",
+     "Alegem (1, 4). (3, 5) începe înainte de 4, deci este respinsă. (4, 6) se potrivește. (5, 7) este respinsă. (6, 9) se potrivește. Rezultatul are 3 activități."
+    ],
+    "code": "A = [(3, 5), (1, 4), (5, 7), (4, 6), (6, 9)]\nliber = 0\nfor a, b in sorted(A, key=lambda x: x[1]):\n    if a >= liber:\n        print((a, b), end=\" \")\n        liber = b",
+    "output": "(1, 4) (4, 6) (6, 9)"
+   }
+  ],
+  "pitfalls": [
+   "Sortezi după ora de început sau după durată.",
+   "Uiți să actualizezi ora la care se eliberează sala.",
+   "Compari strict când enunțul permite începerea imediată.",
+   "Compari orele ca șiruri cu număr diferit de cifre: „9:30” și „10:00”.",
+   "Confunzi numărul maxim de activități cu durata totală maximă. Sunt probleme diferite.",
+   "La săli prelucrezi începuturile înaintea sfârșiturilor de la aceeași oră."
+  ],
+  "exercises": [
+   {
+    "q": "Câte activități se pot alege din (1, 3), (2, 4), (3, 5), (4, 6)?",
+    "a": "2, de exemplu (1, 3) și (3, 5)."
+   },
+   {
+    "q": "Dă un contraexemplu pentru criteriul „alege activitatea care se termină ultima”.",
+    "a": "(1, 10), (2, 3), (4, 5): s-ar alege (1, 10), dar optimul este 2."
+   },
+   {
+    "q": "Câte săli sunt necesare pentru (8, 11), (9, 12), (10, 13), (11, 14)?",
+    "a": "3: la ora 10 se desfășoară primele trei. La ora 11, prima s-a terminat."
+   },
+   {
+    "q": "Modifică funcția selecteaza astfel încât între două spectacole să fie o pauză de cel puțin p.",
+    "a": "def cu_pauza(A, p):\n    ales = []\n    liber = 0\n    for inc, sf in sorted(A, key=lambda a: a[1]):\n        if not ales or inc >= liber + p:\n            ales.append((inc, sf))\n            liber = sf\n    return ales"
+   },
+   {
+    "q": "Câte cuie sunt necesare pentru scândurile (1, 2), (4, 6), (5, 9)?",
+    "a": "2, de exemplu în 2 și în 6."
+   },
+   {
+    "q": "Metoda rezolvă și problema duratei totale maxime?",
+    "a": "Nu. Pentru (1, 10), (2, 3), (4, 5), durata maximă se obține cu prima activitate. Problema cere programare dinamică."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce fac la ore de sfârșit egale?",
+    "a": "Numărul maxim nu se schimbă, oricare ar fi ordinea lor."
+   },
+   {
+    "q": "Soluția este unică?",
+    "a": "Nu neapărat. Pot exista mai multe selecții cu același număr de activități."
+   },
+   {
+    "q": "Ce complexitate are algoritmul?",
+    "a": "O(n log n) pentru sortare și O(n) pentru parcurgere."
+   },
+   {
+    "q": "De ce este bună ora de sfârșit și nu cea de început?",
+    "a": "Sfârșitul arată cât timp rămâne pentru restul. Începutul nu spune nimic despre cât este ocupată sala."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/greedy-divide-et-impera/problema-rucsacului-continua",
+    "label": "Problema rucsacului, forma continuă"
+   },
+   {
+    "to": "/simulatoare/greedy-selectarea-activitatilor",
+    "label": "Simulator: selectarea activităților"
+   },
+   {
+    "to": "/invata/generare-sortare/sort-si-sorted",
+    "label": "Sortarea cu key"
+   }
+  ]
+ },
+ {
+  "slug": "problema-rucsacului-continua",
+  "chapterSlug": "greedy-divide-et-impera",
+  "title": "Problema rucsacului, forma continuă, în Python: criteriul câștig pe kilogram",
+  "description": "Cum umpli optim un rucsac când obiectele se pot tăia, de ce criteriul este raportul câștig-greutate și de ce metoda greșește la forma 0-1.",
+  "intro": [
+   "Ai un rucsac de 50 kg și poți lua făină, orez și cafea, vărsate, în orice cantitate. Fiecare are o cantitate disponibilă și o valoare totală. Cum obții valoarea maximă?",
+   "Deoarece produsele se pot împărți, problema are o soluție Greedy corectă. Dacă ar fi obiecte care nu se pot tăia, aceeași metodă ar greși. Vedem de ce."
+  ],
+  "sections": [
+   {
+    "title": "Enunțul",
+    "paragraphs": [
+     "Avem n obiecte. Fiecare are o greutate g > 0 și un câștig c. Rucsacul suportă greutatea maximă G. Din fiecare obiect putem lua orice parte, de la 0 la tot. Partea luată aduce un câștig proporțional.",
+     "În forma 0-1, numită și discretă, fiecare obiect se ia întreg sau deloc. Cele două forme au metode de rezolvare diferite.",
+     "Vrem câștigul total maxim, fără să depășim G."
+    ]
+   },
+   {
+    "title": "Criteriul: câștigul pe unitate de greutate",
+    "paragraphs": [
+     "Fiecare kilogram din rucsac trebuie să fie cât mai valoros. Calculăm raportul c / g și luăm obiectele descrescător după raport.",
+     "Cât timp obiectul încape în întregime, îl luăm tot. Primul care nu încape este tăiat, ca să umplem exact rucsacul, apoi ne oprim. Figura 1 arată rezultatul."
+    ],
+    "figure": {
+     "src": "/images/lectii/rucsac-continuu.svg",
+     "alt": "Rucsac de 50 kg: 10 kg cafea cu 6 lei pe kg, 20 kg orez cu 5 lei pe kg și 20 din cele 30 kg de făină cu 4 lei pe kg. Total 240.",
+     "caption": "Figura 1. Rucsacul se umple cu produsele cele mai valoroase pe kilogram.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def rucsac(G, ob):\n    total = 0\n    plan = []\n    for nume, g, c in sorted(ob, key=lambda o: o[2] / o[1], reverse=True):\n        if G == 0:\n            break\n        luat = min(g, G)\n        total += c * luat / g\n        plan.append((nume, luat))\n        G -= luat\n    return total, plan\n\nob = [(\"cafea\", 10, 60), (\"orez\", 20, 100), (\"făină\", 30, 120)]\nprint(rucsac(50, ob))",
+    "output": "(240.0, [('cafea', 10), ('orez', 20), ('făină', 20)])"
+   },
+   {
+    "title": "De ce este corect",
+    "paragraphs": [
+     "Presupunem că o soluție optimă conține mai puțin dintr-un produs cu raport mare și ceva dintr-unul cu raport mai mic. Înlocuim un kilogram din al doilea cu un kilogram din primul. Greutatea rămâne aceeași, iar câștigul crește.",
+     "Deci nicio soluție optimă nu poate lăsa pe dinafară o parte dintr-un produs mai valoros, cât timp conține unul mai puțin valoros. Exact așa umplem și noi rucsacul.",
+     "Raționamentul folosește esențial faptul că putem muta un kilogram, adică o parte dintr-un obiect."
+    ]
+   },
+   {
+    "title": "Greșeala de evitat: criteriul câștigului total",
+    "paragraphs": [
+     "Obiectul cu cel mai mare câștig poate fi foarte greu. Dacă îl luăm primul, umplem rucsacul cu ceva puțin valoros pe kilogram.",
+     "Pentru rucsacul de 50 kg, ordonarea după câștig dă făină, apoi orez, cu totalul 220, nu 240."
+    ],
+    "warning": "Rezultat greșit: optimul este 240. Ordonează după câștig / greutate.",
+    "code": "# PROGRAM GREȘIT\ndef rucsac(G, ob):\n    total = 0\n    for g, c in sorted(ob, key=lambda o: o[1], reverse=True):    # GREȘIT: după câștig\n        luat = min(g, G)\n        total += c * luat / g\n        G -= luat\n    return total\n\nprint(rucsac(50, [(10, 60), (20, 100), (30, 120)]))",
+    "output": "220.0"
+   },
+   {
+    "title": "Greșeala de evitat: metoda pentru forma 0-1",
+    "paragraphs": [
+     "Dacă obiectele nu se pot tăia, același criteriu poate greși. Cu datele de mai sus, metoda ia cafeaua și orezul, în total 160, iar făina nu mai încape. Rămân 20 kg nefolosite.",
+     "Soluția optimă este orez și făină, cu 220. Forma 0-1 se rezolvă cu programare dinamică sau, pentru puține obiecte, prin încercarea tuturor submulțimilor."
+    ],
+    "warning": "Soluție neoptimă: 160 în loc de 220. Greedy este corect numai pentru forma continuă.",
+    "code": "# PROGRAM GREȘIT pentru forma 0-1\ndef rucsac01(G, ob):\n    total = 0\n    for g, c in sorted(ob, key=lambda o: o[1] / o[0], reverse=True):\n        if g <= G:    # GREȘIT ca metodă: nu garantează optimul\n            total += c\n            G -= g\n    return total\n\ndef optim(G, ob):\n    if not ob:\n        return 0\n    (g, c), rest = ob[0], ob[1:]\n    fara = optim(G, rest)\n    return max(fara, c + optim(G - g, rest)) if g <= G else fara\n\nob = [(10, 60), (20, 100), (30, 120)]\nprint(rucsac01(50, ob), \"optim:\", optim(50, ob))",
+    "output": "160 optim: 220"
+   },
+   {
+    "title": "Compararea fără numere reale",
+    "paragraphs": [
+     "Rapoartele calculate cu / sunt aproximate. Pentru valori mari și rapoarte foarte apropiate, ordinea poate fi greșită. Fracțiile exacte evită problema: modulul fractions are clasa Fraction.",
+     "Fraction(c, g) păstrează numărătorul și numitorul întregi. Câștigul total este tot o fracție, pe care o transformăm în număr real numai la afișare."
+    ],
+    "code": "from fractions import Fraction\n\ndef rucsac(G, ob):\n    total = Fraction(0)\n    for g, c in sorted(ob, key=lambda o: Fraction(o[1], o[0]), reverse=True):\n        luat = min(g, G)\n        total += Fraction(c * luat, g)\n        G -= luat\n    return total\n\nt = rucsac(10, [(3, 10), (7, 20), (6, 21)])\nprint(t, f\"{float(t):.2f}\")",
+    "output": "237/7 33.86"
+   },
+   {
+    "title": "Situații-limită",
+    "paragraphs": [
+     "Dacă toate obiectele încap, le luăm pe toate, iar rucsacul rămâne parțial gol. Dacă G este 0, câștigul este 0.",
+     "Obiectele cu același raport pot fi luate în orice ordine: câștigul total nu se schimbă, dar planul poate fi diferit.",
+     "O greutate egală cu 0 ar produce împărțire la 0. Un astfel de obiect se ia oricum, separat, dacă are câștig pozitiv."
+    ],
+    "code": "def rucsac(G, ob):\n    total = 0\n    for g, c in sorted(ob, key=lambda o: o[1] / o[0], reverse=True):\n        luat = min(g, G)\n        total += c * luat / g\n        G -= luat\n    return total, G\n\nprint(rucsac(100, [(10, 60), (20, 100)]))\nprint(rucsac(0, [(10, 60)]), rucsac(5, []))",
+    "output": "(160.0, 70)\n(0.0, 0) (0, 5)"
+   },
+   {
+    "title": "O problemă rezolvată: cumpărarea la cel mai mic preț",
+    "paragraphs": [
+     "Trebuie să cumpărăm exact N kg de fructe. Fiecare furnizor are o cantitate și un preț pe kilogram. Vrem costul minim.",
+     "Este aceeași idee, cu ordinea inversă: luăm întâi de la cel mai ieftin. Dacă toți furnizorii la un loc nu au N kg, problema nu are soluție."
+    ],
+    "code": "def cost_minim(N, F):\n    if sum(q for q, p in F) < N:\n        return None\n    cost = 0\n    for q, p in sorted(F, key=lambda f: f[1]):\n        luat = min(q, N)\n        cost += luat * p\n        N -= luat\n    return cost\n\nprint(cost_minim(50, [(30, 7), (15, 5), (40, 6)]), cost_minim(100, [(30, 7)]))",
+    "output": "285 None"
+   },
+   {
+    "title": "O problemă rezolvată: planul complet, din fișier",
+    "paragraphs": [
+     "Fișierul conține pe prima linie capacitatea, apoi câte un obiect pe linie: nume, greutate, câștig. Afișăm cât se ia din fiecare și ce procent reprezintă.",
+     "Păstrăm raportul în tuplu, ca primul element, astfel încât sorted să nu mai aibă nevoie de key. La rapoarte egale ordinea este dată de celelalte câmpuri."
+    ],
+    "code": "# fișierul rucsac.txt conține:\n# 12\n# nuci 4 40\n# mere 10 30\n# alune 5 45\n\nwith open(\"rucsac.txt\") as f:\n    G = int(f.readline())\n    ob = []\n    for linie in f:\n        nume, g, c = linie.split()\n        ob.append((int(c) / int(g), nume, int(g), int(c)))\ntotal = 0\nfor r, nume, g, c in sorted(ob, reverse=True):\n    luat = min(g, G)\n    G -= luat\n    total += r * luat\n    print(f\"{nume:<6}{luat:>3} kg {luat / g:>5.0%}\")\nprint(f\"câștig: {total:.2f}\")",
+    "output": "nuci    4 kg  100%\nalune   5 kg  100%\nmere    3 kg   30%\ncâștig: 94.00"
+   },
+   {
+    "title": "Exemplu rezolvat: calcul pe hârtie",
+    "paragraphs": [
+     "G = 15. Obiectele (greutate, câștig): A (5, 30), B (10, 40), C (6, 42). Rapoartele: A 6, B 4, C 7. Ordinea: C, A, B.",
+     "Luăm C, 6 kg, câștig 42, rămân 9. Luăm A, 5 kg, câștig 30, rămân 4. Din B luăm 4 kg, câștig 16. Total 88."
+    ],
+    "code": "G = 15\ntotal = 0\nfor g, c in sorted([(5, 30), (10, 40), (6, 42)], key=lambda o: -o[1] / o[0]):\n    luat = min(g, G)\n    total += c * luat / g\n    G -= luat\n    print(luat, total)",
+    "output": "6 42.0\n5 72.0\n4 88.0"
+   }
+  ],
+  "pitfalls": [
+   "Ordonezi după câștig sau după greutate, nu după raport.",
+   "Uiți reverse=True și începi cu obiectele cele mai puțin valoroase.",
+   "Continui după ce rucsacul s-a umplut și adaugi cantități nule în plan.",
+   "Aplici metoda formei 0-1.",
+   "Folosești // la raport și pierzi zecimalele.",
+   "Calculezi câștigul părții luate ca raport între numere rotunjite."
+  ],
+  "exercises": [
+   {
+    "q": "G = 10, obiecte (4, 20), (8, 32). Care este câștigul maxim în forma continuă?",
+    "a": "44: tot primul obiect, 20, și 6 kg din al doilea, cu 4 pe kg, 24."
+   },
+   {
+    "q": "Care este câștigul maxim în forma 0-1 pentru aceleași date?",
+    "a": "32, cu al doilea obiect. Împreună cântăresc 12."
+   },
+   {
+    "q": "Câte obiecte sunt tăiate cel mult în soluția Greedy?",
+    "a": "Cel mult unul, ultimul luat."
+   },
+   {
+    "q": "Scrie o funcție care returnează numele obiectului tăiat sau None.",
+    "a": "def taiat(G, ob):\n    for nume, g, c in sorted(ob, key=lambda o: o[2] / o[1], reverse=True):\n        if G == 0:\n            return None\n        if g > G:\n            return nume\n        G -= g\n    return None"
+   },
+   {
+    "q": "De ce criteriul „cel mai ușor obiect” nu este corect?",
+    "a": "Un obiect ușor poate avea câștig foarte mic. Pentru G = 5 și obiectele (1, 1), (5, 100), criteriul dă 81, iar optimul este 100."
+   },
+   {
+    "q": "Ce se schimbă dacă G crește cu 1 kg?",
+    "a": "Câștigul crește cu raportul obiectului din care se poate lua în continuare, sau rămâne același dacă s-au terminat toate."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Cum recunosc forma continuă în enunț?",
+    "a": "Se spune că obiectele pot fi tăiate, că se poate lua o parte sau că produsele sunt lichide ori vărsate."
+   },
+   {
+    "q": "De ce la forma 0-1 metoda greșește?",
+    "a": "Un obiect întreg poate lăsa spațiu nefolosit. Demonstrația cu mutarea unui kilogram nu mai este posibilă."
+   },
+   {
+    "q": "Este totuși utilă metoda la forma 0-1?",
+    "a": "Câștigul formei continue este o limită superioară pentru cea 0-1, folosită în algoritmi mai avansați."
+   },
+   {
+    "q": "Ce complexitate are?",
+    "a": "O(n log n), din cauza sortării."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/greedy-divide-et-impera/aplicatii-greedy",
+    "label": "Alte aplicații Greedy"
+   },
+   {
+    "to": "/simulatoare/rucsac-fractionar",
+    "label": "Simulator: rucsacul fracționar"
+   },
+   {
+    "to": "/simulatoare/problema-rucsacului-0-1",
+    "label": "Simulator: rucsacul 0-1"
+   }
+  ]
+ },
+ {
+  "slug": "aplicatii-greedy",
+  "chapterSlug": "greedy-divide-et-impera",
+  "title": "Aplicații ale metodei Greedy în Python: sume de produse, perechi, stivă și priorități",
+  "description": "Probleme rezolvate cu metoda Greedy: suma maximă de produse, plutele, eliminarea cifrelor, interclasarea optimă și intervale acoperite.",
+  "intro": [
+   "Criteriile Greedy nu se învață pe de rost. Se caută: încerci câteva idei pe date mici, elimini ce greșește și demonstrezi ce rămâne.",
+   "Problemele de aici folosesc unelte diferite: două liste sortate, doi indici, o stivă, o coadă cu priorități. La fiecare explicăm de ce alegerea este sigură."
+  ],
+  "sections": [
+   {
+    "title": "Suma maximă de produse",
+    "paragraphs": [
+     "Avem două liste cu câte n numere. Formăm perechi, câte un element din fiecare, înmulțim și adunăm. Cum obținem suma maximă?",
+     "Sortăm ambele liste crescător și înmulțim elementele de pe aceeași poziție: cele mari cu cele mari. Pentru suma minimă, ordonăm una crescător și cealaltă descrescător.",
+     "Demonstrația: dacă a ≤ b și x ≤ y, atunci (ax + by) - (ay + bx) = (b - a)(y - x) ≥ 0. Deci perechile „în aceeași ordine” nu sunt niciodată mai slabe. Metoda este corectă și pentru numere negative."
+    ],
+    "figure": {
+     "src": "/images/lectii/greedy-produse.svg",
+     "alt": "Listele sortate -1, 2, 3, 4 și -2, 1, 3, 5: perechile de pe aceeași poziție dau 2 + 2 + 9 + 20 = 33.",
+     "caption": "Figura 1. Ambele liste sortate crescător: suma produselor este maximă.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "from itertools import permutations\n\nA = [3, -1, 4, 2]\nB = [5, 1, -2, 3]\nmaxim = sum(a * b for a, b in zip(sorted(A), sorted(B)))\nminim = sum(a * b for a, b in zip(sorted(A), sorted(B, reverse=True)))\nprint(maxim, minim)\nS = [sum(a * b for a, b in zip(A, p)) for p in permutations(B)]\nprint(max(S), min(S))",
+    "output": "33 -4\n33 -4"
+   },
+   {
+    "title": "Greșeala de evitat: sortarea unei singure liste",
+    "paragraphs": [
+     "Dacă sortăm numai lista A, produsele se formează cu ordinea întâmplătoare din B. Suma nu este nici maximă, nici minimă.",
+     "Contează ordinea relativă a celor două liste, deci ambele trebuie ordonate."
+    ],
+    "warning": "Rezultat greșit: maximul este 33. Sortează ambele liste.",
+    "code": "# PROGRAM GREȘIT\nA = [3, -1, 4, 2]\nB = [5, 1, -2, 3]\nprint(sum(a * b for a, b in zip(sorted(A), B)))    # GREȘIT: B nu este sortată",
+    "output": "3"
+   },
+   {
+    "title": "Plutele",
+    "paragraphs": [
+     "n persoane traversează un râu. O plută duce cel mult două persoane, cu greutatea totală cel mult G. Fiecare persoană cântărește cel mult G. Câte plute sunt necesare?",
+     "Cea mai grea persoană trebuie să plece cu cineva sau singură. O așezăm cu cea mai ușoară. Dacă nici cu ea nu încape, pleacă singură.",
+     "Dacă încape cu cea mai ușoară, nu pierdem nimic: orice altă pereche a ei poate fi schimbată cu cea mai ușoară fără să crească numărul de plute. Folosim doi indici pe lista sortată."
+    ],
+    "code": "def plute(P, G):\n    P = sorted(P)\n    st, dr = 0, len(P) - 1\n    nr = 0\n    while st <= dr:\n        if st < dr and P[st] + P[dr] <= G:\n            st += 1\n        dr -= 1\n        nr += 1\n    return nr\n\nprint(plute([70, 50, 80, 50], 100), plute([30, 40, 60, 55, 45], 100))",
+    "output": "3 3"
+   },
+   {
+    "title": "Eliminarea a k cifre",
+    "paragraphs": [
+     "Din numărul 1432219 eliminăm 3 cifre, păstrând ordinea celorlalte, astfel încât numărul rămas să fie cât mai mic.",
+     "Parcurgem cifrele și construim rezultatul ca pe o stivă. Cât timp ultima cifră păstrată este mai mare decât cea curentă și mai avem voie să eliminăm, o eliminăm. Astfel cifrele mici ajung cât mai în față.",
+     "Dacă la final mai sunt eliminări disponibile, tăiem de la sfârșit, unde se află cifrele cele mai mari. Zerourile de la început se ignoră."
+    ],
+    "code": "def elimina(s, k):\n    R = []\n    for c in s:\n        while k > 0 and R and R[-1] > c:\n            R.pop()\n            k -= 1\n        R.append(c)\n    if k > 0:\n        R = R[:-k]\n    return int(\"\".join(R) or \"0\")\n\nprint(elimina(\"1432219\", 3), elimina(\"10200\", 1), elimina(\"123\", 1), elimina(\"9\", 1))",
+    "output": "1219 200 12 0"
+   },
+   {
+    "title": "Interclasarea optimă a mai multor liste",
+    "paragraphs": [
+     "Avem mai multe fișiere ordonate, cu lungimi diferite. Interclasarea a două fișiere cu a și b înregistrări costă a + b. Le unim pe toate într-unul singur, cu cost total minim.",
+     "La fiecare pas unim cele mai scurte două. Elementele unite devreme sunt copiate de mai multe ori, deci e bine să fie puține.",
+     "După fiecare unire apare o lungime nouă, deci sortarea o singură dată nu ajunge. Folosim o coadă cu priorități, din modulul heapq: heappop returnează mereu cel mai mic element, în O(log n)."
+    ],
+    "code": "import heapq\n\ndef cost(L):\n    H = L[:]\n    heapq.heapify(H)\n    total = 0\n    while len(H) > 1:\n        x = heapq.heappop(H) + heapq.heappop(H)\n        total += x\n        heapq.heappush(H, x)\n    return total\n\nprint(cost([20, 30, 10, 5, 30]))\nprint(20 + 30 + (50 + 10) + (60 + 5) + (65 + 30))",
+    "output": "205\n270"
+   },
+   {
+    "title": "Acoperirea unui interval",
+    "paragraphs": [
+     "O conductă de lungime T trebuie supravegheată de senzori. Fiecare senzor acoperă un interval [a, b]. Alegem cât mai puțini, astfel încât tot intervalul [0, T] să fie acoperit.",
+     "Fie x punctul până la care am acoperit. Dintre senzorii care încep cel târziu în x, îl alegem pe cel care ajunge cel mai departe. Dacă niciunul nu trece de x, problema nu are soluție.",
+     "Sortăm după început, deci fiecare senzor este analizat o singură dată."
+    ],
+    "code": "def acopera(S, T):\n    S = sorted(S)\n    x = i = nr = 0\n    while x < T:\n        bun = x\n        while i < len(S) and S[i][0] <= x:\n            bun = max(bun, S[i][1])\n            i += 1\n        if bun == x:\n            return None\n        x = bun\n        nr += 1\n    return nr\n\nprint(acopera([(0, 4), (2, 7), (3, 6), (6, 10), (0, 3)], 10))\nprint(acopera([(0, 4), (5, 10)], 10))",
+    "output": "3\nNone"
+   },
+   {
+    "title": "Cel mai mare profit din cumpărări și vânzări",
+    "paragraphs": [
+     "Știm prețul unui produs în fiecare zi. Putem cumpăra și vinde de oricâte ori, dar avem cel mult o bucată la un moment dat. Care este profitul maxim?",
+     "Adunăm toate creșterile de la o zi la alta. O creștere pe mai multe zile, de la 3 la 8 trecând prin 5, este suma creșterilor zilnice: 2 + 3 = 5. Scăderile sunt evitate.",
+     "Este un exercițiu de algoritmică: prețurile viitoare sunt cunoscute, ceea ce în realitate nu se întâmplă."
+    ],
+    "code": "def profit(P):\n    return sum(max(0, P[i + 1] - P[i]) for i in range(len(P) - 1))\n\nprint(profit([7, 1, 5, 3, 6, 4]), profit([3, 5, 8]), profit([9, 6, 2]))",
+    "output": "7 5 0"
+   },
+   {
+    "title": "Greșeala de evitat: colorarea hărților",
+    "paragraphs": [
+     "Vrem să colorăm regiunile unei hărți astfel încât vecinele să aibă culori diferite. Greedy dă fiecărei regiuni prima culoare liberă. Soluția este corectă, dar numărul de culori depinde de ordine.",
+     "În exemplu, patru regiuni formează un lanț 1-3-4-2. Două culori sunt suficiente, dar în ordinea 1, 2, 3, 4 metoda folosește trei.",
+     "Nu se cunoaște un algoritm rapid care să dea mereu numărul minim de culori. Metoda rămâne utilă ca aproximare."
+    ],
+    "warning": "Colorare corectă, dar nu optimă: 3 culori în loc de 2. Rezultatul depinde de ordine.",
+    "code": "# SOLUȚIE NEOPTIMĂ\nvecini = {1: [3], 2: [4], 3: [1, 4], 4: [2, 3]}\n\ndef coloreaza(ordine):\n    c = {}\n    for r in ordine:\n        ocupate = {c[v] for v in vecini[r] if v in c}\n        k = 1\n        while k in ocupate:\n            k += 1\n        c[r] = k    # GREȘIT dacă presupunem că numărul de culori este minim\n    return max(c.values())\n\nprint(coloreaza([1, 2, 3, 4]), coloreaza([1, 3, 4, 2]))",
+    "output": "3 2"
+   },
+   {
+    "title": "Cum verifici o idee Greedy",
+    "paragraphs": [
+     "Scrie două funcții: cea Greedy și una care încearcă toate variantele, numai pentru date mici. Generează date la întâmplare și compară rezultatele. Dacă apare o diferență, afișează datele: ai găsit contraexemplul.",
+     "Aici verificăm o idee greșită pentru plute: așezăm persoanele în ordinea sosirii, câte două dacă încap. Programul găsește imediat un contraexemplu."
+    ],
+    "code": "from random import Random\n\ndef plute(P, G):\n    P = sorted(P)\n    st, dr, nr = 0, len(P) - 1, 0\n    while st <= dr:\n        if st < dr and P[st] + P[dr] <= G:\n            st += 1\n        dr -= 1\n        nr += 1\n    return nr\n\ndef pe_rand(P, G):\n    nr = i = 0\n    while i < len(P):\n        i += 2 if i + 1 < len(P) and P[i] + P[i + 1] <= G else 1\n        nr += 1\n    return nr\n\nprint(plute([1, 4, 4, 1], 5), pe_rand([1, 4, 4, 1], 5))\nprint(plute([4, 4, 1, 1], 5), pe_rand([4, 4, 1, 1], 5))\nr = Random(2)\nD = [[r.randint(1, 5) for _ in range(6)] for _ in range(300)]\nprint(any(pe_rand(P, 5) > plute(P, 5) for P in D), any(pe_rand(P, 5) < plute(P, 5) for P in D))",
+    "output": "2 2\n2 3\nTrue False"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Programul împarte biscuiți copiilor. Fiecare copil este mulțumit dacă primește un biscuit cel puțin la fel de mare ca pofta lui. Ambele liste sunt sortate.",
+     "Poftele: 1, 2, 3. Biscuiții: 1, 1, 3. Biscuitul 1 merge la pofta 1. Următorul biscuit 1 nu ajunge pentru pofta 2. Biscuitul 3 merge la pofta 2. Sunt 2 copii mulțumiți."
+    ],
+    "code": "pofte = [1, 2, 3]\nbiscuiti = [3, 1, 1]\ni = 0\nfor b in sorted(biscuiti):\n    if i < len(pofte) and b >= pofte[i]:\n        i += 1\nprint(i)",
+    "output": "2"
+   }
+  ],
+  "pitfalls": [
+   "Sortezi o singură listă la suma de produse.",
+   "Alegi un criteriu fără să îl verifici pe date mici.",
+   "Sortezi o singură dată, deși după fiecare pas apar valori noi.",
+   "La eliminarea cifrelor uiți eliminările rămase la sfârșit.",
+   "La acoperire alegi intervalul cel mai lung, nu pe cel care ajunge cel mai departe.",
+   "Prezinți ca optimă o soluție aproximativă."
+  ],
+  "exercises": [
+   {
+    "q": "Care este suma maximă de produse pentru A = [1, 2, 3] și B = [4, 5, 6]?",
+    "a": "32: 1·4 + 2·5 + 3·6."
+   },
+   {
+    "q": "Câte plute sunt necesare pentru [90, 10, 50, 50] și G = 100?",
+    "a": "2: 90 cu 10 și 50 cu 50."
+   },
+   {
+    "q": "Ce număr rămâne din 7381 după eliminarea a 2 cifre, dacă vrem minimul?",
+    "a": "31"
+   },
+   {
+    "q": "Scrie o funcție care returnează numărul maxim de copii mulțumiți.",
+    "a": "def multumiti(P, B):\n    P = sorted(P)\n    i = 0\n    for b in sorted(B):\n        if i < len(P) and b >= P[i]:\n            i += 1\n    return i"
+   },
+   {
+    "q": "Care este costul minim pentru interclasarea listelor cu lungimile 2, 3 și 4?",
+    "a": "14: 2 + 3 = 5, apoi 5 + 4 = 9."
+   },
+   {
+    "q": "Cum modifici funcția profit dacă fiecare tranzacție de cumpărare și vânzare are un comision?",
+    "a": "Suma creșterilor zilnice nu mai este corectă, deoarece ar plăti comisioane inutile. Este nevoie de programare dinamică sau de o regulă mai atentă."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce este o coadă cu priorități?",
+    "a": "O structură din care se extrage mereu elementul cel mai mic. În Python se folosește o listă obișnuită prin funcțiile modulului heapq."
+   },
+   {
+    "q": "Interclasarea optimă are și altă aplicație?",
+    "a": "Da. Aceeași idee stă la baza codurilor Huffman, folosite la compresia fișierelor."
+   },
+   {
+    "q": "Cum aleg între Greedy și programare dinamică?",
+    "a": "Caută un contraexemplu pentru Greedy. Dacă îl găsești, metoda nu este bună. Dacă nu, încearcă o demonstrație."
+   },
+   {
+    "q": "Sunt utile testele la întâmplare?",
+    "a": "Da, găsesc repede greșeli. Nu înlocuiesc însă demonstrația."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/greedy-divide-et-impera/metoda-greedy",
+    "label": "Metoda Greedy: noțiuni de bază"
+   },
+   {
+    "to": "/simulatoare/greedy-vs-programare-dinamica",
+    "label": "Simulator: Greedy vs. programare dinamică"
+   },
+   {
+    "to": "/invata/liste-ordonate/aplicatii-interclasare",
+    "label": "Tehnica celor doi indici"
+   }
+  ]
+ },
+ {
+  "slug": "complexitatea-algoritmilor",
+  "chapterSlug": "eficienta-si-sume-partiale",
+  "title": "Complexitatea algoritmilor în Python: structuri de date și funcții recursive",
+  "description": "Cât costă operațiile cu liste, mulțimi și dicționare, cum estimezi o funcție recursivă și cum treci de la o soluție O(n²) la una O(n).",
+  "intro": [
+   "În clasa a IX-a ai învățat să numeri pași și să folosești notația O. Acum programele folosesc mulțimi, dicționare, matrice și recursivitate, iar costul nu se mai vede din numărul de bucle.",
+   "Lecția adună uneltele necesare pentru a estima un program din clasa a X-a și pentru a-l face mai rapid."
+  ],
+  "sections": [
+   {
+    "title": "Recapitulare rapidă",
+    "paragraphs": [
+     "O(1) nu depinde de n. O(log n) înjumătățește problema. O(n) face o parcurgere. O(n log n) este costul sortărilor rapide. O(n²) apare la două bucle imbricate complete. O(2ⁿ) încearcă toate submulțimile.",
+     "Păstrăm termenul care crește cel mai repede și eliminăm constantele. Ne interesează de obicei cazul cel mai nefavorabil.",
+     "Dacă noțiunile nu îți sunt clare, începe cu lecția de clasa a IX-a despre complexitate."
+    ]
+   },
+   {
+    "title": "Costul operațiilor pe structuri",
+    "paragraphs": [
+     "Aceeași operație poate costa diferit în funcție de structură. Figura 1 conține operațiile folosite des. Pentru mulțimi și dicționare, valorile sunt medii.",
+     "La liste, operațiile la sfârșit sunt ieftine, iar cele la început cer mutarea tuturor elementelor. Pentru o coadă folosim deque din modulul collections, care adaugă și elimină la ambele capete în O(1)."
+    ],
+    "figure": {
+     "src": "/images/lectii/costuri-structuri.svg",
+     "alt": "Tabel: accesul L[i] O(1); x in listă O(n), în mulțime sau dicționar O(1) în medie; append O(1), insert la început O(n); pop de la sfârșit O(1), pop(0) O(n); sorted O(n log n).",
+     "caption": "Figura 1. Costul operațiilor frecvente.",
+     "width": 720,
+     "height": 430
+    }
+   },
+   {
+    "title": "Aceeași problemă, trei soluții",
+    "paragraphs": [
+     "Vrem să aflăm dacă o listă conține duplicate. Prima soluție compară toate perechile: O(n²). A doua sortează și compară vecinii: O(n log n). A treia folosește o mulțime: O(n) în medie.",
+     "Programul numără pașii primei soluții pentru o listă fără duplicate, cazul cel mai nefavorabil. Celelalte două sunt scrise scurt, dar au costul ascuns în sorted și în set."
+    ],
+    "code": "def perechi(L):\n    pasi = 0\n    for i in range(len(L)):\n        for j in range(i + 1, len(L)):\n            pasi += 1\n            if L[i] == L[j]:\n                return True, pasi\n    return False, pasi\n\ndef sortare(L):\n    S = sorted(L)\n    return any(S[i] == S[i + 1] for i in range(len(S) - 1))\n\ndef multime(L):\n    return len(set(L)) < len(L)\n\nL = list(range(1000))\nprint(perechi(L), sortare(L), multime(L))\nprint(perechi(L + [5])[0], sortare(L + [5]), multime(L + [5]))",
+    "output": "(False, 499500) False False\nTrue True True"
+   },
+   {
+    "title": "Greșeala de evitat: o parcurgere ascunsă în buclă",
+    "paragraphs": [
+     "Programul de mai jos are o singură buclă, dar x in B parcurge lista B la fiecare pas. Costul este O(n · m), nu O(n).",
+     "Transformăm B în mulțime o singură dată, înaintea buclei. Construirea costă O(m), apoi fiecare verificare O(1) în medie. Totalul devine O(n + m)."
+    ],
+    "warning": "Rezultat corect, program ineficient. Scrie M = set(B) înainte de buclă și verifică x in M.",
+    "code": "# PROGRAM INEFICIENT\nA = list(range(0, 3000, 2))\nB = list(range(0, 3000, 3))\nnr = 0\nfor x in A:\n    if x in B:    # GREȘIT ca eficiență: parcurge lista B\n        nr += 1\nprint(nr)\n\nM = set(B)\nprint(sum(1 for x in A if x in M))",
+    "output": "500\n500"
+   },
+   {
+    "title": "Complexitatea funcțiilor recursive",
+    "paragraphs": [
+     "Ne întrebăm trei lucruri: câte apeluri produce fiecare apel, cât de mult se micșorează problema și cât lucru se face în afara apelurilor.",
+     "Un apel cu n - 1 și lucru constant: O(n), de exemplu factorialul. Un apel cu n/2 și lucru constant: O(log n), căutarea binară. Două apeluri cu n/2 și lucru constant: O(n), maximul prin Divide et Impera. Două apeluri cu n/2 și lucru O(n): O(n log n), Merge Sort. Două apeluri cu n - 1: O(2ⁿ), turnurile din Hanoi.",
+     "Programul numără apelurile pentru n = 16."
+    ],
+    "code": "def numara(f, n):\n    global nr\n    nr = 0\n    f(n)\n    return nr\n\ndef liniar(n):\n    global nr\n    nr += 1\n    if n > 0:\n        liniar(n - 1)\n\ndef jumatate(n):\n    global nr\n    nr += 1\n    if n > 0:\n        jumatate(n // 2)\n\ndef doua_jumatati(n):\n    global nr\n    nr += 1\n    if n > 1:\n        doua_jumatati(n // 2)\n        doua_jumatati(n - n // 2)\n\ndef doua(n):\n    global nr\n    nr += 1\n    if n > 0:\n        doua(n - 1)\n        doua(n - 1)\n\nprint([numara(f, 16) for f in (liniar, jumatate, doua_jumatati, doua)])",
+    "output": "[17, 6, 31, 131071]"
+   },
+   {
+    "title": "Memoria",
+    "paragraphs": [
+     "Numărăm valorile păstrate în același timp, în plus față de datele de intrare. O listă auxiliară înseamnă O(n), o matrice O(n · m), câteva variabile O(1). La recursivitate adăugăm adâncimea stivei.",
+     "Dacă fiecare valoare poate fi prelucrată la citire și apoi uitată, nu avem nevoie de listă. Exemplul află maximul și numărul lui de apariții dintr-o singură parcurgere, cu memorie O(1)."
+    ],
+    "code": "def maxim_si_aparitii(date):\n    maxim = None\n    nr = 0\n    for x in date:\n        if maxim is None or x > maxim:\n            maxim, nr = x, 1\n        elif x == maxim:\n            nr += 1\n    return maxim, nr\n\nprint(maxim_si_aparitii(iter([7, 3, 9, 2, 9, 5, 9, 1])))\nprint(maxim_si_aparitii(iter([-4, -4])))",
+    "output": "(9, 3)\n(-4, 2)"
+   },
+   {
+    "title": "Timp sau memorie",
+    "paragraphs": [
+     "De multe ori câștigăm timp folosind memorie: o mulțime pentru căutări, un dicționar pentru rezultate deja calculate, sume calculate dinainte.",
+     "Exemplul numără perechile cu suma s, pe poziții diferite. Varianta directă este O(n²) cu memorie O(1). Cu un dicționar de frecvențe devine O(n) în medie, cu memorie O(n)."
+    ],
+    "code": "def direct(L, s):\n    return sum(1 for i in range(len(L)) for j in range(i) if L[i] + L[j] == s)\n\ndef rapid(L, s):\n    f = {}\n    nr = 0\n    for x in L:\n        nr += f.get(s - x, 0)\n        f[x] = f.get(x, 0) + 1\n    return nr\n\nL = [(i * 7) % 50 for i in range(500)]\nprint(direct(L, 40), rapid(L, 40))\nprint(rapid([5, 5, 5], 10))",
+    "output": "2045 2045\n3"
+   },
+   {
+    "title": "Măsurarea duratei",
+    "paragraphs": [
+     "Funcția perf_counter din modulul time măsoară timpul real. Rezultatele diferă de la o rulare la alta, deci nu le comparăm la milisecundă.",
+     "Mai util este raportul: dublăm n și vedem de câte ori crește durata. Aproximativ 2 sugerează O(n), aproximativ 4 sugerează O(n²).",
+     "Exemplul afișează numai dacă diferența este clară, nu valorile exacte."
+    ],
+    "code": "from time import perf_counter\n\nL = list(range(20000))\nM = set(L)\nt = perf_counter()\na = sum(1 for x in range(0, 20000, 20) if x in L)\nt1 = perf_counter() - t\nt = perf_counter()\nb = sum(1 for x in range(0, 20000, 20) if x in M)\nt2 = perf_counter() - t\nprint(a == b, t1 > 10 * t2)",
+    "output": "True True"
+   },
+   {
+    "title": "O problemă rezolvată: de la O(n³) la O(n²)",
+    "paragraphs": [
+     "Căutăm trei elemente ale unei liste cu suma 0, pe poziții diferite. Trei bucle imbricate dau O(n³).",
+     "Sortăm lista. Fixăm primul element, iar pentru celelalte două folosim doi indici care se apropie, ca la perechile cu sumă dată. Pentru fiecare element fixat facem O(n) pași, deci O(n²) în total.",
+     "Pentru n = 1000, scădem de la aproximativ 166 de milioane de triplete la cel mult aproximativ 500 de mii de pași."
+    ],
+    "code": "def triplet(L):\n    L = sorted(L)\n    n = len(L)\n    for i in range(n - 2):\n        st, dr = i + 1, n - 1\n        while st < dr:\n            s = L[i] + L[st] + L[dr]\n            if s == 0:\n                return L[i], L[st], L[dr]\n            if s < 0:\n                st += 1\n            else:\n                dr -= 1\n    return None\n\nprint(triplet([8, -3, 5, -9, 2, 1, 12]), triplet([1, 2, 3]))",
+    "output": "(-9, -3, 12) None"
+   },
+   {
+    "title": "Exemplu rezolvat: ce complexitate are programul?",
+    "paragraphs": [
+     "Bucla exterioară are n pași. Cea interioară pornește de la i și îl înjumătățește, deci face cel mult ⌊log₂ n⌋ + 1 pași. Totalul este O(n log n).",
+     "Pentru n = 8 numărăm exact pașii: 1, 2, 2, 3, 3, 3, 3, 4, în total 21."
+    ],
+    "code": "n = 8\npasi = 0\nfor i in range(1, n + 1):\n    j = i\n    while j > 0:\n        pasi += 1\n        j //= 2\nprint(pasi)",
+    "output": "21"
+   }
+  ],
+  "pitfalls": [
+   "Numeri numai buclele și ignori costul metodelor.",
+   "Folosești insert(0, x) sau pop(0) în bucle lungi.",
+   "Transformi lista în mulțime la fiecare pas.",
+   "Uiți memoria ocupată de stiva apelurilor.",
+   "Tragi concluzii dintr-o singură măsurare a duratei.",
+   "Optimizezi un program înainte să fie corect."
+  ],
+  "exercises": [
+   {
+    "q": "Ce complexitate are: for x in L: M.add(x), unde M este o mulțime?",
+    "a": "O(n) în medie."
+   },
+   {
+    "q": "Ce complexitate are o funcție care se apelează o dată cu n // 3 și face lucru constant?",
+    "a": "O(log n)."
+   },
+   {
+    "q": "Ce complexitate are sortarea fiecărei linii a unei matrice n × n?",
+    "a": "O(n² log n): n sortări, fiecare O(n log n)."
+   },
+   {
+    "q": "Rescrie eficient: for x in L: if L.count(x) == 1: print(x).",
+    "a": "f = {}\nfor x in L:\n    f[x] = f.get(x, 0) + 1\nfor x in L:\n    if f[x] == 1:\n        print(x)"
+   },
+   {
+    "q": "Ce memorie suplimentară folosește Merge Sort? Dar metoda bulelor?",
+    "a": "O(n), respectiv O(1)."
+   },
+   {
+    "q": "O funcție face două apeluri cu n - 1. De câte ori crește timpul când n crește cu 10?",
+    "a": "De aproximativ 2¹⁰ = 1024 de ori."
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce se spune „în medie” la mulțimi?",
+    "a": "Pozițiile se calculează cu funcția hash, iar mai multe valori pot ajunge în același loc. În practică se întâmplă rar."
+   },
+   {
+    "q": "Este Python prea lent pentru algoritmi?",
+    "a": "Este mai lent decât limbajele compilate, dar un algoritm bun contează mult mai mult decât limbajul."
+   },
+   {
+    "q": "Ce se cere la Bacalaureat?",
+    "a": "La unele subiecte se cere un algoritm eficient ca timp și memorie și o descriere în limbaj natural a metodei, cu justificarea eficienței."
+   },
+   {
+    "q": "Contează constantele?",
+    "a": "Pentru aceeași clasă de complexitate, da. Pentru clase diferite și n mare, hotărâtoare este clasa."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/eficienta-si-sume-partiale/sume-partiale-si-vectori-de-frecventa",
+    "label": "Sume parțiale și vectori de frecvență"
+   },
+   {
+    "to": "/invata/generare-sortare/complexitatea-algoritmilor-notatia-o",
+    "label": "Clasa a IX-a: notația O"
+   },
+   {
+    "to": "/invata/multimi/multimi-aplicatii",
+    "label": "Mulțimi sau liste?"
    }
   ]
  },
  {
   "slug": "sume-partiale-si-vectori-de-frecventa",
   "chapterSlug": "eficienta-si-sume-partiale",
-  "title": "Sume parțiale și vectori de frecvență: răspunsuri rapide la întrebări",
-  "description": "Tehnica sumelor parțiale pentru sume pe intervale în O(1), sume parțiale în matrice și vectori de frecvență.",
+  "title": "Sume parțiale în Python: secvențe, matrice și vectori de frecvență",
+  "description": "Cum răspunzi instantaneu la întrebări despre suma unei secvențe, cum extinzi ideea la matrice și cum adaugi o valoare pe un interval întreg.",
   "intro": [
-   "Când trebuie să răspundem la multe întrebări de tipul „suma elementelor dintre pozițiile st și dr”, recalcularea de fiecare dată este O(n). Cu sume parțiale, fiecare întrebare devine O(1)."
+   "Știm încasările zilnice ale unui magazin și primim mii de întrebări: cât s-a încasat între ziua 15 și ziua 90? Dar între 200 și 340? Dacă adunăm de fiecare dată, facem aceleași calcule de mii de ori.",
+   "Ideea sumelor parțiale: calculăm o singură dată câteva valori ajutătoare, apoi răspundem la fiecare întrebare cu o scădere."
   ],
   "sections": [
    {
-    "title": "1. Construirea sumelor parțiale",
+    "title": "Construirea sumelor parțiale",
     "paragraphs": [
-     "sp[i] este suma primelor i elemente, cu sp[0] = 0. Atunci suma pe [st, dr] (indici de la 0) este sp[dr + 1] - sp[st]."
+     "Fie s[i] suma primelor i elemente. Atunci s[0] = 0 și s[i + 1] = s[i] + v[i]. Lista s are cu un element mai mult decât v.",
+     "Construirea costă O(n). Modulul itertools are funcția accumulate, care face același lucru."
     ],
-    "code": "v = [3, 1, 4, 1, 5, 9, 2]\nsp = [0]\nfor x in v:\n    sp.append(sp[-1] + x)\nprint(sp)\nst, dr = 2, 5\nprint(sp[dr + 1] - sp[st], sum(v[st:dr + 1]))",
-    "output": "[0, 3, 4, 8, 9, 14, 23, 25]\n19 19"
+    "code": "from itertools import accumulate\n\nv = [3, 1, 4, 1, 5, 9, 2]\ns = [0]\nfor x in v:\n    s.append(s[-1] + x)\nprint(s)\nprint(list(accumulate(v, initial=0)) == s)",
+    "output": "[0, 3, 4, 8, 9, 14, 23, 25]\nTrue"
    },
    {
-    "title": "2. Subsecvența de sumă maximă de lungime k",
+    "title": "Suma unei secvențe",
     "paragraphs": [
-     "Diferența sp[i + k] - sp[i] dă suma oricărei ferestre de lungime k."
+     "Suma elementelor de pe pozițiile st, ..., dr este s[dr + 1] - s[st]: din suma primelor dr + 1 elemente scădem suma primelor st. Figura 1 arată de ce.",
+     "Fiecare răspuns costă O(1). Pentru q întrebări, timpul scade de la O(n · q) la O(n + q)."
     ],
-    "code": "v = [2, -1, 3, 5, -2, 4]\nk = 3\nsp = [0]\nfor x in v:\n    sp.append(sp[-1] + x)\nprint(max(sp[i + k] - sp[i] for i in range(len(v) - k + 1)))",
-    "output": "7"
+    "figure": {
+     "src": "/images/lectii/sume-partiale.svg",
+     "alt": "Lista 3 1 4 1 5 9 2 și sumele 0 3 4 8 9 14 23 25. Suma pozițiilor 2-5 este s[6] - s[2] = 23 - 4 = 19.",
+     "caption": "Figura 1. Suma secvenței verzi este diferența a două sume parțiale.",
+     "width": 720,
+     "height": 340
+    },
+    "code": "v = [3, 1, 4, 1, 5, 9, 2]\ns = [0]\nfor x in v:\n    s.append(s[-1] + x)\n\ndef suma(st, dr):\n    return s[dr + 1] - s[st]\n\nprint(suma(2, 5), suma(0, 6), suma(4, 4))\nprint(all(suma(i, j) == sum(v[i:j + 1]) for i in range(7) for j in range(i, 7)))",
+    "output": "19 25 5\nTrue"
    },
    {
-    "title": "3. Sume parțiale în matrice",
+    "title": "Greșeala de evitat: indicii decalați",
     "paragraphs": [
-     "s[i][j] = suma dreptunghiului din colțul stânga-sus până la (i-1, j-1). Suma unui dreptunghi se obține cu patru valori."
+     "Dacă scriem s[dr] - s[st], pierdem ultimul element al secvenței. Dacă nu punem 0 la început, trebuie tratat separat cazul st = 0.",
+     "Verificarea cea mai simplă: pentru st = dr, rezultatul trebuie să fie chiar elementul v[st]."
     ],
-    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn, m = 3, 3\ns = [[0] * (m + 1) for _ in range(n + 1)]\nfor i in range(n):\n    for j in range(m):\n        s[i+1][j+1] = a[i][j] + s[i][j+1] + s[i+1][j] - s[i][j]\ndef dr(i1, j1, i2, j2):\n    return s[i2+1][j2+1] - s[i1][j2+1] - s[i2+1][j1] + s[i1][j1]\nprint(dr(1, 1, 2, 2))",
-    "output": "28"
+    "warning": "Rezultat greșit la prima afișare: lipsește v[3]. Scrie s[dr + 1] - s[st].",
+    "code": "# PROGRAM GREȘIT\nv = [3, 1, 4, 1, 5]\ns = [0]\nfor x in v:\n    s.append(s[-1] + x)\nst, dr = 1, 3\nprint(s[dr] - s[st])    # GREȘIT: corect este s[dr + 1] - s[st]\nprint(sum(v[st:dr + 1]))",
+    "output": "5\n6"
    },
    {
-    "title": "4. Vectori de frecvență",
+    "title": "Secvențe cu suma dată",
     "paragraphs": [
-     "Când valorile sunt mici (de exemplu cifre), un vector f[valoare] numără aparițiile în O(n) și permite sortarea prin numărare."
+     "Câte secvențe de elemente consecutive au suma k? O secvență înseamnă o pereche i < j cu s[j] - s[i] = k, adică s[i] = s[j] - k.",
+     "Parcurgem sumele parțiale și ținem într-un dicționar de câte ori a apărut fiecare. Pentru suma curentă t adăugăm numărul aparițiilor lui t - k. Soluția este O(n) în medie și funcționează și pentru numere negative.",
+     "Dicționarul pornește cu suma 0 apărută o dată, pentru secvențele care încep la poziția 0."
     ],
-    "code": "v = [3, 1, 3, 0, 2, 3, 1]\nf = [0] * 4\nfor x in v:\n    f[x] += 1\nprint(f)\nprint([x for x in range(4) for _ in range(f[x])])",
-    "output": "[1, 2, 1, 3]\n[0, 1, 1, 2, 3, 3, 3]"
+    "code": "def cate(v, k):\n    f = {0: 1}\n    t = nr = 0\n    for x in v:\n        t += x\n        nr += f.get(t - k, 0)\n        f[t] = f.get(t, 0) + 1\n    return nr\n\nprint(cate([1, 2, 3, -3, 3], 3), cate([1, 1, 1], 2), cate([5], 3))",
+    "output": "5 2 0"
+   },
+   {
+    "title": "Sume parțiale în matrice",
+    "paragraphs": [
+     "Fie s[i][j] suma elementelor din dreptunghiul cu primele i linii și primele j coloane. Adunăm dreptunghiul de sus și pe cel din stânga, scădem partea comună, numărată de două ori, și adăugăm elementul curent.",
+     "Suma unui dreptunghi oarecare se obține la fel: totalul, minus partea de sus, minus partea din stânga, plus colțul scăzut de două ori. Construirea costă O(n · m), iar fiecare întrebare O(1)."
+    ],
+    "figure": {
+     "src": "/images/lectii/sume-partiale-matrice.svg",
+     "alt": "Dreptunghiul căutat D se obține din total, minus zona de sus, minus zona din stânga, plus colțul comun.",
+     "caption": "Figura 2. Colțul portocaliu este scăzut de două ori, deci îl adăugăm o dată.",
+     "width": 720,
+     "height": 360
+    },
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn, m = 3, 3\ns = [[0] * (m + 1) for _ in range(n + 1)]\nfor i in range(n):\n    for j in range(m):\n        s[i + 1][j + 1] = s[i][j + 1] + s[i + 1][j] - s[i][j] + a[i][j]\n\ndef suma(l1, c1, l2, c2):\n    return s[l2 + 1][c2 + 1] - s[l1][c2 + 1] - s[l2 + 1][c1] + s[l1][c1]\n\nprint(suma(1, 1, 2, 2), suma(0, 0, 2, 2), suma(0, 1, 1, 1))",
+    "output": "28 45 7"
+   },
+   {
+    "title": "Adăugarea unei valori pe un interval",
+    "paragraphs": [
+     "Problema inversă: pornim de la o listă de zerouri și primim multe operații „adună x la toate pozițiile de la st la dr”. Direct, fiecare operație costă O(n).",
+     "Notăm numai schimbările: d[st] += x, de aici începe creșterea, și d[dr + 1] -= x, de aici se termină. La final, sumele parțiale ale lui d dau valorile. Metoda se numește vector de diferențe.",
+     "Costul total este O(n + q) în loc de O(n · q)."
+    ],
+    "code": "def aplica(n, operatii):\n    d = [0] * (n + 1)\n    for st, dr, x in operatii:\n        d[st] += x\n        d[dr + 1] -= x\n    R = []\n    t = 0\n    for i in range(n):\n        t += d[i]\n        R.append(t)\n    return R\n\nprint(aplica(8, [(1, 4, 3), (3, 6, 2), (0, 1, 1)]))",
+    "output": "[1, 4, 3, 5, 5, 2, 2, 0]"
+   },
+   {
+    "title": "Vectori de frecvență",
+    "paragraphs": [
+     "Dacă valorile sunt numere naturale cel mult V, lista f numără aparițiile: f[x] += 1. Aflăm în O(1) de câte ori apare o valoare și putem enumera valorile în ordine, fără sortare.",
+     "Este potrivită pentru cifre, note, vârste. Pentru valori mari, negative sau texte folosim un dicționar."
+    ],
+    "code": "numere = [12, 5, 99, 12, 7, 5, 40]\nf = [0] * 100\nfor x in numere:\n    f[x] += 1\nprint([x for x in range(100) if f[x] == 1])\nprint([x for x in range(100) for _ in range(f[x])])",
+    "output": "[7, 40, 99]\n[5, 5, 7, 12, 12, 40, 99]"
+   },
+   {
+    "title": "Sume parțiale peste frecvențe",
+    "paragraphs": [
+     "Întrebări de tipul „câte valori sunt între a și b” se rezolvă combinând cele două idei: construim frecvențele, apoi sumele lor parțiale. c[x] este numărul valorilor mai mici decât x.",
+     "Răspunsul pentru [a, b] este c[b + 1] - c[a], în O(1). Cu căutare binară pe lista sortată ar fi O(log n) pentru fiecare întrebare, dar fără restricția valorilor mici."
+    ],
+    "code": "note = [7, 9, 10, 4, 7, 8, 9, 7, 5, 10]\nf = [0] * 11\nfor x in note:\n    f[x] += 1\nc = [0]\nfor y in f:\n    c.append(c[-1] + y)\n\ndef intre(a, b):\n    return c[b + 1] - c[a]\n\nprint(intre(7, 9), intre(1, 4), intre(1, 10))",
+    "output": "6 1 10"
+   },
+   {
+    "title": "O problemă rezolvată: punctul de echilibru",
+    "paragraphs": [
+     "Căutăm pozițiile p pentru care suma elementelor din stânga este egală cu suma celor din dreapta, elementul p nefiind inclus.",
+     "Suma din stânga este s[p], iar cea din dreapta s[n] - s[p + 1]. O singură parcurgere este suficientă. Putem renunța chiar și la listă: păstrăm totalul și suma din stânga, deci memorie suplimentară O(1)."
+    ],
+    "code": "def echilibru(v):\n    total = sum(v)\n    stanga = 0\n    R = []\n    for p, x in enumerate(v):\n        if stanga == total - stanga - x:\n            R.append(p)\n        stanga += x\n    return R\n\nprint(echilibru([3, 1, 5, 2, 2]), echilibru([1, 2, 3]), echilibru([7]))",
+    "output": "[2] [] [0]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "s = [0, 2, 1, 5, 5]. Prima expresie este s[4] - s[1] = 5 - 2 = 3, suma elementelor de pe pozițiile 1-3: -1 + 4 + 0.",
+     "A doua este s[3] - s[0] = 5, suma primelor trei elemente."
+    ],
+    "code": "v = [2, -1, 4, 0]\ns = [0]\nfor x in v:\n    s.append(s[-1] + x)\nprint(s, s[4] - s[1], s[3] - s[0])",
+    "output": "[0, 2, 1, 5, 5] 3 5"
    }
   ],
   "pitfalls": [
-   "Atenție la decalajul de 1: sp are n + 1 elemente.",
-   "La matrice nu uita să scazi colțul comun de două ori adăugat."
+   "Uiți elementul s[0] = 0.",
+   "Scrii s[dr] în loc de s[dr + 1].",
+   "Recalculezi sumele parțiale la fiecare întrebare.",
+   "Folosești sume parțiale când elementele se modifică între întrebări. După o modificare trebuie refăcute.",
+   "La matrice uiți să aduni colțul scăzut de două ori.",
+   "Creezi un vector de frecvență pentru valori foarte mari."
   ],
   "exercises": [
    {
-    "q": "Pentru v = [1,2,3,4], care e sp?",
-    "a": "[0, 1, 3, 6, 10]."
+    "q": "Construiește sumele parțiale pentru [4, -1, 3].",
+    "a": "[0, 4, 3, 6]"
    },
    {
-    "q": "Suma pe [1, 2] pentru același v?",
-    "a": "sp[3] - sp[1] = 5."
+    "q": "Folosind lista anterioară, cât este suma pozițiilor 1-2?",
+    "a": "s[3] - s[1] = 6 - 4 = 2"
    },
    {
-    "q": "Ce complexitate are construirea sp?",
-    "a": "O(n)."
+    "q": "Scrie o funcție care returnează suma maximă a k elemente consecutive, cu sume parțiale.",
+    "a": "def smax(v, k):\n    s = [0]\n    for x in v:\n        s.append(s[-1] + x)\n    return max(s[i + k] - s[i] for i in range(len(v) - k + 1))"
    },
    {
-    "q": "Câte întrebări pe secundă suportă metoda?",
-    "a": "Milioane, fiecare e O(1)."
+    "q": "Cum afli rapid câte numere pare sunt într-o secvență?",
+    "a": "Construiești sumele parțiale ale listei [1 if x % 2 == 0 else 0 for x in v]."
    },
    {
-    "q": "Când nu e potrivit vectorul de frecvență?",
-    "a": "Când valorile sunt foarte mari sau negative fără deplasare."
+    "q": "Ce valori rezultă din aplica(5, [(0, 4, 1), (2, 3, 5)])?",
+    "a": "[1, 1, 6, 6, 1]"
+   },
+   {
+    "q": "Merge ideea și pentru maximul unei secvențe?",
+    "a": "Nu. Din maximul primelor dr + 1 elemente nu putem „scădea” primele st. Funcționează pentru operații care se pot anula, ca adunarea."
    }
   ],
   "faq": [
    {
-    "q": "Cum calculez suma pe intervalul [st, dr] cu sume parțiale?",
-    "a": "Cu s[i] = suma primelor i elemente, suma este s[dr + 1] - s[st] (indici de la 0)."
+    "q": "Ce câștig dacă am o singură întrebare?",
+    "a": "Nimic. Construirea costă la fel ca suma directă. Metoda merită pentru multe întrebări."
    },
    {
-    "q": "Când folosesc un vector de frecvență?",
-    "a": "Când valorile sunt numere mici, într-un interval cunoscut, de exemplu cifre sau note."
+    "q": "Pot face produse parțiale?",
+    "a": "Da, cu împărțire în loc de scădere, dar numai dacă niciun element nu este 0."
    },
    {
-    "q": "Ce câștig față de calculul direct?",
-    "a": "După o pregătire în O(n), fiecare întrebare primește răspuns în O(1) în loc de O(n)."
+    "q": "De ce are lista n + 1 elemente?",
+    "a": "Ca să existe și suma primelor 0 elemente. Astfel formula este aceeași pentru orice început."
+   },
+   {
+    "q": "Unde se mai folosește vectorul de diferențe?",
+    "a": "La numărul maxim de intervale suprapuse, la rezervări pe zile, la traficul pe ore."
    }
   ],
   "related": [
    {
+    "to": "/invata/eficienta-si-sume-partiale/o-singura-parcurgere",
+    "label": "Probleme rezolvate într-o singură parcurgere"
+   },
+   {
+    "to": "/invata/eficienta-si-sume-partiale/complexitatea-algoritmilor",
+    "label": "Complexitatea algoritmilor"
+   },
+   {
     "to": "/invata/liste-organizare/liste-de-frecvente",
-    "label": "Liste de frecvențe, pentru clasa a IX-a"
+    "label": "Clasa a IX-a: liste de frecvențe"
+   }
+  ]
+ },
+ {
+  "slug": "o-singura-parcurgere",
+  "chapterSlug": "eficienta-si-sume-partiale",
+  "title": "Algoritmi cu o singură parcurgere: Kadane, fereastra glisantă, element majoritar",
+  "description": "Cum rezolvi în O(n) probleme care par să ceară două bucle: secvența de sumă maximă, fereastra glisantă, elementul majoritar și puterea rapidă.",
+  "intro": [
+   "Unele probleme par să ceară verificarea tuturor secvențelor, adică O(n²) sau mai mult. O observație bună le reduce la o singură parcurgere.",
+   "Secretul este să alegem ce informație păstrăm la fiecare pas. Lecția prezintă patru tehnici folosite des la concursuri și la Bacalaureat."
+  ],
+  "sections": [
+   {
+    "title": "Secvența de sumă maximă: ideea lui Kadane",
+    "paragraphs": [
+     "Căutăm cea mai mare sumă a unor elemente consecutive, cel puțin unul. Păstrăm în curent cea mai mare sumă a unei secvențe care se termină exact la poziția curentă.",
+     "Pentru elementul x sunt două variante: continuăm secvența anterioară, curent + x, sau începem una nouă, x. Alegem maximul. Răspunsul este cel mai mare curent întâlnit. Figura 1 urmărește valorile."
+    ],
+    "figure": {
+     "src": "/images/lectii/kadane-pasi.svg",
+     "alt": "Pentru -2, 3, -1, 4, -5, 2, valorile curent sunt -2, 3, 2, 6, 1, 3, iar maximul devine 6.",
+     "caption": "Figura 1. Dacă suma anterioară este negativă, începem o secvență nouă.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def kadane(v):\n    curent = maxim = v[0]\n    for x in v[1:]:\n        curent = max(x, curent + x)\n        maxim = max(maxim, curent)\n    return maxim\n\nprint(kadane([-2, 3, -1, 4, -5, 2]), kadane([-7, -3, -9]))",
+    "output": "6 -3"
+   },
+   {
+    "title": "Pozițiile secvenței",
+    "paragraphs": [
+     "Pentru capete reținem unde a început secvența curentă. Când începem una nouă, inceput devine poziția curentă. Când găsim un maxim mai bun, salvăm începutul și sfârșitul.",
+     "La sume egale se păstrează prima secvență găsită, deoarece comparația cu maximul este strictă."
+    ],
+    "code": "def kadane(v):\n    curent = maxim = v[0]\n    inceput = st = dr = 0\n    for i in range(1, len(v)):\n        if curent < 0:\n            curent = v[i]\n            inceput = i\n        else:\n            curent += v[i]\n        if curent > maxim:\n            maxim, st, dr = curent, inceput, i\n    return maxim, st, dr\n\nprint(kadane([2, -8, 3, -2, 4, -10, 5]))\nprint(kadane([-7, -3, -9]))",
+    "output": "(5, 2, 4)\n(-3, 1, 1)"
+   },
+   {
+    "title": "Greșeala de evitat: maximul inițializat cu 0",
+    "paragraphs": [
+     "Dacă pornim cu maxim = 0, pentru o listă cu toate elementele negative obținem 0, deși nicio secvență nevidă nu are suma 0.",
+     "Unele enunțuri permit secvența vidă. Atunci 0 este corect. Citește cu atenție."
+    ],
+    "warning": "Rezultat greșit: suma maximă a unei secvențe nevide este -3. Pornește de la v[0].",
+    "code": "# PROGRAM GREȘIT\ndef kadane(v):\n    curent = maxim = 0    # GREȘIT pentru liste cu numere negative\n    for x in v:\n        curent = max(x, curent + x)\n        maxim = max(maxim, curent)\n    return maxim\n\nprint(kadane([-7, -3, -9]))",
+    "output": "0"
+   },
+   {
+    "title": "Fereastra glisantă de lungime fixă",
+    "paragraphs": [
+     "Pentru secvențe de lungime k, suma următoarei ferestre se obține din cea curentă: adăugăm elementul care intră și îl scădem pe cel care iese. Fiecare pas costă O(1).",
+     "Aceeași idee merge pentru numărul de vocale, media pe k zile sau numărul de valori distincte, dacă actualizăm un dicționar de frecvențe."
+    ],
+    "code": "def distincte(v, k):\n    f = {}\n    R = []\n    for i, x in enumerate(v):\n        f[x] = f.get(x, 0) + 1\n        if i >= k:\n            y = v[i - k]\n            f[y] -= 1\n            if f[y] == 0:\n                del f[y]\n        if i >= k - 1:\n            R.append(len(f))\n    return R\n\nprint(distincte([1, 2, 1, 3, 3, 3], 3))",
+    "output": "[2, 3, 2, 1]"
+   },
+   {
+    "title": "Fereastra glisantă de lungime variabilă",
+    "paragraphs": [
+     "Căutăm cea mai lungă secvență fără elemente repetate. Fereastra are două capete. Capătul drept avansează la fiecare pas. Dacă apare o repetare, capătul stâng sare imediat după apariția anterioară a valorii.",
+     "Capătul stâng nu se întoarce niciodată, de aceea folosim max. Fiecare element intră o dată în fereastră, deci algoritmul este O(n) în medie."
+    ],
+    "code": "def fara_repetari(s):\n    ultima = {}\n    st = lung = 0\n    for dr, c in enumerate(s):\n        if c in ultima:\n            st = max(st, ultima[c] + 1)\n        ultima[c] = dr\n        lung = max(lung, dr - st + 1)\n    return lung\n\nprint(fara_repetari(\"abcabcbb\"), fara_repetari(\"abba\"), fara_repetari(\"aaaa\"), fara_repetari(\"\"))",
+    "output": "3 2 1 0"
+   },
+   {
+    "title": "Greșeala de evitat: capătul stâng care se întoarce",
+    "paragraphs": [
+     "În „abba”, la ultimul a, apariția anterioară este pe poziția 0. Fără max, st ar deveni 1, deși fereastra începea deja la 2. Secvența „bba” ar fi considerată corectă.",
+     "Condiția max(st, ...) garantează că fereastra se deplasează numai înainte."
+    ],
+    "warning": "Rezultat greșit: corect este 2. Scrie st = max(st, ultima[c] + 1).",
+    "code": "# PROGRAM GREȘIT\ndef fara_repetari(s):\n    ultima = {}\n    st = lung = 0\n    for dr, c in enumerate(s):\n        if c in ultima:\n            st = ultima[c] + 1    # GREȘIT: st se poate întoarce\n        ultima[c] = dr\n        lung = max(lung, dr - st + 1)\n    return lung\n\nprint(fara_repetari(\"abba\"))",
+    "output": "3"
+   },
+   {
+    "title": "Elementul majoritar",
+    "paragraphs": [
+     "Un element este majoritar dacă apare de mai mult de n/2 ori. Cu dicționar de frecvențe rezolvăm în O(n) timp și O(n) memorie. Algoritmul lui Boyer și Moore folosește numai două variabile.",
+     "Ținem un candidat și un scor. Când scorul este 0, elementul curent devine candidat. Un element egal crește scorul, unul diferit îl scade. Fiecare element diferit anulează câte unul majoritar, dar cele majoritare sunt mai multe decât toate celelalte la un loc.",
+     "La final verificăm candidatul printr-o a doua parcurgere, deoarece lista poate să nu aibă element majoritar."
+    ],
+    "code": "def majoritar(v):\n    scor = 0\n    candidat = None\n    for x in v:\n        if scor == 0:\n            candidat = x\n        scor += 1 if x == candidat else -1\n    if v.count(candidat) > len(v) // 2:\n        return candidat\n    return None\n\nprint(majoritar([3, 1, 3, 3, 2, 3]), majoritar([1, 2, 1, 2]), majoritar([]))",
+    "output": "3 None None"
+   },
+   {
+    "title": "Două valori extreme deodată",
+    "paragraphs": [
+     "Pentru cele mai mari două valori distincte nu este nevoie de sortare. Păstrăm m1 și m2 și actualizăm la fiecare element: dacă depășește m1, vechiul m1 devine m2.",
+     "Condiția x != m1 elimină duplicatele maximului. Dacă nu există două valori distincte, m2 rămâne None. Timp O(n), memorie O(1)."
+    ],
+    "code": "def doua_maxime(v):\n    m1 = m2 = None\n    for x in v:\n        if m1 is None or x > m1:\n            m1, m2 = x, m1\n        elif x != m1 and (m2 is None or x > m2):\n            m2 = x\n    return m1, m2\n\nprint(doua_maxime([4, 9, 2, 9, 7]), doua_maxime([5, 5]), doua_maxime([-3, -8]))",
+    "output": "(9, 7) (5, None) (-3, -8)"
+   },
+   {
+    "title": "Ridicarea la putere, iterativ, modulo m",
+    "paragraphs": [
+     "Scriem exponentul în baza 2 și ridicăm baza la pătrat la fiecare pas. Când cifra binară curentă este 1, înmulțim rezultatul cu puterea curentă. Sunt cel mult 2 · (⌊log₂ n⌋ + 1) înmulțiri.",
+     "Dacă se cere numai restul la împărțirea cu m, aplicăm % m după fiecare înmulțire. Restul final nu se schimbă, iar numerele rămân mici. Python are aceeași operație gata făcută: pow(a, n, m)."
+    ],
+    "code": "def putere(a, n, m):\n    r = 1 % m\n    a %= m\n    while n > 0:\n        if n % 2 == 1:\n            r = r * a % m\n        a = a * a % m\n        n //= 2\n    return r\n\nM = 1000000007\nprint(putere(2, 10, M), putere(3, 10 ** 18, M) == pow(3, 10 ** 18, M))\nprint(putere(7, 2026, 10))",
+    "output": "1024 True\n9"
+   },
+   {
+    "title": "Cum descrii eficiența la un test",
+    "paragraphs": [
+     "Un răspuns complet are trei părți: ce păstrăm în timpul parcurgerii, de câte ori prelucrăm fiecare element și câtă memorie folosim.",
+     "Exemplu pentru Kadane: „Parcurg lista o singură dată și rețin cea mai mare sumă a unei secvențe care se termină la elementul curent, precum și maximul întâlnit. Fiecare element este prelucrat o dată, deci timpul este O(n). Folosesc două variabile, deci memoria suplimentară este O(1).”"
+    ]
+   },
+   {
+    "title": "Exemplu rezolvat: urmărirea lui Kadane",
+    "paragraphs": [
+     "Lista este [4, -6, 3, 5, -2]. Valorile curent sunt: 4, apoi max(-6, -2) = -2, max(3, 1) = 3, 8, 6.",
+     "Maximul este 8, pentru secvența 3, 5."
+    ],
+    "code": "v = [4, -6, 3, 5, -2]\ncurent = maxim = v[0]\nfor x in v[1:]:\n    curent = max(x, curent + x)\n    maxim = max(maxim, curent)\n    print(curent, end=\" \")\nprint(\"| maxim:\", maxim)",
+    "output": "-2 3 8 6 | maxim: 8"
+   }
+  ],
+  "pitfalls": [
+   "Inițializezi maximul cu 0.",
+   "Recalculezi suma ferestrei de la început.",
+   "Lași capătul stâng al ferestrei să se întoarcă.",
+   "Uiți verificarea finală la elementul majoritar.",
+   "Sortezi lista când o parcurgere este suficientă.",
+   "Aplici % m numai la final și lucrezi cu numere uriașe."
+  ],
+  "exercises": [
+   {
+    "q": "Ce returnează kadane([1, -3, 4, -1, 2])?",
+    "a": "5, pentru secvența 4, -1, 2."
+   },
+   {
+    "q": "Care este cea mai lungă secvență fără repetări din „programare”?",
+    "a": "„progra” are r de două ori. Cea mai lungă este „ogram”, cu 5 litere: o, g, r, a, m."
+   },
+   {
+    "q": "Scrie o funcție care returnează suma minimă a unei secvențe nevide.",
+    "a": "def suma_minima(v):\n    curent = minim = v[0]\n    for x in v[1:]:\n        curent = min(x, curent + x)\n        minim = min(minim, curent)\n    return minim"
+   },
+   {
+    "q": "Poate avea o listă două elemente majoritare?",
+    "a": "Nu. Fiecare ar trebui să apară de mai mult de n/2 ori, deci împreună ar depăși n."
+   },
+   {
+    "q": "Care este ultima cifră a lui 3¹⁰⁰?",
+    "a": "1, deoarece 3⁴ = 81 se termină în 1, iar 100 se împarte la 4."
+   },
+   {
+    "q": "Scrie o funcție care află lungimea celei mai lungi secvențe crescătoare de elemente consecutive.",
+    "a": "def crescatoare(v):\n    if not v:\n        return 0\n    lung = maxim = 1\n    for i in range(1, len(v)):\n        lung = lung + 1 if v[i] > v[i - 1] else 1\n        maxim = max(maxim, lung)\n    return maxim"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kadane sau Divide et Impera pentru suma maximă?",
+    "a": "Kadane este O(n) și mai scurt. Varianta Divide et Impera, O(n log n), este utilă pentru exersarea metodei."
+   },
+   {
+    "q": "Două parcurgeri înseamnă tot O(n)?",
+    "a": "Da: 2n este O(n). Contează că nu depind una de alta."
+   },
+   {
+    "q": "Când folosesc fereastra variabilă?",
+    "a": "Când o condiție adevărată pentru o secvență rămâne adevărată și pentru secvențele mai scurte din interiorul ei."
+   },
+   {
+    "q": "De ce este corect % m la fiecare pas?",
+    "a": "Restul unui produs depinde numai de resturile factorilor."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/eficienta-si-sume-partiale/sume-partiale-si-vectori-de-frecventa",
+    "label": "Sume parțiale"
+   },
+   {
+    "to": "/invata/divide-et-impera/cautarea-binara-recursiva",
+    "label": "Suma maximă cu Divide et Impera"
+   },
+   {
+    "to": "/invata/recursivitate/recursivitate-prelucrari-numerice",
+    "label": "Puterea rapidă recursivă"
    }
   ]
  }

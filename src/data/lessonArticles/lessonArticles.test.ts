@@ -196,6 +196,17 @@ describe("lesson articles", () => {
       "cautarea-binara-recursiva · Greșeala de evitat: lipsa lui return",
       "cautarea-binara-recursiva · Greșeala de evitat: cazul care trece peste mijloc",
       "turnurile-din-hanoi · Greșeala de evitat: rolurile neschimbate",
+      "metoda-greedy · Greșeala de evitat: același algoritm pentru orice monede",
+      "selectarea-activitatilor · Greșeala de evitat: ora de început",
+      "selectarea-activitatilor · Greșeala de evitat: durata cea mai mică",
+      "problema-rucsacului-continua · Greșeala de evitat: criteriul câștigului total",
+      "problema-rucsacului-continua · Greșeala de evitat: metoda pentru forma 0-1",
+      "aplicatii-greedy · Greșeala de evitat: sortarea unei singure liste",
+      "aplicatii-greedy · Greșeala de evitat: colorarea hărților",
+      "complexitatea-algoritmilor · Greșeala de evitat: o parcurgere ascunsă în buclă",
+      "sume-partiale-si-vectori-de-frecventa · Greșeala de evitat: indicii decalați",
+      "o-singura-parcurgere · Greșeala de evitat: maximul inițializat cu 0",
+      "o-singura-parcurgere · Greșeala de evitat: capătul stâng care se întoarce",
     ]);
   });
 

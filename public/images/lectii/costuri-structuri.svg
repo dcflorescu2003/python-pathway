@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img">
+  <title>Costul operațiilor</title>
+  <desc>list față de set și dict</desc>
+  <rect x="0" y="0" width="720" height="430" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="133" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">operația</text>
+  <text x="364" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">listă</text>
+  <text x="591" y="34" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">set, dict</text>
+  <rect x="20" y="48" width="226" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="133" y="75" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">L[i], d[k]</text>
+  <rect x="254" y="48" width="220" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="364" y="75" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">O(1)</text>
+  <rect x="482" y="48" width="218" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="591" y="75" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">O(1) în medie</text>
+  <rect x="20" y="100" width="226" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="133" y="127" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">x in ...</text>
+  <rect x="254" y="100" width="220" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="364" y="127" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">O(n)</text>
+  <rect x="482" y="100" width="218" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="591" y="127" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">O(1) în medie</text>
+  <rect x="20" y="152" width="226" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="133" y="179" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">append, add</text>
+  <rect x="254" y="152" width="220" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="364" y="179" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">O(1)</text>
+  <rect x="482" y="152" width="218" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="591" y="179" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">O(1) în medie</text>
+  <rect x="20" y="204" width="226" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="133" y="231" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">insert(0, x)</text>
+  <rect x="254" y="204" width="220" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="364" y="231" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">O(n)</text>
+  <rect x="482" y="204" width="218" height="44" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="591" y="231" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-</text>
+  <rect x="20" y="256" width="226" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="133" y="283" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">pop(0)</text>
+  <rect x="254" y="256" width="220" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="364" y="283" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">O(n)</text>
+  <rect x="482" y="256" width="218" height="44" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="591" y="283" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">-</text>
+  <rect x="20" y="308" width="226" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="133" y="335" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">min, max, sum</text>
+  <rect x="254" y="308" width="220" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="364" y="335" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">O(n)</text>
+  <rect x="482" y="308" width="218" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="591" y="335" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">O(n)</text>
+  <rect x="20" y="360" width="226" height="44" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="133" y="387" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">sorted</text>
+  <rect x="254" y="360" width="220" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="364" y="387" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">O(n log n)</text>
+  <rect x="482" y="360" width="218" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="591" y="387" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">O(n log n)</text>
+  <text x="360" y="420" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">append este O(1) în medie, pentru multe adăugări la rând.</text>
+</svg>

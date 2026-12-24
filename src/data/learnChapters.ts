@@ -135,7 +135,7 @@ export const learnChapters: LearnChapter[] = [
     grade: 10,
     title: "Metoda Greedy",
     description:
-      "Metoda Greedy în Python: alegerea optimă la fiecare pas, selectarea activităților, restul în monede, exemple și contraexemple care arată când metoda greșește.",
+      "Metoda Greedy în Python: optim local, contraexemple, selectarea activităților, problema rucsacului în forma continuă, cuie, plute și suma maximă de produse.",
   },
   {
     slug: "eficienta-si-sume-partiale",
@@ -144,7 +144,7 @@ export const learnChapters: LearnChapter[] = [
     grade: 10,
     title: "Eficiența algoritmilor și sume parțiale",
     description:
-      "Complexitate timp și memorie, notația O, prelucrare din zbor pentru Bacalaureat, vectori de frecvență, sume parțiale, algoritmul lui Kadane și ridicarea la putere rapidă în Python.",
+      "Costul operațiilor pe structuri de date, complexitatea funcțiilor recursive, sume parțiale, vectori de frecvență, algoritmul lui Kadane, fereastra glisantă și puterea rapidă.",
   },
   {
     slug: "backtracking-programare-dinamica",

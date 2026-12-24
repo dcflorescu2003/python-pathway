@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>Schema metodei Greedy</title>
+  <desc>sortare, alegere, verificare</desc>
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="210" y="20" width="300" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="51" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">sortează candidații</text>
+  <path d="M360 72 L360 100 M365 89 L360 100 L355 89" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="210" y="106" width="300" height="50" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="137" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">ia următorul candidat</text>
+  <path d="M360 158 L360 186 M365 175 L360 186 L355 175" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="230" y="192" width="260" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="225" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#ffb84d" text-anchor="middle">se potrivește?</text>
+  <path d="M228 219 L176 260 M188 257 L176 260 L181 249" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="180" y="232" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">da</text>
+  <path d="M492 219 L544 260 M539 249 L544 260 L532 257" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="540" y="232" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">nu</text>
+  <rect x="50" y="266" width="230" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="165" y="298" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">adaugă-l în soluție</text>
+  <rect x="440" y="266" width="230" height="54" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="555" y="298" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">respinge-l definitiv</text>
+  <path d="M40 293 L20 293" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M20 293 L20 131" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M20 131 L204 131 M193 126 L204 131 L193 136" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M680 293 L700 293" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M700 293 L700 131" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M700 131 L516 131 M527 136 L516 131 L527 126" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M40 293 L50 293" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M670 293 L680 293" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="360" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Se oprește când nu mai sunt candidați. Nicio alegere nu se anulează.</text>
+</svg>

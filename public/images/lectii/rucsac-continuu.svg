@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>Rucsacul continuu, 50 kg</title>
+  <desc>cafea 10, orez 20, făină 20 din 30</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="24" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="start">rucsac, 50 kg</text>
+  <rect x="24" y="56" width="130" height="76" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="89" y="87" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">cafea</text>
+  <text x="89" y="114" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">10 kg</text>
+  <rect x="160" y="56" width="262" height="76" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="291" y="87" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">orez</text>
+  <text x="291" y="114" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">20 kg</text>
+  <rect x="428" y="56" width="262" height="76" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="559" y="87" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">făină</text>
+  <text x="559" y="114" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">20 kg</text>
+  <text x="89" y="160" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">6 pe kg</text>
+  <text x="89" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">câștig 60</text>
+  <text x="291" y="160" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">5 pe kg</text>
+  <text x="291" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">câștig 100</text>
+  <text x="559" y="160" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">4 pe kg</text>
+  <text x="559" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">câștig 80</text>
+  <rect x="428" y="214" width="262" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="559" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">făină: 20 kg luate</text>
+  <text x="410" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#aeb4c8" text-anchor="end">din 30 kg</text>
+  <text x="180" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">total: 240</text>
+  <text x="360" y="302" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Ultimul produs este tăiat: din făină rămân 10 kg.</text>
+</svg>

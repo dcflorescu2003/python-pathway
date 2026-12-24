@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>Suma unui dreptunghi</title>
+  <desc>total - sus - stânga + colț</desc>
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="60" y="40" width="70" height="60" rx="4" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="130" y="40" width="200" height="60" rx="4" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="60" y="100" width="70" height="150" rx="4" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="130" y="100" width="200" height="150" rx="4" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="95" y="76" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">colț</text>
+  <text x="230" y="76" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">sus</text>
+  <text x="95" y="180" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">stânga</text>
+  <text x="230" y="182" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="30" font-weight="600" fill="#00e5a0" text-anchor="middle">D</text>
+  <text x="420" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="start">total</text>
+  <text x="420" y="128" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="start">- (colț + sus)</text>
+  <text x="420" y="172" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="start">- (colț + stânga)</text>
+  <text x="420" y="216" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="start">+ colț</text>
+  <text x="190" y="286" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">total = tot dreptunghiul</text>
+  <text x="500" y="264" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#00e5a0" text-anchor="middle">= D</text>
+  <text x="360" y="332" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">s[l2+1][c2+1] - s[l1][c2+1] - s[l2+1][c1] + s[l1][c1]</text>
+</svg>

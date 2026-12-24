@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Selectarea spectacolelor</title>
+  <desc>film, dans, balet, operă</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M140 40 L140 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="140" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">8</text>
+  <path d="M194 40 L194 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="194" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">9</text>
+  <path d="M248 40 L248 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="248" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">10</text>
+  <path d="M302 40 L302 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="302" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">11</text>
+  <path d="M356 40 L356 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="356" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">12</text>
+  <path d="M410 40 L410 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="410" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">13</text>
+  <path d="M464 40 L464 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="464" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">14</text>
+  <path d="M518 40 L518 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="518" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">15</text>
+  <path d="M572 40 L572 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="572" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">16</text>
+  <path d="M626 40 L626 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="626" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">17</text>
+  <path d="M680 40 L680 330" stroke="#2a2f44" stroke-width="1"/>
+  <text x="680" y="30" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">18</text>
+  <text x="125" y="73" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="end">film</text>
+  <rect x="140" y="48" width="108" height="38" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="194" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">8-10</text>
+  <text x="125" y="119" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="end">dans</text>
+  <rect x="248" y="94" width="108" height="38" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="302" y="118" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">10-12</text>
+  <text x="125" y="165" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="end">teatru</text>
+  <rect x="194" y="140" width="216" height="38" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="302" y="164" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">9-13</text>
+  <text x="125" y="211" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="end">balet</text>
+  <rect x="356" y="186" width="108" height="38" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="410" y="210" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">12-14</text>
+  <text x="125" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="end">concert</text>
+  <rect x="302" y="232" width="216" height="38" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="410" y="256" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">11-15</text>
+  <text x="125" y="303" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="end">operă</text>
+  <rect x="464" y="278" width="216" height="38" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="572" y="302" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">14-18</text>
+  <text x="360" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Rândurile sunt ordonate după ora de sfârșit.</text>
+  <text x="360" y="380" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Teatrul începe la 9, înainte ca filmul să se termine. Concertul se suprapune cu dansul.</text>
+</svg>
