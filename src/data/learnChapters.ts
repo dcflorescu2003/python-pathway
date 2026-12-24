@@ -198,6 +198,6 @@ export const learnChapters: LearnChapter[] = [
     grade: 11,
     title: "Programare dinamică",
     description:
-      "Programare dinamică în Python: stări și recurențe, problema scărilor, numărul minim de monede, drumuri în matrice, cel mai lung subșir crescător și problema rucsacului 0-1.",
+      "Programare dinamică în Python: stare și recurență, scări, monede, drumuri în matrice, subșir crescător, subșir comun, distanță de editare și rucsacul 0-1.",
   },
 ];

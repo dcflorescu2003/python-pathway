@@ -102,9 +102,9 @@ export const extraTheories: ChapterTheory[] = [
           "Programarea dinamică rezolvă o problemă mare combinând soluțiile unor subprobleme mai mici, care se repetă. Fiecare subproblemă se rezolvă o singură dată, iar rezultatul se păstrează într-un tablou.\n\nPașii de lucru sunt mereu aceiași:\n1. Definim starea: ce înseamnă exact dp[i] sau dp[i][j].\n2. Scriem recurența: cum se obține o stare din stări deja calculate.\n3. Stabilim cazurile de bază.\n4. Alegem ordinea de calcul, astfel încât stările necesare să fie deja calculate.\n5. Dacă se cere, reconstituim soluția (nu doar valoarea optimă).\n\nMetoda se aplică atunci când soluția optimă se construiește din soluții optime ale subproblemelor (substructură optimă).",
       },
       {
-        title: "Programarea dinamică: subprobleme refolosite",
+        title: "Problema scărilor",
         content:
-          "Programarea dinamică se aplică problemelor de optim în care aceleași subprobleme apar de multe ori. În loc să le recalculăm, le rezolvăm o singură dată și păstrăm rezultatele într-un tablou.\n\nEtapele:\n1. Definește starea: ce înseamnă dp[i]?\n2. Găsește relația de recurență: cum se obține dp[i] din valori mai mici?\n3. Stabilește cazurile inițiale.\n4. Calculează în ordinea corectă (de jos în sus).\n\nExemplu: un robot urcă o scară cu n trepte, câte 1 sau 2 deodată. În câte moduri ajunge sus? Pe treapta i poate veni doar de pe i-1 sau de pe i-2, deci dp[i] = dp[i-1] + dp[i-2].",
+          "Un robot urcă o scară cu n trepte, câte 1 sau 2 deodată. În câte moduri ajunge sus?\n\nStarea: dp[i] = numărul modurilor de a ajunge pe treapta i.\nRecurența: pe treapta i poate veni doar de pe i-1 sau de pe i-2, deci dp[i] = dp[i-1] + dp[i-2].\nCaz de bază: dp[0] = 1.\n\nFiecare valoare este calculată o singură dată, deci complexitatea este O(n).",
         code: "def moduri_scara(n):\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    for i in range(1, n + 1):\n        dp[i] = dp[i - 1] + (dp[i - 2] if i >= 2 else 0)\n    return dp[n]\n\nprint(moduri_scara(10))   # 89",
       },
       {

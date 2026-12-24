@@ -246,6 +246,12 @@ describe("lesson articles", () => {
       "liste-dublu-inlantuite-si-circulare · Greșeala de evitat: o singură legătură modificată",
       "aplicatie-biblioteca · Greșeala de evitat: starea schimbată înainte de verificare",
       "paradigme-de-programare · Greșeala de evitat: efectul ascuns",
+      "ideea-programarii-dinamice · Greșeala de evitat: decizia Greedy",
+      "probleme-pe-un-vector · Greșeala de evitat: poziții pare sau impare",
+      "drumuri-in-matrice · Greșeala de evitat: prima linie completată cu 1",
+      "cel-mai-lung-subsir-crescator · Greșeala de evitat: ultima valoare din L",
+      "cel-mai-lung-subsir-comun · Greșeala de evitat: indici amestecați",
+      "problema-rucsacului-0-1 · Greșeala de evitat: Greedy după raport",
     ]);
   });
 

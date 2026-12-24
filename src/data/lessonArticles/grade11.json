@@ -5895,5 +5895,1045 @@
     "label": "Subprograme și funcții"
    }
   ]
+ },
+ {
+  "slug": "ideea-programarii-dinamice",
+  "chapterSlug": "programare-dinamica-probleme-clasice",
+  "title": "Programarea dinamică în Python: stare, recurență, memoizare",
+  "description": "Ce este programarea dinamică, când se aplică, cum alegi starea și recurența și care este diferența dintre memoizare și tabelare.",
+  "intro": [
+   "Ce valoare are 1 + 1 + 1 + 1 + 1 + 1 + 1? Numeri și răspunzi 7. Dacă mai adaug un 1, nu numeri de la capăt: spui imediat 8, deoarece ai reținut rezultatul anterior.",
+   "Aceasta este ideea programării dinamice: rezolvăm fiecare subproblemă o singură dată și îi păstrăm rezultatul."
+  ],
+  "sections": [
+   {
+    "title": "Subproblemele care se repetă",
+    "paragraphs": [
+     "Funcția recursivă pentru șirul lui Fibonacci calculează de multe ori aceleași valori. Pentru f(5), valoarea f(3) este calculată de două ori, iar f(2) de trei ori.",
+     "Numărul apelurilor crește exponențial, deși există numai n + 1 valori diferite."
+    ],
+    "figure": {
+     "src": "/images/lectii/pd-fibonacci.svg",
+     "alt": "Arborele apelurilor pentru f(5): f(3) apare de două ori, f(2) de trei ori.",
+     "caption": "Figura 1. Portocaliu: apeluri care recalculează o valoare cunoscută.",
+     "width": 720,
+     "height": 390
+    },
+    "code": "apeluri = 0\n\ndef f(n):\n    global apeluri\n    apeluri += 1\n    return n if n < 2 else f(n - 1) + f(n - 2)\n\nfor n in (5, 10, 20, 25):\n    apeluri = 0\n    print(n, f(n), apeluri)",
+    "output": "5 5 15\n10 55 177\n20 6765 21891\n25 75025 242785"
+   },
+   {
+    "title": "Memoizarea: de sus în jos",
+    "paragraphs": [
+     "Păstrăm rezultatele într-un dicționar. Înainte de calcul verificăm dacă răspunsul există deja.",
+     "Fiecare valoare este calculată o singură dată, deci timpul devine O(n). Modulul functools oferă decoratorul cache, care face același lucru automat."
+    ],
+    "code": "from functools import cache\n\nmemo = {}\n\ndef f(n):\n    if n < 2:\n        return n\n    if n not in memo:\n        memo[n] = f(n - 1) + f(n - 2)\n    return memo[n]\n\n@cache\ndef g(n):\n    return n if n < 2 else g(n - 1) + g(n - 2)\n\nprint(f(80))\nprint(g(80) == f(80), len(memo))",
+    "output": "23416728348467685\nTrue 79"
+   },
+   {
+    "title": "Tabelarea: de jos în sus",
+    "paragraphs": [
+     "Pornim de la valorile cunoscute și completăm un vector în ordine crescătoare. Când calculăm d[i], valorile d[i - 1] și d[i - 2] sunt deja gata.",
+     "Nu folosim recursivitate, deci nu există limita de aproximativ 1000 de apeluri.",
+     "Dacă avem nevoie numai de ultimele două valori, păstrăm două variabile, iar memoria devine constantă."
+    ],
+    "code": "def f(n):\n    d = [0, 1] + [0] * n\n    for i in range(2, n + 1):\n        d[i] = d[i - 1] + d[i - 2]\n    return d[n]\n\ndef f2(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nprint([f(i) for i in range(11)])\nprint(f(80) == f2(80), len(str(f2(5000))))",
+    "output": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\nTrue 1045"
+   },
+   {
+    "title": "Când se aplică metoda",
+    "paragraphs": [
+     "Avem nevoie de două proprietăți. Prima: subproblemele se repetă. Dacă ele sunt mereu diferite, ca la sortarea prin interclasare, Divide et Impera este suficient.",
+     "A doua, pentru problemele de optim: soluția optimă se construiește din soluții optime ale subproblemelor. De exemplu, dacă drumul cel mai scurt de la A la C trece prin B, porțiunea de la A la B este și ea cea mai scurtă.",
+     "Metoda rezolvă și probleme de numărare, unde adunăm numărul soluțiilor subproblemelor."
+    ]
+   },
+   {
+    "title": "Pașii de rezolvare",
+    "paragraphs": [
+     "1. Definim starea printr-o propoziție completă: ce înseamnă exact d[i] sau d[i][j].",
+     "2. Scriem recurența: cum se obține o stare din stări mai mici. Ne întrebăm care a fost ultima decizie.",
+     "3. Stabilim cazurile de bază.",
+     "4. Alegem ordinea de calcul, astfel încât valorile necesare să fie gata.",
+     "5. Precizăm unde se află răspunsul: d[n], max(d) sau altă valoare.",
+     "6. Dacă se cere, reconstituim soluția."
+    ]
+   },
+   {
+    "title": "Un exemplu complet",
+    "paragraphs": [
+     "Un vector conține numere. Pornim de pe prima poziție și ajungem pe ultima, avansând cu 1 sau 2 poziții. Costul este suma valorilor pe care călcăm. Care este costul minim?",
+     "Starea: d[i] este costul minim al unui traseu care se termină pe poziția i. Ultimul pas vine de pe i - 1 sau de pe i - 2, deci d[i] = a[i] + min(d[i - 1], d[i - 2]). Cazurile de bază sunt d[0] = a[0] și d[1] = a[0] + a[1]. Răspunsul este d[n - 1]."
+    ],
+    "code": "def cost_minim(a):\n    d = [a[0]]\n    for i in range(1, len(a)):\n        if i == 1:\n            d.append(d[0] + a[1])\n        else:\n            d.append(a[i] + min(d[i - 1], d[i - 2]))\n    return d\n\nd = cost_minim([2, 7, 3, 9, 1, 4])\nprint(d, d[-1])",
+    "output": "[2, 9, 5, 14, 6, 10] 10"
+   },
+   {
+    "title": "Reconstituirea soluției",
+    "paragraphs": [
+     "Valoarea optimă nu spune și drumul. Pornim de la final și întrebăm din ce stare am venit: din poziția anterioară cu valoarea d mai mică.",
+     "O altă metodă este să reținem, pentru fiecare stare, decizia luată."
+    ],
+    "code": "a = [2, 7, 3, 9, 1, 4]\nd = [2, 9, 5, 14, 6, 10]\ni = len(a) - 1\npozitii = [i]\nwhile i > 0:\n    if i == 1 or d[i - 1] <= d[i - 2]:\n        i -= 1\n    else:\n        i -= 2\n    pozitii.append(i)\npozitii.reverse()\nprint(pozitii, [a[i] for i in pozitii], sum(a[i] for i in pozitii))",
+    "output": "[0, 2, 4, 5] [2, 3, 1, 4] 10"
+   },
+   {
+    "title": "Greșeala de evitat: decizia Greedy",
+    "paragraphs": [
+     "Pare firesc să alegem la fiecare pas poziția cu valoarea mai mică. Alegerea locală poate duce însă într-o zonă scumpă."
+    ],
+    "warning": "Rezultatul nu este minim: traseul 1, 3, 100, 1 costă 105. Programarea dinamică îl găsește, deoarece compară toate variantele.",
+    "code": "# PROGRAM GREȘIT\ndef greedy(a):\n    i, cost = 0, a[0]\n    while i < len(a) - 1:\n        if i + 2 < len(a) and a[i + 2] < a[i + 1]:\n            i += 2\n        else:\n            i += 1    # GREȘIT: decide numai după valoarea imediată\n        cost += a[i]\n    return cost\n\nprint(greedy([1, 3, 4, 100, 100, 1]))",
+    "output": "109"
+   },
+   {
+    "title": "Comparație cu celelalte metode",
+    "paragraphs": [
+     "Backtracking generează toate soluțiile posibile și este lent când sunt multe. Greedy ia o singură decizie la fiecare pas și este rapid, dar corect numai pentru unele probleme.",
+     "Programarea dinamică ia în calcul toate deciziile, dar rezolvă fiecare subproblemă o singură dată. Costul este memoria pentru tabel.",
+     "Complexitatea se estimează prin numărul stărilor înmulțit cu numărul deciziilor pentru fiecare stare."
+    ]
+   },
+   {
+    "title": "O problemă rezolvată: drumul prin toate variantele",
+    "paragraphs": [
+     "Verificăm cost_minim cu forță brută: pentru vectori mici generăm toate traseele. O asemenea comparație descoperă rapid o recurență greșită."
+    ],
+    "code": "import random\nfrom functools import cache\n\ndef pd(a):\n    d = [a[0]]\n    for i in range(1, len(a)):\n        d.append(a[i] + (d[0] if i == 1 else min(d[i - 1], d[i - 2])))\n    return d[-1]\n\ndef brut(a, i=0):\n    if i == len(a) - 1:\n        return a[i]\n    return a[i] + min(brut(a, j) for j in (i + 1, i + 2) if j < len(a))\n\nrandom.seed(7)\nteste = [[random.randint(-9, 9) for _ in range(random.randint(1, 10))] for _ in range(300)]\nprint(all(pd(a) == brut(a) for a in teste))\nprint(pd([1, 3, 4, 100, 100, 1]))",
+    "output": "True\n105"
+   },
+   {
+    "title": "Exemplu rezolvat: definim starea",
+    "paragraphs": [
+     "Problema: în câte moduri putem acoperi un dreptunghi 2 × n cu piese 2 × 1, așezate orizontal sau vertical?",
+     "Starea: d[i] este numărul acoperirilor pentru lungimea i. Privim ultima coloană: este acoperită de o piesă verticală, și rămâne lungimea i - 1, sau de două piese orizontale, și rămâne i - 2.",
+     "Recurența: d[i] = d[i - 1] + d[i - 2], cu d[0] = 1 și d[1] = 1. Pentru n = 5 obținem 8."
+    ],
+    "code": "d = [1, 1]\nfor i in range(2, 11):\n    d.append(d[i - 1] + d[i - 2])\nprint(d)",
+    "output": "[1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]"
+   }
+  ],
+  "pitfalls": [
+   "Nu scrii în cuvinte ce înseamnă d[i].",
+   "Uiți un caz de bază sau îl inițializezi greșit.",
+   "Calculezi o stare înaintea celor de care depinde.",
+   "Dai drept răspuns d[n] când soluția este max(d).",
+   "Folosești Greedy fără să verifici corectitudinea.",
+   "Aștepți un câștig din memoizare când subproblemele nu se repetă."
+  ],
+  "exercises": [
+   {
+    "q": "Câte valori diferite calculează f(30) cu memoizare, cu cazurile de bază incluse?",
+    "a": "31"
+   },
+   {
+    "q": "Vectorul este 5, 1, 2. Care este costul minim al traseului din lecție?",
+    "a": "7: pozițiile 0 și 2."
+   },
+   {
+    "q": "Ce memorie este necesară pentru f(n), dacă păstrăm numai ultimele două valori?",
+    "a": "Constantă, O(1), dacă nu luăm în calcul mărimea numerelor."
+   },
+   {
+    "q": "În câte moduri acoperim dreptunghiul 2 × 6 cu piese 2 × 1?",
+    "a": "13"
+   },
+   {
+    "q": "Scrie varianta cu memoizare pentru t(n) = t(n - 1) + t(n - 2) + t(n - 3), cu t(0) = 0, t(1) = 0, t(2) = 1.",
+    "a": "from functools import cache\n\n@cache\ndef t(n):\n    if n < 3:\n        return n // 2\n    return t(n - 1) + t(n - 2) + t(n - 3)"
+   },
+   {
+    "q": "De ce nu ajută memoizarea la căutarea binară?",
+    "a": "Subproblemele nu se repetă: fiecare interval apare o singură dată."
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce se numește dinamică?",
+    "a": "Numele a fost ales de Richard Bellman în anii 1950 și nu are legătură cu alocarea dinamică a memoriei."
+   },
+   {
+    "q": "Memoizare sau tabelare?",
+    "a": "Memoizarea este ușor de scris din recurență. Tabelarea evită recursivitatea și permite reducerea memoriei."
+   },
+   {
+    "q": "Este cerută la admitere?",
+    "a": "Depinde de facultate și de an. Verifică programa oficială a concursului."
+   },
+   {
+    "q": "De unde încep la o problemă nouă?",
+    "a": "De la ultima decizie: ce s-a întâmplat chiar înainte de starea finală?"
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/programare-dinamica-probleme-clasice/probleme-pe-un-vector",
+    "label": "Scări, vecini, monede"
+   },
+   {
+    "to": "/simulatoare/programare-dinamica-fibonacci",
+    "label": "Simulator: Fibonacci"
+   },
+   {
+    "to": "/invata/greedy-divide-et-impera",
+    "label": "Metoda Greedy"
+   }
+  ]
+ },
+ {
+  "slug": "probleme-pe-un-vector",
+  "chapterSlug": "programare-dinamica-probleme-clasice",
+  "title": "Problema scărilor, suma fără vecini și monedele în Python",
+  "description": "Trei probleme clasice de programare dinamică pe un vector: numărarea urcărilor, suma maximă fără elemente vecine și numărul minim de monede.",
+  "intro": [
+   "Începem cu probleme în care starea depinde de un singur număr. Fiecare arată alt tip de cerință: numărare, maxim și minim."
+  ],
+  "sections": [
+   {
+    "title": "Problema scărilor",
+    "paragraphs": [
+     "Urcăm o scară cu n trepte, câte una sau câte două odată. În câte moduri putem ajunge sus?",
+     "Starea: d[i] este numărul modurilor de a ajunge pe treapta i. Ultimul pas a pornit de pe i - 1 sau de pe i - 2, deci d[i] = d[i - 1] + d[i - 2].",
+     "Cazul de bază este d[0] = 1: există un singur mod de a rămâne jos, cel fără niciun pas."
+    ],
+    "code": "def scari(n):\n    d = [1, 1] + [0] * n\n    for i in range(2, n + 1):\n        d[i] = d[i - 1] + d[i - 2]\n    return d[n]\n\nprint([scari(n) for n in range(1, 11)])",
+    "output": "[1, 2, 3, 5, 8, 13, 21, 34, 55, 89]"
+   },
+   {
+    "title": "Pași permiși oarecare",
+    "paragraphs": [
+     "Dacă pașii permiși sunt într-o listă, adunăm d[i - p] pentru fiecare pas p mai mic sau egal cu i.",
+     "Numărăm șiruri de pași: 1 + 2 și 2 + 1 sunt moduri diferite."
+    ],
+    "code": "def scari(n, pasi):\n    d = [1] + [0] * n\n    for i in range(1, n + 1):\n        d[i] = sum(d[i - p] for p in pasi if p <= i)\n    return d[n]\n\nprint(scari(4, [1, 2]), scari(4, [1, 2, 3]), scari(5, [2, 4]))",
+    "output": "5 7 0"
+   },
+   {
+    "title": "Suma maximă fără elemente vecine",
+    "paragraphs": [
+     "Alegem elemente dintr-un vector, dar nu două de pe poziții vecine. Care este suma maximă? Este permis să nu alegem nimic, cu suma 0.",
+     "Starea: d[i] este suma maximă folosind numai primele i elemente. Al i-lea element, a[i - 1], este lăsat, cu suma d[i - 1], sau este ales, cu suma d[i - 2] + a[i - 1].",
+     "Recurența: d[i] = max(d[i - 1], d[i - 2] + a[i - 1]), cu d[0] = 0 și d[1] = max(0, a[0])."
+    ],
+    "code": "def fara_vecini(a):\n    d = [0] * (len(a) + 1)\n    for i in range(1, len(a) + 1):\n        ales = a[i - 1] + (d[i - 2] if i >= 2 else 0)\n        d[i] = max(d[i - 1], ales)\n    return d\n\nprint(fara_vecini([6, 7, 1, 3, 8, 2]))\nprint(fara_vecini([-3, -1])[-1])",
+    "output": "[0, 6, 7, 7, 10, 15, 15]\n0"
+   },
+   {
+    "title": "Ce elemente am ales?",
+    "paragraphs": [
+     "Mergem de la sfârșit spre început. Dacă d[i] este egal cu d[i - 1], elementul nu este necesar. Altfel a fost ales și sărim peste vecinul lui."
+    ],
+    "code": "a = [6, 7, 1, 3, 8, 2]\nd = [0, 6, 7, 7, 10, 15, 15]\nalese = []\ni = len(a)\nwhile i > 0:\n    if d[i] == d[i - 1]:\n        i -= 1\n    else:\n        alese.append(a[i - 1])\n        i -= 2\nprint(alese[::-1], sum(alese))",
+    "output": "[7, 8] 15"
+   },
+   {
+    "title": "Greșeala de evitat: poziții pare sau impare",
+    "paragraphs": [
+     "O idee frecventă este să comparăm suma de pe pozițiile pare cu cea de pe pozițiile impare. Soluția optimă poate însă să sară peste două elemente consecutive."
+    ],
+    "warning": "Rezultat greșit: alegem 9 și 10, cu suma 19, sărind peste 1 și 2.",
+    "code": "# PROGRAM GREȘIT\ndef fara_vecini(a):\n    return max(sum(a[::2]), sum(a[1::2]))    # GREȘIT: numai două variante\n\nprint(fara_vecini([9, 1, 2, 10]))",
+    "output": "11"
+   },
+   {
+    "title": "Numărul minim de monede",
+    "paragraphs": [
+     "Avem monede de valori date, din fiecare oricâte. Plătim suma s cu un număr minim de monede.",
+     "Starea: d[s] este numărul minim pentru suma s. Ultima monedă are valoarea m, deci înaintea ei am plătit s - m. Recurența: d[s] = 1 + minimul valorilor d[s - m], pentru monedele m cu m <= s.",
+     "Cazul de bază este d[0] = 0. Sumele care nu pot fi plătite rămân infinit.",
+     "Pentru monedele 1, 3, 4 și suma 6, Greedy alege 4 + 1 + 1, dar optimul este 3 + 3."
+    ],
+    "figure": {
+     "src": "/images/lectii/pd-monede.svg",
+     "alt": "Tabelul pentru monedele 1, 3, 4: sumele 0-6 și numărul minim de monede 0, 1, 2, 1, 1, 2, 2.",
+     "caption": "Figura 1. d[6] se obține din d[3], adăugând o monedă de 3.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def monede_minim(suma, monede):\n    d = [0] + [float(\"inf\")] * suma\n    for s in range(1, suma + 1):\n        for m in monede:\n            if m <= s:\n                d[s] = min(d[s], d[s - m] + 1)\n    return d\n\nprint(monede_minim(6, [1, 3, 4]))\nprint(monede_minim(7, [2, 4])[7])",
+    "output": "[0, 1, 2, 1, 1, 2, 2]\ninf"
+   },
+   {
+    "title": "Monedele folosite",
+    "paragraphs": [
+     "Reținem ultima monedă pentru fiecare sumă. Pornim de la suma cerută și scădem moneda reținută până ajungem la 0."
+    ],
+    "code": "def plata(suma, monede):\n    d = [0] + [float(\"inf\")] * suma\n    ultima = [0] * (suma + 1)\n    for s in range(1, suma + 1):\n        for m in monede:\n            if m <= s and d[s - m] + 1 < d[s]:\n                d[s] = d[s - m] + 1\n                ultima[s] = m\n    if d[suma] == float(\"inf\"):\n        return None\n    r = []\n    while suma > 0:\n        r.append(ultima[suma])\n        suma -= ultima[suma]\n    return r\n\nprint(plata(6, [1, 3, 4]), plata(63, [1, 10, 30, 40]), plata(3, [2]))",
+    "output": "[3, 3] [1, 1, 1, 30, 30] None"
+   },
+   {
+    "title": "În câte moduri putem plăti?",
+    "paragraphs": [
+     "Acum numărăm mulțimile de monede, nu ordinea lor: 1 + 3 și 3 + 1 sunt aceeași plată.",
+     "Pentru aceasta punem bucla după monede în exterior. După prelucrarea primelor monede, d[s] numără plățile care folosesc numai acele valori.",
+     "Dacă punem bucla după sume în exterior, numărăm șirurile ordonate, ca la problema scărilor."
+    ],
+    "code": "def plati(suma, monede):\n    d = [1] + [0] * suma\n    for m in monede:\n        for s in range(m, suma + 1):\n            d[s] += d[s - m]\n    return d[suma]\n\ndef siruri(suma, monede):\n    d = [1] + [0] * suma\n    for s in range(1, suma + 1):\n        d[s] = sum(d[s - m] for m in monede if m <= s)\n    return d[suma]\n\nprint(plati(4, [1, 3]), siruri(4, [1, 3]))\nprint(plati(100, [1, 5, 10, 50]))",
+    "output": "2 3\n158"
+   },
+   {
+    "title": "O problemă rezolvată: subsecvența de sumă maximă",
+    "paragraphs": [
+     "Căutăm o porțiune continuă, nevidă, cu suma maximă. Starea: d[i] este suma maximă a unei secvențe care se termină exact pe poziția i.",
+     "Secvența continuă pe cea anterioară sau începe din i: d[i] = max(a[i], d[i - 1] + a[i]). Răspunsul este max(d), nu ultima valoare. Este algoritmul lui Kadane."
+    ],
+    "code": "def secventa(a):\n    d = [a[0]]\n    for x in a[1:]:\n        d.append(max(x, d[-1] + x))\n    return d\n\nd = secventa([-2, 1, -3, 4, -1, 2, 1, -5, 4])\nprint(d)\nprint(max(d), max(secventa([-5, -2, -9])))",
+    "output": "[-2, 1, -2, 4, 3, 5, 6, 1, 5]\n6 -2"
+   },
+   {
+    "title": "Exemplu rezolvat: completăm tabelul",
+    "paragraphs": [
+     "Monedele sunt 2 și 5, iar suma este 8. Sumele 1 și 3 nu pot fi plătite. d[2] = 1, d[4] = 2, d[5] = 1, d[6] = 3, d[7] = 2.",
+     "Pentru 8: din d[6] obținem 4, iar d[3] este infinit. Deci avem nevoie de 4 monede de 2."
+    ],
+    "code": "d = [0] + [float(\"inf\")] * 8\nfor s in range(1, 9):\n    d[s] = min((d[s - m] + 1 for m in (2, 5) if m <= s), default=float(\"inf\"))\nprint(d)",
+    "output": "[0, inf, 1, inf, 2, 1, 3, 2, 4]"
+   }
+  ],
+  "pitfalls": [
+   "La scări, uiți d[0] = 1.",
+   "Confunzi numărarea șirurilor cu numărarea mulțimilor de monede.",
+   "Folosești indicele -1 din greșeală: d[i - 2] pentru i = 1 citește ultimul element.",
+   "Folosești Greedy pentru orice set de monede.",
+   "Afișezi inf în loc de un mesaj când suma nu poate fi plătită.",
+   "La subsecvența maximă returnezi ultima valoare, nu maximul."
+  ],
+  "exercises": [
+   {
+    "q": "În câte moduri urcăm 6 trepte, cu pași de 1 sau 2?",
+    "a": "13"
+   },
+   {
+    "q": "Care este suma maximă fără vecini pentru 5, 1, 1, 5?",
+    "a": "10"
+   },
+   {
+    "q": "Monedele sunt 1, 5, 8, iar suma este 10. Câte monede sunt necesare?",
+    "a": "2: 5 + 5."
+   },
+   {
+    "q": "În câte moduri plătim suma 5 cu monede de 1 și 2, fără să conteze ordinea?",
+    "a": "3"
+   },
+   {
+    "q": "Adaptează problema fără vecini pentru elemente așezate în cerc, cu cel puțin 2 elemente. Folosește funcția liniară pentru două vectori.",
+    "a": "def liniar(a):\n    x, y = 0, 0\n    for v in a:\n        x, y = y, max(y, x + v)\n    return y\n\ndef cerc(a):\n    return max(liniar(a[1:]), liniar(a[:-1]))"
+   },
+   {
+    "q": "Ce complexitate are numărul minim de monede?",
+    "a": "O(s · k), unde s este suma și k numărul tipurilor de monede."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Pot rezolva scările cu combinări?",
+    "a": "Da, dar recurența este mai simplă și se adaptează ușor la alți pași."
+   },
+   {
+    "q": "De ce apare Fibonacci atât de des?",
+    "a": "Orice recurență care adună ultimele două valori produce un șir de acest tip."
+   },
+   {
+    "q": "Ce fac dacă numărul monedelor este limitat?",
+    "a": "Problema devine asemănătoare cu rucsacul: ținem cont și de câte monede au fost folosite."
+   },
+   {
+    "q": "Greedy este corect pentru leii românești?",
+    "a": "Pentru valorile uzuale ale bancnotelor da, dar corectitudinea depinde de setul de valori."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/programare-dinamica-probleme-clasice/ideea-programarii-dinamice",
+    "label": "Ideea programării dinamice"
+   },
+   {
+    "to": "/simulatoare/numar-minim-de-monede",
+    "label": "Simulator: monede"
+   },
+   {
+    "to": "/simulatoare/suma-maxima-fara-vecini",
+    "label": "Simulator: fără vecini"
+   }
+  ]
+ },
+ {
+  "slug": "drumuri-in-matrice",
+  "chapterSlug": "programare-dinamica-probleme-clasice",
+  "title": "Drumuri într-o matrice în Python cu programare dinamică",
+  "description": "Numărul drumurilor cu obstacole, drumul de sumă maximă, reconstituirea traseului, triunghiul de numere și pătratul maxim.",
+  "intro": [
+   "Un robot pornește din colțul din stânga sus al unei matrice și ajunge în colțul din dreapta jos. Se deplasează numai la dreapta sau în jos. Întrebările sunt: câte drumuri are și care este cel mai bun?"
+  ],
+  "sections": [
+   {
+    "title": "De ce funcționează metoda",
+    "paragraphs": [
+     "Mutările merg numai la dreapta și în jos, deci nu putem reveni într-o celulă. Pentru a ajunge în (i, j), ultima mutare vine de sus, din (i - 1, j), sau din stânga, din (i, j - 1).",
+     "Dacă parcurgem matricea linie cu linie, ambele valori sunt deja calculate.",
+     "Dacă mutările ar fi permise în toate direcțiile, această ordine nu ar mai exista. Atunci folosim BFS sau Dijkstra."
+    ]
+   },
+   {
+    "title": "Numărul drumurilor",
+    "paragraphs": [
+     "Starea: d[i][j] este numărul drumurilor de la (0, 0) la (i, j). Recurența: d[i][j] = d[i - 1][j] + d[i][j - 1].",
+     "Pe prima linie și pe prima coloană există un singur drum. O celulă blocată are valoarea 0.",
+     "Fără obstacole, rezultatul este numărul combinărilor de n + m - 2 luate câte n - 1: alegem care mutări sunt în jos."
+    ],
+    "figure": {
+     "src": "/images/lectii/pd-drumuri.svg",
+     "alt": "Matricea numărului de drumuri 3 pe 4 cu obstacol în (1,1) și matricea sumelor maxime cu traseul.",
+     "caption": "Figura 1. Stânga: numărul drumurilor. Dreapta: sumele maxime și traseul optim.",
+     "width": 720,
+     "height": 360
+    },
+    "code": "from math import comb\n\ndef numar(a):\n    n, m = len(a), len(a[0])\n    d = [[0] * m for _ in range(n)]\n    for i in range(n):\n        for j in range(m):\n            if a[i][j] == 1:\n                continue\n            if i == 0 and j == 0:\n                d[i][j] = 1\n            else:\n                sus = d[i - 1][j] if i > 0 else 0\n                stanga = d[i][j - 1] if j > 0 else 0\n                d[i][j] = sus + stanga\n    return d\n\nprint(numar([[0] * 4 for _ in range(3)])[-1][-1], comb(5, 2))\nfor linie in numar([[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0]]):\n    print(*linie)",
+    "output": "10 10\n1 1 1 1\n1 0 1 2\n1 1 2 4"
+   },
+   {
+    "title": "Greșeala de evitat: prima linie completată cu 1",
+    "paragraphs": [
+     "Dacă punem 1 pe toată prima linie fără să verificăm obstacolele, numărăm drumuri care trec prin ziduri."
+    ],
+    "warning": "Rezultat greșit: există un singur drum. După un obstacol, restul primei linii are valoarea 0.",
+    "code": "# PROGRAM GREȘIT\na = [[0, 1, 0], [0, 0, 0]]\nn, m = 2, 3\nd = [[0] * m for _ in range(n)]\nfor j in range(m):\n    d[0][j] = 1    # GREȘIT: celulele de după obstacol nu pot fi atinse\nfor i in range(1, n):\n    d[i][0] = 1\n    for j in range(1, m):\n        if a[i][j] == 0:\n            d[i][j] = d[i - 1][j] + d[i][j - 1]\nprint(d[n - 1][m - 1])",
+    "output": "3"
+   },
+   {
+    "title": "Drumul de sumă maximă",
+    "paragraphs": [
+     "Fiecare celulă are o valoare. Starea: d[i][j] este suma maximă a unui drum care se termină în (i, j).",
+     "Recurența: d[i][j] = a[i][j] + max(d[i - 1][j], d[i][j - 1]). La margine există un singur vecin.",
+     "Nu înlocuim vecinul lipsă cu 0. Dacă valorile pot fi negative, 0 ar părea o variantă mai bună, deși nu există. Folosim minus infinit."
+    ],
+    "code": "def suma_maxima(a):\n    n, m = len(a), len(a[0])\n    d = [[0] * m for _ in range(n)]\n    for i in range(n):\n        for j in range(m):\n            if i == j == 0:\n                d[i][j] = a[i][j]\n                continue\n            sus = d[i - 1][j] if i > 0 else float(\"-inf\")\n            stanga = d[i][j - 1] if j > 0 else float(\"-inf\")\n            d[i][j] = a[i][j] + max(sus, stanga)\n    return d\n\nfor linie in suma_maxima([[3, 1, 2], [1, 5, 1], [4, 2, 6]]):\n    print(*linie)\nprint(suma_maxima([[1, -5], [-2, 4]])[-1][-1])",
+    "output": "3 4 6\n4 9 10\n8 11 17\n3"
+   },
+   {
+    "title": "Traseul",
+    "paragraphs": [
+     "Pornim din colțul final. La fiecare pas mergem spre vecinul cu valoarea d mai mare, sus sau stânga. La egalitate alegem în sus. La final inversăm lista."
+    ],
+    "code": "def traseu(d):\n    i, j = len(d) - 1, len(d[0]) - 1\n    r = [(i, j)]\n    while i > 0 or j > 0:\n        if j == 0 or i > 0 and d[i - 1][j] >= d[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n        r.append((i, j))\n    return r[::-1]\n\nprint(traseu([[3, 4, 6], [4, 9, 10], [8, 11, 17]]))",
+    "output": "[(0, 0), (0, 1), (1, 1), (2, 1), (2, 2)]"
+   },
+   {
+    "title": "Memorie mai puțină",
+    "paragraphs": [
+     "Pentru linia i folosim numai linia i - 1. Dacă nu reconstituim drumul, este suficient un singur vector.",
+     "Înainte de actualizare, d[j] conține valoarea de sus. d[j - 1] este deja actualizat și conține valoarea din stânga."
+    ],
+    "code": "def numar(n, m):\n    d = [1] * m\n    for _ in range(1, n):\n        for j in range(1, m):\n            d[j] += d[j - 1]\n    return d[-1]\n\nprint(numar(3, 4), numar(10, 10))",
+    "output": "10 48620"
+   },
+   {
+    "title": "Triunghiul de numere",
+    "paragraphs": [
+     "Pornim din vârf și coborâm pe fiecare linie, direct în jos sau în jos și la dreapta. Căutăm suma maximă până la bază.",
+     "Este mai simplu să calculăm de jos în sus. Pentru fiecare număr alegem cel mai bun dintre cele două rezultate de sub el. Nu mai avem cazuri speciale la margini, iar răspunsul se află în vârf."
+    ],
+    "code": "def triunghi(t):\n    d = t[-1][:]\n    for linie in reversed(t[:-1]):\n        d = [x + max(d[j], d[j + 1]) for j, x in enumerate(linie)]\n    return d[0]\n\nprint(triunghi([[7], [3, 8], [8, 1, 0], [2, 7, 4, 4], [4, 5, 2, 6, 5]]))",
+    "output": "30"
+   },
+   {
+    "title": "O problemă rezolvată: cel mai mare pătrat liber",
+    "paragraphs": [
+     "Matricea are 0 pentru teren liber și 1 pentru obstacol. Căutăm latura maximă a unui pătrat format numai din celule libere.",
+     "Starea: d[i][j] este latura celui mai mare pătrat liber cu colțul din dreapta jos în (i, j). Recurența: d[i][j] = 1 + min(d[i - 1][j], d[i][j - 1], d[i - 1][j - 1]).",
+     "Un pătrat de latură k se sprijină pe trei pătrate de latură k - 1. Cel mai mic dintre ele limitează rezultatul."
+    ],
+    "code": "def patrat(a):\n    n, m = len(a), len(a[0])\n    d = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1][j - 1] == 0:\n                d[i][j] = 1 + min(d[i - 1][j], d[i][j - 1], d[i - 1][j - 1])\n    return max(max(l) for l in d)\n\nprint(patrat([[0, 1, 0, 0, 0], [0, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 0, 1, 0, 0]]))",
+    "output": "3"
+   },
+   {
+    "title": "Exemplu rezolvat: pe hârtie",
+    "paragraphs": [
+     "Matricea este 1 2 / 5 1. Prima linie devine 1, 3. Prima coloană devine 1, 6. În colțul final avem 1 + max(3, 6) = 7. Drumul este 1, 5, 1.",
+     "Pentru suma minimă am folosi min: 1 + min(3, 6) = 4, pe drumul 1, 2, 1."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Tratezi marginile ca pe celulele interioare și folosești indicele -1.",
+   "Înlocuiești vecinul inexistent cu 0 când există valori negative.",
+   "Ignori obstacolele de pe prima linie sau coloană.",
+   "Cauți traseul alegând valoarea mai mare din a, nu din d.",
+   "Folosești metoda când sunt permise mutări în toate direcțiile.",
+   "Crezi că numărul drumurilor este mic: pentru 20 × 20 sunt peste 35 de miliarde."
+  ],
+  "exercises": [
+   {
+    "q": "Câte drumuri sunt într-o matrice 2 × 5 fără obstacole?",
+    "a": "5"
+   },
+   {
+    "q": "Câte celule are orice drum într-o matrice 6 × 4?",
+    "a": "9"
+   },
+   {
+    "q": "Matricea este 2 3 / 1 4. Care este suma maximă?",
+    "a": "9"
+   },
+   {
+    "q": "Ce complexitate au timpul și memoria pentru matricea n × m?",
+    "a": "Timp O(n · m). Memorie O(n · m) sau O(m), dacă nu reconstituim drumul."
+   },
+   {
+    "q": "Scrie funcția pentru suma minimă, folosind un tabel bordat cu infinit.",
+    "a": "def suma_minima(a):\n    n, m = len(a), len(a[0])\n    inf = float(\"inf\")\n    d = [[inf] * (m + 1) for _ in range(n + 1)]\n    d[0][1] = 0\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            d[i][j] = a[i - 1][j - 1] + min(d[i - 1][j], d[i][j - 1])\n    return d[n][m]"
+   },
+   {
+    "q": "Se adaugă mutarea pe diagonală, în jos și la dreapta. Cum devine recurența numărului de drumuri?",
+    "a": "d[i][j] = d[i - 1][j] + d[i][j - 1] + d[i - 1][j - 1]"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Pot folosi formula cu combinări?",
+    "a": "Numai dacă nu există obstacole."
+   },
+   {
+    "q": "Ce fac dacă robotul poate porni din orice celulă a primei linii?",
+    "a": "Pui valorile inițiale pe toată prima linie și iei maximul ultimei linii."
+   },
+   {
+    "q": "Pot exista mai multe drumuri optime?",
+    "a": "Da. Programul reconstituie unul dintre ele."
+   },
+   {
+    "q": "Backtracking dă același rezultat?",
+    "a": "Da, dar timpul este proporțional cu numărul drumurilor."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/programare-dinamica-probleme-clasice/probleme-pe-un-vector",
+    "label": "Probleme pe un vector"
+   },
+   {
+    "to": "/simulatoare/drumuri-in-matrice",
+    "label": "Simulator: numărul de drumuri"
+   },
+   {
+    "to": "/simulatoare/suma-maxima-in-matrice",
+    "label": "Simulator: suma maximă"
+   }
+  ]
+ },
+ {
+  "slug": "cel-mai-lung-subsir-crescator",
+  "chapterSlug": "programare-dinamica-probleme-clasice",
+  "title": "Cel mai lung subșir crescător în Python: O(n²) și O(n log n)",
+  "description": "Diferența dintre subșir și secvență, recurența pentru subșirul crescător maximal, reconstituirea lui și varianta rapidă cu bisect.",
+  "intro": [
+   "Într-un clasament al zilelor de antrenament vrem să alegem cât mai multe zile, în ordine cronologică, astfel încât rezultatele să crească mereu. Nu trebuie să fie zile consecutive."
+  ],
+  "sections": [
+   {
+    "title": "Subșir și secvență",
+    "paragraphs": [
+     "O secvență este formată din elemente aflate pe poziții consecutive. Un subșir se obține eliminând unele elemente, fără să schimbăm ordinea celor rămase.",
+     "Din 5, 2, 8, 6, 3, 6, 9, 7, valorile 8, 6, 3 formează o secvență. Valorile 2, 3, 6, 9 formează un subșir, dar nu o secvență.",
+     "Căutăm lungimea maximă a unui subșir strict crescător, prescurtat SCM sau LIS, din engleză."
+    ]
+   },
+   {
+    "title": "Starea",
+    "paragraphs": [
+     "Starea L[i] este lungimea celui mai lung subșir strict crescător care se termină exact cu elementul a[i].",
+     "Elementul dinaintea lui a[i] în subșir este un a[j], cu j < i și a[j] < a[i]. Alegem cel mai bun: L[i] = 1 + maximul valorilor L[j] cu aceste condiții. Dacă nu există niciunul, L[i] = 1.",
+     "Răspunsul este max(L), deoarece subșirul optim se poate termina oriunde."
+    ],
+    "figure": {
+     "src": "/images/lectii/pd-subsir-crescator.svg",
+     "alt": "Vectorul 5, 2, 8, 6, 3, 6, 9, 7, lungimile 1, 1, 2, 2, 2, 3, 4, 4 și subșirul 2, 3, 6, 9 marcat.",
+     "caption": "Figura 1. Fiecare săgeată leagă un element de predecesorul lui.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def lungimi(a):\n    L = [1] * len(a)\n    for i in range(len(a)):\n        for j in range(i):\n            if a[j] < a[i]:\n                L[i] = max(L[i], L[j] + 1)\n    return L\n\na = [5, 2, 8, 6, 3, 6, 9, 7]\nL = lungimi(a)\nprint(L, max(L))",
+    "output": "[1, 1, 2, 2, 2, 3, 4, 4] 4"
+   },
+   {
+    "title": "Greșeala de evitat: ultima valoare din L",
+    "paragraphs": [
+     "L[n - 1] este lungimea subșirului care se termină cu ultimul element, nu răspunsul problemei."
+    ],
+    "warning": "Rezultat greșit: subșirul 1, 2, 3, 4 are lungimea 4. Folosește max(L).",
+    "code": "# PROGRAM GREȘIT\ndef lis(a):\n    L = [1] * len(a)\n    for i in range(len(a)):\n        for j in range(i):\n            if a[j] < a[i]:\n                L[i] = max(L[i], L[j] + 1)\n    return L[-1]    # GREȘIT: trebuie max(L)\n\nprint(lis([1, 2, 3, 4, 0]))",
+    "output": "1"
+   },
+   {
+    "title": "Reconstituirea subșirului",
+    "paragraphs": [
+     "Pentru fiecare i reținem poziția j din care am obținut cea mai bună lungime. Valoarea -1 arată că subșirul începe acolo.",
+     "Pornim de la poziția cu L maxim, urmăm predecesorii și inversăm lista."
+    ],
+    "code": "def subsir(a):\n    n = len(a)\n    L, pred = [1] * n, [-1] * n\n    for i in range(n):\n        for j in range(i):\n            if a[j] < a[i] and L[j] + 1 > L[i]:\n                L[i], pred[i] = L[j] + 1, j\n    i = max(range(n), key=lambda k: L[k])\n    r = []\n    while i != -1:\n        r.append(a[i])\n        i = pred[i]\n    return r[::-1]\n\nprint(subsir([5, 2, 8, 6, 3, 6, 9, 7]))\nprint(subsir([9, 7, 5]))",
+    "output": "[2, 3, 6, 9]\n[9]"
+   },
+   {
+    "title": "Variante ale problemei",
+    "paragraphs": [
+     "Pentru subșirul crescător, care permite valori egale, înlocuim a[j] < a[i] cu a[j] <= a[i]. Pentru cel strict descrescător folosim a[j] > a[i].",
+     "Pentru suma maximă a unui subșir crescător, starea reține suma, nu lungimea: S[i] = a[i] + maximul valorilor S[j]. Când valorile pot fi negative, comparăm și cu varianta în care începem din i."
+    ],
+    "code": "def suma_maxima(a):\n    S = a[:]\n    for i in range(len(a)):\n        for j in range(i):\n            if a[j] < a[i]:\n                S[i] = max(S[i], S[j] + a[i])\n    return max(S)\n\nprint(suma_maxima([5, 2, 8, 6, 3, 6, 9, 7]))",
+    "output": "22"
+   },
+   {
+    "title": "Varianta O(n log n)",
+    "paragraphs": [
+     "Păstrăm un vector t: t[k] este cea mai mică valoare cu care se poate termina un subșir strict crescător de lungime k + 1, dintre cele găsite până acum. Vectorul t este mereu strict crescător.",
+     "Pentru o valoare nouă x căutăm binar prima poziție cu t[k] >= x. Dacă există, o înlocuim cu x. Altfel adăugăm x la final. Lungimea lui t este răspunsul.",
+     "Atenție: t nu este neapărat un subșir al vectorului inițial."
+    ],
+    "code": "from bisect import bisect_left\n\ndef lis(a):\n    t = []\n    for x in a:\n        k = bisect_left(t, x)\n        if k == len(t):\n            t.append(x)\n        else:\n            t[k] = x\n        print(x, t)\n    return len(t)\n\nprint(lis([5, 2, 8, 6, 3, 6, 9, 7]))",
+    "output": "5 [5]\n2 [2]\n8 [2, 8]\n6 [2, 6]\n3 [2, 3]\n6 [2, 3, 6]\n9 [2, 3, 6, 9]\n7 [2, 3, 6, 7]\n4"
+   },
+   {
+    "title": "Verificarea celor două variante",
+    "paragraphs": [
+     "Comparăm ambele metode cu forța brută, care încearcă toate submulțimile de poziții. Pentru 10 elemente sunt cel mult 1024."
+    ],
+    "code": "import random\nfrom bisect import bisect_left\nfrom itertools import combinations\n\ndef patratic(a):\n    L = [1] * len(a)\n    for i in range(len(a)):\n        L[i] += max((L[j] for j in range(i) if a[j] < a[i]), default=0)\n    return max(L)\n\ndef rapid(a):\n    t = []\n    for x in a:\n        k = bisect_left(t, x)\n        t[k:k + 1] = [x]\n    return len(t)\n\ndef brut(a):\n    return max(k for k in range(1, len(a) + 1) for s in combinations(a, k)\n               if all(s[i] < s[i + 1] for i in range(k - 1)))\n\nrandom.seed(9)\nteste = [[random.randint(1, 9) for _ in range(random.randint(1, 10))] for _ in range(200)]\nprint(all(patratic(a) == rapid(a) == brut(a) for a in teste))",
+    "output": "True"
+   },
+   {
+    "title": "O problemă rezolvată: turnul de cutii",
+    "paragraphs": [
+     "Avem cutii cu lungime și lățime. O cutie poate fi pusă pe alta numai dacă ambele dimensiuni sunt strict mai mici. Cutiile nu se rotesc. Câte cutii poate avea cel mai înalt turn?",
+     "Sortăm cutiile după dimensiuni. O cutie care încape într-o alta apare atunci înaintea ei. Rămâne problema subșirului crescător, cu altă condiție de comparare."
+    ],
+    "code": "def turn(cutii):\n    c = sorted(cutii)\n    L = [1] * len(c)\n    for i in range(len(c)):\n        for j in range(i):\n            if c[j][0] < c[i][0] and c[j][1] < c[i][1]:\n                L[i] = max(L[i], L[j] + 1)\n    return max(L)\n\nprint(turn([(5, 4), (6, 4), (6, 7), (2, 3), (8, 9), (3, 8)]))",
+    "output": "4"
+   },
+   {
+    "title": "Câte elemente trebuie eliminate?",
+    "paragraphs": [
+     "Numărul minim de elemente care trebuie eliminate pentru ca vectorul să devină strict crescător este n minus lungimea celui mai lung subșir strict crescător. Păstrăm cât mai multe, deci eliminăm cât mai puține."
+    ],
+    "code": "a = [5, 2, 8, 6, 3, 6, 9, 7]\nL = [1] * len(a)\nfor i in range(len(a)):\n    for j in range(i):\n        if a[j] < a[i]:\n            L[i] = max(L[i], L[j] + 1)\nprint(len(a) - max(L))",
+    "output": "4"
+   },
+   {
+    "title": "Exemplu rezolvat: tabelul completat manual",
+    "paragraphs": [
+     "Vectorul este 4, 1, 3, 2, 5. L[0] = 1 și L[1] = 1. Pentru 3, înainte se află 1, mai mic, deci L[2] = 2. Pentru 2 găsim tot 1, deci L[3] = 2.",
+     "Pentru 5 toate elementele anterioare sunt mai mici, iar cea mai mare lungime este 2, deci L[4] = 3. Subșirurile de lungime 3 sunt 1, 3, 5 și 1, 2, 5."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Confunzi subșirul cu secvența.",
+   "Returnezi L[n - 1] în loc de max(L).",
+   "Folosești < când enunțul permite valori egale.",
+   "Afișezi vectorul t din varianta rapidă ca și cum ar fi subșirul căutat.",
+   "Sortezi vectorul și cauți în ordinea sortată, pierzând pozițiile.",
+   "Uiți cazul vectorului vid."
+  ],
+  "exercises": [
+   {
+    "q": "Care este lungimea pentru 3, 1, 4, 1, 5, 9, 2, 6?",
+    "a": "4"
+   },
+   {
+    "q": "Care este lungimea pentru un vector strict descrescător cu 7 elemente?",
+    "a": "1"
+   },
+   {
+    "q": "Câte elemente eliminăm cel puțin din 1, 5, 2, 3, 4 pentru a rămâne strict crescător?",
+    "a": "1"
+   },
+   {
+    "q": "Ce schimbi pentru subșirul crescător, cu valori egale permise, în varianta cu bisect?",
+    "a": "Folosești bisect_right în loc de bisect_left."
+   },
+   {
+    "q": "Scrie o funcție care returnează lungimea celei mai lungi secvențe strict crescătoare dintr-un vector nevid.",
+    "a": "def secventa(a):\n    maxim = curent = 1\n    for i in range(1, len(a)):\n        curent = curent + 1 if a[i] > a[i - 1] else 1\n        maxim = max(maxim, curent)\n    return maxim"
+   },
+   {
+    "q": "De ce este necesar ca L[i] să se termine exact cu a[i]?",
+    "a": "Ca să știm ce valori pot continua subșirul: numai cele mai mari decât a[i]."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Subșirul optim este unic?",
+    "a": "Nu neapărat. Pot exista mai multe subșiruri de lungime maximă."
+   },
+   {
+    "q": "Când merită varianta rapidă?",
+    "a": "Pentru zeci de mii de elemente. La 100 000 de elemente, n² înseamnă 10 miliarde de pași."
+   },
+   {
+    "q": "Pot reconstitui subșirul și în varianta rapidă?",
+    "a": "Da, dacă reții pentru fiecare element poziția lui în t și predecesorul."
+   },
+   {
+    "q": "Se poate reduce la subșirul comun?",
+    "a": "Da. Subșirul strict crescător maximal este un subșir comun maximal al vectorului și al valorilor lui distincte, sortate."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/programare-dinamica-probleme-clasice/cel-mai-lung-subsir-comun",
+    "label": "Cel mai lung subșir comun"
+   },
+   {
+    "to": "/simulatoare/subsir-crescator-maximal",
+    "label": "Simulator: subșir crescător"
+   },
+   {
+    "to": "/invata/liste-ordonate",
+    "label": "Căutare binară"
+   }
+  ]
+ },
+ {
+  "slug": "cel-mai-lung-subsir-comun",
+  "chapterSlug": "programare-dinamica-probleme-clasice",
+  "title": "Cel mai lung subșir comun în Python și distanța de editare",
+  "description": "Cum compari două șiruri cu un tabel bidimensional, cum reconstruiești subșirul comun și cum calculezi distanța de editare.",
+  "intro": [
+   "Două versiuni ale aceluiași text se aseamănă, dar nu sunt identice. Programele care compară fișiere caută ce a rămas la fel, în aceeași ordine. În genetică, aceeași întrebare apare la compararea secvențelor de ADN."
+  ],
+  "sections": [
+   {
+    "title": "Problema",
+    "paragraphs": [
+     "Se dau două șiruri. Căutăm cel mai lung șir care este subșir al ambelor. Literele nu trebuie să fie pe poziții consecutive, dar trebuie să apară în aceeași ordine.",
+     "Pentru CARTE și ARTA, un subșir comun este ART, de lungime 3. Problema se numește, în engleză, longest common subsequence, prescurtat LCS."
+    ]
+   },
+   {
+    "title": "Starea și recurența",
+    "paragraphs": [
+     "Starea: d[i][j] este lungimea celui mai lung subșir comun pentru primele i caractere din a și primele j caractere din b.",
+     "Dacă ultimele caractere sunt egale, a[i - 1] == b[j - 1], le folosim: d[i][j] = 1 + d[i - 1][j - 1].",
+     "Dacă diferă, cel puțin unul nu este folosit la final. Îl eliminăm pe rând: d[i][j] = max(d[i - 1][j], d[i][j - 1]).",
+     "Cu un șir vid nu există caractere comune, deci linia 0 și coloana 0 conțin 0."
+    ],
+    "figure": {
+     "src": "/images/lectii/pd-subsir-comun.svg",
+     "alt": "Tabelul pentru CARTE și ARTA; pozițiile unde literele sunt egale și folosite sunt marcate.",
+     "caption": "Figura 1. Verde: literele alese, A, R, T.",
+     "width": 720,
+     "height": 410
+    },
+    "code": "def tabel(a, b):\n    n, m = len(a), len(b)\n    d = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                d[i][j] = 1 + d[i - 1][j - 1]\n            else:\n                d[i][j] = max(d[i - 1][j], d[i][j - 1])\n    return d\n\nfor linie in tabel(\"CARTE\", \"ARTA\"):\n    print(*linie)",
+    "output": "0 0 0 0 0\n0 0 0 0 0\n0 1 1 1 1\n0 1 2 2 2\n0 1 2 3 3\n0 1 2 3 3"
+   },
+   {
+    "title": "Greșeala de evitat: indici amestecați",
+    "paragraphs": [
+     "Tabelul are o linie și o coloană în plus. Caracterul corespunzător liniei i este a[i - 1]. Dacă folosim a[i], comparăm caractere greșite și depășim șirul."
+    ],
+    "warning": "Program greșit. Linia i din tabel corespunde caracterului a[i - 1].",
+    "code": "# PROGRAM GREȘIT\na, b = \"CARTE\", \"ARTA\"\nd = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\nfor i in range(1, len(a) + 1):\n    for j in range(1, len(b) + 1):\n        if a[i] == b[j]:    # GREȘIT: trebuie a[i - 1] și b[j - 1]\n            d[i][j] = 1 + d[i - 1][j - 1]\n        else:\n            d[i][j] = max(d[i - 1][j], d[i][j - 1])\nprint(d[-1][-1])",
+    "output": "IndexError: string index out of range"
+   },
+   {
+    "title": "Reconstituirea subșirului",
+    "paragraphs": [
+     "Pornim din colțul din dreapta jos. Dacă literele sunt egale, litera face parte din soluție și mergem pe diagonală. Altfel mergem spre vecinul cu valoarea mai mare, sus sau stânga.",
+     "Pot exista mai multe subșiruri comune de lungime maximă. Programul găsește unul."
+    ],
+    "code": "def subsir_comun(a, b):\n    n, m = len(a), len(b)\n    d = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            d[i][j] = 1 + d[i - 1][j - 1] if a[i - 1] == b[j - 1] else max(d[i - 1][j], d[i][j - 1])\n    r = []\n    i, j = n, m\n    while i > 0 and j > 0:\n        if a[i - 1] == b[j - 1]:\n            r.append(a[i - 1])\n            i, j = i - 1, j - 1\n        elif d[i - 1][j] >= d[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n    return \"\".join(reversed(r))\n\nprint(subsir_comun(\"CARTE\", \"ARTA\"))\nprint(subsir_comun(\"PROGRAMARE\", \"PARAGRAF\"))",
+    "output": "ART\nPRGRA"
+   },
+   {
+    "title": "De ce nu încercăm toate subșirurile",
+    "paragraphs": [
+     "Un șir cu n caractere are 2 la puterea n subșiruri, privite ca alegeri de poziții. Pentru 40 de caractere sunt peste o mie de miliarde.",
+     "Tabelul are numai n · m stări, iar fiecare se calculează în timp constant. Timpul este O(n · m)."
+    ],
+    "code": "print(2 ** 40, 40 * 40)",
+    "output": "1099511627776 1600"
+   },
+   {
+    "title": "Două linii sunt suficiente",
+    "paragraphs": [
+     "Pentru lungime avem nevoie numai de linia anterioară. Memoria scade de la O(n · m) la O(m), dar nu mai putem reconstitui direct subșirul."
+    ],
+    "code": "def lungime(a, b):\n    anterior = [0] * (len(b) + 1)\n    for x in a:\n        curent = [0]\n        for j, y in enumerate(b, 1):\n            curent.append(1 + anterior[j - 1] if x == y else max(anterior[j], curent[j - 1]))\n        anterior = curent\n    return anterior[-1]\n\nprint(lungime(\"CARTE\", \"ARTA\"), lungime(\"abc\" * 100, \"bca\" * 100))",
+    "output": "3 299"
+   },
+   {
+    "title": "Secvența comună maximă",
+    "paragraphs": [
+     "Dacă literele trebuie să fie pe poziții consecutive în ambele șiruri, starea se schimbă: d[i][j] este lungimea celei mai lungi secvențe comune care se termină exact la a[i - 1] și b[j - 1].",
+     "Când literele diferă, valoarea este 0. Răspunsul este maximul din tot tabelul."
+    ],
+    "code": "def secventa_comuna(a, b):\n    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    maxim, final = 0, 0\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                d[i][j] = 1 + d[i - 1][j - 1]\n                if d[i][j] > maxim:\n                    maxim, final = d[i][j], i\n    return a[final - maxim:final]\n\nprint(secventa_comuna(\"INFORMATICA\", \"MATEMATICA\"))",
+    "output": "MATICA"
+   },
+   {
+    "title": "Distanța de editare",
+    "paragraphs": [
+     "Distanța de editare, sau Levenshtein, este numărul minim de operații pentru a transforma un șir în altul. Operațiile sunt inserarea, ștergerea și înlocuirea unui caracter.",
+     "Starea: d[i][j] este distanța dintre primele i caractere din a și primele j din b. Dacă literele sunt egale, d[i][j] = d[i - 1][j - 1]. Altfel este 1 plus minimul celor trei vecini: ștergere, inserare, înlocuire.",
+     "Cazurile de bază nu sunt 0: d[i][0] = i ștergeri și d[0][j] = j inserări."
+    ],
+    "code": "def distanta(a, b):\n    d = [[i + j if i * j == 0 else 0 for j in range(len(b) + 1)] for i in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                d[i][j] = d[i - 1][j - 1]\n            else:\n                d[i][j] = 1 + min(d[i - 1][j], d[i][j - 1], d[i - 1][j - 1])\n    return d[-1][-1]\n\nprint(distanta(\"carte\", \"arta\"), distanta(\"masa\", \"casa\"), distanta(\"\", \"abc\"))",
+    "output": "2 1 3"
+   },
+   {
+    "title": "O problemă rezolvată: corectorul",
+    "paragraphs": [
+     "Utilizatorul scrie un cuvânt greșit. Propunem cuvântul din dicționar aflat la distanța de editare minimă."
+    ],
+    "code": "from functools import cache\n\ndef distanta(a, b):\n    @cache\n    def f(i, j):\n        if i == 0 or j == 0:\n            return i + j\n        if a[i - 1] == b[j - 1]:\n            return f(i - 1, j - 1)\n        return 1 + min(f(i - 1, j), f(i, j - 1), f(i - 1, j - 1))\n    return f(len(a), len(b))\n\ndictionar = [\"python\", \"program\", \"problema\", \"propriu\"]\nfor cuvant in (\"pyton\", \"progam\", \"prblema\"):\n    print(cuvant, \"->\", min(dictionar, key=lambda x: distanta(cuvant, x)))",
+    "output": "pyton -> python\nprogam -> program\nprblema -> problema"
+   },
+   {
+    "title": "Exemplu rezolvat: palindromul",
+    "paragraphs": [
+     "Câte litere trebuie eliminate cel puțin din „caiac2a” pentru a rămâne un palindrom? Cel mai lung subșir palindromic are lungimea celui mai lung subșir comun dintre șir și inversul lui.",
+     "Șirul are 7 caractere, iar subșirul palindromic maximal este „caiac”, cu 5. Eliminăm 2 caractere."
+    ],
+    "code": "def lcs(a, b):\n    v = [0] * (len(b) + 1)\n    for x in a:\n        n = [0]\n        for j, y in enumerate(b, 1):\n            n.append(1 + v[j - 1] if x == y else max(v[j], n[j - 1]))\n        v = n\n    return v[-1]\n\ns = \"caiac2a\"\nprint(lcs(s, s[::-1]), len(s) - lcs(s, s[::-1]))",
+    "output": "5 2"
+   }
+  ],
+  "pitfalls": [
+   "Confunzi subșirul comun cu secvența comună.",
+   "Folosești a[i] în loc de a[i - 1].",
+   "Uiți linia și coloana 0.",
+   "La distanța de editare pui 0 pe toată prima linie și coloană.",
+   "La reconstituire mergi pe diagonală și când literele diferă.",
+   "Creezi tabelul cu [[0] * m] * n."
+  ],
+  "exercises": [
+   {
+    "q": "Care este lungimea LCS pentru ABCB și BDCB?",
+    "a": "3: BCB."
+   },
+   {
+    "q": "Ce lungime are LCS pentru două șiruri fără litere comune?",
+    "a": "0"
+   },
+   {
+    "q": "Care este distanța de editare dintre „mare” și „tare”?",
+    "a": "1"
+   },
+   {
+    "q": "Care este distanța de editare dintre „ab” și „ba”?",
+    "a": "2"
+   },
+   {
+    "q": "Câte ștergeri și inserări sunt necesare pentru a transforma a în b, dacă înlocuirea nu este permisă?",
+    "a": "n + m - 2 · LCS(a, b)"
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă a este subșir al lui b, fără tabel.",
+    "a": "def este_subsir(a, b):\n    i = 0\n    for x in b:\n        if i < len(a) and a[i] == x:\n            i += 1\n    return i == len(a)"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Metoda merge și pentru liste de numere?",
+    "a": "Da. Comparăm elemente, indiferent de tip."
+   },
+   {
+    "q": "De ce mergem pe diagonală când literele sunt egale?",
+    "a": "Ambele litere au fost folosite, deci rămân prefixele fără ele."
+   },
+   {
+    "q": "Unde se folosește în practică?",
+    "a": "La compararea versiunilor de fișiere, în corectoare și în bioinformatică."
+   },
+   {
+    "q": "Pot compara trei șiruri?",
+    "a": "Da, cu un tabel cu trei dimensiuni, dar timpul devine O(n · m · p)."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/programare-dinamica-probleme-clasice/cel-mai-lung-subsir-crescator",
+    "label": "Cel mai lung subșir crescător"
+   },
+   {
+    "to": "/invata/programare-dinamica-probleme-clasice/drumuri-in-matrice",
+    "label": "Drumuri în matrice"
+   },
+   {
+    "to": "/invata/siruri-de-caractere",
+    "label": "Șiruri de caractere"
+   }
+  ]
+ },
+ {
+  "slug": "problema-rucsacului-0-1",
+  "chapterSlug": "programare-dinamica-probleme-clasice",
+  "title": "Problema rucsacului 0-1 în Python cu programare dinamică",
+  "description": "De ce greșește Greedy la rucsacul 0-1, cum construiești tabelul, cum afli obiectele alese și cum reduci memoria la un singur vector.",
+  "intro": [
+   "Pleci într-o excursie cu un rucsac care suportă cel mult 5 kg. Fiecare obiect are o greutate și o utilitate. Un obiect se ia întreg sau deloc: nu poți lua jumătate de cort."
+  ],
+  "sections": [
+   {
+    "title": "Problema",
+    "paragraphs": [
+     "Avem n obiecte. Obiectul i are greutatea g și valoarea v, iar capacitatea rucsacului este G. Alegem obiecte cu greutatea totală cel mult G și cu valoarea totală maximă.",
+     "Numele 0-1 arată cele două posibilități pentru fiecare obiect: 0, nu îl luăm, sau 1, îl luăm. Greutățile sunt numere naturale nenule.",
+     "La rucsacul fracționar, unde putem tăia obiectele, Greedy este corect. Aici nu mai este."
+    ]
+   },
+   {
+    "title": "Greșeala de evitat: Greedy după raport",
+    "paragraphs": [
+     "Alegem obiectele în ordinea descrescătoare a raportului valoare / greutate. Obiectul de 3 kg și valoare 9 are raportul 3, cel mai bun. După ce îl luăm, cel de 4 kg nu mai încape."
+    ],
+    "warning": "Rezultat greșit: obiectele cu greutățile 4 și 2 dau valoarea 14. La rucsacul 0-1 folosește programarea dinamică.",
+    "code": "# PROGRAM GREȘIT\nobiecte = [(3, 9), (4, 10), (2, 4)]    # (greutate, valoare)\nG = 6\nliber, total = G, 0\nfor g, v in sorted(obiecte, key=lambda o: o[1] / o[0], reverse=True):\n    if g <= liber:    # GREȘIT: alegere Greedy, fără garanție\n        liber -= g\n        total += v\nprint(total)",
+    "output": "13"
+   },
+   {
+    "title": "Starea și recurența",
+    "paragraphs": [
+     "Starea: d[i][c] este valoarea maximă folosind numai primele i obiecte, cu capacitatea c.",
+     "Pentru obiectul i, cu greutatea g și valoarea v, avem două variante. Nu îl luăm: d[i - 1][c]. Îl luăm, dacă g <= c: v + d[i - 1][c - g]. Păstrăm maximul.",
+     "Fără obiecte, valoarea este 0. Răspunsul este d[n][G]. Timpul și memoria sunt O(n · G)."
+    ],
+    "figure": {
+     "src": "/images/lectii/pd-rucsac.svg",
+     "alt": "Tabelul rucsacului pentru obiectele (2,3), (3,4), (4,5), (5,6) și capacitatea 5; valoarea maximă este 7.",
+     "caption": "Figura 1. Verde: celulele prin care trece reconstituirea.",
+     "width": 720,
+     "height": 400
+    },
+    "code": "def rucsac(obiecte, G):\n    d = [[0] * (G + 1)]\n    for g, v in obiecte:\n        linie = d[-1][:]\n        for c in range(g, G + 1):\n            linie[c] = max(d[-1][c], v + d[-1][c - g])\n        d.append(linie)\n    return d\n\nd = rucsac([(2, 3), (3, 4), (4, 5), (5, 6)], 5)\nfor linie in d:\n    print(*linie)",
+    "output": "0 0 0 0 0 0\n0 0 3 3 3 3\n0 0 3 4 4 7\n0 0 3 4 5 7\n0 0 3 4 5 7"
+   },
+   {
+    "title": "Ce obiecte am ales?",
+    "paragraphs": [
+     "Pornim din d[n][G]. Dacă d[i][c] este egal cu d[i - 1][c], obiectul i nu este necesar. Altfel l-am luat: îl notăm și scădem greutatea lui din c."
+    ],
+    "code": "def alegere(obiecte, G):\n    d = [[0] * (G + 1)]\n    for g, v in obiecte:\n        d.append([max(d[-1][c], v + d[-1][c - g]) if g <= c else d[-1][c] for c in range(G + 1)])\n    c, alese = G, []\n    for i in range(len(obiecte), 0, -1):\n        if d[i][c] != d[i - 1][c]:\n            alese.append(obiecte[i - 1])\n            c -= obiecte[i - 1][0]\n    return d[-1][G], alese[::-1]\n\nprint(alegere([(2, 3), (3, 4), (4, 5), (5, 6)], 5))\nprint(alegere([(3, 9), (4, 10), (2, 4)], 6))",
+    "output": "(7, [(2, 3), (3, 4)])\n(14, [(4, 10), (2, 4)])"
+   },
+   {
+    "title": "Un singur vector",
+    "paragraphs": [
+     "Pentru linia i folosim numai linia i - 1, deci putem actualiza un singur vector. Capacitatea trebuie parcursă descrescător.",
+     "Astfel, când calculăm d[c], valoarea d[c - g] este încă cea veche, dinaintea obiectului curent. Fiecare obiect este folosit cel mult o dată."
+    ],
+    "code": "def rucsac(obiecte, G):\n    d = [0] * (G + 1)\n    for g, v in obiecte:\n        for c in range(G, g - 1, -1):\n            d[c] = max(d[c], d[c - g] + v)\n    return d[G]\n\nprint(rucsac([(2, 3), (3, 4), (4, 5), (5, 6)], 5))\nprint(rucsac([(3, 9), (4, 10), (2, 4)], 6))",
+    "output": "7\n14"
+   },
+   {
+    "title": "Dacă parcurgem crescător",
+    "paragraphs": [
+     "Parcurgerea crescătoare folosește valori deja actualizate, deci același obiect poate fi luat de mai multe ori. Rezultatul este greșit pentru varianta 0-1, dar corect pentru rucsacul nelimitat, în care avem oricâte exemplare din fiecare obiect.",
+     "Comparația arată diferența: cu un singur obiect (2, 3) și capacitatea 6, varianta 0-1 dă 3, iar cea nelimitată dă 9."
+    ],
+    "code": "def nelimitat(obiecte, G):\n    d = [0] * (G + 1)\n    for g, v in obiecte:\n        for c in range(g, G + 1):\n            d[c] = max(d[c], d[c - g] + v)\n    return d[G]\n\ndef o_data(obiecte, G):\n    d = [0] * (G + 1)\n    for g, v in obiecte:\n        for c in range(G, g - 1, -1):\n            d[c] = max(d[c], d[c - g] + v)\n    return d[G]\n\nprint(o_data([(2, 3)], 6), nelimitat([(2, 3)], 6))",
+    "output": "3 9"
+   },
+   {
+    "title": "Verificare cu toate submulțimile",
+    "paragraphs": [
+     "Pentru puține obiecte putem încerca toate submulțimile. Comparăm rezultatele pe 200 de teste aleatoare."
+    ],
+    "code": "import random\nfrom itertools import combinations\n\ndef rucsac(ob, G):\n    d = [0] * (G + 1)\n    for g, v in ob:\n        for c in range(G, g - 1, -1):\n            d[c] = max(d[c], d[c - g] + v)\n    return d[G]\n\ndef brut(ob, G):\n    return max(sum(v for _, v in s) for k in range(len(ob) + 1)\n               for s in combinations(ob, k) if sum(g for g, _ in s) <= G)\n\nrandom.seed(6)\nok = True\nfor _ in range(200):\n    ob = [(random.randint(1, 8), random.randint(1, 20)) for _ in range(random.randint(0, 8))]\n    G = random.randint(0, 20)\n    ok = ok and rucsac(ob, G) == brut(ob, G)\nprint(ok)",
+    "output": "True"
+   },
+   {
+    "title": "Suma unei submulțimi",
+    "paragraphs": [
+     "Există o submulțime cu suma exact S? Este un rucsac în care reținem numai dacă o sumă poate fi obținută.",
+     "Starea: p[s] este True dacă suma s poate fi obținută cu numerele prelucrate. p[0] este True, prin submulțimea vidă."
+    ],
+    "code": "def submultime(a, S):\n    p = [True] + [False] * S\n    for x in a:\n        for s in range(S, x - 1, -1):\n            p[s] = p[s] or p[s - x]\n    return p[S]\n\nprint(submultime([3, 34, 4, 12, 5, 2], 9), submultime([3, 34, 4, 12, 5, 2], 30))",
+    "output": "True False"
+   },
+   {
+    "title": "O problemă rezolvată: împărțirea echitabilă",
+    "paragraphs": [
+     "Doi frați împart cadouri de valori date. Fiecare cadou merge întreg la unul dintre ei. Cum facem diferența cât mai mică?",
+     "Găsim toate sumele care pot fi obținute până la jumătatea totalului. Cea mai mare dintre ele dă împărțirea cea mai echilibrată."
+    ],
+    "code": "def diferenta(a):\n    total = sum(a)\n    sume = {0}\n    for x in a:\n        sume |= {s + x for s in sume if s + x <= total // 2}\n    return total - 2 * max(sume)\n\nprint(diferenta([3, 1, 4, 2, 2, 1]))\nprint(diferenta([28, 7, 11, 8, 9, 7, 27]))",
+    "output": "1\n1"
+   },
+   {
+    "title": "Exemplu rezolvat: o celulă din tabel",
+    "paragraphs": [
+     "Avem d[2][5] = 7 și d[2][1] = 0. Al treilea obiect are greutatea 4 și valoarea 5, iar capacitatea este 5.",
+     "Dacă nu îl luăm, valoarea rămâne 7. Dacă îl luăm, obținem 5 + d[2][1] = 5. Deci d[3][5] = 7."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Folosești Greedy, corect numai la rucsacul fracționar.",
+   "Parcurgi capacitatea crescător în varianta cu un singur vector.",
+   "Citești d[c - g] fără să verifici g <= c.",
+   "Inversezi greutatea cu valoarea.",
+   "Aplici metoda pentru o capacitate de miliarde: tabelul nu încape în memorie.",
+   "Folosești greutăți reale drept indici."
+  ],
+  "exercises": [
+   {
+    "q": "Capacitatea este 4, iar obiectele sunt (1, 2), (3, 5), (4, 6). Care este valoarea maximă?",
+    "a": "7"
+   },
+   {
+    "q": "Câte submulțimi încearcă forța brută pentru 20 de obiecte?",
+    "a": "1 048 576"
+   },
+   {
+    "q": "Ce valoare are d[i][0], dacă greutățile sunt nenule?",
+    "a": "0"
+   },
+   {
+    "q": "Câte stări are tabelul pentru 50 de obiecte și capacitatea 1000, cu linia și coloana 0?",
+    "a": "51 · 1001 = 51 051"
+   },
+   {
+    "q": "Scrie o funcție care numără submulțimile de poziții cu suma exact S, pentru numere naturale nenule.",
+    "a": "def numar(a, S):\n    d = [1] + [0] * S\n    for x in a:\n        for s in range(S, x - 1, -1):\n            d[s] += d[s - x]\n    return d[S]"
+   },
+   {
+    "q": "Valorile 2, 3, 4 pot fi împărțite în două grupuri cu aceeași sumă?",
+    "a": "Nu. Totalul este 9, un număr impar."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Este un algoritm polinomial?",
+    "a": "Timpul O(n · G) depinde de valoarea lui G, nu de numărul cifrelor lui. Spunem că este pseudopolinomial."
+   },
+   {
+    "q": "Ce fac dacă G este foarte mare, dar valorile sunt mici?",
+    "a": "Poți schimba starea: greutatea minimă necesară pentru a obține o anumită valoare."
+   },
+   {
+    "q": "Rucsacul trebuie umplut complet?",
+    "a": "Nu. Condiția este ca greutatea să nu depășească G."
+   },
+   {
+    "q": "Ordinea obiectelor contează?",
+    "a": "Nu pentru valoarea maximă. La egalitate, poate influența obiectele reconstituite."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/programare-dinamica-probleme-clasice/probleme-pe-un-vector",
+    "label": "Monede și alte probleme pe un vector"
+   },
+   {
+    "to": "/simulatoare/problema-rucsacului-0-1",
+    "label": "Simulator: rucsacul 0-1"
+   },
+   {
+    "to": "/simulatoare/greedy-vs-programare-dinamica",
+    "label": "Simulator: Greedy și programare dinamică"
+   }
+  ]
  }
 ]
