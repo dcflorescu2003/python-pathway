@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" role="img">
+  <title>Grafic cu bare din fișier</title>
+  <desc>Bare de 40, 65, 110, 90, 30 cu baza la y=180.</desc>
+  <rect x="0" y="0" width="720" height="390" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="60" y="40" width="364" height="294" rx="2" fill="#ffffff" stroke="#9aa1b5" stroke-width="2"/>
+  <rect x="88" y="236" width="42" height="56" fill="#4682b4" stroke="#1b2030" stroke-width="1.5"/>
+  <text x="109" y="227" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="600" fill="#1b2030" text-anchor="middle">40</text>
+  <rect x="151" y="201" width="42" height="91" fill="#4682b4" stroke="#1b2030" stroke-width="1.5"/>
+  <text x="172" y="192" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="600" fill="#1b2030" text-anchor="middle">65</text>
+  <rect x="214" y="138" width="42" height="154" fill="#4682b4" stroke="#1b2030" stroke-width="1.5"/>
+  <text x="235" y="129" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="600" fill="#1b2030" text-anchor="middle">110</text>
+  <rect x="277" y="166" width="42" height="126" fill="#4682b4" stroke="#1b2030" stroke-width="1.5"/>
+  <text x="298" y="157" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="600" fill="#1b2030" text-anchor="middle">90</text>
+  <rect x="340" y="250" width="42" height="42" fill="#4682b4" stroke="#1b2030" stroke-width="1.5"/>
+  <text x="361" y="241" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="600" fill="#1b2030" text-anchor="middle">30</text>
+  <path d="M74 292 L410 292" stroke="#1b2030" stroke-width="3"/>
+  <text x="450" y="297" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="start">y = 180, baza</text>
+  <path d="M414 292 L444 292" stroke="#ffb84d" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M256 138 L444 138" stroke="#00e5a0" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="450" y="143" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="start">y = 180 − 110 = 70</text>
+  <text x="450" y="168" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="start">vârful barei de 110</text>
+  <text x="360" y="368" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">O bară mai înaltă are vârful la un y mai mic.</text>
+</svg>

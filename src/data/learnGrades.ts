@@ -6,9 +6,9 @@ import { simulators, type SimGroup } from "./simulators";
 
 export type Grade = 9 | 10 | 11;
 export const learnGrades: { grade: Grade; label: string; description: string }[] = [
-  { grade: 9, label: "Clasa a IX-a", description: "De la algoritmi și pseudocod la Python: operatori, decizii, bucle, liste și funcții." },
-  { grade: 10, label: "Clasa a X-a", description: "Șiruri de caractere, matrice, colecții, recursivitate și eficiența algoritmilor." },
-  { grade: 11, label: "Clasa a XI-a", description: "Greedy, Divide et Impera, backtracking, programare dinamică, grafuri, arbori și obiecte." },
+  { grade: 9, label: "Clasa a IX-a", description: "De la algoritmi și pseudocod la Python: operatori, decizii, bucle, funcții, fișiere și liste." },
+  { grade: 10, label: "Clasa a X-a", description: "Șiruri de caractere, colecții, matrice, recursivitate și eficiența algoritmilor." },
+  { grade: 11, label: "Clasa a XI-a", description: "Greedy, Divide et Impera, backtracking, programare dinamică, grafuri, obiecte și arbori." },
 ];
 
 export interface LearningResource {
@@ -51,8 +51,8 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
     { id: "structuri-date", title: "Șiruri de caractere și structuri de date", resources: [
       ...chapters("siruri-de-caractere"),
       ...articlesOf("siruri-de-caractere").map((a): LearningResource => ({ title: a.title, href: `/invata/${a.chapterSlug}/${a.slug}`, kind: "Articol", description: a.description })),
-      ...chapters("matrice"), ...articleResources("matrice"),
       ...chapters("tupluri-dictionare-multimi"), ...articleResources("tupluri-dictionare-multimi"),
+      ...chapters("matrice"), ...articleResources("matrice"),
     ] },
     { id: "recursivitate", title: "Recursivitate", resources: [...chapters("recursivitate"), ...articleResources("recursivitate"), ...simulationResources("Recursivitate")] },
     { id: "eficienta", title: "Eficiența algoritmilor și sume parțiale", resources: [...chapters("eficienta-si-sume-partiale"), ...articleResources("eficienta-si-sume-partiale")] },
@@ -63,7 +63,7 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
     { id: "backtracking", title: "Backtracking", resources: [...chapters("backtracking-programare-dinamica"), ...simulationResources("Backtracking")] },
     { id: "dinamica", title: "Programare dinamică", resources: [...chapters("programare-dinamica-probleme-clasice"), ...simulationResources("Programare dinamică")] },
     { id: "grafuri", title: "Grafuri", resources: [...chapters("grafuri"), ...simulationResources("Grafuri")] },
-    { id: "arbori", title: "Arbori", resources: chapters("arbori") },
     { id: "obiecte", title: "Clase și obiecte", resources: chapters("clase-si-obiecte") },
+    { id: "arbori", title: "Arbori", resources: chapters("arbori") },
   ];
 }

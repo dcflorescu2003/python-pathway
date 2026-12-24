@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Traseul datelor într-un program</title>
+  <desc>Intrare: tastatură sau fișier. Ieșire: ecran sau fișier.</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="120" y="34" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">date de intrare</text>
+  <text x="600" y="34" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">rezultate</text>
+  <rect x="30" y="56" width="180" height="70" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="120" y="83" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">tastatura</text>
+  <text x="120" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">input()</text>
+  <rect x="30" y="190" width="180" height="70" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="120" y="217" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">fișier</text>
+  <text x="120" y="243" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">read, readline</text>
+  <rect x="280" y="110" width="160" height="96" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="151" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">programul</text>
+  <text x="360" y="178" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">prelucrează</text>
+  <rect x="510" y="56" width="180" height="70" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="600" y="83" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">ecranul</text>
+  <text x="600" y="109" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">print()</text>
+  <rect x="510" y="190" width="180" height="70" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="600" y="217" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">fișier</text>
+  <text x="600" y="243" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">write</text>
+  <path d="M214 92 L274 136 M268 125 L274 136 L262 134" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M214 224 L274 180 M262 182 L274 180 L268 191" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M444 136 L504 92 M492 94 L504 92 L498 103" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M444 180 L504 224 M498 213 L504 224 L492 222" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="306" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Datele din fișiere se păstrează și după închiderea programului.</text>
+</svg>

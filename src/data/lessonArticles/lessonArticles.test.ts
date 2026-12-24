@@ -86,6 +86,17 @@ describe("lesson articles", () => {
       "functii-cu-parametri · Greșeala de evitat: număr greșit de parametri",
       "variabile-locale-si-globale · Greșeala de evitat: folosirea unei variabile locale în afara funcției",
       "variabile-locale-si-globale · Greșeala de evitat: UnboundLocalError",
+      "fisiere-text-citire-si-scriere · Greșeala de evitat: write cu un număr",
+      "citirea-numerelor-din-fisier · Greșeala de evitat: int pentru toată linia",
+      "tratarea-exceptiilor-try-except · Greșeala de evitat: date folosite fără verificare",
+      "tratarea-exceptiilor-try-except · Greșeala de evitat: except fără tip",
+      "prelucrarea-datelor-din-fisiere · Greșeala de evitat: linia goală din fișier",
+      "prelucrarea-datelor-din-fisiere · Greșeala de evitat: citire dintr-un fișier deschis cu w",
+      "tkinter-fereastra-etichete-butoane · Greșeala de evitat: command cu paranteze",
+      "tkinter-fereastra-etichete-butoane · Greșeala de evitat: pack scris la sfârșitul creării",
+      "tkinter-entry-text-validare · Greșeala de evitat: citirea prea devreme",
+      "tkinter-pack-grid-place · Greșeala de evitat: pack și grid în același container",
+      "tkinter-canvas-desen · Greșeala de evitat: axa y ca la matematică",
     ]);
   });
 

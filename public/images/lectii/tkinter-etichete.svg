@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>Etichete într-o fereastră</title>
+  <desc>Clubul de robotică, scris mare, și Miercuri, ora 14:00.</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="200" y="50" width="320" height="194" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M201 82 V58 Q201 51 208 51 H512 Q519 51 519 58 V82 Z" fill="#cfd4e2"/>
+  <text x="214" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">Etichete</text>
+  <text x="502" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <text x="360" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="22" font-weight="700" fill="#000080" text-anchor="middle">Clubul de robotică</text>
+  <text x="360" y="164" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Miercuri, ora 14:00</text>
+  <path d="M174 114 L244 114 M233 109 L244 114 L233 119" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="166" y="119" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="end">titlu</text>
+  <path d="M174 159 L284 159 M273 154 L284 159 L273 164" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="166" y="164" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="end">detalii</text>
+  <text x="360" y="286" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">pack așază a doua etichetă sub prima.</text>
+</svg>

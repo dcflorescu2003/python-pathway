@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>Filtrarea numerelor dintr-un fișier</title>
+  <desc>143, 250, 97, 38: ajung în coduri.out 143 și 97.</desc>
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="110" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">coduri.in</text>
+  <text x="360" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">test</text>
+  <text x="610" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#aeb4c8" text-anchor="middle">coduri.out</text>
+  <rect x="50" y="54" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="110" y="83" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">143</text>
+  <path d="M174 77 L244 77 M233 72 L244 77 L233 82" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="250" y="54" width="220" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">1+4+3 = 8 par</text>
+  <path d="M474 77 L544 77 M533 72 L544 77 L533 82" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="550" y="54" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="610" y="83" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">143</text>
+  <rect x="50" y="116" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="110" y="145" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">250</text>
+  <path d="M174 139 L244 139 M233 134 L244 139 L233 144" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="250" y="116" width="220" height="46" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="360" y="144" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">2+5+0 = 7 impar</text>
+  <text x="610" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#7f869e" text-anchor="middle">ignorat</text>
+  <rect x="50" y="178" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="110" y="207" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">97</text>
+  <path d="M174 201 L244 201 M233 196 L244 201 L233 206" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="250" y="178" width="220" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">9+7 = 16 par</text>
+  <path d="M474 201 L544 201 M533 196 L544 201 L533 206" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="550" y="178" width="120" height="46" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="610" y="207" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">97</text>
+  <rect x="50" y="240" width="120" height="46" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="110" y="269" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">38</text>
+  <path d="M174 263 L244 263 M233 258 L244 263 L233 268" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="250" y="240" width="220" height="46" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="360" y="268" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="middle">3+8 = 11 impar</text>
+  <text x="610" y="270" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="400" fill="#7f869e" text-anchor="middle">ignorat</text>
+  <text x="360" y="332" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Se scriu numai numerele cu suma cifrelor pară.</text>
+</svg>

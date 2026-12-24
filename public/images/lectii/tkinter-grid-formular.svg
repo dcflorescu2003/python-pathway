@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Formular așezat cu grid</title>
+  <desc>Linia 0: Utilizator și caseta. Linia 1: Parola și caseta.</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="270" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">column=0</text>
+  <text x="460" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">column=1</text>
+  <rect x="180" y="50" width="390" height="200" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M181 82 V58 Q181 51 188 51 H562 Q569 51 569 58 V82 Z" fill="#cfd4e2"/>
+  <text x="194" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">Autentificare</text>
+  <text x="552" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <text x="270" y="132" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="400" fill="#1b2030" text-anchor="middle">Utilizator:</text>
+  <rect x="364" y="112" width="186" height="28" rx="3" fill="#ffffff" stroke="#8b93a8" stroke-width="2"/>
+  <text x="372" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="start">maria</text>
+  <text x="270" y="206" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="16" font-weight="400" fill="#1b2030" text-anchor="middle">Parola:</text>
+  <rect x="364" y="186" width="186" height="28" rx="3" fill="#ffffff" stroke="#8b93a8" stroke-width="2"/>
+  <text x="372" y="205" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="start">****</text>
+  <path d="M192 92 L560 92" stroke="#2b8a6a" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M192 164 L560 164" stroke="#2b8a6a" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M192 238 L560 238" stroke="#2b8a6a" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M192 92 L192 238" stroke="#2b8a6a" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M350 92 L350 238" stroke="#2b8a6a" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M560 92 L560 238" stroke="#2b8a6a" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="164" y="134" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="end">row=0</text>
+  <text x="164" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="end">row=1</text>
+  <text x="360" y="300" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Lățimea coloanei este dată de cea mai lată componentă din ea.</text>
+</svg>

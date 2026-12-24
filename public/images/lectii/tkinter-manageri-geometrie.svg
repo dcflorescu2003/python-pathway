@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>Managerii de geometrie pack, grid, place</title>
+  <desc>pack: una sub alta; grid: tabel; place: coordonate.</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="20" y="50" width="210" height="200" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M21 82 V58 Q21 51 28 51 H222 Q229 51 229 58 V82 Z" fill="#cfd4e2"/>
+  <text x="34" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">pack</text>
+  <text x="212" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <text x="125" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Titlu</text>
+  <rect x="80" y="130" width="90" height="32" rx="5" fill="#dfe3ec" stroke="#8b93a8" stroke-width="2"/>
+  <text x="125" y="151" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Start</text>
+  <rect x="80" y="180" width="90" height="32" rx="5" fill="#dfe3ec" stroke="#8b93a8" stroke-width="2"/>
+  <text x="125" y="201" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Stop</text>
+  <rect x="255" y="50" width="210" height="200" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M256 82 V58 Q256 51 263 51 H457 Q464 51 464 58 V82 Z" fill="#cfd4e2"/>
+  <text x="269" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">grid</text>
+  <text x="447" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <text x="306" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Nume:</text>
+  <rect x="345" y="102" width="105" height="28" rx="3" fill="#ffffff" stroke="#8b93a8" stroke-width="2"/>
+  <text x="306" y="168" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Clasa:</text>
+  <rect x="345" y="148" width="105" height="28" rx="3" fill="#ffffff" stroke="#8b93a8" stroke-width="2"/>
+  <path d="M265 90 L455 90" stroke="#2b8a6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M265 140 L455 140" stroke="#2b8a6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M265 190 L455 190" stroke="#2b8a6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M265 90 L265 190" stroke="#2b8a6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M338 90 L338 190" stroke="#2b8a6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M455 90 L455 190" stroke="#2b8a6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="490" y="50" width="210" height="200" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M491 82 V58 Q491 51 498 51 H692 Q699 51 699 58 V82 Z" fill="#cfd4e2"/>
+  <text x="504" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">place</text>
+  <text x="682" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <text x="540" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Titlu</text>
+  <rect x="590" y="190" width="80" height="32" rx="5" fill="#dfe3ec" stroke="#8b93a8" stroke-width="2"/>
+  <text x="630" y="211" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">OK</text>
+  <path d="M490 206 L588 206" stroke="#c4662b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="530" y="200" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="700" fill="#a04a12" text-anchor="middle">x</text>
+  <path d="M630 82 L630 188" stroke="#c4662b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="642" y="140" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="700" fill="#a04a12" text-anchor="middle">y</text>
+  <text x="125" y="282" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">una după alta</text>
+  <text x="360" y="282" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">linii și coloane</text>
+  <text x="595" y="282" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">coordonate exacte</text>
+</svg>

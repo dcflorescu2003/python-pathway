@@ -54,3 +54,8 @@
 - [x] Cinci articole exacte, zece figuri SVG, legături noi din „Baze de numerație” și „Cum funcționează recursivitatea”.
 - [x] Sitemap cu 135 de adrese unice; verificare în browser pe desktop și telefon (figuri, canonical, „Vezi și”, patru marcaje roșii, anterior/următor).
 - [x] Prerender regenerat (135/135) și toate testele trecute.
+
+# Ordinea capitolelor și capitolul Fișiere și interfețe grafice
+- [x] Ordine nouă a capitolelor (numere 1–17), huburile claselor și textele adaptate din teorie și exerciții.
+- [x] Opt articole exacte, 22 de figuri SVG, legătură nouă din „Introducere în clase și obiecte”, sitemap cu 143 de adrese unice.
+- [ ] Verificare în browser, prerender regenerat (143/143) și toate testele rulate.

@@ -3240,6 +3240,10 @@
     ],
     "related": [
       {
+        "to": "/invata/fisiere-interfete/fisiere-text-citire-si-scriere",
+        "label": "Fișiere text: open, read, write și with"
+      },
+      {
         "to": "/invata/clase-si-obiecte",
         "label": "Clase și obiecte: definirea claselor proprii"
       },
@@ -3254,6 +3258,1626 @@
       {
         "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
         "label": "Cmmdc și cmmmc: algoritmul lui Euclid"
+      }
+    ]
+  },
+  {
+    "slug": "fisiere-text-citire-si-scriere",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Fișiere text în Python: open, read, readline, write și with",
+    "description": "Cum deschizi un fișier text, cum citești și scrii date, ce înseamnă modurile r, w, x și a și de ce este bine să folosești instrucțiunea with.",
+    "intro": [
+      "Valorile variabilelor dispar când programul se încheie. Dacă vrem să le păstrăm sau să lucrăm cu multe date fără să le tastăm la fiecare rulare, folosim fișiere. Cele mai simple sunt fișierele text, care conțin litere, cifre și semne, așezate pe linii, și pot fi deschise cu orice editor de text.",
+      "În această lecție vedem cum se deschide un fișier, cum se citesc și cum se scriu datele, apoi ce se poate pierde dacă alegem greșit modul de deschidere."
+    ],
+    "sections": [
+      {
+        "title": "De ce folosim fișiere text",
+        "paragraphs": [
+          "Un program primește date, le prelucrează și oferă rezultate. Până acum datele au venit de la tastatură, cu input(), iar rezultatele au ajuns pe ecran, cu print(). Fișierele pot înlocui oricare dintre cele două capete, cum arată figura 1.",
+          "Avantajele sunt practice: datele se păstrează după închiderea programului, aceleași date pot fi folosite la mai multe rulări, iar rezultatele unui program pot deveni date de intrare pentru altul.",
+          "Algoritmul nu se schimbă. Suma cifrelor se calculează la fel, indiferent dacă numărul vine de la tastatură sau dintr-un fișier."
+        ],
+        "figure": {
+          "src": "/images/lectii/fisiere-flux-date.svg",
+          "alt": "Datele intră în program de la tastatură sau dintr-un fișier de intrare, iar rezultatele ies pe ecran sau într-un fișier de ieșire.",
+          "caption": "Figura 1. Fișierul poate înlocui tastatura la intrare și ecranul la ieșire.",
+          "width": 720,
+          "height": 340
+        }
+      },
+      {
+        "title": "Deschidere, citire, închidere",
+        "paragraphs": [
+          "Lucrul cu un fișier are trei pași. Funcția open deschide fișierul și returnează un obiect prin care îl folosim, aici f. Metoda read citește tot conținutul. Metoda close închide fișierul.",
+          "Conținutul citit este întotdeauna un șir de caractere. Pentru calcule îl transformăm cu int sau float, exact ca la input().",
+          "Dacă scriem numai numele, Python caută fișierul în folderul curent, de obicei cel din care este pornit programul. Un fișier din alt loc se indică prin calea lui, de exemplu \"date/numar.txt\"."
+        ],
+        "code": "# fișierul numar.txt conține:\n# 5284\n\nf = open(\"numar.txt\", \"r\")\nn = int(f.read())\nf.close()\n\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(\"Suma cifrelor:\", s)",
+        "output": "Suma cifrelor: 19"
+      },
+      {
+        "title": "Modurile de deschidere: r, w, x, a",
+        "paragraphs": [
+          "Al doilea argument al lui open spune ce vrem să facem. Modul \"r\" deschide pentru citire și este cel implicit: open(\"numar.txt\") înseamnă același lucru. Dacă fișierul nu există, apare eroarea FileNotFoundError.",
+          "Modul \"w\" deschide pentru scriere. Dacă fișierul nu există, îl creează. Dacă există, îi șterge conținutul chiar la deschidere, înainte de prima scriere.",
+          "Modul \"a\" adaugă la sfârșit și păstrează ce era scris. Modul \"x\" creează un fișier nou și produce eroarea FileExistsError dacă fișierul există deja, deci nu poate distruge nimic. Figura 2 compară efectele."
+        ],
+        "figure": {
+          "src": "/images/lectii/moduri-deschidere-fisier.svg",
+          "alt": "Un fișier care conține luni și marți este deschis în patru moduri, iar programul scrie miercuri: r nu permite scrierea, w păstrează numai miercuri, a obține luni, marți, miercuri, iar x produce eroare.",
+          "caption": "Figura 2. Același fișier, deschis în patru moduri. Modul w șterge conținutul vechi.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "f = open(\"jurnal.txt\", \"w\")\nf.write(\"luni\\n\")\nf.close()\n\nf = open(\"jurnal.txt\", \"a\")\nf.write(\"marți\\n\")\nf.close()\n\nf = open(\"jurnal.txt\")\nprint(f.read())\nf.close()",
+        "output": "luni\nmarți"
+      },
+      {
+        "title": "Citirea unei singure linii: readline",
+        "paragraphs": [
+          "Metoda readline citește linia curentă și trece la următoarea. O folosim când știm ce conține fiecare linie, de exemplu câte un număr.",
+          "Șirul returnat include și caracterul de sfârșit de linie, notat \\n. Funcțiile int și float îl ignoră, deci int(\"48\\n\") este 48. Dacă avem nevoie de text curat, folosim f.readline().strip(), care elimină spațiile și sfârșitul de linie de la margini.",
+          "Ordinea apelurilor contează: primul readline citește prima linie, al doilea pe a doua. Exemplul are câte un număr pe linie. Mai multe numere pe aceeași linie se citesc cu split, prezentat în lecția următoare."
+        ],
+        "code": "# fișierul dreptunghi.txt conține:\n# 48\n# 25\n\nf = open(\"dreptunghi.txt\")\nlungime = int(f.readline())\nlatime = int(f.readline())\nf.close()\nprint(\"Aria:\", lungime * latime)",
+        "output": "Aria: 1200"
+      },
+      {
+        "title": "Poziția de citire și sfârșitul fișierului",
+        "paragraphs": [
+          "Obiectul f ține minte până unde s-a citit. Fiecare citire continuă de acolo. După ultima linie, readline și read returnează șirul vid, fără eroare.",
+          "În exemplu afișăm valorile cu repr, ca să se vadă și caracterul \\n. O linie goală din interiorul fișierului ar fi citită ca \"\\n\", deci se deosebește de sfârșitul fișierului, care dă \"\".",
+          "Pentru a citi din nou de la început, închidem fișierul și îl redeschidem."
+        ],
+        "code": "# fișierul culori.txt conține:\n# rosu\n# verde\n\nf = open(\"culori.txt\")\nprint(repr(f.readline()))\nprint(repr(f.readline()))\nprint(repr(f.readline()))\nf.close()",
+        "output": "'rosu\\n'\n'verde\\n'\n''"
+      },
+      {
+        "title": "Scrierea cu write și cu print",
+        "paragraphs": [
+          "Metoda write scrie un șir de caractere și nimic în plus. Trecerea la linia următoare trebuie cerută cu \\n. Două apeluri write fără \\n pun textele unul lângă altul.",
+          "Numerele se transformă în text cu str(n) sau cu un f-string, de exemplu f\"Numar: {n}\\n\".",
+          "Există și o variantă comodă: print cu parametrul file scrie în fișier după regulile cunoscute, adică pune spații între valori și trece singur la rând nou."
+        ],
+        "code": "n = 360\nf = open(\"rezultat.txt\", \"w\")\nf.write(f\"Numar: {n}\\n\")\nf.write(\"Jumatate: \" + str(n // 2) + \"\\n\")\nprint(\"Dublu:\", 2 * n, file=f)\nf.close()\n\nf = open(\"rezultat.txt\")\nprint(f.read())\nf.close()",
+        "output": "Numar: 360\nJumatate: 180\nDublu: 720"
+      },
+      {
+        "title": "Greșeala de evitat: write cu un număr",
+        "paragraphs": [
+          "Spre deosebire de print, metoda write nu transformă singură numerele în text. Apelul cu un număr oprește programul cu eroarea TypeError.",
+          "Varianta corectă este f.write(str(total))."
+        ],
+        "warning": "Program greșit. Metoda write primește numai șiruri de caractere. Numerele se transformă cu str.",
+        "code": "# PROGRAM GREȘIT\ntotal = 25 + 17\nf = open(\"total.txt\", \"w\")\nf.write(total)    # GREȘIT: total este un număr, nu un șir\nf.close()",
+        "output": "TypeError: write() argument must be str, not int"
+      },
+      {
+        "title": "Instrucțiunea with închide singură fișierul",
+        "paragraphs": [
+          "Datele scrise pot sta un timp în memorie și ajung sigur pe disc la închidere. Dacă uităm close sau programul se oprește din cauza unei erori, o parte din ele se poate pierde.",
+          "Instrucțiunea with rezolvă problema: fișierul este închis automat la ieșirea din bloc, chiar dacă apare o eroare. Citirile și scrierile se fac în interiorul blocului, iar prelucrările pot continua după el.",
+          "Aceasta este forma recomandată și cea pe care o folosim în lecțiile următoare."
+        ],
+        "code": "with open(\"mesaj.txt\", \"w\") as f:\n    f.write(\"Salvat cu with\\n\")\n\nwith open(\"mesaj.txt\") as f:\n    text = f.read()\nprint(text.strip())\nprint(\"Închis:\", f.closed)",
+        "output": "Salvat cu with\nÎnchis: True"
+      },
+      {
+        "title": "Diacriticele: parametrul encoding",
+        "paragraphs": [
+          "Într-un fișier, literele sunt memorate sub formă de numere, după o convenție numită codificare. Dacă fișierul este scris cu o codificare și citit cu alta, literele ă, â, î, ș și ț apar ca semne ciudate.",
+          "Codificarea implicită depinde de versiunea de Python și de sistemul de operare. Precizăm encoding=\"utf-8\" și la scriere, și la citire, iar programul se comportă la fel pe orice calculator.",
+          "Dacă un fișier creat în alt program apare cu semne ciudate, verificăm codificarea aleasă la salvare."
+        ],
+        "code": "with open(\"oras.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Târgoviște\\n\")\n\nwith open(\"oras.txt\", encoding=\"utf-8\") as f:\n    oras = f.readline().strip()\nprint(oras, len(oras))",
+        "output": "Târgoviște 10"
+      },
+      {
+        "title": "O problemă rezolvată: completarea unui fișier",
+        "paragraphs": [
+          "Fișierul contor.txt conține pe prima linie indexul vechi al contorului de apă, iar pe a doua indexul nou. Vrem să adăugăm pe a treia linie consumul.",
+          "Citim cele două valori, apoi redeschidem fișierul în modul \"a\". Modul \"w\" ar fi șters datele inițiale.",
+          "Există un detaliu ușor de trecut cu vederea: dacă linia a doua nu se termină cu \\n, textul adăugat se lipește de ea. Citim tot conținutul și verificăm ultimul caracter cu endswith."
+        ],
+        "code": "# fișierul contor.txt conține:\n# 1284\n# 1311\n\nwith open(\"contor.txt\") as f:\n    vechi = int(f.readline())\n    nou = int(f.readline())\n\nwith open(\"contor.txt\") as f:\n    complet = f.read().endswith(\"\\n\")\n\nwith open(\"contor.txt\", \"a\") as f:\n    if not complet:\n        f.write(\"\\n\")\n    f.write(f\"Consum: {nou - vechi}\\n\")\n\nwith open(\"contor.txt\") as f:\n    print(f.read())",
+        "output": "1284\n1311\nConsum: 27"
+      },
+      {
+        "title": "Exemplu rezolvat: ce conține fișierul?",
+        "paragraphs": [
+          "Primul bloc creează fișierul și scrie 12, apoi 3, fără \\n între ele. Conținutul este 123.",
+          "Al doilea bloc adaugă \\n și 45, deci fișierul are două linii: 123 și 45.",
+          "La citire, a este 123, iar b este 45. Se afișează 168. Dacă al doilea bloc ar fi folosit modul \"w\", prima linie ar fi fost goală, iar int ar fi produs o eroare."
+        ],
+        "code": "with open(\"nr.txt\", \"w\") as f:\n    f.write(\"12\")\n    f.write(\"3\")\nwith open(\"nr.txt\", \"a\") as f:\n    f.write(\"\\n45\")\n\nwith open(\"nr.txt\") as f:\n    a = int(f.readline())\n    b = int(f.readline())\nprint(a + b)",
+        "output": "168"
+      }
+    ],
+    "pitfalls": [
+      "Deschizi cu \"w\" un fișier din care voiai să citești. Conținutul lui este șters imediat.",
+      "Uiți \\n la scriere, iar toate valorile ajung pe aceeași linie, lipite.",
+      "Folosești valoarea citită direct în calcule, fără int sau float.",
+      "Apelezi read de două ori și te aștepți să primești același text. A doua oară primești șirul vid.",
+      "Uiți să închizi fișierul după scriere. Folosește with.",
+      "Pui fișierul în alt folder decât cel din care rulează programul și primești FileNotFoundError."
+    ],
+    "exercises": [
+      {
+        "q": "Ce mod de deschidere alegi pentru a adăuga zilnic o linie într-un fișier cu temperaturi?",
+        "a": "Modul \"a\". Păstrează conținutul și scrie la sfârșit. Dacă fișierul nu există, îl creează."
+      },
+      {
+        "q": "Fișierul x.txt conține pe prima linie 50. Ce conține după f = open(\"x.txt\", \"a\"), f.write(\"7\"), f.close(), dacă linia nu se termină cu \\n?",
+        "a": "507 pe o singură linie, deoarece write nu trece singur la rând nou."
+      },
+      {
+        "q": "Scrie un program care citește un număr natural n de la tastatură și scrie în fișierul oglindit.txt oglinditul lui.",
+        "a": "n = int(input())\nogl = 0\nwhile n > 0:\n    ogl = ogl * 10 + n % 10\n    n //= 10\nwith open(\"oglindit.txt\", \"w\") as f:\n    f.write(str(ogl))"
+      },
+      {
+        "q": "Fișierul note.txt are trei linii, câte o notă întreagă pe linie. Scrie un program care afișează media lor.",
+        "a": "with open(\"note.txt\") as f:\n    a = int(f.readline())\n    b = int(f.readline())\n    c = int(f.readline())\nprint((a + b + c) / 3)"
+      },
+      {
+        "q": "Ce returnează readline când citește o linie goală din mijlocul fișierului și ce returnează la sfârșitul fișierului?",
+        "a": "Pentru o linie goală returnează \"\\n\", iar la sfârșitul fișierului returnează șirul vid, \"\"."
+      },
+      {
+        "q": "Când este modul \"x\" mai potrivit decât \"w\"?",
+        "a": "Când vrem să creăm un fișier nou și să fim siguri că nu ștergem din greșeală unul existent. Dacă fișierul există, apare FileExistsError."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ce tip are obiectul returnat de open?",
+        "a": "Pentru fișierele text, clasa lui este TextIOWrapper. Metodele read, readline, write și close aparțin acestei clase."
+      },
+      {
+        "q": "Pot citi și scrie în același timp?",
+        "a": "Există modul \"r+\", dar trebuie urmărită atent poziția curentă. Pentru probleme obișnuite este mai sigur să citim, să închidem fișierul și apoi să îl redeschidem pentru scriere."
+      },
+      {
+        "q": "Extensia trebuie să fie .txt?",
+        "a": "Nu. Contează conținutul. La concursuri și în manuale apar des fișiere cu extensiile .in și .out, care sunt tot fișiere text."
+      },
+      {
+        "q": "De ce văd fișierul gol deși am folosit write?",
+        "a": "Probabil nu ai închis fișierul. Datele pot sta în memorie până la close sau până la ieșirea din blocul with."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/fisiere-interfete/citirea-numerelor-din-fisier",
+        "label": "Citirea mai multor numere de pe o linie"
+      },
+      {
+        "to": "/invata/fisiere-interfete/tratarea-exceptiilor-try-except",
+        "label": "Tratarea excepțiilor: try, except, else, finally"
+      },
+      {
+        "to": "/invata/fisiere-interfete/prelucrarea-datelor-din-fisiere",
+        "label": "Probleme rezolvate cu date din fișiere"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+        "label": "Cifrele unui număr în Python"
+      }
+    ]
+  },
+  {
+    "slug": "citirea-numerelor-din-fisier",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Citirea numerelor dintr-un fișier în Python, oricum ar fi așezate",
+    "description": "Cum citești două sau mai multe numere de pe aceeași linie cu split și cum prelucrezi toate numerele din fișier, indiferent cum sunt așezate.",
+    "intro": [
+      "În multe fișiere, numerele nu sunt puse câte unul pe linie. Apar două dimensiuni pe un rând, o linie cu zeci de valori sau numere răspândite pe mai multe linii, fără nicio regulă. Funcția int nu poate transforma o astfel de linie dintr-odată.",
+      "Soluția este metoda split, care împarte textul în bucăți. Cu ea citim numerele de pe o linie, apoi toate numerele din fișier, oricum ar fi ele așezate."
+    ],
+    "sections": [
+      {
+        "title": "Metoda split împarte textul în bucăți",
+        "paragraphs": [
+          "Metoda split, apelată fără argumente, desparte un șir de caractere în locurile unde găsește spații, taburi sau treceri la linie nouă. Oricâte spații consecutive contează ca unul singur, iar cele de la margini sunt ignorate.",
+          "Rezultatul este o listă de șiruri. Listele le studiem în capitolul următor. Deocamdată este suficient să știm că le putem parcurge cu for, element cu element.",
+          "Fiecare bucată este tot text, deci o transformăm cu int sau cu float. Figura 1 arată cei doi pași."
+        ],
+        "figure": {
+          "src": "/images/lectii/split-linie-numere.svg",
+          "alt": "Linia 12 7 30 este împărțită de split în trei șiruri, iar int le transformă pe rând în numerele 12, 7 și 30.",
+          "caption": "Figura 1. Întâi împărțim linia, apoi transformăm fiecare bucată.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "linie = \"12   7 30\\n\"\nprint(linie.split())\nfor x in linie.split():\n    print(int(x) * 2)",
+        "output": "['12', '7', '30']\n24\n14\n60"
+      },
+      {
+        "title": "Două numere pe aceeași linie",
+        "paragraphs": [
+          "Când știm exact câte numere sunt pe linie, le punem direct în variabile. La stânga semnului egal trebuie să fie tot atâtea variabile câte bucăți rezultă.",
+          "Varianta scurtă folosește map(int, ...), care aplică funcția int fiecărei bucăți. Cele două forme din exemplu fac același lucru.",
+          "Dacă pe linie sunt mai multe sau mai puține numere decât variabile, apare eroarea ValueError."
+        ],
+        "code": "# fișierul dreptunghi.txt conține:\n# 48 25\n# 10 6\n\nwith open(\"dreptunghi.txt\") as f:\n    a, b = f.readline().split()\n    a = int(a)\n    b = int(b)\n    print(\"Aria:\", a * b)\n\n    a, b = map(int, f.readline().split())\n    print(\"Aria:\", a * b)",
+        "output": "Aria: 1200\nAria: 60"
+      },
+      {
+        "title": "Greșeala de evitat: int pentru toată linia",
+        "paragraphs": [
+          "Funcția int acceptă un singur număr. Spațiile de la margini și caracterul \\n sunt ignorate, dar spațiul dintre două numere nu.",
+          "Mesajul de eroare arată exact textul care nu a putut fi transformat, deci se vede ușor că linia conținea două numere."
+        ],
+        "warning": "Program greșit. Dacă pe linie sunt mai multe numere, linia se împarte întâi cu split.",
+        "code": "# PROGRAM GREȘIT\nwith open(\"date.txt\", \"w\") as f:\n    f.write(\"48 25\\n\")\n\nwith open(\"date.txt\") as f:\n    n = int(f.readline())    # GREȘIT: pe linie sunt două numere\nprint(n)",
+        "output": "ValueError: invalid literal for int() with base 10: '48 25\\n'"
+      },
+      {
+        "title": "Toate numerele de pe o linie",
+        "paragraphs": [
+          "Dacă nu știm câte numere sunt pe linie, parcurgem rezultatul lui split cu for. Bucla se execută o dată pentru fiecare număr.",
+          "Prelucrăm valorile pe măsură ce le întâlnim, ca la citirea de la tastatură. Aici calculăm suma și numărul lor, apoi media.",
+          "Verificarea nr > 0 ne apără de o linie goală, pentru care bucla nu se execută niciodată."
+        ],
+        "code": "# fișierul note.txt conține:\n# 9 7 10 8 9\n\nsuma = nr = 0\nwith open(\"note.txt\") as f:\n    for x in f.readline().split():\n        suma += int(x)\n        nr += 1\nif nr > 0:\n    print(\"Note:\", nr, \"Media:\", suma / nr)",
+        "output": "Note: 5 Media: 8.6"
+      },
+      {
+        "title": "Pe prima linie n, pe a doua cele n numere",
+        "paragraphs": [
+          "Este forma întâlnită des în enunțurile de examen și de concurs. Citim n cu int, deoarece este singur pe linie, apoi parcurgem a doua linie cu split.",
+          "În Python, n nu este necesar pentru citire, deoarece split găsește singur toate valorile. Trebuie totuși citit, altfel ar fi luat drept prima valoare.",
+          "Programul află cel mai mic număr par. Variabila minim pornește de la None, adică „încă nu am găsit nimic”. Așa deosebim situația în care nu există numere pare."
+        ],
+        "code": "# fișierul numere.in conține:\n# 6\n# 15 22 7 8 31 40\n\nminim = None\nwith open(\"numere.in\") as f:\n    n = int(f.readline())\n    for x in f.readline().split():\n        x = int(x)\n        if x % 2 == 0 and (minim is None or x < minim):\n            minim = x\nif minim is None:\n    print(\"Nu există numere pare\")\nelse:\n    print(minim)",
+        "output": "8"
+      },
+      {
+        "title": "Toate numerele din fișier, oricum ar fi așezate",
+        "paragraphs": [
+          "Uneori numerele sunt puse câte două, câte cinci, cu linii goale între ele sau cu spații în plus. Metoda read citește tot conținutul ca un singur șir, iar split îl împarte după orice fel de spațiu, inclusiv \\n.",
+          "Așezarea nu mai contează. Același program dă același rezultat pentru toate cele trei fișiere din figura 2.",
+          "Aceasta este cea mai simplă metodă și o putem folosi ori de câte ori ne interesează numai valorile, nu și linia pe care se află."
+        ],
+        "figure": {
+          "src": "/images/lectii/numere-asezare-fisier.svg",
+          "alt": "Trei fișiere conțin aceleași numere, 5, 12, 7, 20, 1 și 3: unul pe o singură linie, altul câte unul pe linie, al treilea așezat neregulat. Pentru toate, read urmat de split dă aceeași succesiune.",
+          "caption": "Figura 2. Trei așezări diferite, aceeași succesiune de numere.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "# fișierul amestec.txt conține:\n# 5   12\n#\n# 7\n# 20 1    3\n\nsuma = nr = 0\nwith open(\"amestec.txt\") as f:\n    for x in f.read().split():\n        suma += int(x)\n        nr += 1\nprint(\"Am citit\", nr, \"numere cu suma\", suma)",
+        "output": "Am citit 6 numere cu suma 48"
+      },
+      {
+        "title": "Varianta linie cu linie, pentru fișiere mari",
+        "paragraphs": [
+          "Metoda read aduce tot fișierul în memorie. Pentru fișiere obișnuite nu este o problemă. Pentru unele foarte mari, este mai bine să citim câte o linie.",
+          "Folosim două bucle: cea exterioară parcurge liniile, cea interioară numerele de pe linia curentă. O linie goală nu cere nicio verificare, deoarece split returnează pentru ea o listă goală, iar bucla interioară nu se execută.",
+          "Rezultatul este același cu cel dinainte. Căutăm aici maximul, pornind de la None."
+        ],
+        "code": "# fișierul amestec.txt conține:\n# 5   12\n#\n# 7\n# 20 1    3\n\nmaxim = None\nwith open(\"amestec.txt\") as f:\n    for linie in f:\n        for x in linie.split():\n            x = int(x)\n            if maxim is None or x > maxim:\n                maxim = x\nprint(\"Maximul este\", maxim)",
+        "output": "Maximul este 20"
+      },
+      {
+        "title": "Când linia are o semnificație",
+        "paragraphs": [
+          "Uneori fiecare linie reprezintă ceva: punctele unui elev, vânzările unei zile. Atunci avem nevoie de varianta cu două bucle, deoarece read().split() pierde informația despre linii.",
+          "Suma se inițializează cu 0 la începutul fiecărei linii, în interiorul buclei exterioare. Dacă am inițializa-o o singură dată, valorile s-ar aduna de la o linie la alta.",
+          "Liniile pot avea un număr diferit de valori."
+        ],
+        "code": "# fișierul puncte.txt conține:\n# 10 8 9\n# 7 7\n# 5 9 10 6\n\nnr_linie = 0\nwith open(\"puncte.txt\") as f:\n    for linie in f:\n        nr_linie += 1\n        suma = 0\n        for x in linie.split():\n            suma += int(x)\n        print(\"Elevul\", nr_linie, \"are\", suma, \"puncte\")",
+        "output": "Elevul 1 are 27 puncte\nElevul 2 are 14 puncte\nElevul 3 are 30 puncte"
+      },
+      {
+        "title": "Primul număr este n, restul sunt așezate oricum",
+        "paragraphs": [
+          "Enunțul spune că fișierul conține un număr n, urmat de n numere, fără să precizeze pe câte linii. Pot exista și alte date după ele, care trebuie ignorate.",
+          "Parcurgem toate numerele cu enumerate, care dă și poziția fiecăruia, începând de la 0. Pe poziția 0 se află n, iar pe pozițiile de la 1 la n se află valorile cerute.",
+          "După poziția n oprim bucla cu break. În exemplu, 99 și 98 nu fac parte din cele 5 numere."
+        ],
+        "code": "# fișierul date.in conține:\n# 5 14 3\n# 27\n# 8 6 99 98\n\nsuma = 0\nwith open(\"date.in\") as f:\n    for poz, x in enumerate(f.read().split()):\n        if poz == 0:\n            n = int(x)\n        elif poz <= n:\n            suma += int(x)\n        else:\n            break\nprint(n, suma)",
+        "output": "5 58"
+      },
+      {
+        "title": "Numere separate prin alt caracter",
+        "paragraphs": [
+          "Separatorul se dă ca argument: linie.split(\";\") împarte după punct și virgulă, iar linie.split(\",\") după virgulă. Spațiile rămase în jurul numerelor nu deranjează, deoarece int și float le ignoră.",
+          "Există o diferență importantă. Cu un separator dat, două separatoare consecutive produc un șir vid, iar conversia lui dă eroare. Numai split fără argumente ignoră repetările.",
+          "Prin urmare, pentru spații scriem split(), nu split(\" \")."
+        ],
+        "code": "print(\"7; 9;10\".split(\";\"))\nfor x in \"7; 9;10\".split(\";\"):\n    print(int(x), end=\" \")\nprint()\nprint(\"4  5\".split())\nprint(\"4  5\".split(\" \"))",
+        "output": "['7', ' 9', '10']\n7 9 10\n['4', '5']\n['4', '', '5']"
+      },
+      {
+        "title": "Text și numere pe aceeași linie",
+        "paragraphs": [
+          "Fiecare linie conține un nume și o medie. Împărțim linia în două variabile și transformăm numai a doua valoare. Numele rămâne șir de caractere.",
+          "Căutăm elevul cu media cea mai mare. Reținem și media, și numele, și le actualizăm împreună.",
+          "Metoda funcționează pentru nume formate dintr-un singur cuvânt. Pentru „Ana Maria 9.40” ar rezulta trei bucăți. În astfel de fișiere se folosește de obicei alt separator, de exemplu Ana Maria;9.40."
+        ],
+        "code": "# fișierul medii.txt conține:\n# Ana 9.40\n# Vlad 8.75\n# Ioana 9.65\n\nmaxim = 0\nwith open(\"medii.txt\") as f:\n    for linie in f:\n        nume, medie = linie.split()\n        medie = float(medie)\n        if medie > maxim:\n            maxim = medie\n            primul = nume\nprint(primul, maxim)",
+        "output": "Ioana 9.65"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Prima citire ia linia „3 8” și pune 3 în a și 8 în b. Poziția de citire trece la linia a doua.",
+          "Apelul read citește restul fișierului: 5, 10, 2 și 7. Prima linie nu mai este inclusă.",
+          "Numărăm valorile aflate strict între 3 și 8: 5 da, 10 nu, 2 nu, 7 da. Se afișează 2."
+        ],
+        "code": "# fișierul interval.txt conține:\n# 3 8\n# 5 10\n# 2 7\n\nnr = 0\nwith open(\"interval.txt\") as f:\n    a, b = map(int, f.readline().split())\n    for x in f.read().split():\n        if a < int(x) < b:\n            nr += 1\nprint(nr)",
+        "output": "2"
+      }
+    ],
+    "pitfalls": [
+      "Apelezi int pentru o linie cu mai multe numere.",
+      "Uiți conversia: bucățile date de split sunt șiruri. Comparația \"9\" > \"10\" este adevărată, deoarece șirurile se compară caracter cu caracter.",
+      "Scrii split(\" \") și primești șiruri vide atunci când sunt mai multe spații.",
+      "Pui a, b = la stânga, dar linia are trei numere. Apare ValueError.",
+      "Parcurgi linia direct, for x in f.readline(). Primești câte un caracter, nu câte un număr.",
+      "Folosești read().split(), deși problema cere un rezultat pentru fiecare linie."
+    ],
+    "exercises": [
+      {
+        "q": "Fișierul date.txt conține numere întregi, oricum așezate. Scrie un program care afișează câte sunt negative.",
+        "a": "nr = 0\nwith open(\"date.txt\") as f:\n    for x in f.read().split():\n        if int(x) < 0:\n            nr += 1\nprint(nr)"
+      },
+      {
+        "q": "Pe prima linie a fișierului triunghi.txt sunt trei numere naturale. Scrie un program care verifică dacă pot fi laturile unui triunghi.",
+        "a": "with open(\"triunghi.txt\") as f:\n    a, b, c = map(int, f.readline().split())\nif a + b > c and a + c > b and b + c > a:\n    print(\"DA\")\nelse:\n    print(\"NU\")"
+      },
+      {
+        "q": "Câte bucăți dau \"1  2\".split() și \"1  2\".split(\" \"), dacă între 1 și 2 sunt două spații?",
+        "a": "Prima dă 2 bucăți, a doua dă 3, deoarece apare și un șir vid."
+      },
+      {
+        "q": "Fișierul conține pe fiecare linie câte două numere. Scrie un program care afișează, pentru fiecare linie, cel mai mare dintre ele.",
+        "a": "with open(\"perechi.txt\") as f:\n    for linie in f:\n        a, b = map(int, linie.split())\n        print(max(a, b))"
+      },
+      {
+        "q": "De ce read().split() nu este potrivit pentru a afla linia cu suma maximă?",
+        "a": "După read().split() toate numerele sunt puse unul după altul și nu mai știm de pe ce linie provine fiecare. Trebuie parcurse liniile, cu for linie in f."
+      },
+      {
+        "q": "Fișierul ore.txt conține pe o linie 8:30:15. Cum citești ora, minutele și secundele?",
+        "a": "with open(\"ore.txt\") as f:\n    h, m, s = map(int, f.readline().split(\":\"))"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Există o formă mai scurtă pentru suma tuturor numerelor?",
+        "a": "Da: sum(map(int, f.read().split())). Este utilă după ce înțelegi varianta cu for. Pentru alte prelucrări, bucla rămâne mai clară."
+      },
+      {
+        "q": "Cum citesc numere reale?",
+        "a": "La fel, cu float în loc de int. Dacă în fișier este folosită virgula zecimală, o înlocuim întâi cu punct: float(x.replace(\",\", \".\"))."
+      },
+      {
+        "q": "Cum rețin toate numerele citite?",
+        "a": "Într-o listă: v = list(map(int, f.read().split())). Listele sunt prezentate în capitolul următor. Multe probleme se rezolvă și fără ele, prelucrând valorile pe rând."
+      },
+      {
+        "q": "Metoda funcționează și pentru date de la tastatură?",
+        "a": "Da. Pentru mai multe numere scrise pe un rând folosim input().split(), de exemplu a, b = map(int, input().split())."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/fisiere-interfete/tratarea-exceptiilor-try-except",
+        "label": "Tratarea excepțiilor: try, except, else, finally"
+      },
+      {
+        "to": "/invata/fisiere-interfete/fisiere-text-citire-si-scriere",
+        "label": "Fișiere text: open, read, write și with"
+      },
+      {
+        "to": "/invata/fisiere-interfete/prelucrarea-datelor-din-fisiere",
+        "label": "Probleme rezolvate cu date din fișiere"
+      }
+    ]
+  },
+  {
+    "slug": "tratarea-exceptiilor-try-except",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Tratarea excepțiilor în Python: try, except, else și finally",
+    "description": "Cum împiedici oprirea programului la date greșite sau la fișiere lipsă, ce prinde fiecare except și când folosești else și finally.",
+    "intro": [
+      "Un program corect poate primi date greșite: utilizatorul scrie litere în loc de cifre, un fișier lipsește, un împărțitor este 0. În toate aceste cazuri Python semnalează o excepție, iar programul se oprește dacă nu o tratăm.",
+      "Învățăm să prindem excepțiile cu try și except, să le deosebim după tip și să folosim ramurile else și finally. La final citim un fișier care conține și linii greșite."
+    ],
+    "sections": [
+      {
+        "title": "Greșeala de evitat: date folosite fără verificare",
+        "paragraphs": [
+          "O excepție este o eroare apărută în timpul executării. Programul de mai jos este scris corect, dar textul \"12a\" nu reprezintă un număr întreg. Funcția int semnalează excepția ValueError, iar instrucțiunile următoare nu se mai execută.",
+          "Mesajul are două părți: tipul excepției, ValueError, și explicația. Tipul este cel pe care îl folosim ca să tratăm eroarea."
+        ],
+        "warning": "Programul se oprește la prima dată greșită. Conversiile care pot eșua se scriu într-un bloc try.",
+        "code": "# PROGRAM CARE SE OPREȘTE CU EROARE\ntext = \"12a\"\nn = int(text)    # GREȘIT: textul nu a fost verificat\nprint(\"Dublul este\", 2 * n)",
+        "output": "ValueError: invalid literal for int() with base 10: '12a'"
+      },
+      {
+        "title": "Instrucțiunile try și except",
+        "paragraphs": [
+          "În blocul try punem instrucțiunile care pot eșua. Dacă apare o eroare de tipul scris după except, Python sare la acel bloc, apoi programul continuă normal.",
+          "În exemplu, textele sunt date direct, ca să vedem ambele situații. Pentru \"12a\" se afișează mesajul, iar bucla trece la valoarea următoare. Programul nu s-a mai oprit.",
+          "Blocul except se execută numai dacă a apărut eroarea. Dacă totul merge bine, el este ignorat."
+        ],
+        "code": "for text in \"25\", \"12a\", \"40\":\n    try:\n        n = int(text)\n        print(\"Dublul este\", 2 * n)\n    except ValueError:\n        print(text, \"nu este număr întreg\")\nprint(\"gata\")",
+        "output": "Dublul este 50\n12a nu este număr întreg\nDublul este 80\ngata"
+      },
+      {
+        "title": "Ce se execută și ce se sare",
+        "paragraphs": [
+          "Când apare o eroare, restul blocului try este abandonat. Nu se revine la instrucțiunea următoare din try, ci se continuă după întreaga construcție. Figura 1 arată cele două trasee.",
+          "În exemplu, textul \"trei\" face ca al doilea print din try să nu se mai execute.",
+          "De aici rezultă o regulă practică: punem în try numai instrucțiunile care pot eșua și cele care depind direct de ele."
+        ],
+        "figure": {
+          "src": "/images/lectii/try-except-trasee.svg",
+          "alt": "Două trasee: fără eroare se execută A, conversia, B și D; cu eroare la conversie se execută A, apoi C și D, iar B este sărit.",
+          "caption": "Figura 1. La apariția erorii, restul blocului try este sărit.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "try:\n    print(\"A\")\n    n = int(\"trei\")\n    print(\"B\")\nexcept ValueError:\n    print(\"C\")\nprint(\"D\")",
+        "output": "A\nC\nD"
+      },
+      {
+        "title": "Mai multe tipuri de erori",
+        "paragraphs": [
+          "O instrucțiune try poate avea mai multe ramuri except. Python le verifică de sus în jos și execută numai prima ramură potrivită.",
+          "Excepțiile întâlnite cel mai des au nume sugestive: ValueError pentru o valoare nepotrivită, ZeroDivisionError pentru împărțirea la 0, TypeError pentru operații între tipuri nepotrivite și FileNotFoundError pentru un fișier inexistent.",
+          "Dacă două erori se tratează la fel, le scriem împreună, între paranteze: except (ValueError, ZeroDivisionError):."
+        ],
+        "code": "def imparte(a, b):\n    try:\n        return int(a) // int(b)\n    except ValueError:\n        return \"date nenumerice\"\n    except ZeroDivisionError:\n        return \"împărțire la 0\"\n\nprint(imparte(\"84\", \"4\"))\nprint(imparte(\"84\", \"x\"))\nprint(imparte(\"84\", \"0\"))",
+        "output": "21\ndate nenumerice\nîmpărțire la 0"
+      },
+      {
+        "title": "Greșeala de evitat: except fără tip",
+        "paragraphs": [
+          "Un except fără tip prinde orice eroare, inclusiv greșelile noastre de programare. În exemplu, numele variabilei este scris greșit, totl în loc de total. Eroarea NameError este prinsă, iar mesajul afișat trimite căutarea în direcția greșită.",
+          "Scriem întotdeauna tipul erorii la care ne așteptăm. Celelalte erori trebuie să se vadă, ca să le putem corecta."
+        ],
+        "warning": "Program greșit. Datele sunt corecte, dar except fără tip ascunde numele de variabilă scris greșit.",
+        "code": "# PROGRAM GREȘIT\ntry:\n    total = int(\"10\") + int(\"5\")\n    print(totl)    # GREȘIT: numele corect este total\nexcept:            # prinde și această greșeală\n    print(\"Datele nu sunt numere!\")",
+        "output": "Datele nu sunt numere!"
+      },
+      {
+        "title": "Afișarea mesajului original cu as",
+        "paragraphs": [
+          "Forma except ValueError as e memorează excepția în variabila e. Afișarea ei arată explicația dată de Python, utilă la testare.",
+          "Pentru utilizator este mai potrivit un mesaj scris de noi. Mesajul original este în engleză și conține detalii tehnice.",
+          "Expresia type(e).__name__ dă numele tipului de excepție."
+        ],
+        "code": "try:\n    print(10 // 0)\nexcept ZeroDivisionError as e:\n    print(\"Tip:\", type(e).__name__)\n    print(\"Explicație:\", e)",
+        "output": "Tip: ZeroDivisionError\nExplicație: integer division or modulo by zero"
+      },
+      {
+        "title": "Ramura else",
+        "paragraphs": [
+          "Blocul else se execută numai dacă în try nu a apărut nicio eroare. Îl folosim pentru prelucrarea care urmează după o conversie reușită.",
+          "Avantajul este că în try rămâne numai instrucțiunea care poate eșua. Dacă prelucrarea din else produce o altă eroare, aceasta nu este prinsă din greșeală."
+        ],
+        "code": "for text in \"49\", \"zece\":\n    try:\n        n = int(text)\n    except ValueError:\n        print(\"Valoare greșită:\", text)\n    else:\n        print(n, \"este par\" if n % 2 == 0 else \"este impar\")",
+        "output": "49 este impar\nValoare greșită: zece"
+      },
+      {
+        "title": "Ramura finally",
+        "paragraphs": [
+          "Blocul finally se execută la sfârșit în orice situație: după succes, după o eroare tratată și chiar dacă în try apare return. Este locul potrivit pentru operațiile care nu trebuie uitate, precum închiderea unui fișier.",
+          "Pentru fișiere, instrucțiunea with face deja închiderea automată, deci finally este rareori necesar. Îl întâlnim însă în programe mai vechi și în alte situații, de exemplu la oprirea unui cronometru."
+        ],
+        "code": "def inverseaza(text):\n    try:\n        return 1 / int(text)\n    except ZeroDivisionError:\n        return None\n    finally:\n        print(\"am verificat\", text)\n\nprint(inverseaza(\"4\"))\nprint(inverseaza(\"0\"))",
+        "output": "am verificat 4\n0.25\nam verificat 0\nNone"
+      },
+      {
+        "title": "Fișier inexistent",
+        "paragraphs": [
+          "La deschiderea pentru citire a unui fișier care nu există apare FileNotFoundError. Programul poate oferi un mesaj clar sau poate porni cu o valoare implicită.",
+          "În exemplu, funcția citește un record salvat. La prima rulare fișierul nu există, deci recordul este 0. După salvare, a doua citire îl găsește.",
+          "Dacă fișierul există, dar conține altceva decât un număr, tot 0 este un răspuns acceptabil. De aceea tratăm ambele excepții în aceeași ramură."
+        ],
+        "code": "def citeste_record():\n    try:\n        with open(\"record.txt\") as f:\n            return int(f.read())\n    except (FileNotFoundError, ValueError):\n        return 0\n\nprint(citeste_record())\nwith open(\"record.txt\", \"w\") as f:\n    f.write(\"350\")\nprint(citeste_record())",
+        "output": "0\n350"
+      },
+      {
+        "title": "Repetarea citirii până la o valoare corectă",
+        "paragraphs": [
+          "Combinăm while True cu try: repetăm citirea până când valoarea este corectă, apoi ieșim cu return. Funcția returnează sigur un număr natural nenul.",
+          "Verificăm două lucruri diferite. Conversia este verificată de try, iar condiția ca numărul să fie pozitiv este verificată cu if. Textul \"-3\" este un întreg corect, dar nu este acceptat de problemă.",
+          "Rezultatul de mai jos corespunde valorilor introduse pe rând: abc, -3, 7."
+        ],
+        "code": "def citeste_natural():\n    while True:\n        try:\n            n = int(input())\n        except ValueError:\n            print(\"Nu este număr întreg. Mai încearcă!\")\n        else:\n            if n > 0:\n                return n\n            print(\"Trebuie să fie pozitiv. Mai încearcă!\")\n\nprint(\"Ai introdus\", citeste_natural())",
+        "output": "Nu este număr întreg. Mai încearcă!\nTrebuie să fie pozitiv. Mai încearcă!\nAi introdus 7"
+      },
+      {
+        "title": "O problemă rezolvată: fișier cu linii greșite",
+        "paragraphs": [
+          "Fișierul masuratori.txt ar trebui să conțină câte un număr real pe linie, dar unele linii sunt greșite. Calculăm media valorilor corecte și numărăm liniile ignorate.",
+          "Instrucțiunea for linie in f parcurge fișierul linie cu linie. Punem try în interiorul buclei: o linie greșită este sărită, iar citirea continuă. Dacă am fi pus toată bucla în try, prima eroare ar fi oprit citirea.",
+          "Verificăm și cazul în care nu există nicio valoare corectă, ca să nu împărțim la 0."
+        ],
+        "code": "# fișierul masuratori.txt conține:\n# 18.5\n# eroare\n# 20.0\n# 21.5\n# --\n\nsuma = 0\ncorecte = gresite = 0\nwith open(\"masuratori.txt\") as f:\n    for linie in f:\n        try:\n            suma += float(linie)\n            corecte += 1\n        except ValueError:\n            gresite += 1\n\nif corecte > 0:\n    print(\"Media:\", suma / corecte)\nelse:\n    print(\"Nicio valoare corectă\")\nprint(\"Linii ignorate:\", gresite)",
+        "output": "Media: 20.0\nLinii ignorate: 2"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Pentru \"5\": conversia reușește, 10 // 5 este 2, se execută else și se afișează 2, apoi finally afișează *.",
+          "Pentru \"0\": conversia reușește, dar împărțirea produce ZeroDivisionError. Se afișează Z, apoi *. Ramura else este sărită.",
+          "Pentru \"a\": apare ValueError, se afișează V, apoi *. Parametrul end=\" \" păstrează totul pe un rând."
+        ],
+        "code": "for t in \"5\", \"0\", \"a\":\n    try:\n        r = 10 // int(t)\n    except ValueError:\n        print(\"V\", end=\" \")\n    except ZeroDivisionError:\n        print(\"Z\", end=\" \")\n    else:\n        print(r, end=\" \")\n    finally:\n        print(\"*\", end=\" \")",
+        "output": "2 * Z * V *"
+      }
+    ],
+    "pitfalls": [
+      "Scrii except fără tip și ascunzi greșeli de programare.",
+      "Pui tot programul într-un singur try. Nu mai știi care instrucțiune a produs eroarea.",
+      "Folosești după try o variabilă care nu a primit valoare, deoarece conversia a eșuat. Apare NameError.",
+      "Prinzi alt tip decât cel produs, de exemplu ValueError pentru un fișier inexistent.",
+      "Scrii except cu pass și programul continuă în tăcere cu date greșite.",
+      "Tratezi numai conversia și uiți condițiile problemei, de exemplu nota să fie între 1 și 10."
+    ],
+    "exercises": [
+      {
+        "q": "Ce excepție apare la fiecare: int(\"3.5\"), 7 % 0, open(\"lipsa.txt\"), \"a\" + 5?",
+        "a": "ValueError, ZeroDivisionError, FileNotFoundError și TypeError."
+      },
+      {
+        "q": "În blocul try sunt trei instrucțiuni, iar a doua produce o eroare tratată. Câte dintre ele se execută complet?",
+        "a": "Una singură, prima. A doua eșuează, iar a treia este sărită."
+      },
+      {
+        "q": "Scrie funcția numar_valid(text), care returnează True dacă textul poate fi transformat în număr real.",
+        "a": "def numar_valid(text):\n    try:\n        float(text)\n        return True\n    except ValueError:\n        return False"
+      },
+      {
+        "q": "Completează funcția citeste_natural ca să accepte numai note între 1 și 10.",
+        "a": "def citeste_nota():\n    while True:\n        try:\n            n = int(input())\n        except ValueError:\n            print(\"Nu este număr întreg.\")\n        else:\n            if 1 <= n <= 10:\n                return n\n            print(\"Nota este între 1 și 10.\")"
+      },
+      {
+        "q": "Când se execută else și când se execută finally?",
+        "a": "else se execută numai dacă în try nu a apărut nicio eroare. finally se execută în orice situație."
+      },
+      {
+        "q": "De ce este mai bine să punem try în interiorul buclei când citim un fișier cu posibile linii greșite?",
+        "a": "Eroarea afectează numai linia curentă, iar bucla continuă. Cu try în afara buclei, citirea s-ar opri la prima linie greșită."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Pot verifica textul cu isdigit în loc de try?",
+        "a": "Pentru numere naturale scrise numai cu cifre, da. Metoda isdigit respinge însă \"-5\", \"+7\" și \" 12\", pe care int le acceptă. Varianta cu try verifică exact ce ne interesează: reușita conversiei."
+      },
+      {
+        "q": "Pot semnala și eu o excepție?",
+        "a": "Da, cu raise. De exemplu, raise ValueError(\"Nota este între 1 și 10\") oprește funcția și trimite excepția programului care a apelat-o."
+      },
+      {
+        "q": "Tratarea excepțiilor încetinește programul?",
+        "a": "Când nu apare nicio eroare, diferența este neglijabilă. Tratarea unei erori costă ceva mai mult, dar la programele obișnuite nu se observă."
+      },
+      {
+        "q": "Se pot trata erorile de sintaxă?",
+        "a": "Nu în același fișier. SyntaxError apare înainte ca programul să înceapă, deci blocul try nu apucă să se execute."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/fisiere-interfete/prelucrarea-datelor-din-fisiere",
+        "label": "Probleme rezolvate cu date din fișiere"
+      },
+      {
+        "to": "/invata/fisiere-interfete/fisiere-text-citire-si-scriere",
+        "label": "Fișiere text: open, read, write și with"
+      },
+      {
+        "to": "/invata/subprograme/module-si-functii-predefinite",
+        "label": "Module și funcții predefinite: conversii"
+      }
+    ]
+  },
+  {
+    "slug": "prelucrarea-datelor-din-fisiere",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Prelucrarea datelor din fișiere în Python: probleme rezolvate",
+    "description": "Cum parcurgi un fișier cu for, cum afli minimul, media, cea mai mare creștere și cea mai lungă secvență crescătoare fără să memorezi toate valorile.",
+    "intro": [
+      "Un fișier poate conține mii de valori. De multe ori nu este nevoie să le păstrăm pe toate în memorie: citim o valoare, actualizăm rezultatul și trecem la următoarea. Tehnica se numește prelucrare secvențială.",
+      "Rezolvăm probleme tipice cu această tehnică: minim, maxim și medie, filtrarea valorilor, compararea fiecărei valori cu cea dinainte și scrierea rezultatelor într-un alt fișier."
+    ],
+    "sections": [
+      {
+        "title": "Numărul de valori este pe prima linie",
+        "paragraphs": [
+          "Unele fișiere încep cu n, numărul de valori care urmează. Citim n, apoi repetăm de n ori citirea unei linii.",
+          "Inițializăm minimul și maximul cu prima valoare, nu cu 0. Pentru temperaturi negative, un maxim pornit de la 0 ar fi greșit.",
+          "După citirea primei valori mai rămân n − 1, de aceea bucla folosește range(n - 1). La fiecare pas păstrăm numai valoarea curentă și rezultatele parțiale."
+        ],
+        "code": "# fișierul temperaturi.txt conține:\n# 5\n# -4\n# -1\n# -7\n# -2\n# -6\n\nwith open(\"temperaturi.txt\") as f:\n    n = int(f.readline())\n    t = int(f.readline())\n    minim = maxim = suma = t\n    for i in range(n - 1):\n        t = int(f.readline())\n        minim = min(minim, t)\n        maxim = max(maxim, t)\n        suma += t\nprint(minim, maxim, suma / n)",
+        "output": "-7 -1 -4.0"
+      },
+      {
+        "title": "Parcurgerea cu for până la sfârșit",
+        "paragraphs": [
+          "Când nu știm câte valori sunt, parcurgem direct obiectul fișier: for linie in f. La fiecare pas, linie primește următoarea linie, ca text, iar bucla se oprește singură la sfârșit.",
+          "Această formă este potrivită pentru fișiere care cresc în timp, de exemplu un jurnal al vânzărilor. Nu trebuie actualizat niciun număr de pe prima linie.",
+          "Numărăm noi liniile citite, dacă avem nevoie de medie, și verificăm că fișierul nu este gol."
+        ],
+        "code": "# fișierul vanzari.txt conține:\n# 120\n# 95\n# 210\n\nsuma = nr = 0\nwith open(\"vanzari.txt\") as f:\n    for linie in f:\n        suma += int(linie)\n        nr += 1\nif nr > 0:\n    print(\"Total:\", suma, \"Media:\", round(suma / nr, 2))",
+        "output": "Total: 425 Media: 141.67"
+      },
+      {
+        "title": "Greșeala de evitat: linia goală din fișier",
+        "paragraphs": [
+          "Fișierele scrise de mână au des o linie goală, de obicei la sfârșit. Pentru ea, bucla for primește \"\\n\", iar int produce o eroare.",
+          "Soluția este să curățăm linia cu strip și să prelucrăm numai liniile nevide: linie = linie.strip(), apoi if linie:. Un șir vid este considerat fals într-o condiție."
+        ],
+        "warning": "Program greșit. O linie goală nu poate fi transformată în număr. Verifică linia cu strip înainte de conversie.",
+        "code": "# PROGRAM GREȘIT\nwith open(\"puncte.txt\", \"w\") as f:\n    f.write(\"10\\n20\\n\\n\")    # ultima linie este goală\n\nsuma = 0\nwith open(\"puncte.txt\") as f:\n    for linie in f:\n        suma += int(linie)    # GREȘIT pentru linia goală\nprint(suma)",
+        "output": "ValueError: invalid literal for int() with base 10: '\\n'"
+      },
+      {
+        "title": "Din fișierul de intrare în fișierul de ieșire",
+        "paragraphs": [
+          "Deschidem ambele fișiere în aceeași instrucțiune with: unul pentru citire, celălalt pentru scriere. Citim câte un număr și îl scriem numai dacă respectă condiția.",
+          "În exemplu păstrăm numerele cu suma cifrelor pară. Condiția este verificată de o funcție, deci programul principal se ocupă numai de fișiere. Figura 1 arată traseul datelor.",
+          "Cele două fișiere trebuie să fie diferite. Modul \"w\" ar șterge datele de intrare înainte să le citim."
+        ],
+        "figure": {
+          "src": "/images/lectii/fisiere-filtrare.svg",
+          "alt": "Numerele 143, 250, 97 și 38 din coduri.in trec pe rând prin testul sumă a cifrelor pară. În coduri.out ajung 143 și 97.",
+          "caption": "Figura 1. Fiecare număr este citit, verificat și scris sau ignorat.",
+          "width": 720,
+          "height": 360
+        },
+        "code": "# fișierul coduri.in conține:\n# 143\n# 250\n# 97\n# 38\n\ndef suma_cifre(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\nwith open(\"coduri.in\") as f, open(\"coduri.out\", \"w\") as g:\n    for linie in f:\n        n = int(linie)\n        if suma_cifre(n) % 2 == 0:\n            g.write(f\"{n}\\n\")\n\nwith open(\"coduri.out\") as g:\n    print(g.read())",
+        "output": "143\n97"
+      },
+      {
+        "title": "Greșeala de evitat: citire dintr-un fișier deschis cu w",
+        "paragraphs": [
+          "Dacă deschidem fișierul cu \"w\" și încercăm să citim, apar două probleme. Citirea este refuzată cu o eroare, iar conținutul vechi este deja pierdut.",
+          "Dacă un program citește date și apoi le înlocuiește, facem operațiile pe rând: deschidem cu \"r\", citim, închidem, apoi deschidem cu \"w\"."
+        ],
+        "warning": "Program greșit. Modul w șterge conținutul și nu permite citirea. Pentru citire folosește modul r.",
+        "code": "# PROGRAM GREȘIT\nwith open(\"stoc.txt\", \"w\") as f:    # GREȘIT: conținutul este șters\n    stoc = int(f.read())\nprint(stoc)",
+        "output": "io.UnsupportedOperation: not readable"
+      },
+      {
+        "title": "Compararea cu valoarea anterioară",
+        "paragraphs": [
+          "Fișierul curs.txt conține cursul zilnic al unei monede, în bani. Căutăm cea mai mare creștere de la o zi la următoarea.",
+          "Pentru fiecare zi avem nevoie numai de două valori: cea curentă și cea din ziua dinainte. După comparație, valoarea curentă devine valoare anterioară. Perechea avansează prin fișier ca o fereastră, cum arată figura 2.",
+          "Pornim cu cea mai mare creștere egală cu 0. Dacă rămâne 0, cursul nu a crescut niciodată."
+        ],
+        "figure": {
+          "src": "/images/lectii/fereastra-doua-valori.svg",
+          "alt": "Șirul 497, 495, 498, 490, 504, 510. Diferențele dintre valori vecine sunt -2, +3, -8, +14 și +6. Fereastra este așezată pe 490 și 504, cu diferența maximă +14.",
+          "caption": "Figura 2. La fiecare pas comparăm numai două valori vecine.",
+          "width": 720,
+          "height": 320
+        },
+        "code": "# fișierul curs.txt conține:\n# 497\n# 495\n# 498\n# 490\n# 504\n# 510\n\ncrestere = zi_max = 0\nwith open(\"curs.txt\") as f:\n    anterior = int(f.readline())\n    zi = 1\n    for linie in f:\n        curent = int(linie)\n        zi += 1\n        if curent - anterior > crestere:\n            crestere = curent - anterior\n            zi_max = zi\n        anterior = curent\nif crestere > 0:\n    print(f\"+{crestere} între zilele {zi_max - 1} și {zi_max}\")\nelse:\n    print(\"Nicio creștere\")",
+        "output": "+14 între zilele 4 și 5"
+      },
+      {
+        "title": "Cea mai lungă secvență crescătoare",
+        "paragraphs": [
+          "Căutăm numărul maxim de valori aflate una după alta, în ordine strict crescătoare. Folosim două variabile: lung, lungimea secvenței curente, și lung_max, cea mai mare lungime găsită.",
+          "Dacă valoarea curentă este mai mare decât cea anterioară, secvența se prelungește. Altfel începe o secvență nouă, de lungime 1. Valorile egale întrerup secvența, deoarece cerem creștere strictă.",
+          "Pentru valorile 3, 5, 5, 8, 9, 12, 7, 10, secvența cea mai lungă este 5, 8, 9, 12."
+        ],
+        "code": "# fișierul valori.txt conține:\n# 3\n# 5\n# 5\n# 8\n# 9\n# 12\n# 7\n# 10\n\nwith open(\"valori.txt\") as f:\n    anterior = int(f.readline())\n    lung = lung_max = 1\n    for linie in f:\n        curent = int(linie)\n        if curent > anterior:\n            lung += 1\n            lung_max = max(lung_max, lung)\n        else:\n            lung = 1\n        anterior = curent\nprint(lung_max)",
+        "output": "4"
+      },
+      {
+        "title": "Maximul și numărul de apariții",
+        "paragraphs": [
+          "Putem afla maximul și de câte ori apare la o singură parcurgere. Când găsim o valoare mai mare, o reținem și numărarea o ia de la 1. Când găsim o valoare egală cu maximul, mărim contorul.",
+          "Varianta cu două parcurgeri, una pentru maxim și una pentru numărare, este corectă, dar citește fișierul de două ori.",
+          "Pornim cu nr = 0 și tratăm prima valoare separat prin condiția nr == 0. Programul funcționează astfel și pentru valori negative."
+        ],
+        "code": "# fișierul scoruri.txt conține:\n# 70\n# 95\n# 88\n# 95\n# 61\n\nmaxim = nr = 0\nwith open(\"scoruri.txt\") as f:\n    for linie in f:\n        x = int(linie)\n        if nr == 0 or x > maxim:\n            maxim = x\n            nr = 1\n        elif x == maxim:\n            nr += 1\nprint(maxim, \"apare de\", nr, \"ori\")",
+        "output": "95 apare de 2 ori"
+      },
+      {
+        "title": "Generarea unui fișier cu rezultate",
+        "paragraphs": [
+          "Un program poate crea fișiere întregi. Scriem în patrate.txt numerele de la 1 la 5 împreună cu pătratele lor, câte o pereche pe linie.",
+          "Numele fișierului poate conține o valoare din program: open(f\"patrate_{n}.txt\", \"w\") creează un fișier separat pentru fiecare n.",
+          "Deschidem fișierul o singură dată, înaintea buclei. Dacă am deschide cu \"w\" în interiorul buclei, fiecare pas ar șterge ce a scris pasul precedent și ar rămâne numai ultima linie."
+        ],
+        "code": "n = 5\nwith open(f\"patrate_{n}.txt\", \"w\") as f:\n    for i in range(1, n + 1):\n        f.write(f\"{i} {i * i}\\n\")\n\nwith open(\"patrate_5.txt\") as f:\n    print(f.read())",
+        "output": "1 1\n2 4\n3 9\n4 16\n5 25"
+      },
+      {
+        "title": "O problemă rezolvată cu funcții",
+        "paragraphs": [
+          "Trei lumini clipesc la intervale diferite, scrise în lumini.txt, în secunde, câte unul pe linie. Toate se aprind acum. După câte secunde se vor aprinde din nou împreună?",
+          "Răspunsul este cel mai mic multiplu comun al intervalelor. Pornim cu m = 1 și înlocuim m, pe rând, cu cmmmc dintre m și următorul interval. Metoda merge pentru oricâte valori.",
+          "Pentru 12, 18 și 30: 12, apoi 36, apoi 180. Scriem rezultatul într-un fișier separat."
+        ],
+        "code": "# fișierul lumini.txt conține:\n# 12\n# 18\n# 30\n\ndef cmmdc(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\ndef cmmmc_fisier(nume):\n    m = 1\n    with open(nume) as f:\n        for linie in f:\n            x = int(linie)\n            m = m // cmmdc(m, x) * x\n    return m\n\nrezultat = cmmmc_fisier(\"lumini.txt\")\nwith open(\"raspuns.txt\", \"w\") as g:\n    g.write(f\"{rezultat}\\n\")\nprint(rezultat)",
+        "output": "180"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Prima linie, 4, este citită separat și rămâne în a. Bucla for continuă cu a doua linie, deoarece fișierul ține minte poziția de citire.",
+          "Pentru 9: 9 > 4, deci nr = 1. Pentru 6: 6 > 9 este fals. Pentru 8: 8 > 6, deci nr = 2. Pentru 8: 8 > 8 este fals. Pentru 11: 11 > 8, deci nr = 3.",
+          "Programul numără valorile mai mari decât cea dinaintea lor și afișează 3 11, unde 11 este ultima valoare citită."
+        ],
+        "code": "# fișierul sir.txt conține:\n# 4\n# 9\n# 6\n# 8\n# 8\n# 11\n\nnr = 0\nwith open(\"sir.txt\") as f:\n    a = int(f.readline())\n    for linie in f:\n        b = int(linie)\n        if b > a:\n            nr += 1\n        a = b\nprint(nr, a)",
+        "output": "3 11"
+      }
+    ],
+    "pitfalls": [
+      "Inițializezi maximul cu 0, deși valorile pot fi negative.",
+      "Uiți să actualizezi valoarea anterioară la sfârșitul pasului.",
+      "Deschizi fișierul de ieșire cu \"w\" în interiorul buclei. Rămâne numai ultima linie.",
+      "Folosești același nume pentru intrare și ieșire și pierzi datele.",
+      "Calculezi media fără să verifici dacă fișierul conține valori.",
+      "Citești cu readline în interiorul buclei for linie in f. Se sar linii, deoarece ambele avansează în același fișier."
+    ],
+    "exercises": [
+      {
+        "q": "Fișierul numere.txt conține câte un întreg pe linie. Scrie un program care afișează câte numere sunt pare.",
+        "a": "nr = 0\nwith open(\"numere.txt\") as f:\n    for linie in f:\n        if int(linie) % 2 == 0:\n            nr += 1\nprint(nr)"
+      },
+      {
+        "q": "Cum modifici programul cu cea mai lungă secvență, ca să accepte și valori egale vecine?",
+        "a": "Înlocuiești condiția curent > anterior cu curent >= anterior. Pentru datele din exemplu, răspunsul devine 6: 3, 5, 5, 8, 9, 12."
+      },
+      {
+        "q": "Fișierul incasari.txt conține încasările zilnice. Scrie un program care afișează prima zi în care totalul depășește 500.",
+        "a": "total = zi = 0\ngasit = False\nwith open(\"incasari.txt\") as f:\n    for linie in f:\n        zi += 1\n        total += float(linie)\n        if total > 500:\n            gasit = True\n            break\nif gasit:\n    print(\"Ziua\", zi)\nelse:\n    print(\"Pragul nu a fost depășit\")"
+      },
+      {
+        "q": "De ce nu putem afla cu o singură parcurgere secvențială câte valori sunt mai mari decât media?",
+        "a": "Media se cunoaște abia după citirea tuturor valorilor. Parcurgem fișierul de două ori: întâi pentru medie, apoi pentru numărare."
+      },
+      {
+        "q": "Scrie un program care copiază în pare.txt numerele pare și în impare.txt numerele impare din date.txt.",
+        "a": "with open(\"date.txt\") as f, open(\"pare.txt\", \"w\") as p, open(\"impare.txt\", \"w\") as i:\n    for linie in f:\n        n = int(linie)\n        if n % 2 == 0:\n            p.write(f\"{n}\\n\")\n        else:\n            i.write(f\"{n}\\n\")"
+      },
+      {
+        "q": "Ce afișează programul pentru cea mai mare creștere dacă fișierul conține 510, 504, 498?",
+        "a": "„Nicio creștere”, deoarece toate diferențele sunt negative, iar variabila crestere rămâne 0."
+      }
+    ],
+    "faq": [
+      {
+        "q": "De ce nu citim întâi toate valorile într-o listă?",
+        "a": "Pentru multe probleme nu este necesar. Prelucrarea secvențială folosește câteva variabile, indiferent de mărimea fișierului. Listele, prezentate în capitolul următor, sunt utile când avem nevoie din nou de valorile citite."
+      },
+      {
+        "q": "Ce schimb dacă numerele nu sunt puse câte unul pe linie?",
+        "a": "Numai citirea. Pentru valori așezate oricum parcurgem f.read().split() în loc de f, iar prelucrarea rămâne aceeași. Metoda este explicată în lecția despre citirea numerelor dintr-un fișier."
+      },
+      {
+        "q": "Ce este un fișier CSV?",
+        "a": "Un fișier text în care valorile de pe o linie sunt separate prin virgulă sau punct și virgulă. Poate fi deschis cu un program de calcul tabelar, iar Python are modulul csv pentru el."
+      },
+      {
+        "q": "De ce la medie apar uneori multe zecimale?",
+        "a": "Tipul float memorează aproximări. La afișare rotunjim, de exemplu cu f\"{media:.2f}\"."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/fisiere-interfete/tkinter-fereastra-etichete-butoane",
+        "label": "Tkinter: prima fereastră, etichete și butoane"
+      },
+      {
+        "to": "/invata/fisiere-interfete/citirea-numerelor-din-fisier",
+        "label": "Citirea numerelor, oricum ar fi așezate"
+      },
+      {
+        "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+        "label": "Cmmdc și cmmmc: algoritmul lui Euclid"
+      }
+    ]
+  },
+  {
+    "slug": "tkinter-fereastra-etichete-butoane",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Tkinter în Python: prima fereastră, etichete, butoane și mesaje",
+    "description": "Cum creezi o aplicație cu interfață grafică: fereastra principală, mainloop, etichete, butoane legate de funcții și casete de mesaje.",
+    "intro": [
+      "Aplicațiile pe care le folosim zilnic au ferestre, butoane și mesaje. Biblioteca Tkinter permite crearea lor în Python și este, de regulă, instalată odată cu Python. Pe unele sisteme Linux trebuie adăugat separat pachetul python3-tk.",
+      "Construim pas cu pas prima fereastră, îi adăugăm texte și butoane, apoi legăm butoanele de funcții. Programele se rulează pe calculator, într-un mediu care poate deschide ferestre, de exemplu IDLE, Thonny sau VS Code."
+    ],
+    "sections": [
+      {
+        "title": "Un program care așteaptă evenimente",
+        "paragraphs": [
+          "Programele scrise până acum au un traseu fix: citesc, calculează, afișează și se termină. O aplicație grafică se comportă altfel. Ea afișează fereastra, apoi așteaptă ca utilizatorul să facă ceva.",
+          "Un clic, o tastă apăsată sau închiderea ferestrei se numesc evenimente. Pentru fiecare eveniment care ne interesează pregătim o funcție, iar Tkinter o apelează când evenimentul are loc. Figura 1 arată acest ciclu, numit buclă de evenimente.",
+          "Fereastra, etichetele și butoanele sunt obiecte. Le creăm din clase, le citim și le modificăm proprietățile și le apelăm metodele, exact ca la clasele studiate în capitolul despre subprograme."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-bucla-evenimente.svg",
+          "alt": "Programul creează fereastra și componentele, apoi mainloop așteaptă un eveniment. La clic se apelează funcția butonului, iar programul revine la așteptare. La închiderea ferestrei bucla se termină.",
+          "caption": "Figura 1. După pornire, programul așteaptă evenimente și răspunde la ele.",
+          "width": 720,
+          "height": 360
+        }
+      },
+      {
+        "title": "Prima fereastră",
+        "paragraphs": [
+          "Importăm biblioteca sub numele scurt tk. Apelul tk.Tk() creează fereastra principală. Metoda title stabilește textul din bara de titlu, iar geometry stabilește dimensiunea, în pixeli, sub forma \"lățimexînălțime\", cu litera x între numere și fără spații.",
+          "Metoda mainloop pornește bucla de evenimente și ține fereastra deschisă. Instrucțiunile scrise după mainloop se execută abia după închiderea ferestrei.",
+          "Fără mainloop, programul lansat ca fișier se termină imediat, iar fereastra dispare."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-prima-fereastra.svg",
+          "alt": "O fereastră goală cu titlul Prima mea fereastră, lată de 320 de pixeli și înaltă de 160 de pixeli.",
+          "caption": "Figura 2. Fereastra creată de program. Aspectul marginilor depinde de sistemul de operare.",
+          "width": 720,
+          "height": 330
+        },
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"Prima mea fereastră\")\nfereastra.geometry(\"320x160\")\n\nfereastra.mainloop()"
+      },
+      {
+        "title": "Etichete: clasa Label",
+        "paragraphs": [
+          "O componentă vizuală se numește widget. Widgetul Label afișează un text. Primul argument este fereastra în care îl punem, iar text este conținutul.",
+          "Crearea nu îl face vizibil. Metoda pack îl așază în fereastră, sub componentele adăugate înainte. Parametrul pady lasă spațiu deasupra și dedesubt, iar padx la stânga și la dreapta.",
+          "Aspectul se schimbă prin parametri: font primește numele, mărimea și stilul, fg este culoarea textului, iar bg culoarea fundalului. Culorile se dau prin nume în engleză sau prin cod, de exemplu \"#1a5fb4\"."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-etichete.svg",
+          "alt": "Fereastră cu titlul Etichete. Sus, scris mare și îngroșat, Clubul de robotică. Dedesubt, Miercuri, ora 14:00.",
+          "caption": "Figura 3. Două etichete așezate cu pack, una sub alta.",
+          "width": 720,
+          "height": 330
+        },
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"Etichete\")\nfereastra.geometry(\"320x160\")\n\ntitlu = tk.Label(fereastra, text=\"Clubul de robotică\",\n                 font=(\"Arial\", 16, \"bold\"), fg=\"navy\")\ntitlu.pack(pady=15)\n\ndetalii = tk.Label(fereastra, text=\"Miercuri, ora 14:00\")\ndetalii.pack()\n\nfereastra.mainloop()"
+      },
+      {
+        "title": "Butoane: clasa Button și parametrul command",
+        "paragraphs": [
+          "Un buton are un text și o acțiune. Acțiunea este o funcție fără parametri, dată prin command. Funcția este apelată de Tkinter la fiecare clic.",
+          "În exemplu, funcția schimbă textul etichetei cu metoda config, care modifică proprietățile unui widget existent. Nu creăm o etichetă nouă.",
+          "Funcția saluta folosește variabila globală mesaj, pe care doar o citește, deci nu are nevoie de instrucțiunea global."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-buton-inainte-dupa.svg",
+          "alt": "Stânga: fereastra cu textul Apasă butonul și butonul Salută. Dreapta, după clic: același buton, dar textul este Salut! Ai apăsat butonul.",
+          "caption": "Figura 4. Fereastra înainte și după clic. Se schimbă numai textul etichetei.",
+          "width": 720,
+          "height": 330
+        },
+        "code": "import tkinter as tk\n\ndef saluta():\n    mesaj.config(text=\"Salut! Ai apăsat butonul.\")\n\nfereastra = tk.Tk()\nfereastra.title(\"Buton\")\nfereastra.geometry(\"320x160\")\n\nmesaj = tk.Label(fereastra, text=\"Apasă butonul\")\nmesaj.pack(pady=20)\nbuton = tk.Button(fereastra, text=\"Salută\", command=saluta)\nbuton.pack()\n\nfereastra.mainloop()"
+      },
+      {
+        "title": "Greșeala de evitat: command cu paranteze",
+        "paragraphs": [
+          "Parametrul command primește funcția, nu rezultatul ei. Dacă scriem command=salveaza(), funcția este apelată imediat, la crearea butonului, iar butonul primește valoarea returnată, adică None.",
+          "Mesajul din exemplu apare în consolă la pornire, înainte de orice clic. Apoi clicurile nu mai au niciun efect.",
+          "Varianta corectă este command=salveaza, fără paranteze."
+        ],
+        "warning": "Program greșit. Mesajul apare la pornire, iar butonul nu face nimic. Scrie command=salveaza, fără paranteze.",
+        "code": "# PROGRAM GREȘIT\nimport tkinter as tk\n\ndef salveaza():\n    print(\"Am salvat datele\")\n\nfereastra = tk.Tk()\nbuton = tk.Button(fereastra, text=\"Salvează\",\n                  command=salveaza())    # GREȘIT: paranteze în plus\nbuton.pack()\nfereastra.mainloop()",
+        "output": "Am salvat datele"
+      },
+      {
+        "title": "Un contor de clicuri",
+        "paragraphs": [
+          "Numărul de clicuri trebuie păstrat de la un apel la altul. O variabilă locală s-ar pierde, deci folosim o variabilă globală și o declarăm cu global în funcția care o modifică.",
+          "După fiecare modificare actualizăm și eticheta. Schimbarea variabilei nr nu schimbă singură textul afișat, deoarece eticheta a primit un text gata calculat.",
+          "Butonul Resetează folosește altă funcție. Cele două funcții au în comun actualizarea textului, pe care am scris-o o singură dată, în arata."
+        ],
+        "code": "import tkinter as tk\n\nnr = 0\n\ndef arata():\n    eticheta.config(text=f\"Clicuri: {nr}\")\n\ndef adauga():\n    global nr\n    nr += 1\n    arata()\n\ndef reseteaza():\n    global nr\n    nr = 0\n    arata()\n\nfereastra = tk.Tk()\nfereastra.title(\"Contor\")\neticheta = tk.Label(fereastra, text=\"Clicuri: 0\", font=(\"Arial\", 16))\neticheta.pack(padx=60, pady=10)\ntk.Button(fereastra, text=\"Adaugă\", command=adauga).pack(pady=5)\ntk.Button(fereastra, text=\"Resetează\", command=reseteaza).pack(pady=5)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Greșeala de evitat: pack scris la sfârșitul creării",
+        "paragraphs": [
+          "Forma scurtă tk.Button(...).pack() este bună când nu mai avem nevoie de widget. Metoda pack returnează însă None, deci nu putem memora rezultatul ei și apoi să lucrăm cu el.",
+          "În exemplu, variabila mesaj este None, iar apelul config produce o eroare. Dacă widgetul va fi modificat, îl creăm într-o instrucțiune și îl așezăm în alta."
+        ],
+        "warning": "Program greșit. Variabila reține rezultatul lui pack, adică None. Scrie crearea și pack în instrucțiuni separate.",
+        "code": "# PROGRAM GREȘIT\nimport tkinter as tk\n\nfereastra = tk.Tk()\nmesaj = tk.Label(fereastra, text=\"Start\").pack()    # GREȘIT\nmesaj.config(text=\"Gata\")\nfereastra.mainloop()",
+        "output": "AttributeError: 'NoneType' object has no attribute 'config'"
+      },
+      {
+        "title": "Casete de mesaje: messagebox",
+        "paragraphs": [
+          "Pentru anunțuri importante folosim ferestre mici de dialog. Ele se află în modulul messagebox, care se importă separat.",
+          "Funcțiile showinfo, showwarning și showerror afișează o informație, un avertisment sau o eroare. Primul argument este titlul, al doilea este mesajul. Programul așteaptă până când utilizatorul apasă OK.",
+          "Funcția askyesno pune o întrebare și returnează True pentru Da și False pentru Nu. În exemplu, metoda destroy închide fereastra numai dacă utilizatorul confirmă. Textul butoanelor din dialog poate depinde de limba sistemului."
+        ],
+        "code": "import tkinter as tk\nfrom tkinter import messagebox\n\ndef ajutor():\n    messagebox.showinfo(\"Ajutor\", \"Apasă Ieșire pentru a închide.\")\n\ndef iesire():\n    if messagebox.askyesno(\"Confirmare\", \"Închizi aplicația?\"):\n        fereastra.destroy()\n\nfereastra = tk.Tk()\nfereastra.title(\"Mesaje\")\ntk.Button(fereastra, text=\"Ajutor\", command=ajutor).pack(padx=80, pady=10)\ntk.Button(fereastra, text=\"Ieșire\", command=iesire).pack(pady=10)\nfereastra.mainloop()"
+      },
+      {
+        "title": "O problemă rezolvată: semafor cu text",
+        "paragraphs": [
+          "Fereastra afișează culoarea curentă a unui semafor: ROȘU, VERDE sau GALBEN. La fiecare clic se trece la culoarea următoare, în această ordine.",
+          "Memorăm textul curent într-o variabilă globală și alegem următoarea valoare cu if, elif și else. Schimbăm printr-un singur config și textul, și culoarea.",
+          "Pentru galben am ales nuanța \"goldenrod\", deoarece galbenul simplu se citește greu pe fundal deschis."
+        ],
+        "code": "import tkinter as tk\n\nstare = \"ROȘU\"\n\ndef urmatoarea():\n    global stare\n    if stare == \"ROȘU\":\n        stare, culoare = \"VERDE\", \"green\"\n    elif stare == \"VERDE\":\n        stare, culoare = \"GALBEN\", \"goldenrod\"\n    else:\n        stare, culoare = \"ROȘU\", \"red\"\n    lumina.config(text=stare, fg=culoare)\n\nfereastra = tk.Tk()\nfereastra.title(\"Semafor\")\nlumina = tk.Label(fereastra, text=stare, fg=\"red\",\n                  font=(\"Arial\", 24, \"bold\"), width=10)\nlumina.pack(padx=20, pady=15)\ntk.Button(fereastra, text=\"Următoarea culoare\",\n          command=urmatoarea).pack(pady=10)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Exemplu rezolvat: ce text apare după trei clicuri?",
+        "paragraphs": [
+          "La pornire x este 1, iar eticheta afișează 1.",
+          "Primul clic: x = 1 · 2 + 1 = 3. Al doilea clic: x = 3 · 2 + 1 = 7. Al treilea clic: x = 7 · 2 + 1 = 15. Eticheta afișează 15.",
+          "Fără instrucțiunea global, primul clic ar produce UnboundLocalError. Fereastra ar rămâne deschisă, iar mesajul de eroare ar apărea numai în consolă, de aceea este bine să o urmărim când testăm."
+        ],
+        "code": "import tkinter as tk\n\nx = 1\n\ndef schimba():\n    global x\n    x = 2 * x + 1\n    e.config(text=str(x))\n\nf = tk.Tk()\ne = tk.Label(f, text=\"1\", font=(\"Arial\", 20))\ne.pack(padx=60, pady=10)\ntk.Button(f, text=\"Clic\", command=schimba).pack(pady=10)\nf.mainloop()"
+      }
+    ],
+    "pitfalls": [
+      "Uiți mainloop() și fereastra dispare imediat.",
+      "Scrii command=functie() în loc de command=functie.",
+      "Creezi widgetul, dar uiți pack(). El există, dar nu se vede.",
+      "Memorezi rezultatul lui pack() și obții None.",
+      "Modifici variabila, dar nu și textul etichetei. Folosește config.",
+      "Folosești messagebox fără from tkinter import messagebox.",
+      "Îți numești fișierul tkinter.py. Python îl importă pe al tău în locul bibliotecii."
+    ],
+    "exercises": [
+      {
+        "q": "Ce rol au Tk(), pack() și mainloop()?",
+        "a": "Tk() creează fereastra principală, pack() așază un widget în fereastră, iar mainloop() pornește bucla de evenimente."
+      },
+      {
+        "q": "Cum faci o fereastră cu lățimea de 500 și înălțimea de 200 de pixeli?",
+        "a": "fereastra.geometry(\"500x200\")"
+      },
+      {
+        "q": "Scrie funcția pentru un buton care micșorează cu 1 variabila globală vieti, fără să coboare sub 0, și actualizează eticheta e.",
+        "a": "def pierde():\n    global vieti\n    if vieti > 0:\n        vieti -= 1\n    e.config(text=f\"Vieți: {vieti}\")"
+      },
+      {
+        "q": "Ce se întâmplă dacă scrii print(\"gata\") după mainloop()?",
+        "a": "Textul apare în consolă abia după închiderea ferestrei."
+      },
+      {
+        "q": "Ce returnează messagebox.askyesno dacă utilizatorul apasă Nu?",
+        "a": "False."
+      },
+      {
+        "q": "Modifică semaforul astfel încât să afișeze și numărul de schimbări. Ce adaugi?",
+        "a": "O variabilă globală schimbari = 0, declarată cu global și mărită cu 1 în funcția urmatoarea, și o a doua etichetă, actualizată cu config."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Pot rula programe Tkinter în browser?",
+        "a": "De obicei nu. Tkinter deschide ferestre pe calculatorul pe care rulează Python, iar un editor online nu are acces la ele. Instalează Python pe calculator."
+      },
+      {
+        "q": "De ce arată fereastra altfel pe alt calculator?",
+        "a": "Tkinter folosește elementele grafice ale sistemului de operare, deci butoanele și marginile diferă între Windows, macOS și Linux."
+      },
+      {
+        "q": "Pot avea mai multe ferestre?",
+        "a": "Da. Fereastra principală se creează o singură dată cu Tk(), iar ferestrele suplimentare cu tk.Toplevel()."
+      },
+      {
+        "q": "Cum transmit o valoare funcției unui buton?",
+        "a": "Parametrul command cere o funcție fără parametri. Pentru început scriem câte o funcție pentru fiecare buton. Mai târziu se pot folosi expresiile lambda."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/fisiere-interfete/tkinter-entry-text-validare",
+        "label": "Tkinter: citirea datelor cu Entry și Text"
+      },
+      {
+        "to": "/invata/subprograme/variabile-locale-si-globale",
+        "label": "Variabile locale și globale: instrucțiunea global"
+      },
+      {
+        "to": "/invata/subprograme/introducere-poo-clase-obiecte",
+        "label": "Clase, obiecte, atribute și metode"
+      }
+    ]
+  },
+  {
+    "slug": "tkinter-entry-text-validare",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Tkinter: citirea datelor cu Entry și Text, conversie și validare",
+    "description": "Cum preiei textul scris de utilizator, cum îl transformi în număr, cum verifici datele greșite și cum le salvezi într-un fișier.",
+    "intro": [
+      "Etichetele și butoanele afișează și declanșează acțiuni. Pentru ca utilizatorul să introducă date, avem nevoie de casete de text. Widgetul Entry are un singur rând, iar Text are mai multe.",
+      "Valoarea preluată este mereu un șir de caractere și poate conține orice. De aceea lecția insistă pe conversie și pe validare, folosind instrucțiunile try și except."
+    ],
+    "sections": [
+      {
+        "title": "Caseta de text: clasa Entry",
+        "paragraphs": [
+          "Widgetul Entry este potrivit pentru valori scurte: un nume, o notă, un cod. Metoda get returnează textul scris în acel moment.",
+          "Citirea se face în funcția butonului, după ce utilizatorul a scris. Aici luăm numele și îl folosim într-un salut. Metoda strip elimină spațiile de la margini, deci o casetă care conține numai spații este considerată goală."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-entry-salut.svg",
+          "alt": "Fereastră cu eticheta Numele tău, o casetă în care este scris Maria, butonul Salută și răspunsul Salut, Maria!",
+          "caption": "Figura 1. Textul din casetă este citit la apăsarea butonului.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "import tkinter as tk\n\ndef saluta():\n    nume = caseta.get().strip()\n    if nume:\n        raspuns.config(text=f\"Salut, {nume}!\")\n    else:\n        raspuns.config(text=\"Scrie un nume!\")\n\nfereastra = tk.Tk()\nfereastra.title(\"Salut\")\nfereastra.geometry(\"320x160\")\ntk.Label(fereastra, text=\"Numele tău:\").pack(pady=5)\ncaseta = tk.Entry(fereastra, width=25)\ncaseta.pack()\ntk.Button(fereastra, text=\"Salută\", command=saluta).pack(pady=8)\nraspuns = tk.Label(fereastra, text=\"\")\nraspuns.pack()\nfereastra.mainloop()"
+      },
+      {
+        "title": "Greșeala de evitat: citirea prea devreme",
+        "paragraphs": [
+          "Dacă apelăm get imediat după crearea casetei, utilizatorul încă nu a scris nimic, iar rezultatul este șirul vid. Variabila nu se actualizează singură mai târziu.",
+          "Apelul get trebuie scris în funcția care răspunde la clic. În exemplu, consola afișează o pereche de apostrofuri fără nimic între ele."
+        ],
+        "warning": "Program greșit. Valoarea este citită înainte ca utilizatorul să scrie. Apelează get în funcția butonului.",
+        "code": "# PROGRAM GREȘIT\nimport tkinter as tk\n\nfereastra = tk.Tk()\ncaseta = tk.Entry(fereastra)\ncaseta.pack()\nnume = caseta.get()    # GREȘIT: utilizatorul nu a scris încă nimic\nprint(repr(nume))\nfereastra.mainloop()",
+        "output": "''"
+      },
+      {
+        "title": "Conversia la număr",
+        "paragraphs": [
+          "Textul \"70\" nu este numărul 70. Operatorul + alipește două șiruri, deci două valori preluate din casete și adunate direct dau un rezultat greșit, fără nicio eroare.",
+          "Transformăm cu int pentru numere întregi și cu float pentru numere reale. În exemplu, variabilele a și b țin locul valorilor returnate de get.",
+          "Pentru afișare facem drumul invers: config primește textul, iar un f-string transformă singur numărul."
+        ],
+        "code": "a = \"70\"\nb = \"30\"\nprint(a + b)\nprint(int(a) + int(b))\nprint(f\"Suma este {int(a) + int(b)}\")",
+        "output": "7030\n100\nSuma este 100"
+      },
+      {
+        "title": "Virgula zecimală",
+        "paragraphs": [
+          "În limba română scriem 9,50, dar float acceptă numai punctul. Textul \"9,50\" produce ValueError, iar utilizatorul nu înțelege de ce, pentru că l-a scris corect.",
+          "Înlocuim virgula cu punctul înainte de conversie, cu metoda replace. Funcția numar poate fi folosită în orice aplicație care citește numere reale."
+        ],
+        "code": "def numar(text):\n    return float(text.replace(\",\", \".\"))\n\nprint(numar(\"9,50\") + 1)\nprint(numar(\"9.50\") + 1)\nprint(numar(\" 7 \"))",
+        "output": "10.5\n10.5\n7.0"
+      },
+      {
+        "title": "Validarea datelor",
+        "paragraphs": [
+          "O validare completă are doi pași. Primul: textul poate fi transformat în număr? Răspunde blocul try. Al doilea: numărul respectă condiția problemei? Răspunde un if. Figura 2 arată cele trei rezultate posibile.",
+          "Afișăm mesaje diferite pentru cele două situații, ca utilizatorul să știe ce are de corectat. Culoarea ajută, dar mesajul trebuie să fie clar și fără ea.",
+          "La o eroare netratată fereastra rămâne deschisă, dar nu se întâmplă nimic vizibil. Mesajul de eroare apare numai în consolă."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-validare-date.svg",
+          "alt": "Textul din casetă trece prin două verificări: conversia cu int și apartenența la intervalul 1-10. Textul opt este respins la prima, 12 la a doua, iar 8 este acceptat.",
+          "caption": "Figura 2. Două verificări, trei rezultate posibile.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "import tkinter as tk\n\ndef valideaza():\n    try:\n        nota = int(caseta.get())\n    except ValueError:\n        rezultat.config(text=\"Scrie un număr întreg!\", fg=\"red\")\n    else:\n        if 1 <= nota <= 10:\n            rezultat.config(text=f\"Nota {nota} este corectă\", fg=\"green\")\n        else:\n            rezultat.config(text=\"Nota este între 1 și 10!\", fg=\"red\")\n\nfereastra = tk.Tk()\nfereastra.title(\"Validare\")\ntk.Label(fereastra, text=\"Nota:\").pack(pady=5)\ncaseta = tk.Entry(fereastra, width=10)\ncaseta.pack()\ntk.Button(fereastra, text=\"Verifică\", command=valideaza).pack(pady=8)\nrezultat = tk.Label(fereastra, text=\"\", width=30)\nrezultat.pack(padx=10, pady=5)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Golirea casetei și mutarea cursorului",
+        "paragraphs": [
+          "Metoda delete șterge caracterele dintre două poziții. Apelul caseta.delete(0, tk.END) golește caseta, deoarece începe de la primul caracter, cu indicele 0, și merge până la sfârșit.",
+          "Metoda insert(0, \"text\") scrie un text la începutul casetei, util pentru o valoare inițială. Metoda focus_set mută cursorul în casetă, astfel încât utilizatorul poate scrie imediat valoarea următoare.",
+          "În exemplu adunăm prețuri introduse pe rând. După fiecare adăugare, caseta este golită și pregătită. Metoda bind leagă tasta Enter de aceeași funcție. Funcția legată cu bind primește un argument care descrie evenimentul, de aceea parametrul are valoarea implicită None."
+        ],
+        "code": "import tkinter as tk\n\ntotal = 0\n\ndef adauga(eveniment=None):\n    global total\n    try:\n        total += float(caseta.get().replace(\",\", \".\"))\n    except ValueError:\n        eticheta.config(text=\"Preț greșit!\")\n    else:\n        eticheta.config(text=f\"Total: {total:.2f} lei\")\n        caseta.delete(0, tk.END)\n    caseta.focus_set()\n\nfereastra = tk.Tk()\nfereastra.title(\"Total\")\ncaseta = tk.Entry(fereastra, width=12)\ncaseta.pack(padx=60, pady=10)\ncaseta.bind(\"<Return>\", adauga)\ncaseta.focus_set()\ntk.Button(fereastra, text=\"Adaugă\", command=adauga).pack()\neticheta = tk.Label(fereastra, text=\"Total: 0.00 lei\")\neticheta.pack(pady=10)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Mai multe rânduri: clasa Text",
+        "paragraphs": [
+          "Widgetul Text primește texte lungi, pe mai multe rânduri. O poziție se scrie ca șir de caractere, \"linie.coloană\". Liniile se numără de la 1, iar coloanele de la 0, cum arată figura 3.",
+          "Metoda get cere două poziții: începutul și sfârșitul, care nu este inclus. Pentru tot textul folosim get(\"1.0\", \"end-1c\"). Widgetul adaugă singur un \\n la sfârșit, iar \"end-1c\" înseamnă sfârșitul fără acest ultim caracter.",
+          "Metodele insert și delete folosesc aceleași poziții. Golirea completă se face cu zona.delete(\"1.0\", \"end\")."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-text-pozitii.svg",
+          "alt": "Două linii de text într-o grilă. Pe linia 1, Ana are ocupă coloanele 0-6. Pe linia 2, mere rosii ocupă coloanele 0-9. Poziția 1.0 este litera A, poziția 2.5 este litera r din rosii.",
+          "caption": "Figura 3. Liniile se numără de la 1, coloanele de la 0.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nzona = tk.Text(fereastra, width=30, height=5)\nzona.pack(padx=10, pady=10)\nzona.insert(\"1.0\", \"Ana are\\nmere rosii\")\n\nprint(repr(zona.get(\"1.0\", \"end-1c\")))\nprint(repr(zona.get(\"1.0\", \"end\")))\nprint(zona.get(\"2.0\", \"2.4\"))\nfereastra.mainloop()",
+        "output": "'Ana are\\nmere rosii'\n'Ana are\\nmere rosii\\n'\nmere"
+      },
+      {
+        "title": "Entry sau Text?",
+        "paragraphs": [
+          "Alegem Entry când răspunsul are un singur rând: nume, vârstă, parolă. Pentru parole, parametrul show=\"*\" ascunde caracterele, dar get returnează textul real.",
+          "Alegem Text pentru comentarii, descrieri sau liste de valori scrise una sub alta.",
+          "Diferența care produce cele mai multe erori este metoda get: la Entry nu are argumente, la Text are nevoie de poziția de început. Exemplul numără cuvintele dintr-un Text și le compară cu lungimea unui Entry."
+        ],
+        "code": "import tkinter as tk\n\nf = tk.Tk()\nscurt = tk.Entry(f, show=\"*\")\nscurt.pack()\nscurt.insert(0, \"secret\")\nlung = tk.Text(f, width=30, height=3)\nlung.pack()\nlung.insert(\"1.0\", \"prima linie\\na doua\")\n\nprint(scurt.get(), len(scurt.get()))\nprint(len(lung.get(\"1.0\", \"end-1c\").split()), \"cuvinte\")\nf.mainloop()",
+        "output": "secret 6\n4 cuvinte"
+      },
+      {
+        "title": "O problemă rezolvată: salvarea notelor în fișier",
+        "paragraphs": [
+          "Aplicația preia numele și nota unui elev, le verifică și le adaugă într-un fișier. Combinăm Entry, validarea și scrierea în modul \"a\".",
+          "Verificăm toate datele înainte de a deschide fișierul. Dacă ceva este greșit, afișăm un mesaj și ieșim din funcție cu return, fără să scriem nimic.",
+          "După salvare golim ambele casete și mutăm cursorul la nume. Fișierul rămâne pe disc și poate fi prelucrat cu programele din lecțiile anterioare."
+        ],
+        "code": "import tkinter as tk\nfrom tkinter import messagebox\n\ndef salveaza():\n    nume = caseta_nume.get().strip()\n    if not nume:\n        messagebox.showwarning(\"Atenție\", \"Scrie numele!\")\n        return\n    try:\n        nota = float(caseta_nota.get().replace(\",\", \".\"))\n    except ValueError:\n        messagebox.showerror(\"Eroare\", \"Nota nu este un număr!\")\n        return\n    if not 1 <= nota <= 10:\n        messagebox.showerror(\"Eroare\", \"Nota este între 1 și 10!\")\n        return\n    with open(\"note.txt\", \"a\", encoding=\"utf-8\") as f:\n        f.write(f\"{nume};{nota}\\n\")\n    caseta_nume.delete(0, tk.END)\n    caseta_nota.delete(0, tk.END)\n    caseta_nume.focus_set()\n    stare.config(text=f\"Salvat: {nume}\")\n\nfereastra = tk.Tk()\nfereastra.title(\"Catalog\")\ntk.Label(fereastra, text=\"Nume:\").pack()\ncaseta_nume = tk.Entry(fereastra, width=25)\ncaseta_nume.pack(padx=30)\ntk.Label(fereastra, text=\"Nota:\").pack()\ncaseta_nota = tk.Entry(fereastra, width=25)\ncaseta_nota.pack()\ntk.Button(fereastra, text=\"Salvează\", command=salveaza).pack(pady=8)\nstare = tk.Label(fereastra, text=\"\")\nstare.pack(pady=5)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Caseta primește \"24\", apoi insert(0, \"1\") scrie 1 la început: conținutul devine \"124\".",
+          "Apelul insert(tk.END, \"5\") adaugă la sfârșit: \"1245\". Apelul delete(1) șterge numai caracterul cu indicele 1, adică 2, și rămâne \"145\".",
+          "Se afișează 1451, deoarece + alipește șiruri, apoi 146, după conversie."
+        ],
+        "code": "import tkinter as tk\n\nf = tk.Tk()\nc = tk.Entry(f)\nc.pack()\nc.insert(0, \"24\")\nc.insert(0, \"1\")\nc.insert(tk.END, \"5\")\nc.delete(1)\nprint(c.get() + \"1\")\nprint(int(c.get()) + 1)\nf.mainloop()",
+        "output": "1451\n146"
+      }
+    ],
+    "pitfalls": [
+      "Apelezi get imediat după crearea casetei, nu în funcția butonului.",
+      "Aduni două valori preluate din casete fără conversie: \"70\" + \"30\" este \"7030\".",
+      "Apelezi get() fără argumente pentru un widget Text. Apare TypeError.",
+      "Compari un text cu un număr, de exemplu caseta.get() == 10. Rezultatul este mereu False.",
+      "Verifici numai conversia și accepți nota 15.",
+      "Uiți că utilizatorul poate scrie virgula zecimală."
+    ],
+    "exercises": [
+      {
+        "q": "Ce returnează get pentru un Entry în care utilizatorul nu a scris nimic?",
+        "a": "Șirul vid, \"\"."
+      },
+      {
+        "q": "Scrie funcția unui buton care citește un număr natural din caseta c și afișează în eticheta e pătratul lui.",
+        "a": "def patrat():\n    try:\n        n = int(c.get())\n        e.config(text=f\"{n * n}\")\n    except ValueError:\n        e.config(text=\"Scrie un număr!\")"
+      },
+      {
+        "q": "Ce poziție are, într-un widget Text, al treilea caracter de pe linia a doua?",
+        "a": "\"2.2\", deoarece coloanele se numără de la 0."
+      },
+      {
+        "q": "Cum golești un Entry numit c și un Text numit z?",
+        "a": "c.delete(0, tk.END) și z.delete(\"1.0\", tk.END)."
+      },
+      {
+        "q": "Scrie funcția suma pentru două casete, a și b, cu numere reale și eticheta r.",
+        "a": "def suma():\n    try:\n        x = float(a.get().replace(\",\", \".\"))\n        y = float(b.get().replace(\",\", \".\"))\n    except ValueError:\n        r.config(text=\"Date greșite\")\n    else:\n        r.config(text=f\"Suma: {x + y}\")"
+      },
+      {
+        "q": "De ce verificăm datele înainte să deschidem fișierul?",
+        "a": "Ca să nu scriem în fișier date greșite sau incomplete. Dacă verificarea eșuează, funcția se încheie, iar fișierul rămâne neschimbat."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Pot împiedica utilizatorul să scrie litere?",
+        "a": "Da, Entry are parametrii validate și validatecommand, dar sunt mai greu de folosit. Verificarea la apăsarea butonului este suficientă pentru început."
+      },
+      {
+        "q": "Ce este tk.END?",
+        "a": "O constantă a bibliotecii, egală cu șirul \"end\", care indică sfârșitul conținutului."
+      },
+      {
+        "q": "Cum afișez un rezultat pe care utilizatorul să îl poată copia?",
+        "a": "Scrie-l într-un Entry cu insert. Textul dintr-o etichetă nu poate fi selectat."
+      },
+      {
+        "q": "De ce nu primesc niciun mesaj când funcția butonului are o eroare?",
+        "a": "Tkinter afișează eroarea în consolă și ține fereastra deschisă. Pornește programul din IDLE sau din terminal ca să vezi mesajul."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/fisiere-interfete/tkinter-pack-grid-place",
+        "label": "Așezarea componentelor: pack, grid și place"
+      },
+      {
+        "to": "/invata/fisiere-interfete/tratarea-exceptiilor-try-except",
+        "label": "Tratarea excepțiilor: try și except"
+      },
+      {
+        "to": "/invata/fisiere-interfete/fisiere-text-citire-si-scriere",
+        "label": "Fișiere text: modurile de deschidere"
+      }
+    ]
+  },
+  {
+    "slug": "tkinter-pack-grid-place",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Așezarea componentelor în Tkinter: pack, grid, place și Frame",
+    "description": "Cum aranjezi etichetele, casetele și butoanele într-o fereastră, când alegi fiecare metodă și cum construiești un formular ordonat.",
+    "intro": [
+      "O fereastră cu multe componente trebuie organizată, altfel este greu de folosit. În Tkinter, poziția fiecărui widget este stabilită de un manager de geometrie. Există trei: pack, grid și place.",
+      "Vedem cum funcționează fiecare, ce se întâmplă dacă le amestecăm greșit și cum folosim cadrele Frame pentru a împărți fereastra în zone. La final construim un formular complet."
+    ],
+    "sections": [
+      {
+        "title": "Cei trei manageri de geometrie",
+        "paragraphs": [
+          "Metoda pack așază componentele una după alta. Metoda grid le pune într-un tabel imaginar, pe linii și coloane. Metoda place primește coordonate exacte. Figura 1 le compară.",
+          "Un widget nu apare în fereastră până când nu este așezat cu una dintre ele. Alegerea se face pentru fiecare container, adică pentru fiecare fereastră sau cadru în parte."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-manageri-geometrie.svg",
+          "alt": "Trei ferestre: pack, cu trei componente una sub alta; grid, cu componente pe două linii și două coloane; place, cu două componente la coordonate alese.",
+          "caption": "Figura 1. Trei moduri de a așeza componentele.",
+          "width": 720,
+          "height": 330
+        }
+      },
+      {
+        "title": "Metoda pack: una după alta",
+        "paragraphs": [
+          "Implicit, pack așază fiecare componentă sub cea anterioară, centrată. Parametrul side schimbă direcția: cu side=\"left\" componentele se pun una lângă alta, de la stânga la dreapta.",
+          "Parametrii padx și pady lasă spațiu în exterior. Parametrul fill=\"x\" întinde componenta pe toată lățimea disponibilă.",
+          "Metoda pack este potrivită pentru ferestre simple și pentru rânduri de butoane."
+        ],
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"Bară de butoane\")\ntk.Button(fereastra, text=\"Nou\").pack(side=\"left\", padx=5, pady=10)\ntk.Button(fereastra, text=\"Deschide\").pack(side=\"left\", padx=5)\ntk.Button(fereastra, text=\"Salvează\").pack(side=\"left\", padx=5)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Metoda grid: linii și coloane",
+        "paragraphs": [
+          "Fiecare componentă primește o linie, row, și o coloană, column, numerotate de la 0. Lățimea unei coloane este dată de cea mai lată componentă din ea, iar înălțimea unei linii de cea mai înaltă.",
+          "Astfel, etichetele și casetele se aliniază singure, fără să calculăm coordonate. Liniile și coloanele nefolosite nu ocupă loc.",
+          "Metoda grid este alegerea obișnuită pentru formulare."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-grid-formular.svg",
+          "alt": "Fereastra Autentificare peste care este desenat tabelul imaginar: linia 0 conține eticheta Utilizator și caseta ei, linia 1 eticheta Parola și caseta ei. Coloanele sunt 0 și 1.",
+          "caption": "Figura 2. Liniile punctate arată tabelul imaginar folosit de grid.",
+          "width": 720,
+          "height": 340
+        },
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"Autentificare\")\ntk.Label(fereastra, text=\"Utilizator:\").grid(row=0, column=0, padx=5, pady=5)\ntk.Entry(fereastra).grid(row=0, column=1, padx=5, pady=5)\ntk.Label(fereastra, text=\"Parola:\").grid(row=1, column=0, padx=5, pady=5)\ntk.Entry(fereastra, show=\"*\").grid(row=1, column=1, padx=5, pady=5)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Alinierea și întinderea: sticky și columnspan",
+        "paragraphs": [
+          "Într-o celulă mai mare decât componenta, aceasta stă în centru. Parametrul sticky o lipește de o margine, notată cu punctele cardinale în engleză: \"w\" stânga, \"e\" dreapta, \"n\" sus, \"s\" jos.",
+          "Două litere opuse întind componenta: sticky=\"we\" o face cât toată lățimea celulei.",
+          "Parametrul columnspan=2 ocupă două coloane. Îl folosim pentru titluri și pentru butoane așezate sub întregul formular."
+        ],
+        "code": "import tkinter as tk\n\nf = tk.Tk()\nf.title(\"Comandă\")\ntk.Label(f, text=\"Date de livrare\").grid(row=0, column=0, columnspan=2, pady=5)\ntk.Label(f, text=\"Oraș:\").grid(row=1, column=0, sticky=\"e\")\ntk.Entry(f, width=25).grid(row=1, column=1, padx=5, pady=3)\ntk.Label(f, text=\"Strada și numărul:\").grid(row=2, column=0, sticky=\"e\")\ntk.Entry(f, width=25).grid(row=2, column=1, padx=5, pady=3)\ntk.Button(f, text=\"Trimite\").grid(row=3, column=0, columnspan=2,\n                                  sticky=\"we\", padx=5, pady=8)\nf.mainloop()"
+      },
+      {
+        "title": "Greșeala de evitat: pack și grid în același container",
+        "paragraphs": [
+          "Într-un container, un singur manager decide pozițiile. Dacă punem o componentă cu pack și alta cu grid în aceeași fereastră, programul se oprește cu eroarea TclError.",
+          "Textul exact al mesajului depinde de versiunea bibliotecii, dar ideea este aceeași: containerul este deja administrat de pack.",
+          "Soluția este să folosim peste tot grid sau să separăm zonele în cadre diferite, cum vedem în secțiunea următoare."
+        ],
+        "warning": "Program greșit. În aceeași fereastră sau în același cadru folosim un singur manager: ori pack, ori grid.",
+        "code": "# PROGRAM GREȘIT\nimport tkinter as tk\n\nfereastra = tk.Tk()\ntk.Label(fereastra, text=\"Nume:\").pack()\ntk.Entry(fereastra).grid(row=0, column=1)    # GREȘIT: pack și grid amestecate\nfereastra.mainloop()",
+        "output": "_tkinter.TclError: cannot use geometry manager grid inside . which already has slaves managed by pack"
+      },
+      {
+        "title": "Gruparea componentelor: clasa Frame",
+        "paragraphs": [
+          "Un Frame este un container dreptunghiular în care punem alte componente. Fiecare cadru își are propriul manager, deci cadrele pot fi așezate cu pack, iar conținutul lor cu grid.",
+          "La crearea unei componente, primul argument spune unde este pusă. Pentru a intra în cadru, scriem numele cadrului, nu al ferestrei.",
+          "Parametrii bd și relief dau grosimea și aspectul marginii, de exemplu relief=\"groove\". Clasa LabelFrame adaugă și un titlu pe margine."
+        ],
+        "figure": {
+          "src": "/images/lectii/tkinter-frame-structura.svg",
+          "alt": "Fereastra Cadre conține două cadre așezate cu pack: cadrul Elev, cu etichete și casete așezate cu grid, și cadrul butoane, cu Salvează și Renunță așezate cu pack.",
+          "caption": "Figura 3. Manageri diferiți în containere diferite: nu apare niciun conflict.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"Cadre\")\n\ndate = tk.LabelFrame(fereastra, text=\"Elev\", padx=10, pady=5)\ndate.pack(padx=10, pady=10)\ntk.Label(date, text=\"Nume:\").grid(row=0, column=0, sticky=\"e\")\ntk.Entry(date).grid(row=0, column=1, pady=3)\ntk.Label(date, text=\"Clasa:\").grid(row=1, column=0, sticky=\"e\")\ntk.Entry(date).grid(row=1, column=1, pady=3)\n\nbutoane = tk.Frame(fereastra)\nbutoane.pack(pady=5)\ntk.Button(butoane, text=\"Salvează\").pack(side=\"left\", padx=5)\ntk.Button(butoane, text=\"Renunță\").pack(side=\"left\", padx=5)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Metoda place: coordonate exacte",
+        "paragraphs": [
+          "Metoda place primește x și y, distanțele în pixeli față de marginea din stânga și față de marginea de sus a containerului.",
+          "Avem control total, dar și toată răspunderea: componentele se pot suprapune, iar la alt font sau la altă dimensiune a ferestrei așezarea se strică.",
+          "O folosim rar, pentru efecte speciale sau pentru elemente suprapuse. Pentru formulare rămânem la grid."
+        ],
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"place\")\nfereastra.geometry(\"300x160\")\ntk.Label(fereastra, text=\"Colț\").place(x=10, y=10)\ntk.Button(fereastra, text=\"OK\").place(x=130, y=100)\nfereastra.mainloop()"
+      },
+      {
+        "title": "Cum alegem metoda",
+        "paragraphs": [
+          "Pentru câteva componente așezate una sub alta sau pentru un rând de butoane alegem pack. Pentru etichete aliniate cu casete alegem grid. Pentru poziții fixe, în cazuri speciale, alegem place.",
+          "La o fereastră mai complexă facem întâi o schiță pe hârtie. Desenăm zonele mari, care devin cadre, apoi alegem managerul potrivit pentru fiecare zonă.",
+          "Un semn că am ales greșit: schimbăm mereu padx și pady ca să aliniem componentele. În acest caz trecem la grid."
+        ]
+      },
+      {
+        "title": "O fereastră care se adaptează",
+        "paragraphs": [
+          "Când utilizatorul mărește fereastra, liniile și coloanele din grid rămân la dimensiunea lor. Metoda columnconfigure cu parametrul weight arată cine primește spațiul în plus.",
+          "Coloana 1 are weight=1, deci se întinde. Caseta se întinde și ea, deoarece are sticky=\"we\". Coloana 0 are implicit weight=0 și rămâne neschimbată.",
+          "Dacă nu dorim redimensionare, fereastra.resizable(False, False) o blochează pe ambele direcții."
+        ],
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"Căutare\")\nfereastra.columnconfigure(1, weight=1)\ntk.Label(fereastra, text=\"Caută:\").grid(row=0, column=0, padx=5, pady=10)\ntk.Entry(fereastra).grid(row=0, column=1, sticky=\"we\", padx=5)\ntk.Button(fereastra, text=\"OK\").grid(row=0, column=2, padx=5)\nfereastra.mainloop()"
+      },
+      {
+        "title": "O problemă rezolvată: calculatorul de reduceri",
+        "paragraphs": [
+          "Utilizatorul introduce un preț și un procent de reducere, iar aplicația afișează prețul final. Formularul este așezat cu grid.",
+          "Funcția citeste transformă textul unei casete în număr, acceptând și virgula. O folosim pentru ambele casete, deci regula este scrisă o singură dată. Dacă textul este greșit, ValueError ajunge în blocul try din calculeaza.",
+          "Verificăm și limitele: prețul nu poate fi negativ, iar reducerea este între 0 și 100. Pentru 80 de lei și 25%, rezultatul este 60.00 lei."
+        ],
+        "code": "import tkinter as tk\n\ndef citeste(caseta):\n    return float(caseta.get().replace(\",\", \".\"))\n\ndef calculeaza():\n    try:\n        p = citeste(pret)\n        r = citeste(reducere)\n    except ValueError:\n        rezultat.config(text=\"Scrie numere!\", fg=\"red\")\n        return\n    if p < 0 or not 0 <= r <= 100:\n        rezultat.config(text=\"Valori nepermise!\", fg=\"red\")\n    else:\n        final = p * (100 - r) / 100\n        rezultat.config(text=f\"{final:.2f} lei\", fg=\"black\")\n\ndef goleste():\n    pret.delete(0, tk.END)\n    reducere.delete(0, tk.END)\n    rezultat.config(text=\"\")\n    pret.focus_set()\n\nf = tk.Tk()\nf.title(\"Reduceri\")\ntk.Label(f, text=\"Preț (lei):\").grid(row=0, column=0, sticky=\"e\", padx=5)\npret = tk.Entry(f, width=12)\npret.grid(row=0, column=1, padx=5, pady=5)\ntk.Label(f, text=\"Reducere (%):\").grid(row=1, column=0, sticky=\"e\", padx=5)\nreducere = tk.Entry(f, width=12)\nreducere.grid(row=1, column=1, padx=5, pady=5)\ntk.Button(f, text=\"Calculează\", command=calculeaza).grid(row=2, column=0, pady=5)\ntk.Button(f, text=\"Golește\", command=goleste).grid(row=2, column=1)\nrezultat = tk.Label(f, text=\"\", width=20)\nrezultat.grid(row=3, column=0, columnspan=2, pady=8)\nf.mainloop()"
+      },
+      {
+        "title": "Exemplu rezolvat: unde ajung butoanele?",
+        "paragraphs": [
+          "Butonul A este pe linia 0, coloana 0, iar B pe linia 0, coloana 2. Coloana 1 nu conține nimic pe linia 0, dar C o ocupă pe linia 1.",
+          "Prin urmare, pe primul rând se văd A, un loc liber cât lățimea lui C, apoi B. Pe al doilea rând se vede numai C, la mijloc.",
+          "Dacă ștergem butonul C, coloana 1 rămâne goală și nu mai ocupă loc, deci A și B ajung lipite."
+        ],
+        "code": "import tkinter as tk\n\nf = tk.Tk()\ntk.Button(f, text=\"A\").grid(row=0, column=0)\ntk.Button(f, text=\"B\").grid(row=0, column=2)\ntk.Button(f, text=\"C\").grid(row=1, column=1)\nf.mainloop()"
+      }
+    ],
+    "pitfalls": [
+      "Amesteci pack și grid în același container.",
+      "Pui componentele în fereastră, deși voiai să fie în cadru. Verifică primul argument.",
+      "Uiți să așezi cadrul însuși. Dacă Frame nu are pack sau grid, nici conținutul lui nu se vede.",
+      "Numerotezi liniile și coloanele de la 1 și te miri că fereastra arată la fel. Numerotarea începe de la 0, iar liniile goale nu ocupă loc.",
+      "Pui două componente în aceeași celulă. Ele se suprapun.",
+      "Folosești place pentru un formular și componentele se suprapun pe alt calculator."
+    ],
+    "exercises": [
+      {
+        "q": "Ce metodă alegi pentru trei butoane așezate unul lângă altul?",
+        "a": "pack cu side=\"left\" sau grid cu aceeași valoare pentru row și coloanele 0, 1 și 2."
+      },
+      {
+        "q": "Scrie instrucțiunea care așază eticheta e pe linia 2, coloana 0, lipită de marginea din dreapta a celulei.",
+        "a": "e.grid(row=2, column=0, sticky=\"e\")"
+      },
+      {
+        "q": "Ce efect are columnspan=3?",
+        "a": "Componenta ocupă trei coloane, începând cu cea dată prin column."
+      },
+      {
+        "q": "Poți folosi pack pentru un Frame și grid pentru componentele din el?",
+        "a": "Da. Cadrul este așezat în fereastră, iar componentele în cadru. Sunt containere diferite."
+      },
+      {
+        "q": "Corectează: tk.Label(cadru, text=\"Oraș\").pack() urmat de tk.Entry(cadru).grid(row=0, column=1).",
+        "a": "tk.Label(cadru, text=\"Oraș\").grid(row=0, column=0) urmat de tk.Entry(cadru).grid(row=0, column=1)"
+      },
+      {
+        "q": "Cum așezi 9 butoane într-un tabel de 3 linii și 3 coloane, cu două bucle for?",
+        "a": "for i in range(3):\n    for j in range(3):\n        tk.Button(f, text=str(3 * i + j + 1), width=4).grid(row=i, column=j)"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ce diferență este între padx la Frame și padx la pack?",
+        "a": "La crearea cadrului, padx lasă spațiu în interior, între margine și conținut. La pack sau grid, padx lasă spațiu în exterior, în jurul componentei."
+      },
+      {
+        "q": "Cum ascund o componentă?",
+        "a": "Cu pack_forget() sau grid_forget(). Componenta continuă să existe și poate fi așezată din nou."
+      },
+      {
+        "q": "Trebuie să apelez geometry?",
+        "a": "Nu. Dacă nu stabilim dimensiunea, fereastra se face exact cât este nevoie pentru componente. Pentru formulare este adesea varianta cea mai bună."
+      },
+      {
+        "q": "Există și alte componente?",
+        "a": "Da: Checkbutton și Radiobutton pentru opțiuni, Listbox pentru liste, Scale pentru valori alese prin glisare. Toate se așază cu aceiași manageri."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/fisiere-interfete/tkinter-canvas-desen",
+        "label": "Canvas: desen în Tkinter"
+      },
+      {
+        "to": "/invata/fisiere-interfete/tkinter-entry-text-validare",
+        "label": "Tkinter: citirea și validarea datelor"
+      },
+      {
+        "to": "/invata/fisiere-interfete/tkinter-fereastra-etichete-butoane",
+        "label": "Tkinter: fereastră, etichete și butoane"
+      }
+    ]
+  },
+  {
+    "slug": "tkinter-canvas-desen",
+    "chapterSlug": "fisiere-interfete",
+    "title": "Canvas în Tkinter: linii, dreptunghiuri, cercuri și mișcare",
+    "description": "Cum desenezi forme pe un Canvas, cum funcționează sistemul de coordonate, cum folosești buclele pentru modele și cum miști un obiect.",
+    "intro": [
+      "Widgetul Canvas este o suprafață pe care programul poate desena: linii, dreptunghiuri, cercuri, texte. Formele rămân obiecte pe care le putem muta, recolora sau șterge.",
+      "Pornim de la coordonate, desenăm forme simple, apoi folosim bucle for pentru modele care se repetă. La final construim un grafic cu date dintr-un fișier și o animație scurtă."
+    ],
+    "sections": [
+      {
+        "title": "Sistemul de coordonate",
+        "paragraphs": [
+          "Originea, punctul (0, 0), se află în colțul din stânga sus. Coordonata x crește spre dreapta, iar y crește în jos, invers față de reprezentarea folosită la matematică. Figura 1 arată axele și câteva puncte.",
+          "Unitatea este pixelul. Pentru un Canvas cu lățimea 300 și înălțimea 200, punctul din centru este (150, 100). O formă desenată în afara acestor limite nu dă eroare, dar nu se vede."
+        ],
+        "figure": {
+          "src": "/images/lectii/canvas-coordonate.svg",
+          "alt": "Un canvas de 300 pe 200 de pixeli. Originea 0, 0 este în stânga sus, x crește spre dreapta, y crește în jos. Sunt marcate centrul 150, 100 și punctul 240, 160.",
+          "caption": "Figura 1. Axa y este îndreptată în jos.",
+          "width": 720,
+          "height": 380
+        }
+      },
+      {
+        "title": "Forme de bază",
+        "paragraphs": [
+          "Creăm suprafața cu tk.Canvas și o așezăm cu pack, ca pe orice widget. Metodele de desen încep cu create_.",
+          "Metoda create_line unește două puncte. Metoda create_rectangle primește două colțuri opuse: stânga sus și dreapta jos. Metoda create_oval desenează o elipsă care atinge laturile dreptunghiului dat prin aceleași două colțuri. Dacă dreptunghiul este pătrat, rezultă un cerc.",
+          "Metoda create_text scrie un text centrat în punctul dat."
+        ],
+        "figure": {
+          "src": "/images/lectii/canvas-forme.svg",
+          "alt": "Pe canvas: un dreptunghi de la 20, 20 la 120, 90, o elipsă încadrată de 160, 20 și 280, 90, o linie orizontală la y egal cu 130 și textul Forme pe Canvas.",
+          "caption": "Figura 2. Coordonatele colțurilor. Elipsa atinge laturile dreptunghiului punctat.",
+          "width": 720,
+          "height": 380
+        },
+        "code": "import tkinter as tk\n\nfereastra = tk.Tk()\nfereastra.title(\"Forme\")\nzona = tk.Canvas(fereastra, width=300, height=200, bg=\"white\")\nzona.pack(padx=10, pady=10)\n\nzona.create_rectangle(20, 20, 120, 90)\nzona.create_oval(160, 20, 280, 90)\nzona.create_line(20, 130, 280, 130)\nzona.create_text(150, 165, text=\"Forme pe Canvas\")\nfereastra.mainloop()"
+      },
+      {
+        "title": "Contur, umplere, grosime",
+        "paragraphs": [
+          "Parametrul fill dă culoarea interiorului. Fără el, forma este transparentă. La linii și texte, fill este chiar culoarea lor.",
+          "Parametrul outline dă culoarea conturului, iar width grosimea lui, în pixeli. Pentru o formă fără contur scriem outline=\"\".",
+          "Ordinea contează: o formă desenată mai târziu o acoperă pe cea dinainte. În exemplu, cercul galben apare peste fundalul albastru."
+        ],
+        "code": "import tkinter as tk\n\nf = tk.Tk()\nzona = tk.Canvas(f, width=240, height=160, bg=\"white\")\nzona.pack()\nzona.create_rectangle(0, 0, 240, 110, fill=\"skyblue\", outline=\"\")\nzona.create_rectangle(0, 110, 240, 160, fill=\"seagreen\", outline=\"\")\nzona.create_oval(170, 15, 220, 65, fill=\"gold\", outline=\"orange\", width=3)\nzona.create_line(0, 110, 240, 110, fill=\"darkgreen\", width=4)\nf.mainloop()"
+      },
+      {
+        "title": "Cercul dat prin centru și rază",
+        "paragraphs": [
+          "Metoda create_oval cere colțurile dreptunghiului, dar noi gândim cercul prin centru și rază. Scriem o funcție care face conversia: colțurile sunt (x − r, y − r) și (x + r, y + r).",
+          "Funcția primește și culoarea, ca parametru cu valoare implicită. O folosim pentru o țintă din cercuri concentrice, desenate de la cel mare la cel mic. Dacă am desena întâi cercul mic, cel mare l-ar acoperi."
+        ],
+        "code": "import tkinter as tk\n\ndef cerc(x, y, r, culoare=\"white\"):\n    zona.create_oval(x - r, y - r, x + r, y + r, fill=culoare)\n\nf = tk.Tk()\nf.title(\"Țintă\")\nzona = tk.Canvas(f, width=200, height=200, bg=\"white\")\nzona.pack()\nfor r in 90, 60, 30:\n    if r == 60:\n        cerc(100, 100, r)\n    else:\n        cerc(100, 100, r, \"red\")\nf.mainloop()"
+      },
+      {
+        "title": "Greșeala de evitat: axa y ca la matematică",
+        "paragraphs": [
+          "Vrem o casă cu acoperișul deasupra. Dacă gândim că y mai mare înseamnă mai sus, punem vârful acoperișului la y = 190 și îl obținem dedesubt.",
+          "Pe Canvas, mai sus înseamnă y mai mic. Peretele începe la y = 80, deci vârful trebuie să aibă y mai mic decât 80, de exemplu 30. Figura 3 compară cele două variante.",
+          "Metoda create_polygon primește coordonatele vârfurilor, pe rând, și unește ultimul punct cu primul."
+        ],
+        "figure": {
+          "src": "/images/lectii/canvas-casa-axa-y.svg",
+          "alt": "Stânga: casă greșită, cu triunghiul acoperișului sub perete. Dreapta: casă corectă, cu acoperișul deasupra peretelui, vârful la y egal cu 30.",
+          "caption": "Figura 3. Stânga, vârful la y = 190. Dreapta, vârful la y = 30.",
+          "width": 720,
+          "height": 360
+        },
+        "warning": "Program greșit. Acoperișul apare sub casă, deoarece pe Canvas y crește în jos.",
+        "code": "# PROGRAM GREȘIT\nimport tkinter as tk\n\nf = tk.Tk()\nzona = tk.Canvas(f, width=220, height=220, bg=\"white\")\nzona.pack()\nzona.create_rectangle(60, 80, 160, 160, fill=\"khaki\")\n# GREȘIT: vârful este sub perete. Corect: 50, 80, 170, 80, 110, 30\nzona.create_polygon(50, 160, 170, 160, 110, 190, fill=\"brown\")\nf.mainloop()"
+      },
+      {
+        "title": "Desene cu bucle: tabla de șah",
+        "paragraphs": [
+          "O tablă de șah are 8 linii și 8 coloane. Cu latura l, pătratul de pe linia i și coloana j începe în punctul (j · l, i · l). Atenție la ordine: coloana dă x, linia dă y.",
+          "Pătratul este închis la culoare când i + j este impar. Pătratele vecine au sume cu parități diferite, deci culorile alternează.",
+          "Schimbând n și l obținem alte table, fără să modificăm restul programului."
+        ],
+        "figure": {
+          "src": "/images/lectii/canvas-tabla-sah.svg",
+          "alt": "Tablă de 8 pe 8 cu pătrate deschise și închise. Este marcat pătratul de pe linia 2 și coloana 5, care începe la x egal cu 150 și y egal cu 60.",
+          "caption": "Figura 4. Coloana j stabilește x, linia i stabilește y.",
+          "width": 720,
+          "height": 400
+        },
+        "code": "import tkinter as tk\n\nn = 8\nl = 30\nf = tk.Tk()\nf.title(\"Tablă de șah\")\nzona = tk.Canvas(f, width=n * l, height=n * l)\nzona.pack()\nfor i in range(n):\n    for j in range(n):\n        culoare = \"saddlebrown\" if (i + j) % 2 == 1 else \"wheat\"\n        zona.create_rectangle(j * l, i * l, (j + 1) * l, (i + 1) * l,\n                              fill=culoare, outline=\"\")\nf.mainloop()"
+      },
+      {
+        "title": "Ștergerea și redesenarea",
+        "paragraphs": [
+          "Fiecare apel create_ adaugă o formă peste cele existente. Dacă desenăm din nou la fiecare clic fără să ștergem, formele se adună și desenul devine confuz.",
+          "Apelul zona.delete(\"all\") golește suprafața. În exemplu, fiecare clic adaugă o treaptă: funcția șterge tot, apoi redesenează scara cu numărul nou de trepte. După 8 trepte se reia de la una."
+        ],
+        "code": "import tkinter as tk\n\ntrepte = 0\n\ndef deseneaza():\n    global trepte\n    trepte = trepte % 8 + 1\n    zona.delete(\"all\")\n    for k in range(trepte):\n        zona.create_rectangle(20 + 25 * k, 180 - 20 * (k + 1),\n                              45 + 25 * k, 180, fill=\"steelblue\")\n\nf = tk.Tk()\nf.title(\"Scară\")\nzona = tk.Canvas(f, width=240, height=200, bg=\"white\")\nzona.pack()\ntk.Button(f, text=\"Încă o treaptă\", command=deseneaza).pack(pady=5)\nf.mainloop()"
+      },
+      {
+        "title": "Desen cu date de la utilizator",
+        "paragraphs": [
+          "Utilizatorul scrie numele unei culori, iar programul desenează un cerc în acea culoare. Dacă numele nu este recunoscut, Tkinter semnalează excepția tk.TclError, pe care o tratăm.",
+          "Verificarea o face chiar încercarea de a desena. Nu avem nevoie de o listă cu toate culorile.",
+          "Numele sunt în engleză, dar merg și codurile, de exemplu #ff8800."
+        ],
+        "code": "import tkinter as tk\nfrom tkinter import messagebox\n\ndef deseneaza():\n    zona.delete(\"all\")\n    try:\n        zona.create_oval(60, 20, 160, 120, fill=caseta.get().strip())\n    except tk.TclError:\n        messagebox.showerror(\"Eroare\", \"Culoare necunoscută!\")\n\nf = tk.Tk()\nf.title(\"Culori\")\ntk.Label(f, text=\"Culoarea, în engleză:\").pack(pady=5)\ncaseta = tk.Entry(f)\ncaseta.pack()\nzona = tk.Canvas(f, width=220, height=140, bg=\"white\")\nzona.pack(pady=10)\ntk.Button(f, text=\"Desenează\", command=deseneaza).pack(pady=5)\nf.mainloop()"
+      },
+      {
+        "title": "Un grafic cu bare din datele unui fișier",
+        "paragraphs": [
+          "Fișierul ploi.txt conține cantitatea de ploaie din fiecare lună, în milimetri, câte o valoare pe linie. Desenăm câte o bară pentru fiecare valoare.",
+          "Baza tuturor barelor este la y = 180. O bară de înălțime h are vârful la y = 180 − h, deoarece axa y este îndreptată în jos. Aici un milimetru corespunde unui pixel. Pentru valori mai mari de 160 am înmulți cu un factor de scară mai mic decât 1.",
+          "Citim și desenăm în aceeași buclă, fără să memorăm valorile. Variabila x avansează cu 45 la fiecare lună."
+        ],
+        "figure": {
+          "src": "/images/lectii/canvas-grafic-bare.svg",
+          "alt": "Grafic cu cinci bare de înălțimi 40, 65, 110, 90 și 30, așezate pe o linie orizontală la y egal cu 180.",
+          "caption": "Figura 5. Vârful unei bare este la y = 180 − h.",
+          "width": 720,
+          "height": 390
+        },
+        "code": "# fișierul ploi.txt conține:\n# 40\n# 65\n# 110\n# 90\n# 30\n\nimport tkinter as tk\n\nf = tk.Tk()\nf.title(\"Ploi lunare (mm)\")\nzona = tk.Canvas(f, width=260, height=210, bg=\"white\")\nzona.pack()\nx = 20\nwith open(\"ploi.txt\") as g:\n    for linie in g:\n        h = int(linie)\n        zona.create_rectangle(x, 180 - h, x + 30, 180, fill=\"steelblue\")\n        zona.create_text(x + 15, 170 - h, text=str(h))\n        x += 45\nzona.create_line(10, 180, 250, 180, width=2)\nf.mainloop()"
+      },
+      {
+        "title": "Mișcare: move și after",
+        "paragraphs": [
+          "Metodele create_ returnează un număr care identifică forma. Cu el putem apela zona.move(id, dx, dy), care deplasează forma, sau zona.itemconfig(id, fill=\"red\"), care îi schimbă aspectul.",
+          "Pentru animație nu folosim time.sleep, deoarece ar bloca fereastra. Metoda after(30, misca) cere ca funcția misca să fie apelată peste 30 de milisecunde, iar între timp fereastra răspunde normal.",
+          "Metoda coords returnează cele patru coordonate ale formei. Când mingea atinge o margine, schimbăm semnul lui dx și mingea se întoarce."
+        ],
+        "code": "import tkinter as tk\n\ndx = 4\n\ndef misca():\n    global dx\n    zona.move(minge, dx, 0)\n    x1, y1, x2, y2 = zona.coords(minge)\n    if x1 <= 0 or x2 >= 300:\n        dx = -dx\n    f.after(30, misca)\n\nf = tk.Tk()\nf.title(\"Minge\")\nzona = tk.Canvas(f, width=300, height=100, bg=\"white\")\nzona.pack()\nminge = zona.create_oval(20, 35, 50, 65, fill=\"tomato\")\nmisca()\nf.mainloop()"
+      },
+      {
+        "title": "Exemplu rezolvat: ce afișează programul?",
+        "paragraphs": [
+          "Dreptunghiul are inițial colțurile (20, 30) și (80, 70). Prima deplasare adaugă 10 la x și scade 5 din y: (30, 25) și (90, 65). Dreptunghiul s-a mutat spre dreapta și în sus.",
+          "A doua deplasare adaugă 15 la y: (30, 40) și (90, 80).",
+          "Lățimea și înălțimea nu se schimbă: 60 și 40. Metoda coords returnează numere reale, de aceea apar cu .0."
+        ],
+        "code": "import tkinter as tk\n\nf = tk.Tk()\nzona = tk.Canvas(f, width=200, height=150)\nzona.pack()\nd = zona.create_rectangle(20, 30, 80, 70)\nzona.move(d, 10, -5)\nzona.move(d, 0, 15)\nx1, y1, x2, y2 = zona.coords(d)\nprint(x1, y1, x2, y2)\nprint(x2 - x1, y2 - y1)\nf.mainloop()",
+        "output": "30.0 40.0 90.0 80.0\n60.0 40.0"
+      }
+    ],
+    "pitfalls": [
+      "Consideri că y crește în sus. Pe Canvas crește în jos.",
+      "Dai la create_oval centrul și raza în loc de colțurile dreptunghiului.",
+      "Inversezi linia și coloana: coloana stabilește x, linia stabilește y.",
+      "Uiți delete(\"all\") și desenele se suprapun.",
+      "Folosești coordonate mai mari decât width și height. Forma există, dar nu se vede.",
+      "Folosești time.sleep pentru animație și fereastra se blochează."
+    ],
+    "exercises": [
+      {
+        "q": "Ce coordonate are centrul unui Canvas cu width=400 și height=240?",
+        "a": "(200, 120)."
+      },
+      {
+        "q": "Scrie instrucțiunea pentru un cerc cu centrul în (100, 80) și raza 25, pe suprafața zona.",
+        "a": "zona.create_oval(75, 55, 125, 105)"
+      },
+      {
+        "q": "Desenează 10 linii orizontale, la distanța de 15 pixeli, de la x = 10 la x = 190, prima la y = 20.",
+        "a": "for k in range(10):\n    zona.create_line(10, 20 + 15 * k, 190, 20 + 15 * k)"
+      },
+      {
+        "q": "De ce țintele se desenează de la cercul mare la cel mic?",
+        "a": "Formele desenate mai târziu le acoperă pe cele dinainte. Dacă ultimul ar fi cercul mare, celelalte nu s-ar mai vedea."
+      },
+      {
+        "q": "Un dreptunghi are colțurile (10, 10) și (50, 40). Ce coordonate are după move(d, 5, 20)?",
+        "a": "(15, 30) și (55, 60)."
+      },
+      {
+        "q": "Modifică animația astfel încât mingea să se miște și pe verticală.",
+        "a": "Adaugi variabila globală dy, apelezi zona.move(minge, dx, dy) și schimbi semnul lui dy când y1 <= 0 sau y2 >= 100."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Pot salva desenul?",
+        "a": "Metoda zona.postscript(file=\"desen.ps\") îl salvează în format PostScript. Pentru o imagine obișnuită se poate face o captură de ecran."
+      },
+      {
+        "q": "Pot afișa o imagine pe Canvas?",
+        "a": "Da, cu tk.PhotoImage(file=\"poza.png\") și zona.create_image. Păstrează imaginea într-o variabilă care nu dispare, altfel ea nu se mai afișează."
+      },
+      {
+        "q": "Care este diferența dintre Canvas și turtle?",
+        "a": "Modulul turtle desenează prin comenzi de mișcare, ca un creion condus pas cu pas. Canvas lucrează direct cu coordonate. De altfel, turtle folosește un Canvas în interior."
+      },
+      {
+        "q": "Cum aflu unde a dat clic utilizatorul?",
+        "a": "Leagă evenimentul cu zona.bind(\"<Button-1>\", functie). Funcția primește un obiect cu atributele x și y."
+      }
+    ],
+    "related": [
+      {
+        "to": "/invata/liste-organizare",
+        "label": "Liste și organizarea datelor"
+      },
+      {
+        "to": "/invata/fisiere-interfete/tkinter-pack-grid-place",
+        "label": "Așezarea componentelor: pack, grid și place"
+      },
+      {
+        "to": "/invata/fisiere-interfete/prelucrarea-datelor-din-fisiere",
+        "label": "Prelucrarea datelor din fișiere"
       }
     ]
   }

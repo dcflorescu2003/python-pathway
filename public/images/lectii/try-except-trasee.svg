@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>Traseul executării cu try și except</title>
+  <desc>Fără eroare: A, conversie, B, D. Cu eroare: A, conversie eșuată, C, D.</desc>
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="190" y="34" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">conversia reușește</text>
+  <rect x="120" y="50" width="140" height="40" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="190" y="75" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">A</text>
+  <rect x="120" y="106" width="140" height="40" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="190" y="131" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">int("3")</text>
+  <rect x="120" y="162" width="140" height="40" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="190" y="187" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">B</text>
+  <rect x="120" y="218" width="140" height="40" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="190" y="243" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">C</text>
+  <rect x="120" y="274" width="140" height="40" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="190" y="299" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">D</text>
+  <text x="110" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">try</text>
+  <text x="110" y="244" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">except</text>
+  <text x="110" y="300" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">după</text>
+  <path d="M190 90 L190 104 M195 93 L190 104 L185 93" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M190 146 L190 160 M195 149 L190 160 L185 149" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M262 182 H296 V294 H266 M276 288 L266 294 L276 300" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="34" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">conversia eșuează</text>
+  <rect x="460" y="50" width="140" height="40" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="530" y="75" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">A</text>
+  <rect x="460" y="106" width="140" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="530" y="131" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">int("trei")</text>
+  <rect x="460" y="162" width="140" height="40" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="530" y="187" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7f869e" text-anchor="middle">B</text>
+  <rect x="460" y="218" width="140" height="40" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="530" y="243" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">C</text>
+  <rect x="460" y="274" width="140" height="40" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="299" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">D</text>
+  <text x="450" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">try</text>
+  <text x="450" y="244" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">except</text>
+  <text x="450" y="300" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">după</text>
+  <path d="M530 90 L530 104 M535 93 L530 104 L525 93" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <path d="M602 126 H636 V238 H606 M616 232 L606 238 L616 244" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <path d="M530 258 L530 272 M535 261 L530 272 L525 261" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Blocurile cu text gri nu se execută.</text>
+</svg>

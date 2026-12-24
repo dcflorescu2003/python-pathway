@@ -34,12 +34,12 @@ export const chapterExercises: Record<string, ProposedExercise[]> = {
   "subprograme": [
     { q: "Scrie o funcție patrat(x) care returnează x la pătrat.", a: "def patrat(x):\n    return x * x" },
     { q: "Ce afișează următorul cod?\ndef f(a, b=2):\n    return a * b\nprint(f(3))", a: "6 — parametrul b ia valoarea implicită 2." },
-    { q: "Dacă x = 5 este definit în afara funcției, de ce x += 1 în funcție, fără global x, dă UnboundLocalError?", a: "Atribuirea face numele x local în toată funcția. x += 1 citește variabila locală înainte să aibă o valoare. Folosește global x sau returnează valoarea nouă. O simplă atribuire x = 10 creează o variabilă locală fără această eroare; modificarea unei liste prin append nu reatribuie numele." },
+    { q: "Dacă x = 5 este definit în afara funcției, de ce x += 1 în funcție, fără global x, dă UnboundLocalError?", a: "Atribuirea face numele x local în toată funcția. x += 1 citește variabila locală înainte să aibă o valoare. Folosește global x sau returnează valoarea nouă. O simplă atribuire x = 10 creează o variabilă locală fără această eroare." },
     { q: "Ce returnează o funcție fără return?", a: "None." },
-    { q: "Scrie o funcție care returnează simultan minimul și maximul unei liste.", a: "def min_max(v):\n    return min(v), max(v)\n\nmic, mare = min_max([4, 1, 9])" },
+    { q: "Scrie o funcție care returnează simultan câtul și restul împărțirii a două numere naturale.", a: "def cat_rest(a, b):\n    return a // b, a % b\n\nc, r = cat_rest(17, 5)    # c = 3, r = 2" },
   ],
   "fisiere-interfete": [
-    { q: "Cum citești toate numerele de pe prima linie a fișierului date.in?", a: "with open('date.in') as f:\n    v = list(map(int, f.readline().split()))" },
+    { q: "Cum calculezi suma tuturor numerelor întregi din fișierul date.in, oricum ar fi așezate?", a: "suma = 0\nwith open('date.in') as f:\n    for x in f.read().split():\n        suma += int(x)" },
     { q: "Care e diferența dintre modurile 'w' și 'a' la open()?", a: "'w' golește fișierul și scrie de la început; 'a' adaugă la final, păstrând conținutul." },
     { q: "De ce folosim with open(...)?", a: "Fișierul se închide automat la finalul blocului, chiar dacă apare o eroare." },
     { q: "Ce instrucțiune pornește fereastra în Tkinter?", a: "root.mainloop() — bucla de evenimente care ține fereastra deschisă." },

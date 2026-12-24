@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Aceleași numere, așezate diferit</title>
+  <desc>5, 12, 7, 20, 1, 3 în trei fișiere; read și split dau aceeași succesiune.</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="120" y="30" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">pe o linie</text>
+  <rect x="20" y="42" width="200" height="176" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="44" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">5 12 7 20 1 3</text>
+  <path d="M120 222 L300 262 M291 255 L300 262 L288 265" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="30" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">câte unul pe linie</text>
+  <rect x="260" y="42" width="200" height="176" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="284" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">5</text>
+  <text x="284" y="98" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">12</text>
+  <text x="284" y="124" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">7</text>
+  <text x="284" y="150" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">20</text>
+  <text x="284" y="176" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">1</text>
+  <text x="284" y="202" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">3</text>
+  <path d="M360 222 L360 262 M365 251 L360 262 L355 251" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="600" y="30" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">așezate oricum</text>
+  <rect x="500" y="42" width="200" height="176" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="524" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">5   12</text>
+  <text x="524" y="98" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve"> </text>
+  <text x="524" y="124" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">7</text>
+  <text x="524" y="150" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" xml:space="preserve">20 1    3</text>
+  <path d="M600 222 L420 262 M432 265 L420 262 L429 255" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="258" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="start">f.read().split()</text>
+  <rect x="98" y="270" width="76" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="136" y="302" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">5</text>
+  <rect x="188" y="270" width="76" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="226" y="302" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">12</text>
+  <rect x="278" y="270" width="76" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="316" y="302" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">7</text>
+  <rect x="368" y="270" width="76" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="406" y="302" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">20</text>
+  <rect x="458" y="270" width="76" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="496" y="302" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <rect x="548" y="270" width="76" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="586" y="302" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">3</text>
+  <text x="360" y="360" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Bucla for primește numerele în aceeași ordine în toate cele trei cazuri.</text>
+</svg>

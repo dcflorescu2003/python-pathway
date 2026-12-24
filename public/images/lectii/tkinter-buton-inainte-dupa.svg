@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>Efectul apăsării unui buton</title>
+  <desc>Înainte: Apasă butonul. După clic: Salut! Ai apăsat butonul.</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="170" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">înainte</text>
+  <rect x="30" y="54" width="280" height="180" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M31 86 V62 Q31 55 38 55 H302 Q309 55 309 62 V86 Z" fill="#cfd4e2"/>
+  <text x="44" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">Buton</text>
+  <text x="292" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <text x="170" y="128" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Apasă butonul</text>
+  <rect x="125" y="152" width="90" height="32" rx="5" fill="#dfe3ec" stroke="#8b93a8" stroke-width="2"/>
+  <text x="170" y="173" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Salută</text>
+  <text x="550" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">după clic</text>
+  <rect x="410" y="54" width="280" height="180" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M411 86 V62 Q411 55 418 55 H682 Q689 55 689 62 V86 Z" fill="#cfd4e2"/>
+  <text x="424" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">Buton</text>
+  <text x="672" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <text x="550" y="128" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Salut! Ai apăsat butonul.</text>
+  <rect x="505" y="152" width="90" height="32" rx="5" fill="#dfe3ec" stroke="#8b93a8" stroke-width="2"/>
+  <text x="550" y="173" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="400" fill="#1b2030" text-anchor="middle">Salută</text>
+  <path d="M324 150 L396 150 M385 145 L396 150 L385 155" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="138" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">clic</text>
+  <text x="360" y="286" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#cfd3e0" text-anchor="middle">command=saluta</text>
+  <text x="360" y="310" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Tkinter apelează funcția la fiecare clic.</text>
+</svg>

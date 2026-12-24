@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>Bucla de evenimente Tkinter</title>
+  <desc>Creare, așteptare în mainloop, eveniment, funcție, înapoi la așteptare; la închidere programul se termină.</desc>
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="20" y="120" width="170" height="76" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="105" y="151" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">creează fereastra</text>
+  <text x="105" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">și componentele</text>
+  <path d="M194 158 L254 158 M243 153 L254 158 L243 163" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="260" y="120" width="180" height="76" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="350" y="151" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">mainloop()</text>
+  <text x="350" y="178" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">așteaptă</text>
+  <path d="M444 140 L524 92 M512 93 L524 92 L517 102" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="530" y="40" width="170" height="76" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="615" y="71" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">clic pe buton</text>
+  <text x="615" y="95" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">apelează funcția</text>
+  <path d="M615 36 V20 H350 V114 M343 104 L350 114 L357 104" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="440" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">revine la așteptare</text>
+  <path d="M444 176 L524 232 M518 222 L524 232 L512 230" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="530" y="210" width="170" height="76" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="615" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#ffb84d" text-anchor="middle">închiderea ferestrei</text>
+  <text x="615" y="264" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#ffb84d" text-anchor="middle">mainloop se încheie</text>
+  <text x="360" y="334" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Programul nu alege ordinea acțiunilor. O alege utilizatorul.</text>
+</svg>

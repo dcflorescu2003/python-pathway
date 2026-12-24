@@ -30,27 +30,9 @@ export const learnChapters: LearnChapter[] = [
       "Operații cu cifrele unui număr, palindroame și numere Armstrong, divizori, numere prime, CMMDC și CMMMC, descompunere în factori primi și conversii între baze de numerație.",
   },
   {
-    slug: "liste-organizare",
-    chapterId: "ch3",
-    number: 3,
-    grade: 9,
-    title: "Liste și organizarea datelor",
-    description:
-      "Modelul conceptual de listă în Python, stiva și coada, liste de frecvență, parcurgeri liniare și metodele clasei list.",
-  },
-  {
-    slug: "generare-sortare",
-    chapterId: "ch4",
-    number: 4,
-    grade: 9,
-    title: "Generare și sortare",
-    description:
-      "Generarea sistematică a secvențelor (Fibonacci, factorial), sortare prin selecție, metoda bulelor, sortarea cu liste de frecvență și compararea metodelor.",
-  },
-  {
     slug: "subprograme",
     chapterId: "ch5",
-    number: 5,
+    number: 3,
     grade: 9,
     title: "Subprograme și funcții",
     description:
@@ -59,11 +41,29 @@ export const learnChapters: LearnChapter[] = [
   {
     slug: "fisiere-interfete",
     chapterId: "ch6",
-    number: 6,
+    number: 4,
     grade: 9,
     title: "Fișiere și interfețe grafice",
     description:
       "Lucrul cu fișiere text în Python și primele aplicații cu interfață grafică în Tkinter: ferestre, etichete, butoane, câmpuri de text și desen pe canvas.",
+  },
+  {
+    slug: "liste-organizare",
+    chapterId: "ch3",
+    number: 5,
+    grade: 9,
+    title: "Liste și organizarea datelor",
+    description:
+      "Modelul conceptual de listă în Python, stiva și coada, liste de frecvență, parcurgeri liniare și metodele clasei list.",
+  },
+  {
+    slug: "generare-sortare",
+    chapterId: "ch4",
+    number: 6,
+    grade: 9,
+    title: "Generare și sortare",
+    description:
+      "Generarea sistematică a secvențelor (Fibonacci, factorial), sortare prin selecție, metoda bulelor, sortarea cu liste de frecvență și compararea metodelor.",
   },
   {
     slug: "siruri-de-caractere",
@@ -75,22 +75,22 @@ export const learnChapters: LearnChapter[] = [
       "Lucrul cu text în Python: indici pozitivi și negativi, slicing, metode str (split, join, strip, find, replace), ord și chr, cifrul lui Cezar și formatare cu f-strings.",
   },
   {
-    slug: "matrice",
-    chapterId: "x2",
-    number: 8,
-    grade: 10,
-    title: "Matrice (tablouri bidimensionale)",
-    description:
-      "Matrice ca listă de liste în Python: creare corectă, citire, parcurgeri pe linii și coloane, diagonale, zone ale matricei pătratice și vecinii unei celule.",
-  },
-  {
     slug: "tupluri-dictionare-multimi",
     chapterId: "x3",
-    number: 9,
+    number: 8,
     grade: 10,
     title: "Tupluri, dicționare și mulțimi",
     description:
       "Structuri de date Python: tupluri și despachetare, dicționare cheie-valoare, frecvențe cu dict și Counter, operații cu mulțimi și eficiența căutării.",
+  },
+  {
+    slug: "matrice",
+    chapterId: "x2",
+    number: 9,
+    grade: 10,
+    title: "Matrice (tablouri bidimensionale)",
+    description:
+      "Matrice ca listă de liste în Python: creare corectă, citire, parcurgeri pe linii și coloane, diagonale, zone ale matricei pătratice și vecinii unei celule.",
   },
   {
     slug: "recursivitate",
@@ -129,22 +129,22 @@ export const learnChapters: LearnChapter[] = [
       "Backtracking în Python: schema generală, combinări și permutări. Programare dinamică: stări, recurențe, numărul de moduri și restul cu număr minim de monede.",
   },
   {
+    slug: "programare-dinamica-probleme-clasice",
+    chapterId: "xi6",
+    number: 14,
+    grade: 11,
+    title: "Programare dinamică: probleme clasice",
+    description:
+      "Numărul de drumuri și drumul de sumă maximă într-o matrice, cel mai lung subșir strict crescător cu reconstituire și problema rucsacului 0-1 în Python.",
+  },
+  {
     slug: "grafuri",
     chapterId: "xi3",
-    number: 14,
+    number: 15,
     grade: 11,
     title: "Grafuri: reprezentare și proprietăți",
     description:
       "Grafuri neorientate și orientate în Python: grade, matrice și liste de adiacență, lanțuri, cicluri, conexitate, parcurgerile BFS și DFS.",
-  },
-  {
-    slug: "arbori",
-    chapterId: "xi4",
-    number: 15,
-    grade: 11,
-    title: "Arbori cu rădăcină și arbori binari",
-    description:
-      "Arbori și proprietățile lor, vectorul de tați, frunze și niveluri, arbori binari, parcurgerile RSD, SRD, SDR și arbori binari de căutare în Python.",
   },
   {
     slug: "clase-si-obiecte",
@@ -156,12 +156,12 @@ export const learnChapters: LearnChapter[] = [
       "Programare orientată pe obiecte în Python: clase, __init__ și self, __str__, atribute de instanță și de clasă, încapsulare, moștenire și clasa Fractie.",
   },
   {
-    slug: "programare-dinamica-probleme-clasice",
-    chapterId: "xi6",
+    slug: "arbori",
+    chapterId: "xi4",
     number: 17,
     grade: 11,
-    title: "Programare dinamică: probleme clasice",
+    title: "Arbori cu rădăcină și arbori binari",
     description:
-      "Numărul de drumuri și drumul de sumă maximă într-o matrice, cel mai lung subșir strict crescător cu reconstituire și problema rucsacului 0-1 în Python.",
+      "Arbori și proprietățile lor, vectorul de tați, frunze și niveluri, arbori binari, parcurgerile RSD, SRD, SDR și arbori binari de căutare în Python.",
   },
 ];

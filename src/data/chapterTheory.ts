@@ -116,6 +116,11 @@ export const chapterTheories: ChapterTheory[] = [
         content: "Operatori pentru liste:\n• [] — acces/modificare element\n• in — verificare apartenență\n• + — concatenare\n• * — multiplicare\n\nMetode importante:\n• append(x) — adaugă la final\n• insert(i, x) — inserează la poziția i\n• pop(i) — elimină și returnează elementul de la i\n• remove(x) — elimină prima apariție a lui x\n• sort() — sortează in-place\n• count(x) — numără aparițiile lui x\n• index(x) — returnează indexul primei apariții",
         code: "l = [3, 1, 4, 1, 5]\nl.append(9)       # [3,1,4,1,5,9]\nl.insert(0, 0)    # [0,3,1,4,1,5,9]\nl.remove(1)       # [0,3,4,1,5,9]\nl.sort()          # [0,1,3,4,5,9]\nprint(l.count(3)) # 1\nprint(l.index(4)) # 3",
       },
+      {
+        title: "Funcții pentru colecții",
+        content: "Funcții built-in pentru liste/secvențe:\n• len(x) — lungimea\n• min(x), max(x) — minim/maxim\n• sum(x) — suma elementelor\n• sorted(x) — returnează o listă sortată (nu modifică originalul)\n• enumerate(x) — perechi (index, element)\n• zip(a, b) — combină două liste",
+        code: "l = [3, 1, 4, 1, 5, 9]\n\nprint(len(l))     # 6\nprint(min(l))     # 1\nprint(max(l))     # 9\nprint(sum(l))     # 23\nprint(sorted(l))  # [1,1,3,4,5,9]\n\nfor i, v in enumerate(l):\n    print(f'Index {i}: {v}')",
+      },
     ],
   },
   {
@@ -143,7 +148,7 @@ export const chapterTheories: ChapterTheory[] = [
       },
       {
         title: "Compararea metodelor de sortare",
-        content: "| Metodă | Cel mai bun | Mediu | Cel mai rău | Stabilă? |\n|--------|------------|-------|------------|----------|\n| Selecție | O(n²) | O(n²) | O(n²) | Nu |\n| Bule | O(n) | O(n²) | O(n²) | Da |\n| Frecvențe | O(n+k) | O(n+k) | O(n+k) | Da |\n| sort() Python | O(n) | O(n log n) | O(n log n) | Da |\n\nPython folosește Timsort (hibrid între merge sort și insertion sort).",
+        content: "• Selecție — O(n²) în toate cazurile; nu este stabilă\n• Bule — O(n) pentru o listă deja sortată, O(n²) în cazul mediu și în cel mai rău; stabilă\n• Frecvențe — O(n + k) în toate cazurile, unde k este valoarea maximă\n• sort() din Python — O(n) pentru o listă deja sortată, O(n log n) în rest; stabilă\n\nO sortare este stabilă dacă elementele egale își păstrează ordinea inițială.\n\nPython folosește Timsort, un algoritm hibrid între sortarea prin interclasare și sortarea prin inserție.",
       },
     ],
   },
@@ -169,11 +174,6 @@ export const chapterTheories: ChapterTheory[] = [
         title: "Funcții predefinite matematice",
         content: "Funcții built-in:\n• abs(x) — valoare absolută\n• round(x, n) — rotunjire la n zecimale\n• int(x), float(x) — conversii\n• pow(x, y) — x la puterea y\n\nModulul math:\n• math.sqrt(x) — rădăcina pătrată\n• math.floor(x), math.ceil(x)\n• math.pi, math.e",
         code: "import math\n\nprint(abs(-7))         # 7\nprint(round(3.14159, 2))  # 3.14\nprint(math.sqrt(16))   # 4.0\nprint(math.floor(3.7))  # 3\nprint(math.ceil(3.2))   # 4",
-      },
-      {
-        title: "Funcții pentru colecții",
-        content: "Funcții built-in pentru liste/secvențe:\n• len(x) — lungimea\n• min(x), max(x) — minim/maxim\n• sum(x) — suma elementelor\n• sorted(x) — returnează o listă sortată (nu modifică originalul)\n• enumerate(x) — perechi (index, element)\n• zip(a, b) — combină două liste",
-        code: "l = [3, 1, 4, 1, 5, 9]\n\nprint(len(l))     # 6\nprint(min(l))     # 1\nprint(max(l))     # 9\nprint(sum(l))     # 23\nprint(sorted(l))  # [1,1,3,4,5,9]\n\nfor i, v in enumerate(l):\n    print(f'Index {i}: {v}')",
       },
       {
         title: "Proiectare modulară",
@@ -216,8 +216,8 @@ export const chapterTheories: ChapterTheory[] = [
       },
       {
         title: "Citire și scriere din fișiere",
-        content: "Metode de citire:\n• read() — tot conținutul ca string\n• readline() — o singură linie\n• readlines() — lista tuturor liniilor\n\nSfârșitul fișierului se detectează când read() returnează string gol.",
-        code: "# Citirea numerelor dintr-un fișier\nwith open('numere.txt') as f:\n    numere = []\n    for linie in f:\n        numere.append(int(linie.strip()))\n\nprint(sum(numere))\nprint(max(numere))",
+        content: "Metode de citire:\n• read() — tot conținutul, ca șir de caractere\n• readline() — o singură linie, inclusiv caracterul de sfârșit de linie\n\nFișierul poate fi parcurs și cu for, linie cu linie. La sfârșitul fișierului, read() și readline() returnează șirul vid.\n\nDacă pe o linie sunt mai multe numere, o împărțim cu split(). Expresia f.read().split() dă toate valorile din fișier, oricum ar fi așezate.\n\nDatele citite sunt texte. Înainte de calcule le convertim cu int() sau float().",
+        code: "# Două numere pe prima linie, apoi oricâte numere, oricum așezate\nwith open('numere.txt') as f:\n    a, b = map(int, f.readline().split())\n    suma = 0\n    for x in f.read().split():\n        suma += int(x)\n\nprint(a, b)\nprint(suma)",
       },
       {
         title: "Tkinter — import și prima fereastră",
@@ -231,7 +231,7 @@ export const chapterTheories: ChapterTheory[] = [
       },
       {
         title: "Button — atașarea funcțiilor",
-        content: "Un buton execută o funcție când e apăsat. Parametrul command primește **numele funcției, FĂRĂ paranteze** (altfel funcția e apelată o singură dată, la pornire, nu la click).\n\n✗ command=click()  — greșit\n✓ command=click    — corect\n\nÎn interiorul funcției putem modifica alte widget-uri, de exemplu un Label, folosind .config(text=...).",
+        content: "Un buton execută o funcție când e apăsat. Parametrul command primește numele funcției, FĂRĂ paranteze (altfel funcția e apelată o singură dată, la pornire, nu la click).\n\n✗ command=click()  — greșit\n✓ command=click    — corect\n\nÎn interiorul funcției putem modifica alte widget-uri, de exemplu un Label, folosind .config(text=...).",
         code: "import tkinter as tk\n\nroot = tk.Tk()\ncontor = 0\n\neticheta = tk.Label(root, text='Click-uri: 0', font=('Arial', 16))\neticheta.pack(pady=10)\n\ndef pe_click():\n    global contor\n    contor += 1\n    eticheta.config(text=f'Click-uri: {contor}')\n\nbtn = tk.Button(root, text='Apasă-mă', command=pe_click)\nbtn.pack(pady=5)\n\nroot.mainloop()",
       },
       {

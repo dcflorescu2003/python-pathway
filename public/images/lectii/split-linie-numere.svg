@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Împărțirea unei linii cu split</title>
+  <desc>12 7 30 devine trei șiruri, apoi trei numere.</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="190" y="24" width="340" height="56" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="58" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">"12   7 30\n"</text>
+  <path d="M360 84 L360 124 M365 113 L360 124 L355 113" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="376" y="110" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="start">split()</text>
+  <rect x="110" y="130" width="140" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="180" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">"12"</text>
+  <path d="M180 188 L180 228 M185 217 L180 228 L175 217" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="194" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">int</text>
+  <rect x="110" y="234" width="140" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="180" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">12</text>
+  <rect x="290" y="130" width="140" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">"7"</text>
+  <path d="M360 188 L360 228 M365 217 L360 228 L355 217" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="374" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">int</text>
+  <rect x="290" y="234" width="140" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">7</text>
+  <rect x="470" y="130" width="140" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="540" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">"30"</text>
+  <path d="M540 188 L540 228 M545 217 L540 228 L535 217" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <text x="554" y="214" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="start">int</text>
+  <rect x="470" y="234" width="140" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="540" y="267" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">30</text>
+  <text x="94" y="162" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">text</text>
+  <text x="94" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">numere</text>
+  <text x="360" y="322" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Numărul de spații dintre valori nu contează.</text>
+</svg>

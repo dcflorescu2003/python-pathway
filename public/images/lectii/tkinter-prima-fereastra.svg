@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>Prima fereastră Tkinter</title>
+  <desc>Fereastră goală, 320 pe 160 de pixeli.</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="200" y="50" width="320" height="194" rx="8" fill="#eceef3" stroke="#9aa1b5" stroke-width="2"/>
+  <path d="M201 82 V58 Q201 51 208 51 H512 Q519 51 519 58 V82 Z" fill="#cfd4e2"/>
+  <text x="214" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#1b2030" text-anchor="start">Prima mea fereastră</text>
+  <text x="502" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="400" fill="#5b6276" text-anchor="middle">×</text>
+  <path d="M200 268 L520 268" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M200 260 L200 276" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M520 260 L520 276" stroke="#00e5a0" stroke-width="2"/>
+  <text x="360" y="294" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">320 px</text>
+  <path d="M546 82 L546 244" stroke="#ffb84d" stroke-width="2"/>
+  <path d="M538 82 L554 82" stroke="#ffb84d" stroke-width="2"/>
+  <path d="M538 244 L554 244" stroke="#ffb84d" stroke-width="2"/>
+  <text x="562" y="168" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="start">160 px</text>
+  <text x="186" y="72" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">title</text>
+  <text x="186" y="168" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="end">geometry</text>
+</svg>
