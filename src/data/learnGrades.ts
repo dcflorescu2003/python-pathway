@@ -8,7 +8,7 @@ export type Grade = 9 | 10 | 11;
 export const learnGrades: { grade: Grade; label: string; description: string }[] = [
   { grade: 9, label: "Clasa a IX-a", description: "De la algoritmi și pseudocod la Python: operatori, decizii, bucle, funcții, fișiere și liste." },
   { grade: 10, label: "Clasa a X-a", description: "Liste ordonate, mulțimi, șiruri de caractere, dicționare, matrice, recursivitate, Divide et Impera și Greedy." },
-  { grade: 11, label: "Clasa a XI-a", description: "Backtracking, programare dinamică, grafuri, obiecte și arbori." },
+  { grade: 11, label: "Clasa a XI-a", description: "Backtracking, grafuri, arbori, clase și obiecte, programare dinamică." },
 ];
 
 export interface LearningResource {
@@ -60,10 +60,10 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
     { id: "eficienta", title: "Eficiența algoritmilor și sume parțiale", resources: [...chapters("eficienta-si-sume-partiale"), ...articleResources("eficienta-si-sume-partiale")] },
   ];
   return [
-    { id: "backtracking", title: "Backtracking", resources: [...chapters("backtracking-programare-dinamica"), ...simulationResources("Backtracking")] },
-    { id: "dinamica", title: "Programare dinamică", resources: [...chapters("programare-dinamica-probleme-clasice"), ...simulationResources("Programare dinamică")] },
-    { id: "grafuri", title: "Grafuri", resources: [...chapters("grafuri"), ...simulationResources("Grafuri")] },
-    { id: "obiecte", title: "Clase și obiecte", resources: chapters("clase-si-obiecte") },
-    { id: "arbori", title: "Arbori", resources: chapters("arbori") },
+    { id: "backtracking", title: "Metoda Backtracking", resources: [...chapters("backtracking-programare-dinamica"), ...articleResources("backtracking-programare-dinamica"), ...simulationResources("Backtracking")] },
+    { id: "grafuri", title: "Grafuri", resources: [...chapters("grafuri"), ...articleResources("grafuri"), ...simulationResources("Grafuri")] },
+    { id: "arbori", title: "Arbori", resources: [...chapters("arbori"), ...articleResources("arbori")] },
+    { id: "obiecte", title: "Clase și obiecte", resources: [...chapters("clase-si-obiecte"), ...articleResources("clase-si-obiecte")] },
+    { id: "dinamica", title: "Programare dinamică", resources: [...chapters("programare-dinamica-probleme-clasice"), ...articleResources("programare-dinamica-probleme-clasice"), ...simulationResources("Programare dinamică")] },
   ];
 }

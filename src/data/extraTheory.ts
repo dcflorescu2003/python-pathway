@@ -63,6 +63,18 @@ export const extraTheories: ChapterTheory[] = [
           "Programarea dinamică rezolvă o problemă mare combinând soluțiile unor subprobleme mai mici, care se repetă. Fiecare subproblemă se rezolvă o singură dată, iar rezultatul se păstrează într-un tablou.\n\nPașii de lucru sunt mereu aceiași:\n1. Definim starea: ce înseamnă exact dp[i] sau dp[i][j].\n2. Scriem recurența: cum se obține o stare din stări deja calculate.\n3. Stabilim cazurile de bază.\n4. Alegem ordinea de calcul, astfel încât stările necesare să fie deja calculate.\n5. Dacă se cere, reconstituim soluția (nu doar valoarea optimă).\n\nMetoda se aplică atunci când soluția optimă se construiește din soluții optime ale subproblemelor (substructură optimă).",
       },
       {
+        title: "Programarea dinamică: subprobleme refolosite",
+        content:
+          "Programarea dinamică se aplică problemelor de optim în care aceleași subprobleme apar de multe ori. În loc să le recalculăm, le rezolvăm o singură dată și păstrăm rezultatele într-un tablou.\n\nEtapele:\n1. Definește starea: ce înseamnă dp[i]?\n2. Găsește relația de recurență: cum se obține dp[i] din valori mai mici?\n3. Stabilește cazurile inițiale.\n4. Calculează în ordinea corectă (de jos în sus).\n\nExemplu: un robot urcă o scară cu n trepte, câte 1 sau 2 deodată. În câte moduri ajunge sus? Pe treapta i poate veni doar de pe i-1 sau de pe i-2, deci dp[i] = dp[i-1] + dp[i-2].",
+        code: "def moduri_scara(n):\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    for i in range(1, n + 1):\n        dp[i] = dp[i - 1] + (dp[i - 2] if i >= 2 else 0)\n    return dp[n]\n\nprint(moduri_scara(10))   # 89",
+      },
+      {
+        title: "Rest cu număr minim de monede (rezolvat corect)",
+        content:
+          "Să revenim la exemplul în care greedy greșea: monede 1, 3, 4 și suma 6.\n\nStarea: dp[s] = numărul minim de monede pentru suma s.\nRecurența: dp[s] = 1 + min(dp[s - m]) pentru fiecare monedă m ≤ s.\nInițial: dp[0] = 0.\n\nAlgoritmul verifică toate variantele, dar fiecare sumă intermediară este calculată o singură dată. Complexitatea este O(suma × numărul de monede).",
+        code: "def rest_minim(suma, monede):\n    INF = float('inf')\n    dp = [0] + [INF] * suma\n    for s in range(1, suma + 1):\n        for m in monede:\n            if m <= s and dp[s - m] + 1 < dp[s]:\n                dp[s] = dp[s - m] + 1\n    return dp[suma]\n\nprint(rest_minim(6, [1, 3, 4]))     # 2  (3 + 3)\nprint(rest_minim(68, [1, 5, 10, 50]))  # 6",
+      },
+      {
         title: "Numărul de drumuri într-o matrice",
         content:
           "Un robot pleacă din colțul stânga-sus al unei grile cu n linii și m coloane și vrea să ajungă în colțul dreapta-jos. La fiecare pas se poate deplasa doar o celulă la dreapta sau o celulă în jos. Unele celule sunt blocate. Câte drumuri distincte există?\n\nStarea: dp[i][j] = numărul de drumuri de la start până la celula (i, j).\n\nRecurența: într-o celulă liberă ajungem fie de sus, fie din stânga, deci dp[i][j] = dp[i-1][j] + dp[i][j-1]. Într-o celulă blocată, dp[i][j] = 0.\n\nCaz de bază: dp[0][0] = 1 (dacă startul este liber).\n\nParcurgem matricea linie cu linie, de la stânga la dreapta, astfel încât vecinii de sus și din stânga sunt deja calculați. Complexitate O(n·m).\n\nFără obstacole, rezultatul este combinarea C(n+m-2, n-1): alegem care dintre cei n+m-2 pași sunt în jos.",

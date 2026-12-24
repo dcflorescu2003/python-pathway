@@ -207,6 +207,16 @@ describe("lesson articles", () => {
       "sume-partiale-si-vectori-de-frecventa · Greșeala de evitat: indicii decalați",
       "o-singura-parcurgere · Greșeala de evitat: maximul inițializat cu 0",
       "o-singura-parcurgere · Greșeala de evitat: capătul stâng care se întoarce",
+      "metoda-backtracking · Greșeala de evitat: lipsa revenirii",
+      "metoda-backtracking · Greșeala de evitat: soluția salvată fără copie",
+      "permutari-si-aranjamente · Greșeala de evitat: marcajul care nu este șters",
+      "combinari-si-submultimi · Greșeala de evitat: reluarea de la 1",
+      "combinari-si-submultimi · Greșeala de evitat: soluții repetate la valori egale",
+      "generari-cu-restrictii · Greșeala de evitat: numai numărul total",
+      "problema-reginelor · Greșeala de evitat: numai coloane distincte",
+      "problema-reginelor · Greșeala de evitat: culoarea care nu este ștearsă",
+      "backtracking-in-plan · Greșeala de evitat: celulele nemarcate",
+      "backtracking-in-plan · Greșeala de evitat: marcajul care nu este șters",
     ]);
   });
 

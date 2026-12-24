@@ -17,7 +17,7 @@ const X = (group: SimGroup, key: string, slug: string, title: string, chapters: 
 
 const RC = ["recursivitate"];
 const BT = ["backtracking-programare-dinamica"];
-const DP = ["backtracking-programare-dinamica", "programare-dinamica-probleme-clasice"];
+const DP = ["programare-dinamica-probleme-clasice"];
 const GR = ["greedy-divide-et-impera"];
 const DV = ["divide-et-impera"];
 
@@ -44,8 +44,8 @@ export const simulators: Simulator[] = [
   X("Backtracking", "sub", "backtracking-submultimi", "Backtracking · submulțimi", BT),
   X("Backtracking", "queen", "problema-celor-n-regine", "Problema celor N regine", BT),
   X("Backtracking", "maze", "backtracking-labirint", "Backtracking · labirint", BT),
-  X("Programare dinamică", "stairs", "programare-dinamica-scari", "Programare dinamică · problema scărilor", [...BT, "recursivitate"]),
-  X("Programare dinamică", "fib", "programare-dinamica-fibonacci", "Fibonacci cu programare dinamică", [...BT, "recursivitate"]),
+  X("Programare dinamică", "stairs", "programare-dinamica-scari", "Programare dinamică · problema scărilor", [...DP, "recursivitate"]),
+  X("Programare dinamică", "fib", "programare-dinamica-fibonacci", "Fibonacci cu programare dinamică", [...DP, "recursivitate"]),
   X("Programare dinamică", "nonadj", "suma-maxima-fara-vecini", "Suma maximă fără elemente vecine", DP),
   X("Programare dinamică", "coins", "numar-minim-de-monede", "Numărul minim de monede (DP)", DP),
   X("Programare dinamică", "paths", "drumuri-in-matrice", "Numărul de drumuri într-o matrice", ["programare-dinamica-probleme-clasice", "matrice"]),
@@ -55,7 +55,7 @@ export const simulators: Simulator[] = [
   X("Greedy", "change", "greedy-rest-in-monede", "Greedy · restul în monede", GR),
   X("Greedy", "activities", "greedy-selectarea-activitatilor", "Greedy · selectarea activităților", GR),
   X("Greedy", "fraction", "rucsac-fractionar", "Greedy · rucsacul fracționar", GR),
-  X("Greedy", "comparecoins", "greedy-vs-programare-dinamica", "Greedy vs. programare dinamică", [...GR, ...DP.slice(1)]),
+  X("Greedy", "comparecoins", "greedy-vs-programare-dinamica", "Greedy vs. programare dinamică", [...GR, ...DP]),
 ];
 
 const extraTheory: Record<string, string[]> = {

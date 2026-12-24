@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+  <title>Arborele parantezelor pentru n = 2</title>
+  <desc>(()) și ()()</desc>
+  <rect x="0" y="0" width="720" height="400" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M360 59 L360 93" stroke="#7f869e" stroke-width="2"/>
+  <path d="M360 131 L220 165" stroke="#7f869e" stroke-width="2"/>
+  <path d="M360 131 L500 165" stroke="#7f869e" stroke-width="2"/>
+  <path d="M220 203 L220 237" stroke="#7f869e" stroke-width="2"/>
+  <path d="M500 203 L500 237" stroke="#7f869e" stroke-width="2"/>
+  <path d="M220 275 L220 309" stroke="#7f869e" stroke-width="2"/>
+  <path d="M500 275 L500 309" stroke="#7f869e" stroke-width="2"/>
+  <rect x="312" y="19" width="96" height="42" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="46" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">vid</text>
+  <rect x="312" y="91" width="96" height="42" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="360" y="118" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">(</text>
+  <rect x="172" y="163" width="96" height="42" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="220" y="190" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">((</text>
+  <rect x="452" y="163" width="96" height="42" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="500" y="190" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">()</text>
+  <rect x="172" y="235" width="96" height="42" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="220" y="262" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">(()</text>
+  <rect x="452" y="235" width="96" height="42" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="500" y="262" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">()(</text>
+  <rect x="172" y="307" width="96" height="42" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="220" y="334" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">(())</text>
+  <rect x="452" y="307" width="96" height="42" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="500" y="334" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">()()</text>
+  <text x="100" y="184" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">deschide</text>
+  <text x="622" y="184" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">închide</text>
+  <text x="360" y="382" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Închidem numai dacă există o paranteză deschisă.</text>
+</svg>

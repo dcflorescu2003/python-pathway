@@ -151,27 +151,27 @@ export const learnChapters: LearnChapter[] = [
     chapterId: "xi2",
     number: 16,
     grade: 11,
-    title: "Backtracking și programare dinamică",
+    title: "Metoda Backtracking",
     description:
-      "Backtracking în Python: schema generală, combinări și permutări. Programare dinamică: stări, recurențe, numărul de moduri și restul cu număr minim de monede.",
-  },
-  {
-    slug: "programare-dinamica-probleme-clasice",
-    chapterId: "xi6",
-    number: 17,
-    grade: 11,
-    title: "Programare dinamică: probleme clasice",
-    description:
-      "Numărul de drumuri și drumul de sumă maximă într-o matrice, cel mai lung subșir strict crescător cu reconstituire și problema rucsacului 0-1 în Python.",
+      "Metoda Backtracking în Python: schema generală, permutări, aranjamente, combinări, submulțimi, generări cu restricții, problema celor N regine și labirinturi.",
   },
   {
     slug: "grafuri",
     chapterId: "xi3",
-    number: 18,
+    number: 17,
     grade: 11,
     title: "Grafuri: reprezentare și proprietăți",
     description:
       "Grafuri neorientate și orientate în Python: grade, matrice și liste de adiacență, lanțuri, cicluri, conexitate, parcurgerile BFS și DFS.",
+  },
+  {
+    slug: "arbori",
+    chapterId: "xi4",
+    number: 18,
+    grade: 11,
+    title: "Arbori cu rădăcină și arbori binari",
+    description:
+      "Arbori și proprietățile lor, vectorul de tați, frunze și niveluri, arbori binari, parcurgerile RSD, SRD, SDR și arbori binari de căutare în Python.",
   },
   {
     slug: "clase-si-obiecte",
@@ -183,12 +183,12 @@ export const learnChapters: LearnChapter[] = [
       "Programare orientată pe obiecte în Python: clase, __init__ și self, __str__, atribute de instanță și de clasă, încapsulare, moștenire și clasa Fractie.",
   },
   {
-    slug: "arbori",
-    chapterId: "xi4",
+    slug: "programare-dinamica-probleme-clasice",
+    chapterId: "xi6",
     number: 20,
     grade: 11,
-    title: "Arbori cu rădăcină și arbori binari",
+    title: "Programare dinamică",
     description:
-      "Arbori și proprietățile lor, vectorul de tați, frunze și niveluri, arbori binari, parcurgerile RSD, SRD, SDR și arbori binari de căutare în Python.",
+      "Programare dinamică în Python: stări și recurențe, problema scărilor, numărul minim de monede, drumuri în matrice, cel mai lung subșir crescător și problema rucsacului 0-1.",
   },
 ];

@@ -112,8 +112,8 @@ export const chapterExercises: Record<string, ProposedExercise[]> = {
     { q: "Câte permutări are mulțimea {1, 2, 3, 4}?", a: "4! = 24." },
     { q: "Scrie combinările de 3 luate câte 2.", a: "{1,2}, {1,3}, {2,3} — 3 combinări." },
     { q: "Ce condiție de continuare are generarea permutărilor?", a: "Valoarea pusă pe poziția k să nu mai apară pe pozițiile 1..k-1." },
-    { q: "În câte moduri urci 5 trepte cu pași de 1 sau 2?", a: "8 moduri: d[n] = d[n-1] + d[n-2], cu d[1] = 1, d[2] = 2." },
-    { q: "Care e numărul minim de monede pentru suma 11 cu {1, 5, 6}?", a: "2 monede: 5 + 6. Recurența: d[s] = 1 + min(d[s - m])." },
+    { q: "Câte submulțimi are o mulțime cu 5 elemente?", a: "2^5 = 32, inclusiv mulțimea vidă." },
+    { q: "Câte soluții are problema reginelor pentru n = 4?", a: "Două: reginele pe coloanele 1, 3, 0, 2 și 2, 0, 3, 1 (numerotate de la 0)." },
   ],
   "grafuri": [
     { q: "Un graf neorientat are gradele 2, 3, 3, 2. Câte muchii are?", a: "(2+3+3+2)/2 = 5 muchii." },

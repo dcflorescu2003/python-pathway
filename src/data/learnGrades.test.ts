@@ -23,7 +23,7 @@ describe("grade learning catalogue", () => {
     expect(learnChapters.map((c) => c.slug)).toEqual([
       "recapitulare-fundamente", "prelucrari-numerice", "subprograme", "fisiere-interfete", "liste-organizare", "generare-sortare",
       "liste-ordonate", "multimi", "siruri-de-caractere", "tupluri-dictionare-multimi", "matrice", "recursivitate", "divide-et-impera", "greedy-divide-et-impera", "eficienta-si-sume-partiale",
-      "backtracking-programare-dinamica", "programare-dinamica-probleme-clasice", "grafuri", "clase-si-obiecte", "arbori",
+      "backtracking-programare-dinamica", "grafuri", "arbori", "clase-si-obiecte", "programare-dinamica-probleme-clasice",
     ]);
   });
   it("keeps every chapter bound to its original theory id", () => {

@@ -292,18 +292,6 @@ export const advancedTheories: ChapterTheory[] = [
         code: "cifre = [1, 2, 3]\nfolosit = [False] * len(cifre)\nsol = []\n\ndef perm():\n    if len(sol) == len(cifre):\n        print(''.join(map(str, sol)))\n        return\n    for i, c in enumerate(cifre):\n        if not folosit[i]:\n            folosit[i] = True\n            sol.append(c)\n            perm()\n            sol.pop()\n            folosit[i] = False\n\nperm()",
       },
       {
-        title: "Programarea dinamică: subprobleme refolosite",
-        content:
-          "Programarea dinamică se aplică problemelor de optim în care aceleași subprobleme apar de multe ori. În loc să le recalculăm, le rezolvăm o singură dată și păstrăm rezultatele într-un tablou.\n\nEtapele:\n1. Definește starea: ce înseamnă dp[i]?\n2. Găsește relația de recurență: cum se obține dp[i] din valori mai mici?\n3. Stabilește cazurile inițiale.\n4. Calculează în ordinea corectă (de jos în sus).\n\nExemplu: un robot urcă o scară cu n trepte, câte 1 sau 2 deodată. În câte moduri ajunge sus? Pe treapta i poate veni doar de pe i-1 sau de pe i-2, deci dp[i] = dp[i-1] + dp[i-2].",
-        code: "def moduri_scara(n):\n    dp = [0] * (n + 1)\n    dp[0] = 1\n    for i in range(1, n + 1):\n        dp[i] = dp[i - 1] + (dp[i - 2] if i >= 2 else 0)\n    return dp[n]\n\nprint(moduri_scara(10))   # 89",
-      },
-      {
-        title: "Rest cu număr minim de monede (rezolvat corect)",
-        content:
-          "Să revenim la exemplul în care greedy greșea: monede 1, 3, 4 și suma 6.\n\nStarea: dp[s] = numărul minim de monede pentru suma s.\nRecurența: dp[s] = 1 + min(dp[s - m]) pentru fiecare monedă m ≤ s.\nInițial: dp[0] = 0.\n\nAlgoritmul verifică toate variantele, dar fiecare sumă intermediară este calculată o singură dată. Complexitatea este O(suma × numărul de monede).",
-        code: "def rest_minim(suma, monede):\n    INF = float('inf')\n    dp = [0] + [INF] * suma\n    for s in range(1, suma + 1):\n        for m in monede:\n            if m <= s and dp[s - m] + 1 < dp[s]:\n                dp[s] = dp[s - m] + 1\n    return dp[suma]\n\nprint(rest_minim(6, [1, 3, 4]))     # 2  (3 + 3)\nprint(rest_minim(68, [1, 5, 10, 50]))  # 6",
-      },
-      {
         title: "Cum alegi tehnica potrivită",
         content:
           "• Trebuie generate TOATE soluțiile sau datele sunt mici? → Backtracking.\n• Problema se împarte în bucăți independente, de același tip? → Divide et Impera.\n• Se cere un optim, iar o alegere locală evidentă e demonstrabil corectă? → Greedy.\n• Se cere un optim sau un număr de moduri, iar subproblemele se repetă? → Programare dinamică.\n\nUn sfat de examen: dacă nu ești sigur că greedy e corect, încearcă să-l spargi cu un contraexemplu mic, ca la monedele 1, 3, 4.",

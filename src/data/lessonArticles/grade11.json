@@ -1,0 +1,1084 @@
+[
+ {
+  "slug": "metoda-backtracking",
+  "chapterSlug": "backtracking-programare-dinamica",
+  "title": "Metoda Backtracking în Python: arborele soluțiilor, avans, revenire și schema generală",
+  "description": "Cum construiești soluții pas cu pas, cum abandonezi din timp variantele greșite și cum scrii corect schema recursivă, cu programe verificate.",
+  "intro": [
+   "Ai uitat codul unui lacăt cu trei cifre, dar știi că cifrele vecine sunt diferite. Nu încerci la întâmplare: fixezi prima cifră, apoi a doua, apoi a treia. Când o cifră nu se potrivește, o schimbi. Când ai epuizat variantele pentru o poziție, te întorci la cea dinainte.",
+   "Aceasta este metoda backtracking, în traducere „urmărire înapoi”. Găsește toate soluțiile unei probleme, fără să piardă timp cu variante despre care se știe deja că nu pot fi bune."
+  ],
+  "sections": [
+   {
+    "title": "Când folosim metoda",
+    "paragraphs": [
+     "Soluția se poate scrie ca o succesiune x[0], x[1], ..., x[n - 1], iar fiecare componentă ia valori dintr-o mulțime finită. Componentele trebuie să respecte anumite condiții.",
+     "Se cer toate soluțiile, o soluție oarecare, numărul lor sau cea mai bună dintre ele, iar o metodă mai rapidă nu se cunoaște.",
+     "Exemple: aranjarea unor persoane, alegerea unor echipe, așezarea reginelor pe o tablă, colorarea unei hărți."
+    ]
+   },
+   {
+    "title": "Arborele soluțiilor",
+    "paragraphs": [
+     "Construirea se poate desena ca un arbore. Rădăcina este soluția vidă. De la fiecare nod pornesc ramuri pentru valorile posibile ale componentei următoare. Frunzele de pe ultimul nivel sunt soluțiile complete.",
+     "Avansul înseamnă coborârea pe o ramură. Dacă valoarea încalcă o condiție, ramura este tăiată și nu mai coborâm. Revenirea înseamnă întoarcerea la nodul de deasupra, pentru a încerca următoarea valoare.",
+     "Figura 1 arată arborele pentru șiruri de lungime 2 cu valori din {1, 2, 3} și elemente diferite."
+    ],
+    "figure": {
+     "src": "/images/lectii/backtracking-arbore.svg",
+     "alt": "Arborele pentru perechi cu elemente diferite din 1, 2, 3. Ramurile 1-1, 2-2 și 3-3 sunt tăiate. Rămân 12, 13, 21, 23, 31, 32.",
+     "caption": "Figura 1. Ramurile tăiate, cu portocaliu, nu mai sunt continuate.",
+     "width": 720,
+     "height": 360
+    }
+   },
+   {
+    "title": "Schema recursivă",
+    "paragraphs": [
+     "Lista x conține componentele alese până acum. Pentru poziția următoare încercăm fiecare valoare. Dacă este acceptată, o adăugăm. Dacă soluția este completă, o prelucrăm, altfel apelăm funcția pentru continuare. La final eliminăm valoarea, ca să încercăm alta.",
+     "Ultimul pas, x.pop(), este revenirea. Fără el, alegerile de pe o ramură ar rămâne și pe celelalte.",
+     "Exemplul afișează codurile de 3 cifre din {1, 2, 3} în care cifrele vecine sunt diferite."
+    ],
+    "code": "n = 3\nx = []\n\ndef acceptat(v):\n    return not x or x[-1] != v\n\ndef back():\n    for v in 1, 2, 3:\n        if acceptat(v):\n            x.append(v)\n            if len(x) == n:\n                print(*x, sep=\"\", end=\" \")\n            else:\n                back()\n            x.pop()\n\nback()",
+    "output": "121 123 131 132 212 213 231 232 312 313 321 323"
+   },
+   {
+    "title": "Aceeași schemă, altă formă",
+    "paragraphs": [
+     "Mulți autori scriu testul de soluție completă la începutul funcției. Funcția este apelată și pentru soluția completă, dar codul este mai ușor de citit.",
+     "Ambele forme sunt corecte. Alege una și folosește-o mereu la fel. În lecțiile următoare folosim această a doua formă."
+    ],
+    "code": "def coduri(n, valori):\n    x = []\n    R = []\n\n    def back():\n        if len(x) == n:\n            R.append(\"\".join(x))\n            return\n        for v in valori:\n            if not x or x[-1] != v:\n                x.append(v)\n                back()\n                x.pop()\n\n    back()\n    return R\n\nprint(coduri(2, \"abc\"))\nprint(len(coduri(3, \"123\")), len(coduri(4, \"0123456789\")))",
+    "output": "['ab', 'ac', 'ba', 'bc', 'ca', 'cb']\n12 7290"
+   },
+   {
+    "title": "Greșeala de evitat: lipsa revenirii",
+    "paragraphs": [
+     "Dacă uităm x.pop(), lista x crește mereu. După prima soluție, len(x) nu mai este egal cu n la nivelurile de deasupra, deci programul caută la nesfârșit sau afișează prea puține soluții.",
+     "În exemplul de mai jos, condiția len(x) >= n oprește coborârea, dar se obține mereu aceeași soluție."
+    ],
+    "warning": "Rezultat greșit: ar trebui 11, 12, 21, 22. Adaugă x.pop() după apelul recursiv.",
+    "code": "# PROGRAM GREȘIT\nx = []\n\ndef back(n):\n    if len(x) >= n:\n        print(x[:n], end=\" \")\n        return\n    for v in 1, 2:\n        x.append(v)\n        back(n)    # GREȘIT: lipsește x.pop() după apel\n\nback(2)",
+    "output": "[1, 1] [1, 1] [1, 1]"
+   },
+   {
+    "title": "Greșeala de evitat: soluția salvată fără copie",
+    "paragraphs": [
+     "Dacă adăugăm în lista rezultatelor chiar lista x, toate rezultatele se referă la același obiect. La final x este vidă, deci toate apar vide.",
+     "Salvăm o copie: R.append(x[:]) sau tuple(x)."
+    ],
+    "warning": "Rezultat greșit. Scrie R.append(x[:]) ca să salvezi o copie.",
+    "code": "# PROGRAM GREȘIT\nR = []\nx = []\n\ndef back(n):\n    if len(x) == n:\n        R.append(x)    # GREȘIT: trebuie x[:]\n        return\n    for v in 1, 2:\n        x.append(v)\n        back(n)\n        x.pop()\n\nback(2)\nprint(R)",
+    "output": "[[], [], [], []]"
+   },
+   {
+    "title": "De ce contează verificarea din timp",
+    "paragraphs": [
+     "Am putea genera toate șirurile posibile și le-am verifica la final. Pentru n poziții și m valori sunt mⁿ șiruri. Backtracking verifică la fiecare pas, deci abandonează o ramură întreagă cu o singură verificare.",
+     "Programul numără nodurile vizitate de ambele variante pentru șiruri de 6 elemente distincte din 6 valori."
+    ],
+    "code": "def noduri(n, din_timp):\n    x = []\n    nr = 0\n\n    def back():\n        nonlocal nr\n        nr += 1\n        if len(x) == n:\n            return\n        for v in range(n):\n            if not din_timp or v not in x:\n                x.append(v)\n                back()\n                x.pop()\n\n    back()\n    return nr\n\nprint(\"la final:\", noduri(6, False), \"din timp:\", noduri(6, True))",
+    "output": "la final: 55987 din timp: 1957"
+   },
+   {
+    "title": "O singură soluție",
+    "paragraphs": [
+     "Dacă ne trebuie numai prima soluție, funcția returnează True când a găsit-o. Apelul de deasupra se oprește imediat și returnează și el True.",
+     "După găsirea soluției nu mai facem x.pop(), deci x păstrează soluția. Dacă niciun apel nu reușește, funcția returnează False, iar x rămâne vidă.",
+     "Exemplul caută un șir de lungime n din literele a, b, c, fără două porțiuni alăturate identice."
+    ],
+    "code": "def bun(x):\n    n = len(x)\n    return all(x[n - k:] != x[n - 2 * k:n - k] for k in range(1, n // 2 + 1))\n\ndef cauta(n):\n    x = []\n\n    def back():\n        if len(x) == n:\n            return True\n        for v in \"abc\":\n            x.append(v)\n            if bun(x) and back():\n                return True\n            x.pop()\n        return False\n\n    return \"\".join(x) if back() else None\n\nprint(cauta(5), cauta(12))",
+    "output": "abaca abacabcacbab"
+   },
+   {
+    "title": "Cea mai bună soluție",
+    "paragraphs": [
+     "Parcurgem toate soluțiile și o reținem pe cea mai bună. Putem tăia și ramurile care nu mai pot depăși maximul găsit.",
+     "Exemplu: alegem câte o valoare din fiecare linie, din coloane diferite, cu suma maximă. Maximul pe care îl mai putem câștiga din liniile rămase este cel mult suma maximelor lor. Dacă nici așa nu depășim recordul, ne oprim."
+    ],
+    "code": "def suma_maxima(a):\n    n = len(a)\n    limita = [0] * (n + 1)\n    for i in range(n - 1, -1, -1):\n        limita[i] = limita[i + 1] + max(a[i])\n    best = -1\n    folosite = set()\n\n    def back(i, s):\n        nonlocal best\n        if i == n:\n            best = max(best, s)\n            return\n        if s + limita[i] <= best:\n            return\n        for j in range(n):\n            if j not in folosite:\n                folosite.add(j)\n                back(i + 1, s + a[i][j])\n                folosite.remove(j)\n\n    back(0, 0)\n    return best\n\nprint(suma_maxima([[7, 5, 9], [8, 2, 9], [6, 4, 3]]))",
+    "output": "21"
+   },
+   {
+    "title": "Cât durează",
+    "paragraphs": [
+     "Numărul soluțiilor poate fi uriaș: 2ⁿ submulțimi, n! permutări. Backtracking nu poate fi mai rapid decât numărul soluțiilor pe care le afișează, deci metoda este potrivită pentru n mic, de obicei până la 10-20.",
+     "Tăierea ramurilor nu schimbă, în general, ordinul creșterii în cazul nefavorabil, dar poate reduce foarte mult timpul real.",
+     "Înainte de a alege metoda, verifică dacă nu există o soluție directă, Greedy sau prin programare dinamică."
+    ],
+    "code": "import math\nfor n in 5, 10, 15, 20:\n    print(n, 2 ** n, math.factorial(n))",
+    "output": "5 32 120\n10 1024 3628800\n15 32768 1307674368000\n20 1048576 2432902008176640000"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Se construiesc șiruri de 3 biți cu exact doi de 1. Valoarea 1 este acceptată numai dacă suma nu depășește 2. La final verificăm că suma este 2.",
+     "Pentru x = [0, 0], orice continuare are suma cel mult 1, deci nu se afișează nimic pe această ramură."
+    ],
+    "code": "def back(x):\n    if len(x) == 3:\n        if sum(x) == 2:\n            print(*x, sep=\"\", end=\" \")\n        return\n    for v in 0, 1:\n        if sum(x) + v <= 2:\n            back(x + [v])\n\nback([])",
+    "output": "011 101 110"
+   }
+  ],
+  "pitfalls": [
+   "Uiți revenirea, x.pop().",
+   "Salvezi soluția fără copie.",
+   "Verifici condițiile numai la final.",
+   "Verifici o valoare după ce ai coborât pe ramură.",
+   "Folosești metoda pentru n mare, unde numărul variantelor este uriaș.",
+   "Uiți să anulezi și celelalte modificări, de exemplu elementele adăugate într-o mulțime."
+  ],
+  "exercises": [
+   {
+    "q": "Câte frunze are arborele complet pentru 4 poziții și 3 valori, fără nicio condiție?",
+    "a": "3⁴ = 81"
+   },
+   {
+    "q": "Câte coduri de 3 cifre din {1, 2, 3, 4} au cifrele vecine diferite?",
+    "a": "4 · 3 · 3 = 36"
+   },
+   {
+    "q": "Scrie o funcție care returnează toate șirurile de lungime n din „ab” fără trei litere egale alăturate.",
+    "a": "def siruri(n):\n    R = []\n    def back(s):\n        if len(s) == n:\n            R.append(s)\n            return\n        for c in \"ab\":\n            if s[-2:] != c * 2:\n                back(s + c)\n    back(\"\")\n    return R"
+   },
+   {
+    "q": "De ce nu este nevoie de pop în soluția de la exercițiul anterior?",
+    "a": "s + c creează un șir nou. Șirul din apelul curent rămâne neschimbat."
+   },
+   {
+    "q": "Ce trebuie modificat ca programul să numere soluțiile, fără să le păstreze?",
+    "a": "În locul salvării se mărește un contor. Memoria folosită devine foarte mică."
+   },
+   {
+    "q": "Ordinea în care încercăm valorile schimbă numărul soluțiilor?",
+    "a": "Nu. Schimbă numai ordinea în care sunt găsite și, la căutarea primei soluții, durata."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Care este diferența dintre backtracking și recursivitate?",
+    "a": "Recursivitatea este un mod de a scrie funcții. Backtracking este o metodă de căutare, care se scrie comod recursiv."
+   },
+   {
+    "q": "Se poate scrie fără recursivitate?",
+    "a": "Da, cu o buclă și o stivă. Varianta recursivă este mai scurtă și mai puțin expusă greșelilor."
+   },
+   {
+    "q": "Ce înseamnă condiții interne?",
+    "a": "Relațiile pe care trebuie să le respecte componentele între ele, de exemplu să fie distincte."
+   },
+   {
+    "q": "Backtracking sau Greedy?",
+    "a": "Greedy face o singură alegere la fiecare pas și nu revine. Backtracking încearcă toate alegerile care pot duce la o soluție."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/backtracking-programare-dinamica/permutari-si-aranjamente",
+    "label": "Permutări și aranjamente"
+   },
+   {
+    "to": "/invata/recursivitate/probleme-rezolvate-recursivitate",
+    "label": "Generări recursive"
+   },
+   {
+    "to": "/invata/recursivitate/stiva-de-apeluri",
+    "label": "Stiva de apeluri"
+   }
+  ]
+ },
+ {
+  "slug": "permutari-si-aranjamente",
+  "chapterSlug": "backtracking-programare-dinamica",
+  "title": "Generarea permutărilor și a aranjamentelor în Python, cu metoda Backtracking",
+  "description": "Cum generezi toate ordonările unor elemente, cum adaugi condiții, cum tratezi literele care se repetă și câte soluții apar.",
+  "intro": [
+   "În câte feluri pot sta patru prieteni pe o bancă? Dar dacă doi dintre ei nu vor să fie vecini? Prima întrebare are o formulă. La a doua, cel mai simplu este să construim aranjările și să le verificăm din mers.",
+   "Permutările sunt cel mai cunoscut exemplu de backtracking. Din ele obținem, cu mici modificări, aranjamente, anagrame și multe probleme de ordonare."
+  ],
+  "sections": [
+   {
+    "title": "Permutări",
+    "paragraphs": [
+     "O permutare a mulțimii {1, ..., n} este o așezare a tuturor elementelor, fiecare folosit o singură dată. Soluția are n componente, valori de la 1 la n și o condiție: componentele sunt distincte.",
+     "La prima poziție avem n variante, la a doua n - 1 și tot așa. În total n · (n - 1) · ... · 1 = n! permutări."
+    ],
+    "code": "def permutari(n):\n    x = []\n\n    def back():\n        if len(x) == n:\n            print(*x, sep=\"\", end=\" \")\n            return\n        for v in range(1, n + 1):\n            if v not in x:\n                x.append(v)\n                back()\n                x.pop()\n\n    back()\n\npermutari(3)",
+    "output": "123 132 213 231 312 321"
+   },
+   {
+    "title": "Lista folosit",
+    "paragraphs": [
+     "Verificarea v not in x parcurge soluția parțială. Pentru a afla imediat dacă o valoare este folosită, ținem o listă folosit, cu câte o valoare logică pentru fiecare element.",
+     "Acum revenirea are două părți: eliminăm valoarea din x și o marcăm din nou ca nefolosită. Figura 1 urmărește o porțiune din execuție."
+    ],
+    "figure": {
+     "src": "/images/lectii/permutari-pasi.svg",
+     "alt": "Pași pentru n = 3: x = 1; 1 2; 1 2 3 soluție; revenire la 1 2, apoi 1; 1 3; 1 3 2 soluție; revenire.",
+     "caption": "Figura 1. Verde: soluții. Portocaliu: reveniri.",
+     "width": 720,
+     "height": 390
+    },
+    "code": "def permutari(elemente):\n    n = len(elemente)\n    folosit = [False] * n\n    x = []\n    R = []\n\n    def back():\n        if len(x) == n:\n            R.append(tuple(x))\n            return\n        for i in range(n):\n            if not folosit[i]:\n                folosit[i] = True\n                x.append(elemente[i])\n                back()\n                x.pop()\n                folosit[i] = False\n\n    back()\n    return R\n\nP = permutari([\"Ana\", \"Dan\", \"Mia\"])\nprint(len(P), P[0], P[-1])\nprint([len(permutari(range(n))) for n in range(1, 7)])",
+    "output": "6 ('Ana', 'Dan', 'Mia') ('Mia', 'Dan', 'Ana')\n[1, 2, 6, 24, 120, 720]"
+   },
+   {
+    "title": "Greșeala de evitat: marcajul care nu este șters",
+    "paragraphs": [
+     "Dacă eliminăm valoarea din x, dar uităm folosit[i] = False, elementul rămâne marcat pentru totdeauna. Programul găsește numai prima permutare.",
+     "Regula: tot ce schimbăm înaintea apelului trebuie refăcut după el, în ordine inversă."
+    ],
+    "warning": "Rezultat greșit: o permutare în loc de 6. Adaugă folosit[i] = False după x.pop().",
+    "code": "# PROGRAM GREȘIT\nfolosit = [False] * 3\nx = []\n\ndef back():\n    if len(x) == 3:\n        print(*x, end=\" | \")\n        return\n    for i in range(3):\n        if not folosit[i]:\n            folosit[i] = True\n            x.append(i + 1)\n            back()\n            x.pop()    # GREȘIT: lipsește folosit[i] = False\n\nback()",
+    "output": "1 2 3 |"
+   },
+   {
+    "title": "Aranjamente",
+    "paragraphs": [
+     "Aranjamentele de n elemente luate câte k sunt așezări de k elemente distincte. Schema este aceeași, dar ne oprim la lungimea k.",
+     "Numărul lor este n · (n - 1) · ... · (n - k + 1), notat A(n, k). Exemplu: podiumul unui concurs cu 4 participanți are 4 · 3 · 2 = 24 de variante."
+    ],
+    "code": "def aranjamente(E, k):\n    x = []\n    R = []\n\n    def back():\n        if len(x) == k:\n            R.append(\"\".join(x))\n            return\n        for v in E:\n            if v not in x:\n                x.append(v)\n                back()\n                x.pop()\n\n    back()\n    return R\n\nprint(aranjamente(\"ABC\", 2))\nprint(len(aranjamente(\"ABCD\", 3)), len(aranjamente(\"ABCDE\", 1)))",
+    "output": "['AB', 'AC', 'BA', 'BC', 'CA', 'CB']\n24 5"
+   },
+   {
+    "title": "Permutări cu condiții",
+    "paragraphs": [
+     "Adăugăm condiția în verificarea valorii, ca ramurile greșite să fie tăiate imediat. Exemplu: Ana și Dan nu vor să stea alături.",
+     "Când alegem o persoană, comparăm cu cea aleasă înainte. Dacă perechea este interzisă, trecem la următoarea.",
+     "Verificare: din 24 de așezări, în 2 · 3! = 12 Ana și Dan sunt vecini. Rămân 12."
+    ],
+    "code": "def asezari(P, interzise):\n    x = []\n    R = []\n\n    def back():\n        if len(x) == len(P):\n            R.append(tuple(x))\n            return\n        for p in P:\n            if p not in x and not (x and {x[-1], p} in interzise):\n                x.append(p)\n                back()\n                x.pop()\n\n    back()\n    return R\n\nR = asezari([\"Ana\", \"Dan\", \"Mia\", \"Vlad\"], [{\"Ana\", \"Dan\"}])\nprint(len(R), R[0])",
+    "output": "12 ('Ana', 'Mia', 'Dan', 'Vlad')"
+   },
+   {
+    "title": "Permutări fără puncte fixe",
+    "paragraphs": [
+     "Fiecare din cei n elevi aduce un cadou și trebuie să primească unul care nu este al lui. Condiția este x[i] ≠ i pentru orice i.",
+     "Poziția care se completează este len(x), deci acceptăm valoarea v numai dacă v este diferită de len(x). Numerele obținute, 0, 1, 2, 9, 44, 265, se numesc numere de deranjamente."
+    ],
+    "code": "def cadouri(n):\n    x = []\n    nr = 0\n\n    def back():\n        nonlocal nr\n        if len(x) == n:\n            nr += 1\n            return\n        for v in range(n):\n            if v not in x and v != len(x):\n                x.append(v)\n                back()\n                x.pop()\n\n    back()\n    return nr\n\nprint([cadouri(n) for n in range(1, 7)])",
+    "output": "[0, 1, 2, 9, 44, 265]"
+   },
+   {
+    "title": "Anagrame cu litere care se repetă",
+    "paragraphs": [
+     "Pentru cuvântul „ana”, permutările pozițiilor dau 6 așezări, dar numai 3 cuvinte diferite. Vrem fiecare cuvânt o singură dată.",
+     "Folosim un dicționar de frecvențe: la fiecare poziție încercăm fiecare literă distinctă care mai este disponibilă. Astfel, aceeași literă nu este încercată de două ori pe aceeași poziție."
+    ],
+    "code": "def anagrame(cuvant):\n    f = {}\n    for c in cuvant:\n        f[c] = f.get(c, 0) + 1\n    R = []\n\n    def back(s):\n        if len(s) == len(cuvant):\n            R.append(s)\n            return\n        for c in sorted(f):\n            if f[c] > 0:\n                f[c] -= 1\n                back(s + c)\n                f[c] += 1\n\n    back(\"\")\n    return R\n\nprint(anagrame(\"ana\"), len(anagrame(\"matematica\")))",
+    "output": "['aan', 'ana', 'naa'] 151200"
+   },
+   {
+    "title": "O problemă rezolvată: drumul prin toate orașele",
+    "paragraphs": [
+     "Un curier pleacă din orașul 0, vizitează o singură dată celelalte orașe și revine. Cunoaștem distanțele. Care este traseul cel mai scurt?",
+     "Un traseu este o permutare care începe cu 0. Păstrăm lungimea parcursă și renunțăm la o ramură dacă a ajuns deja la cel puțin lungimea celui mai bun traseu.",
+     "Problema se numește problema comis-voiajorului. Pentru multe orașe nu se cunoaște un algoritm rapid care să garanteze optimul."
+    ],
+    "code": "def traseu(d):\n    n = len(d)\n    best = float(\"inf\")\n    drum = None\n    x = [0]\n\n    def back(lung):\n        nonlocal best, drum\n        if lung >= best:\n            return\n        if len(x) == n:\n            if lung + d[x[-1]][0] < best:\n                best = lung + d[x[-1]][0]\n                drum = x[:] + [0]\n            return\n        for v in range(1, n):\n            if v not in x:\n                x.append(v)\n                back(lung + d[x[-2]][v])\n                x.pop()\n\n    back(0)\n    return best, drum\n\nD = [[0, 10, 15, 20], [10, 0, 35, 25], [15, 35, 0, 30], [20, 25, 30, 0]]\nprint(traseu(D))",
+    "output": "(80, [0, 1, 3, 2, 0])"
+   },
+   {
+    "title": "Permutările din modulul itertools",
+    "paragraphs": [
+     "Funcția permutations generează permutări și aranjamente, în ordinea pozițiilor. Este utilă pentru verificarea programului tău.",
+     "Nu taie ramuri: generează totul, iar condițiile se verifică la final. Pentru probleme cu multe restricții, backtracking scris de tine poate fi mult mai rapid. La teste se cere, de obicei, algoritmul."
+    ],
+    "code": "from itertools import permutations\n\nprint([\"\".join(p) for p in permutations(\"ABC\", 2)])\nprint(sum(1 for p in permutations(range(5)) if all(p[i] != i for i in range(5))))\nprint(len(set(permutations(\"ana\"))))",
+    "output": "['AB', 'AC', 'BA', 'BC', 'CA', 'CB']\n44\n3"
+   },
+   {
+    "title": "Exemplu rezolvat: a câta soluție?",
+    "paragraphs": [
+     "Permutările mulțimii {1, 2, 3, 4} se generează în ordine lexicografică. Care este a zecea?",
+     "Primele 6 încep cu 1, următoarele 6 cu 2. A zecea este a patra dintre cele care încep cu 2: 2134, 2143, 2314, 2341. Răspuns: 2341."
+    ],
+    "code": "x = []\nR = []\n\ndef back():\n    if len(x) == 4:\n        R.append(\"\".join(map(str, x)))\n        return\n    for v in 1, 2, 3, 4:\n        if v not in x:\n            x.append(v)\n            back()\n            x.pop()\n\nback()\nprint(R[6:10])",
+    "output": "['2134', '2143', '2314', '2341']"
+   }
+  ],
+  "pitfalls": [
+   "Uiți să ștergi marcajul la revenire.",
+   "Verifici condiția numai după ce permutarea este completă.",
+   "Generezi permutările pozițiilor pentru cuvinte cu litere repetate și obții duplicate.",
+   "Confunzi aranjamentele cu combinările. La aranjamente ordinea contează.",
+   "Păstrezi toate permutările în memorie pentru n mare. 11! înseamnă aproape 40 de milioane.",
+   "Numeri pozițiile de la 1 în condiție și de la 0 în program."
+  ],
+  "exercises": [
+   {
+    "q": "Câte permutări are o mulțime cu 7 elemente?",
+    "a": "5040"
+   },
+   {
+    "q": "Câte aranjamente de 6 elemente luate câte 2 există?",
+    "a": "30"
+   },
+   {
+    "q": "Care este ultima permutare generată pentru n = 5?",
+    "a": "54321"
+   },
+   {
+    "q": "Scrie o funcție care numără permutările lui 1, ..., n în care orice două elemente vecine au parități diferite.",
+    "a": "def alternante(n):\n    x = []\n    nr = 0\n    def back():\n        nonlocal nr\n        if len(x) == n:\n            nr += 1\n            return\n        for v in range(1, n + 1):\n            if v not in x and (not x or (x[-1] + v) % 2 == 1):\n                x.append(v)\n                back()\n                x.pop()\n    back()\n    return nr"
+   },
+   {
+    "q": "Câte anagrame distincte are cuvântul „copac”?",
+    "a": "60: 5! / 2!, deoarece litera c apare de două ori."
+   },
+   {
+    "q": "În câte așezări a 5 persoane pe o bancă o anumită persoană se află la un capăt?",
+    "a": "48: 2 capete · 4!"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce apar permutările în ordine lexicografică?",
+    "a": "La fiecare poziție valorile sunt încercate crescător."
+   },
+   {
+    "q": "Cât de mare poate fi n?",
+    "a": "Pentru parcurgerea tuturor permutărilor, în Python, aproximativ 9-10. Cu tăieri bune se poate mai mult."
+   },
+   {
+    "q": "Care este legătura cu produsul 1 · 2 · ... · n?",
+    "a": "La fiecare nivel al arborelui numărul ramurilor scade cu 1, deci numărul frunzelor este produsul lor."
+   },
+   {
+    "q": "Lista folosit sau operatorul in?",
+    "a": "Pentru n mic diferența este nesemnificativă. Lista este mai rapidă și merge și pentru elemente care se repetă."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/backtracking-programare-dinamica/combinari-si-submultimi",
+    "label": "Combinări și submulțimi"
+   },
+   {
+    "to": "/simulatoare/backtracking-permutari",
+    "label": "Simulator: permutări"
+   },
+   {
+    "to": "/simulatoare/backtracking-aranjamente",
+    "label": "Simulator: aranjamente"
+   }
+  ]
+ },
+ {
+  "slug": "combinari-si-submultimi",
+  "chapterSlug": "backtracking-programare-dinamica",
+  "title": "Generarea combinărilor și a submulțimilor în Python, cu metoda Backtracking",
+  "description": "Cum eviți repetarea aceleiași grupe în altă ordine, cum tai ramurile inutile și cum rezolvi probleme cu sume și echipe.",
+  "intro": [
+   "Din cinci elevi alegem trei pentru o echipă. Echipa Ana, Dan, Mia este aceeași cu Mia, Ana, Dan. Dacă am genera aranjamente, fiecare echipă ar apărea de șase ori.",
+   "Soluția este simplă: impunem o ordine. Alegem elementele numai în ordine crescătoare, deci fiecare grupă apare o singură dată."
+  ],
+  "sections": [
+   {
+    "title": "Combinări: ordinea crescătoare",
+    "paragraphs": [
+     "O combinare de n elemente luate câte k este o submulțime cu k elemente. O scriem cu elementele în ordine crescătoare. Condiția internă este x[i] < x[i + 1].",
+     "Nu verificăm condiția, ci o includem în limitele buclei: după valoarea v, continuăm de la v + 1. Funcția primește ca parametru prima valoare permisă."
+    ],
+    "code": "def combinari(n, k):\n    x = []\n    R = []\n\n    def back(start):\n        if len(x) == k:\n            R.append(\"\".join(map(str, x)))\n            return\n        for v in range(start, n + 1):\n            x.append(v)\n            back(v + 1)\n            x.pop()\n\n    back(1)\n    return R\n\nprint(combinari(5, 3))\nprint([len(combinari(6, k)) for k in range(7)])",
+    "output": "['123', '124', '125', '134', '135', '145', '234', '235', '245', '345']\n[1, 6, 15, 20, 15, 6, 1]"
+   },
+   {
+    "title": "Tăierea ramurilor fără șanse",
+    "paragraphs": [
+     "Pentru n = 5 și k = 3, dacă prima valoare este 4, mai rămâne numai 5, deci nu putem completa combinarea. Bucla nu trebuie să meargă până la n.",
+     "Mai avem de ales k - len(x) valori, inclusiv v. Deci v este cel mult n - (k - len(x)) + 1. Figura 1 arată ramurile evitate.",
+     "Programul numără apelurile cu și fără această limită."
+    ],
+    "figure": {
+     "src": "/images/lectii/combinari-arbore.svg",
+     "alt": "Arborele combinărilor de 4 luate câte 2: din 1 pornesc 12, 13, 14; din 2, 23, 24; din 3, 34. Ramura 4 este tăiată.",
+     "caption": "Figura 1. După 4 nu mai există nicio valoare mai mare, deci ramura este evitată.",
+     "width": 720,
+     "height": 340
+    },
+    "code": "def apeluri(n, k, taie):\n    nr = 0\n\n    def back(start, ales):\n        nonlocal nr\n        nr += 1\n        if ales == k:\n            return\n        ultim = n - (k - ales) + 1 if taie else n\n        for v in range(start, ultim + 1):\n            back(v + 1, ales + 1)\n\n    back(1, 0)\n    return nr\n\nprint(apeluri(5, 3, False), apeluri(5, 3, True))\nprint(apeluri(20, 17, False), apeluri(20, 17, True))",
+    "output": "26 20\n1048365 5985"
+   },
+   {
+    "title": "Greșeala de evitat: reluarea de la 1",
+    "paragraphs": [
+     "Dacă la fiecare nivel pornim de la 1, chiar cu verificarea v not in x, obținem aranjamente: aceeași grupă apare în toate ordinile.",
+     "Dacă pornim de la v în loc de v + 1, un element poate fi ales de mai multe ori: obținem combinări cu repetiție, care sunt altă problemă."
+    ],
+    "warning": "Rezultat greșit: fiecare grupă apare de două ori. Pornește bucla de la x[-1] + 1.",
+    "code": "# PROGRAM GREȘIT\ndef grupe(n, k):\n    R = []\n\n    def back(x):\n        if len(x) == k:\n            R.append(x)\n            return\n        for v in range(1, n + 1):    # GREȘIT: trebuie să pornească după ultima valoare\n            if v not in x:\n                back(x + [v])\n\n    back([])\n    return R\n\nprint(grupe(3, 2))",
+    "output": "[[1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2]]"
+   },
+   {
+    "title": "Toate submulțimile",
+    "paragraphs": [
+     "Dacă salvăm soluția la fiecare apel, nu numai la lungimea k, obținem toate submulțimile, inclusiv cea vidă. O mulțime cu n elemente are 2ⁿ submulțimi.",
+     "Altă variantă: pentru fiecare element decidem dacă îl luăm sau nu. Este util când decizia depinde de element, ca la probleme cu sume."
+    ],
+    "code": "def submultimi(E):\n    x = []\n    R = []\n\n    def back(start):\n        R.append(\"\".join(x))\n        for i in range(start, len(E)):\n            x.append(E[i])\n            back(i + 1)\n            x.pop()\n\n    back(0)\n    return R\n\nprint(submultimi(\"abc\"))\nprint(len(submultimi(\"abcdefgh\")))",
+    "output": "['', 'a', 'ab', 'abc', 'ac', 'b', 'bc', 'c']\n256"
+   },
+   {
+    "title": "Submulțimi cu suma dată",
+    "paragraphs": [
+     "Avem numere naturale nenule și căutăm toate submulțimile cu suma s. Sortăm numerele. Dacă elementul curent depășește suma rămasă, nici următoarele nu mai încap, deci oprim bucla.",
+     "Tăierea este posibilă numai pentru că numerele sunt pozitive. Dacă ar exista și numere negative, suma ar putea scădea mai târziu."
+    ],
+    "code": "def cu_suma(L, s):\n    L = sorted(L)\n    x = []\n    R = []\n\n    def back(start, rest):\n        if rest == 0:\n            R.append(x[:])\n            return\n        for i in range(start, len(L)):\n            if L[i] > rest:\n                break\n            x.append(L[i])\n            back(i + 1, rest - L[i])\n            x.pop()\n\n    back(0, s)\n    return R\n\nprint(cu_suma([8, 3, 5, 2, 7], 10))\nprint(cu_suma([4, 6], 5))",
+    "output": "[[2, 3, 5], [2, 8], [3, 7]]\n[]"
+   },
+   {
+    "title": "Greșeala de evitat: soluții repetate la valori egale",
+    "paragraphs": [
+     "Dacă lista conține valori egale, aceeași submulțime de valori apare de mai multe ori, formată din poziții diferite.",
+     "Pe același nivel, sărim peste o valoare egală cu cea încercată înainte: if i > start and L[i] == L[i - 1]: continue. Lista trebuie să fie sortată."
+    ],
+    "warning": "Rezultat greșit: soluția [2, 3] apare de două ori. Sari peste valorile egale de pe același nivel.",
+    "code": "# PROGRAM GREȘIT\ndef cu_suma(L, s):\n    L = sorted(L)\n    R = []\n\n    def back(start, rest, x):\n        if rest == 0:\n            R.append(x)\n            return\n        for i in range(start, len(L)):    # GREȘIT: încearcă de două ori aceeași valoare\n            if L[i] <= rest:\n                back(i + 1, rest - L[i], x + [L[i]])\n\n    back(0, s, [])\n    return R\n\nprint(cu_suma([2, 2, 3], 5))",
+    "output": "[[2, 3], [2, 3]]"
+   },
+   {
+    "title": "Echipe cu condiții",
+    "paragraphs": [
+     "Alegem o echipă de k elevi cu cel puțin un membru din fiecare clasă reprezentată în cerință. Verificăm la final, când echipa este completă.",
+     "Putem adăuga și perechi incompatibile, verificate la fiecare alegere: elevul nou trebuie să fie compatibil cu toți cei aleși. Condițiile care se pot verifica din timp taie ramuri, celelalte rămân pentru final."
+    ],
+    "code": "elevi = [(\"Ana\", \"A\"), (\"Dan\", \"B\"), (\"Mia\", \"A\"), (\"Vlad\", \"B\"), (\"Ioana\", \"C\")]\nincompatibili = [{\"Ana\", \"Dan\"}, {\"Mia\", \"Vlad\"}]\n\ndef echipe(k, clase):\n    x = []\n    R = []\n\n    def back(start):\n        if len(x) == k:\n            if clase <= {elevi[i][1] for i in x}:\n                R.append([elevi[i][0] for i in x])\n            return\n        for i in range(start, len(elevi)):\n            if all({elevi[i][0], elevi[j][0]} not in incompatibili for j in x):\n                x.append(i)\n                back(i + 1)\n                x.pop()\n\n    back(0)\n    return R\n\nfor e in echipe(3, {\"A\", \"B\"}):\n    print(e)",
+    "output": "['Ana', 'Vlad', 'Ioana']\n['Dan', 'Mia', 'Ioana']"
+   },
+   {
+    "title": "O problemă rezolvată: împărțirea echitabilă",
+    "paragraphs": [
+     "Doi frați împart obiecte cu valori date. Vrem ca diferența dintre valorile celor două părți să fie cât mai mică.",
+     "Alegem o submulțime pentru primul, iar restul revine celui de-al doilea. Diferența este |total - 2 · s|. Pentru că cele două părți se pot schimba între ele, fixăm primul obiect la primul frate și evităm jumătate din variante."
+    ],
+    "code": "def imparte(V):\n    total = sum(V)\n    best = total\n    ales = V[:]\n    x = [V[0]]\n\n    def back(i, s):\n        nonlocal best, ales\n        if i == len(V):\n            if abs(total - 2 * s) < best:\n                best = abs(total - 2 * s)\n                ales = x[:]\n            return\n        x.append(V[i])\n        back(i + 1, s + V[i])\n        x.pop()\n        back(i + 1, s)\n\n    back(1, V[0])\n    return best, ales\n\nprint(imparte([8, 7, 6, 5, 4]))\nprint(imparte([10, 3, 2]))",
+    "output": "(0, [8, 7])\n(5, [10])"
+   },
+   {
+    "title": "Verificarea cu itertools",
+    "paragraphs": [
+     "Funcția combinations generează combinări în ordinea pozițiilor, iar math.comb le numără. Le folosim pentru a verifica programele noastre pe date mici."
+    ],
+    "code": "from itertools import combinations\nfrom math import comb\n\nprint([\"\".join(c) for c in combinations(\"ABCD\", 2)])\nprint(comb(20, 17), comb(49, 6))\nL = [8, 3, 5, 2, 7]\nprint(sum(1 for k in range(6) for c in combinations(L, k) if sum(c) == 10))",
+    "output": "['AB', 'AC', 'AD', 'BC', 'BD', 'CD']\n1140 13983816\n3"
+   },
+   {
+    "title": "Exemplu rezolvat: ce combinare urmează?",
+    "paragraphs": [
+     "Combinările de 6 luate câte 4, în ordine lexicografică. După 1256 ce urmează?",
+     "6 este la maxim pe ultima poziție, 5 pe a treia. 2 poate crește la 3, iar restul se completează cu cele mai mici valori: 1345."
+    ],
+    "code": "x = []\nR = []\n\ndef back(start):\n    if len(x) == 4:\n        R.append(\"\".join(map(str, x)))\n        return\n    for v in range(start, 7):\n        x.append(v)\n        back(v + 1)\n        x.pop()\n\nback(1)\ni = R.index(\"1256\")\nprint(R[i], R[i + 1], len(R))",
+    "output": "1256 1345 15"
+   }
+  ],
+  "pitfalls": [
+   "Pornești bucla de la început și obții aranjamente.",
+   "Pornești de la v în loc de v + 1 și repeți elemente.",
+   "Folosești tăierea după sumă când există numere negative.",
+   "Uiți submulțimea vidă la numărare.",
+   "Nu sari peste valorile egale și obții soluții duplicate.",
+   "Limitezi greșit bucla și pierzi ultima combinare."
+  ],
+  "exercises": [
+   {
+    "q": "Câte combinări de 8 elemente luate câte 3 există?",
+    "a": "56"
+   },
+   {
+    "q": "Care este ultima combinare generată pentru n = 7, k = 3?",
+    "a": "5, 6, 7"
+   },
+   {
+    "q": "Câte submulțimi cu cel puțin un element are o mulțime cu 6 elemente?",
+    "a": "63"
+   },
+   {
+    "q": "Scrie o funcție care returnează combinările cu repetiție de n luate câte k.",
+    "a": "def cu_repetitie(n, k):\n    R = []\n    def back(start, x):\n        if len(x) == k:\n            R.append(x)\n            return\n        for v in range(start, n + 1):\n            back(v, x + [v])\n    back(1, [])\n    return R"
+   },
+   {
+    "q": "În câte moduri se aleg 2 băieți din 5 și 2 fete din 4?",
+    "a": "60: 10 · 6."
+   },
+   {
+    "q": "Ce submulțimi ale lui [1, 2, 3, 4] au suma 5?",
+    "a": "[1, 4] și [2, 3]"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce este suficientă ordinea crescătoare?",
+    "a": "Orice submulțime are o singură scriere cu elementele ordonate crescător."
+   },
+   {
+    "q": "Combinări sau aranjamente?",
+    "a": "Întreabă-te dacă schimbarea ordinii dă o soluție nouă. Dacă da, aranjamente. Dacă nu, combinări."
+   },
+   {
+    "q": "Există o metodă mai rapidă pentru suma dată?",
+    "a": "Dacă se cere numai dacă suma se poate obține, programarea dinamică este mai rapidă pentru sume mici. Pentru toate submulțimile, backtracking."
+   },
+   {
+    "q": "Cât de mare poate fi n la submulțimi?",
+    "a": "În Python, aproximativ 20 pentru parcurgerea tuturor. Tăierile bune pot ridica limita."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/backtracking-programare-dinamica/generari-cu-restrictii",
+    "label": "Generări cu restricții"
+   },
+   {
+    "to": "/simulatoare/backtracking-combinari",
+    "label": "Simulator: combinări"
+   },
+   {
+    "to": "/simulatoare/backtracking-submultimi",
+    "label": "Simulator: submulțimi"
+   }
+  ]
+ },
+ {
+  "slug": "generari-cu-restrictii",
+  "chapterSlug": "backtracking-programare-dinamica",
+  "title": "Generări cu restricții în Python: produs cartezian, paranteze, descompuneri și parole",
+  "description": "Cum generezi variante din mulțimi diferite, șiruri de paranteze corecte, scrieri ca sumă și parole, tăind ramurile care nu pot reuși.",
+  "intro": [
+   "Un meniu are felul întâi, felul doi și desert. O parolă are litere și cifre în anumite poziții. Un număr se poate scrie ca sumă în mai multe feluri. În toate cazurile construim o succesiune de alegeri, dar regulile diferă.",
+   "Schema rămâne aceeași. Schimbăm trei lucruri: valorile posibile pentru fiecare poziție, condiția de continuare și momentul în care soluția este completă."
+  ],
+  "sections": [
+   {
+    "title": "Produsul cartezian",
+    "paragraphs": [
+     "Avem mai multe mulțimi și alegem câte un element din fiecare. Pentru poziția i, valorile posibile sunt elementele mulțimii i. Nu există alte condiții.",
+     "Numărul soluțiilor este produsul cardinalelor. Exemplul construiește toate meniurile posibile."
+    ],
+    "code": "def produs(M):\n    x = []\n    R = []\n\n    def back(i):\n        if i == len(M):\n            R.append(\" + \".join(x))\n            return\n        for v in M[i]:\n            x.append(v)\n            back(i + 1)\n            x.pop()\n\n    back(0)\n    return R\n\nmeniuri = produs([[\"supă\", \"salată\"], [\"pește\", \"paste\", \"pui\"], [\"fruct\"]])\nprint(len(meniuri))\nprint(meniuri[0], \"|\", meniuri[-1])",
+    "output": "6\nsupă + pește + fruct | salată + pui + fruct"
+   },
+   {
+    "title": "Produs cu buget",
+    "paragraphs": [
+     "Adăugăm un preț pentru fiecare fel și o limită. Dacă suma depășește limita, ramura este tăiată, deoarece prețurile sunt pozitive.",
+     "Putem tăia și mai devreme: dacă suma curentă plus cele mai mici prețuri rămase depășește limita, nu mai are rost să continuăm."
+    ],
+    "code": "def meniuri(M, buget):\n    minim = [0] * (len(M) + 1)\n    for i in range(len(M) - 1, -1, -1):\n        minim[i] = minim[i + 1] + min(M[i].values())\n    R = []\n\n    def back(i, x, cost):\n        if cost + minim[i] > buget:\n            return\n        if i == len(M):\n            R.append((cost, x))\n            return\n        for fel, pret in M[i].items():\n            back(i + 1, x + [fel], cost + pret)\n\n    back(0, [], 0)\n    return sorted(R)\n\nM = [{\"supă\": 12, \"salată\": 9}, {\"pește\": 30, \"paste\": 22}, {\"fruct\": 6, \"tort\": 14}]\nfor cost, x in meniuri(M, 42):\n    print(cost, x)",
+    "output": "37 ['salată', 'paste', 'fruct']\n40 ['supă', 'paste', 'fruct']"
+   },
+   {
+    "title": "Paranteze corecte",
+    "paragraphs": [
+     "Generăm toate șirurile cu n paranteze deschise și n închise, corect așezate. La fiecare poziție avem cel mult două variante.",
+     "Putem deschide dacă am deschis mai puțin de n. Putem închide dacă există o paranteză deschisă neînchisă. Cu aceste două condiții nu mai este nevoie de nicio verificare finală. Figura 1 arată arborele pentru n = 2."
+    ],
+    "figure": {
+     "src": "/images/lectii/paranteze-arbore.svg",
+     "alt": "Arborele pentru n = 2: din ( pornesc (( și (). (( continuă cu (() și (()). () continuă cu ()( și ()().",
+     "caption": "Figura 1. Fiecare nod respectă condițiile, deci toate frunzele sunt soluții.",
+     "width": 720,
+     "height": 400
+    },
+    "code": "def paranteze(n):\n    R = []\n\n    def back(s, deschise, inchise):\n        if len(s) == 2 * n:\n            R.append(s)\n            return\n        if deschise < n:\n            back(s + \"(\", deschise + 1, inchise)\n        if inchise < deschise:\n            back(s + \")\", deschise, inchise + 1)\n\n    back(\"\", 0, 0)\n    return R\n\nprint(paranteze(3))\nprint([len(paranteze(n)) for n in range(1, 8)])",
+    "output": "['((()))', '(()())', '(())()', '()(())', '()()()']\n[1, 2, 5, 14, 42, 132, 429]"
+   },
+   {
+    "title": "Greșeala de evitat: numai numărul total",
+    "paragraphs": [
+     "Dacă verificăm doar ca numărul parantezelor închise să nu depășească n, apar șiruri precum „)(”. Au același număr de paranteze de fiecare fel, dar ordinea este greșită.",
+     "Condiția corectă compară la fiecare pas închiderile cu deschiderile."
+    ],
+    "warning": "Rezultat greșit: 4 dintre cele 6 șiruri nu sunt corecte. Închide numai dacă s.count(\")\") < s.count(\"(\").",
+    "code": "# PROGRAM GREȘIT\ndef paranteze(n):\n    R = []\n\n    def back(s):\n        if len(s) == 2 * n:\n            R.append(s)\n            return\n        if s.count(\"(\") < n:\n            back(s + \"(\")\n        if s.count(\")\") < n:    # GREȘIT: trebuie comparat cu numărul celor deschise\n            back(s + \")\")\n\n    back(\"\")\n    return R\n\nprint(paranteze(2))",
+    "output": "['(())', '()()', '())(', ')(()', ')()(', '))((']"
+   },
+   {
+    "title": "Descompunerea unui număr în sumă",
+    "paragraphs": [
+     "Scriem n ca sumă de numere naturale nenule. Dacă ordinea nu contează, alegem termenii crescător: următorul este cel puțin egal cu ultimul.",
+     "Lungimea soluției nu este cunoscută dinainte. Soluția este completă când restul devine 0. Dacă termenul curent depășește restul, oprim bucla."
+    ],
+    "code": "def descompuneri(n):\n    x = []\n    R = []\n\n    def back(start, rest):\n        if rest == 0:\n            R.append(\"+\".join(map(str, x)))\n            return\n        for v in range(start, rest + 1):\n            x.append(v)\n            back(v, rest - v)\n            x.pop()\n\n    back(1, n)\n    return R\n\nprint(descompuneri(5))\nprint([len(descompuneri(n)) for n in range(1, 11)])",
+    "output": "['1+1+1+1+1', '1+1+1+2', '1+1+3', '1+2+2', '1+4', '2+3', '5']\n[1, 2, 3, 5, 7, 11, 15, 22, 30, 42]"
+   },
+   {
+    "title": "Tăieri mai bune la descompunere",
+    "paragraphs": [
+     "Cu bucla de mai sus, pentru rest = 5 și v = 3 coborâm cu restul 2, dar următorul termen trebuie să fie cel puțin 3. Ramura nu are nicio soluție.",
+     "Un termen v este util dacă încheie suma, v == rest, sau dacă mai încape unul la fel de mare, v <= rest - v. Programul compară numărul de apeluri."
+    ],
+    "code": "def apeluri(n, taie):\n    nr = 0\n    sol = 0\n\n    def back(start, rest):\n        nonlocal nr, sol\n        nr += 1\n        if rest == 0:\n            sol += 1\n            return\n        for v in range(start, rest + 1):\n            if not taie or v == rest or v <= rest - v:\n                back(v, rest - v)\n\n    back(1, n)\n    return sol, nr\n\nprint(apeluri(20, False), apeluri(20, True))",
+    "output": "(627, 2714) (627, 1254)"
+   },
+   {
+    "title": "Termeni distincți sau dintr-o mulțime dată",
+    "paragraphs": [
+     "Pentru termeni distincți, următorul pornește de la v + 1. Pentru termeni impari, folosim pasul 2. Pentru plata unei sume cu anumite bancnote, valorile vin dintr-o listă.",
+     "La bancnote, fiecare se poate folosi de mai multe ori, deci trimitem mai departe același indice i. Astfel obținem toate modurile de plată, fără să conteze ordinea."
+    ],
+    "code": "def plati(valori, s):\n    x = []\n    R = []\n\n    def back(i, rest):\n        if rest == 0:\n            R.append(x[:])\n            return\n        for k in range(i, len(valori)):\n            if valori[k] <= rest:\n                x.append(valori[k])\n                back(k, rest - valori[k])\n                x.pop()\n\n    back(0, s)\n    return R\n\nprint(plati([5, 10, 50], 20))\nprint(len(plati([1, 5, 10, 50], 100)))",
+    "output": "[[5, 5, 5, 5], [5, 5, 10], [10, 10]]\n158"
+   },
+   {
+    "title": "Numere cu proprietăți date",
+    "paragraphs": [
+     "Generăm numerele cu n cifre în care oricare două cifre vecine diferă prin cel puțin 5. Prima cifră nu poate fi 0.",
+     "Construim numărul direct: din x obținem x * 10 + c. Revenirea nu mai cere nimic, deoarece fiecare apel are propriul x.",
+     "Pentru n = 4 se verifică numai câteva sute de candidați, față de 9000 de numere cu 4 cifre."
+    ],
+    "code": "def numere(n):\n    R = []\n\n    def back(x, lung):\n        if lung == n:\n            R.append(x)\n            return\n        for c in range(10):\n            if lung == 0 and c == 0 and n > 1:\n                continue\n            if lung == 0 or abs(x % 10 - c) >= 5:\n                back(x * 10 + c, lung + 1)\n\n    back(0, 0)\n    return R\n\nprint(numere(2)[:8], len(numere(2)))\nprint(len(numere(4)), numere(4)[0], numere(4)[-1])",
+    "output": "[16, 17, 18, 19, 27, 28, 29, 38] 25\n325 1605 9494"
+   },
+   {
+    "title": "O problemă rezolvată: parole după un model",
+    "paragraphs": [
+     "Un model conține L pentru o consoană, V pentru o vocală și C pentru o cifră. Generăm parole ușor de pronunțat, fără caractere care se repetă. Pentru exemplu folosim mulțimi mici.",
+     "Fiecare poziție are propria mulțime de valori, ca la produsul cartezian, dar cu o condiție în plus: caracterul să nu fi fost folosit.",
+     "Observă și cât de repede crește numărul: aceasta este dimensiunea spațiului pe care ar trebui să îl încerce cineva care ghicește parola."
+    ],
+    "code": "MULTIMI = {\"L\": \"bmr\", \"V\": \"aeo\", \"C\": \"27\"}\n\ndef parole(model):\n    R = []\n\n    def back(s):\n        if len(s) == len(model):\n            R.append(s)\n            return\n        for c in MULTIMI[model[len(s)]]:\n            if c not in s:\n                back(s + c)\n\n    back(\"\")\n    return R\n\nP = parole(\"LVLVC\")\nprint(len(P), P[:4])\nprint(20 * 6 * 20 * 6 * 10)",
+    "output": "72 ['bame2', 'bame7', 'bamo2', 'bamo7']\n144000"
+   },
+   {
+    "title": "Exemplu rezolvat: câte șiruri se generează?",
+    "paragraphs": [
+     "Șiruri de lungime 4 din 0 și 1, fără doi de 1 alăturați. La fiecare pas, 0 este mereu permis, iar 1 numai după 0 sau la început.",
+     "Numărul lor pentru lungimile 1, 2, 3, 4 este 2, 3, 5, 8, adică valori din șirul lui Fibonacci."
+    ],
+    "code": "def siruri(n):\n    R = []\n\n    def back(s):\n        if len(s) == n:\n            R.append(s)\n            return\n        back(s + \"0\")\n        if not s.endswith(\"1\"):\n            back(s + \"1\")\n\n    back(\"\")\n    return R\n\nprint(siruri(4))\nprint([len(siruri(n)) for n in range(1, 8)])",
+    "output": "['0000', '0001', '0010', '0100', '0101', '1000', '1001', '1010']\n[2, 3, 5, 8, 13, 21, 34]"
+   }
+  ],
+  "pitfalls": [
+   "Folosești aceeași mulțime de valori pentru toate pozițiile.",
+   "Verifici la paranteze numai numărul total.",
+   "Uiți că la descompunere termenii trebuie aleși ordonat.",
+   "Trimiti i + 1 când elementele se pot repeta sau i când trebuie să fie distincte.",
+   "Accepți cifra 0 pe prima poziție a unui număr.",
+   "Cauți numai numărul soluțiilor, dar le păstrezi pe toate în memorie."
+  ],
+  "exercises": [
+   {
+    "q": "Câte elemente are produsul cartezian al unor mulțimi cu 3, 4 și 5 elemente?",
+    "a": "60"
+   },
+   {
+    "q": "Scrie toate descompunerile lui 6 în termeni distincți.",
+    "a": "1+2+3, 1+5, 2+4, 6"
+   },
+   {
+    "q": "Câte șiruri corecte cu 4 perechi de paranteze există?",
+    "a": "14"
+   },
+   {
+    "q": "Scrie o funcție care numără descompunerile lui n în termeni impari.",
+    "a": "def impare(n):\n    nr = 0\n    def back(start, rest):\n        nonlocal nr\n        if rest == 0:\n            nr += 1\n            return\n        for v in range(start, rest + 1, 2):\n            back(v, rest - v)\n    back(1, n)\n    return nr"
+   },
+   {
+    "q": "În câte moduri se plătesc 15 lei cu bancnote de 1, 5 și 10?",
+    "a": "6: 10+5, 10 și cinci de 1, 5+5+5, 5+5 și cinci de 1, 5 și zece de 1, cincisprezece de 1."
+   },
+   {
+    "q": "Scrie numerele de 2 cifre cu suma cifrelor 3, generate în ordine crescătoare.",
+    "a": "12, 21, 30"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce sunt numerele 1, 2, 5, 14, 42?",
+    "a": "Numerele lui Catalan. Apar la paranteze, la arbori binari și în multe alte probleme de numărare."
+   },
+   {
+    "q": "Contează ordinea verificărilor?",
+    "a": "Da. Verifică întâi condițiile ieftine și cele care taie cele mai multe ramuri."
+   },
+   {
+    "q": "Pot opri generarea după un anumit număr de soluții?",
+    "a": "Da: funcția returnează True după ce s-a atins numărul dorit, iar apelurile de deasupra se opresc."
+   },
+   {
+    "q": "De ce nu folosim bucle imbricate?",
+    "a": "Numărul lor ar trebui cunoscut dinainte. Backtracking funcționează pentru orice lungime."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/backtracking-programare-dinamica/problema-reginelor",
+    "label": "Problema celor N regine"
+   },
+   {
+    "to": "/invata/recursivitate/probleme-rezolvate-recursivitate",
+    "label": "Descompuneri: numărarea"
+   },
+   {
+    "to": "/invata/siruri-de-caractere/validarea-datelor",
+    "label": "Validarea parolelor"
+   }
+  ]
+ },
+ {
+  "slug": "problema-reginelor",
+  "chapterSlug": "backtracking-programare-dinamica",
+  "title": "Problema celor N regine, colorarea hărților și Sudoku în Python, cu Backtracking",
+  "description": "Cum așezi N regine care nu se atacă, cum verifici rapid diagonalele, cum colorezi o hartă și cum rezolvi un Sudoku mic.",
+  "intro": [
+   "Pe o tablă de șah 8 × 8 așezăm opt regine astfel încât niciuna să nu o atace pe alta. Regina atacă pe linie, pe coloană și pe diagonale. Există 92 de soluții, dar ele sunt ascunse între peste patru miliarde de așezări posibile.",
+   "Alegerea unei reprezentări bune și tăierea ramurilor reduc căutarea la o fracțiune de secundă. Aceleași idei rezolvă colorarea hărților și jocul Sudoku."
+  ],
+  "sections": [
+   {
+    "title": "Reprezentarea soluției",
+    "paragraphs": [
+     "Pe fiecare linie se află exact o regină, altfel două s-ar ataca. Este deci suficient să reținem coloana reginei de pe fiecare linie: x[i] este coloana de pe linia i.",
+     "Reprezentarea elimină singură conflictele pe linii. Rămân de verificat coloanele și diagonalele.",
+     "Dacă am alege la întâmplare 8 căsuțe din 64, am avea peste 4,4 miliarde de variante. Cu această reprezentare sunt 8⁸, adică aproape 17 milioane, iar cu coloane distincte numai 40320."
+    ],
+    "code": "from math import comb, factorial\nprint(comb(64, 8), 8 ** 8, factorial(8))",
+    "output": "4426165368 16777216 40320"
+   },
+   {
+    "title": "Condiția pentru diagonale",
+    "paragraphs": [
+     "Două regine de pe liniile i și k, cu coloanele x[i] și x[k], se află pe aceeași diagonală dacă distanța dintre linii este egală cu distanța dintre coloane: |i - k| = |x[i] - x[k]|.",
+     "Regina nouă se compară cu toate cele așezate deja. Figura 1 arată o soluție pentru n = 4."
+    ],
+    "figure": {
+     "src": "/images/lectii/regine-tabla.svg",
+     "alt": "Tablă 4 pe 4 cu regine pe pozițiile (0, 1), (1, 3), (2, 0), (3, 2). Soluția este x = 1, 3, 0, 2.",
+     "caption": "Figura 1. Soluția [1, 3, 0, 2]: niciun atac pe linie, coloană sau diagonală.",
+     "width": 720,
+     "height": 380
+    },
+    "code": "def regine(n):\n    x = []\n    R = []\n\n    def acceptat(c):\n        i = len(x)\n        return all(x[k] != c and abs(x[k] - c) != i - k for k in range(i))\n\n    def back():\n        if len(x) == n:\n            R.append(x[:])\n            return\n        for c in range(n):\n            if acceptat(c):\n                x.append(c)\n                back()\n                x.pop()\n\n    back()\n    return R\n\nprint(regine(4))\nprint([len(regine(n)) for n in range(1, 9)])",
+    "output": "[[1, 3, 0, 2], [2, 0, 3, 1]]\n[1, 0, 0, 2, 10, 4, 40, 92]"
+   },
+   {
+    "title": "Greșeala de evitat: numai coloane distincte",
+    "paragraphs": [
+     "Dacă verificăm doar coloanele, obținem permutări. Pentru n = 4 ar fi 24 de „soluții”, dintre care numai 2 sunt corecte.",
+     "Prima permutare, 0, 1, 2, 3, așază toate reginele pe diagonala principală."
+    ],
+    "warning": "Rezultat greșit: sunt 2 soluții, nu 24. Adaugă condiția abs(x[k] - c) != i - k.",
+    "code": "# PROGRAM GREȘIT\ndef regine(n):\n    R = []\n\n    def back(x):\n        if len(x) == n:\n            R.append(x)\n            return\n        for c in range(n):\n            if c not in x:    # GREȘIT: lipsește verificarea diagonalelor\n                back(x + [c])\n\n    back([])\n    return R\n\nprint(len(regine(4)), regine(4)[0])",
+    "output": "24 [0, 1, 2, 3]"
+   },
+   {
+    "title": "Verificarea în O(1), cu mulțimi",
+    "paragraphs": [
+     "Pe o paralelă la diagonala principală, i - c este constant. Pe o paralelă la cea secundară, i + c este constant. Ținem trei mulțimi: coloanele, diferențele și sumele ocupate.",
+     "O căsuță este liberă dacă niciuna dintre cele trei valori nu este ocupată. La revenire eliminăm toate cele trei valori.",
+     "Numărăm soluțiile fără să le păstrăm."
+    ],
+    "code": "def numara(n):\n    col, d1, d2 = set(), set(), set()\n\n    def back(i):\n        if i == n:\n            return 1\n        nr = 0\n        for c in range(n):\n            if c not in col and i - c not in d1 and i + c not in d2:\n                col.add(c)\n                d1.add(i - c)\n                d2.add(i + c)\n                nr += back(i + 1)\n                col.remove(c)\n                d1.remove(i - c)\n                d2.remove(i + c)\n        return nr\n\n    return back(0)\n\nprint(numara(6), numara(8), numara(9))",
+    "output": "4 92 352"
+   },
+   {
+    "title": "Prima soluție și afișarea tablei",
+    "paragraphs": [
+     "Pentru o singură soluție, funcția returnează True imediat ce a așezat toate reginele. Apoi afișăm tabla, linie cu linie.",
+     "Pentru n = 2 și n = 3 nu există soluții, deci funcția returnează None. Tratăm cazul înainte de afișare."
+    ],
+    "code": "def prima(n):\n    x = []\n\n    def back():\n        i = len(x)\n        if i == n:\n            return True\n        for c in range(n):\n            if all(x[k] != c and abs(x[k] - c) != i - k for k in range(i)):\n                x.append(c)\n                if back():\n                    return True\n                x.pop()\n        return False\n\n    return x if back() else None\n\nx = prima(8)\nprint(x, prima(3))\nfor c in x:\n    print(\". \" * c + \"R \" + \". \" * (7 - c))",
+    "output": "[0, 4, 7, 5, 2, 6, 1, 3] None\nR . . . . . . .\n. . . . R . . .\n. . . . . . . R\n. . . . . R . .\n. . R . . . . .\n. . . . . . R .\n. R . . . . . .\n. . . R . . . ."
+   },
+   {
+    "title": "Colorarea unei hărți",
+    "paragraphs": [
+     "Colorăm regiunile astfel încât două regiuni vecine să aibă culori diferite. x[i] este culoarea regiunii i. La fiecare alegere verificăm numai vecinii deja colorați.",
+     "Teorema celor patru culori spune că pentru orice hartă plană sunt suficiente patru culori. Programul caută cel mai mic număr de culori, încercând pe rând 1, 2, 3 și așa mai departe.",
+     "Metoda Greedy, aplicată aceleiași probleme, nu garantează numărul minim."
+    ],
+    "code": "vecini = {\"A\": \"BCD\", \"B\": \"ACE\", \"C\": \"ABDE\", \"D\": \"ACE\", \"E\": \"BCD\"}\n\ndef coloreaza(k):\n    regiuni = sorted(vecini)\n    culoare = {}\n\n    def back(i):\n        if i == len(regiuni):\n            return True\n        r = regiuni[i]\n        for c in range(1, k + 1):\n            if all(culoare.get(v) != c for v in vecini[r]):\n                culoare[r] = c\n                if back(i + 1):\n                    return True\n                del culoare[r]\n        return False\n\n    return culoare if back(0) else None\n\nk = 1\nwhile coloreaza(k) is None:\n    k += 1\nprint(k, coloreaza(k))",
+    "output": "3 {'A': 1, 'B': 2, 'C': 3, 'D': 2, 'E': 1}"
+   },
+   {
+    "title": "Greșeala de evitat: culoarea care nu este ștearsă",
+    "paragraphs": [
+     "Dacă la revenire nu ștergem culoarea regiunii, verificările de pe alte ramuri văd o culoare veche, care nu mai este valabilă. Programul poate concluziona că nu există soluție, deși există.",
+     "Aici, cinci regiuni formează lanțul 1-0-4-3-2, care se colorează cu 2 culori. La revenire însă, culoarea veche a regiunii 3 împiedică schimbarea culorii regiunii 2, deși soluția trece chiar prin această schimbare."
+    ],
+    "warning": "Rezultat greșit: harta se poate colora cu 2 culori. Adaugă del culoare[i] la revenire.",
+    "code": "# PROGRAM GREȘIT\nvecini = {0: [1, 4], 1: [0], 2: [3], 3: [2, 4], 4: [0, 3]}\nculoare = {}\n\ndef back(i, k):\n    if i == 5:\n        return True\n    for c in range(1, k + 1):\n        if all(culoare.get(v) != c for v in vecini[i]):\n            culoare[i] = c\n            if back(i + 1, k):\n                return True\n            # GREȘIT: lipsește del culoare[i]\n    return False\n\nprint(back(0, 2))",
+    "output": "False"
+   },
+   {
+    "title": "Un Sudoku mic",
+    "paragraphs": [
+     "Într-un Sudoku 4 × 4, fiecare linie, fiecare coloană și fiecare pătrat 2 × 2 conține cifrele 1-4 o singură dată. Căsuțele cu 0 trebuie completate.",
+     "Căutăm prima căsuță liberă, încercăm cifrele permise și continuăm. Dacă nicio cifră nu este bună, returnăm False, iar apelul anterior schimbă cifra lui.",
+     "Pentru 9 × 9 se schimbă numai dimensiunile: 9 în loc de 4 și 3 în loc de 2."
+    ],
+    "code": "def rezolva(a):\n    for i in range(4):\n        for j in range(4):\n            if a[i][j] == 0:\n                for v in range(1, 5):\n                    linie = a[i]\n                    coloana = [a[k][j] for k in range(4)]\n                    l, c = i // 2 * 2, j // 2 * 2\n                    patrat = [a[l + p][c + q] for p in range(2) for q in range(2)]\n                    if v not in linie and v not in coloana and v not in patrat:\n                        a[i][j] = v\n                        if rezolva(a):\n                            return True\n                        a[i][j] = 0\n                return False\n    return True\n\na = [[1, 0, 0, 0], [0, 0, 3, 0], [0, 4, 0, 0], [0, 0, 0, 2]]\nprint(rezolva(a))\nfor linie in a:\n    print(*linie)",
+    "output": "True\n1 3 2 4\n4 2 3 1\n2 4 1 3\n3 1 4 2"
+   },
+   {
+    "title": "Cum reduci timpul de căutare",
+    "paragraphs": [
+     "Alege o reprezentare care elimină singură cât mai multe variante. Verifică fiecare alegere imediat. Fă verificările rapide, cu mulțimi sau liste de marcaje.",
+     "Completează întâi pozițiile cu cele mai puține variante: la Sudoku, căsuța cu o singură cifră posibilă. Folosește simetriile: la regine, soluțiile cu prima regină în jumătatea dreaptă sunt oglinditele celor din jumătatea stângă.",
+     "Programul numără apelurile pentru permutări complete și pentru regine, la n = 8."
+    ],
+    "code": "def apeluri(n, diagonale):\n    nr = 0\n\n    def back(x):\n        nonlocal nr\n        nr += 1\n        i = len(x)\n        for c in range(n if i < n else 0):\n            if c not in x and (not diagonale or all(abs(x[k] - c) != i - k for k in range(i))):\n                back(x + [c])\n\n    back([])\n    return nr\n\nprint(apeluri(8, False), apeluri(8, True))",
+    "output": "109601 2057"
+   },
+   {
+    "title": "Exemplu rezolvat: urmărirea pentru n = 4",
+    "paragraphs": [
+     "Prima regină pe coloana 0. Pe linia 1 sunt permise coloanele 2 și 3. Pentru 2, linia 2 nu mai are nicio căsuță liberă. Pentru 3, linia 2 permite numai coloana 1, dar linia 3 nu mai are nicio căsuță. Revenim la linia 0.",
+     "Cu prima regină pe coloana 1, linia 1 permite numai 3, linia 2 numai 0, linia 3 numai 2: prima soluție."
+    ],
+    "code": "def urmareste(x, n=4):\n    i = len(x)\n    if i == n:\n        print(x, \"soluție\")\n        return\n    libere = [c for c in range(n) if all(x[k] != c and abs(x[k] - c) != i - k for k in range(i))]\n    if not libere:\n        print(x, \"blocaj\")\n    for c in libere:\n        urmareste(x + [c])\n\nurmareste([0])\nurmareste([1])",
+    "output": "[0, 2] blocaj\n[0, 3, 1] blocaj\n[1, 3, 0, 2] soluție"
+   }
+  ],
+  "pitfalls": [
+   "Verifici numai coloanele.",
+   "Uiți valoarea absolută la diferența coloanelor.",
+   "Nu elimini toate marcajele la revenire.",
+   "Continui căutarea după ce ai găsit soluția cerută.",
+   "La Sudoku încerci cifrele, dar uiți să pui 0 înapoi.",
+   "Concluzionezi că nu există soluție, deși programul are o revenire incompletă."
+  ],
+  "exercises": [
+   {
+    "q": "Reginele din [2, 0, 3, 1] se atacă?",
+    "a": "Nu. Este a doua soluție pentru n = 4."
+   },
+   {
+    "q": "Pe tabla cu n = 5, regina de pe linia 0 este pe coloana 2. Ce coloane sunt permise pe linia 1?",
+    "a": "0 și 4"
+   },
+   {
+    "q": "Câte culori sunt necesare pentru trei regiuni vecine două câte două?",
+    "a": "3"
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă o așezare completă este corectă.",
+    "a": "def corect(x):\n    n = len(x)\n    return all(x[i] != x[k] and abs(x[i] - x[k]) != i - k for i in range(n) for k in range(i))"
+   },
+   {
+    "q": "Modifică problema pentru turnuri, care atacă numai pe linii și coloane. Câte soluții sunt pentru n = 5?",
+    "a": "120: orice permutare este soluție."
+   },
+   {
+    "q": "De ce este suficient să comparăm regina nouă cu cele anterioare?",
+    "a": "Cele anterioare au fost verificate între ele la pașii precedenți."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Există soluții pentru orice n?",
+    "a": "Da, în afară de n = 2 și n = 3."
+   },
+   {
+    "q": "Cât de mare poate fi n?",
+    "a": "Pentru numărarea tuturor soluțiilor în Python, aproximativ 10-12. Prima soluție se găsește pentru valori ceva mai mari."
+   },
+   {
+    "q": "Colorarea hărților are legătură cu grafurile?",
+    "a": "Da. Regiunile sunt noduri, iar vecinătățile sunt muchii. Grafurile sunt tema capitolului următor."
+   },
+   {
+    "q": "Unde se folosește metoda în practică?",
+    "a": "La orare, planificări, jocuri logice și la verificarea configurațiilor unor sisteme."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/backtracking-programare-dinamica/metoda-backtracking",
+    "label": "Metoda Backtracking"
+   },
+   {
+    "to": "/simulatoare/problema-celor-n-regine",
+    "label": "Simulator: problema celor N regine"
+   },
+   {
+    "to": "/invata/greedy-divide-et-impera/aplicatii-greedy",
+    "label": "Colorarea cu metoda Greedy"
+   }
+  ]
+ },
+ {
+  "slug": "backtracking-in-plan",
+  "chapterSlug": "backtracking-programare-dinamica",
+  "title": "Backtracking în plan în Python: labirint, săritura calului, cuvinte în careu",
+  "description": "Cum cauți drumuri într-o matrice cu backtracking generalizat, cum marchezi și demarchezi celulele și cum accelerezi săritura calului.",
+  "intro": [
+   "Un șoarece intră într-un labirint. La fiecare intersecție alege o direcție. Când ajunge într-o fundătură, se întoarce la ultima intersecție și încearcă altă direcție. Dacă lasă urme pe unde a trecut, nu se învârte în cerc.",
+   "Este tot backtracking, dar soluția nu mai este un șir de numere, ci un șir de poziții, adică de perechi (linie, coloană). Metoda se mai numește backtracking generalizat sau în plan."
+  ],
+  "sections": [
+   {
+    "title": "Ce se schimbă față de schema de bază",
+    "paragraphs": [
+     "Componentele soluției sunt perechi. Lungimea soluției nu este cunoscută dinainte: un drum poate avea oricâți pași.",
+     "Valorile posibile pentru pasul următor sunt vecinii poziției curente. O mutare este acceptată dacă rămâne în matrice, dacă celula este liberă și dacă nu a mai fost vizitată pe drumul curent.",
+     "Folosim vectorii de direcție de la lecția despre vecinii unei celule."
+    ]
+   },
+   {
+    "title": "Un drum prin labirint",
+    "paragraphs": [
+     "Labirintul este o matrice cu 0 pentru liber și 1 pentru zid. Căutăm un drum din colțul din stânga sus în cel din dreapta jos, cu mutări pe patru direcții.",
+     "Drumul curent este lista x. O celulă este deja vizitată dacă se află în x. Pentru labirinturi mari folosim în plus o mulțime sau o matrice de marcaje.",
+     "La primul drum găsit, funcția returnează True și toate apelurile se opresc. Figura 1 arată drumul și fundăturile."
+    ],
+    "figure": {
+     "src": "/images/lectii/labirint-drum.svg",
+     "alt": "Labirint 4 pe 4. Drumul: (0,0), (0,1), (0,2), (1,2), (2,2), (2,3), (3,3). Celulele (2,1), (2,0), (3,0) formează o fundătură.",
+     "caption": "Figura 1. Verde: drumul găsit. Zidurile sunt marcate cu X.",
+     "width": 720,
+     "height": 380
+    },
+    "code": "DIR = [(0, 1), (1, 0), (0, -1), (-1, 0)]\na = [[0, 0, 0, 1],\n     [1, 1, 0, 1],\n     [0, 0, 0, 0],\n     [0, 1, 1, 0]]\n\ndef drum(a):\n    n, m = len(a), len(a[0])\n    x = [(0, 0)]\n\n    def back(i, j):\n        if (i, j) == (n - 1, m - 1):\n            return True\n        for di, dj in DIR:\n            p, q = i + di, j + dj\n            if 0 <= p < n and 0 <= q < m and a[p][q] == 0 and (p, q) not in x:\n                x.append((p, q))\n                if back(p, q):\n                    return True\n                x.pop()\n        return False\n\n    return x if back(0, 0) else None\n\nprint(drum(a))\nprint(drum([[0, 1], [1, 0]]))",
+    "output": "[(0, 0), (0, 1), (0, 2), (1, 2), (2, 2), (2, 3), (3, 3)]\nNone"
+   },
+   {
+    "title": "Greșeala de evitat: celulele nemarcate",
+    "paragraphs": [
+     "Dacă nu verificăm celulele vizitate, din (0, 0) mergem în (0, 1), de acolo înapoi în (0, 0) și tot așa. Fiecare apel are aceeași problemă ca înainte, deci recursivitatea nu se oprește."
+    ],
+    "warning": "Program greșit. Marchează celulele de pe drumul curent și nu intra din nou în ele.",
+    "code": "# PROGRAM GREȘIT\na = [[0, 0], [1, 1]]\n\ndef back(i, j):\n    if (i, j) == (1, 1):\n        return True\n    for di, dj in (0, 1), (1, 0), (0, -1), (-1, 0):\n        p, q = i + di, j + dj\n        if 0 <= p < 2 and 0 <= q < 2 and a[p][q] == 0:    # GREȘIT: lipsește marcajul\n            if back(p, q):\n                return True\n    return False\n\nprint(back(0, 0))",
+    "output": "RecursionError: maximum recursion depth exceeded"
+   },
+   {
+    "title": "Toate drumurile",
+    "paragraphs": [
+     "Pentru toate drumurile nu ne oprim la primul. Când ajungem la destinație, numărăm sau salvăm drumul și revenim.",
+     "Demarcarea la revenire este esențială: aceeași celulă poate face parte din mai multe drumuri. Folosim chiar matricea pentru marcaje: punem 2 la intrare și 0 la ieșire.",
+     "Într-o matrice 3 × 3 fără ziduri sunt 12 drumuri între colțurile opuse. Numărul crește foarte repede cu dimensiunea."
+    ],
+    "code": "def numar_drumuri(a):\n    n, m = len(a), len(a[0])\n\n    def back(i, j):\n        if not (0 <= i < n and 0 <= j < m) or a[i][j] != 0:\n            return 0\n        if (i, j) == (n - 1, m - 1):\n            return 1\n        a[i][j] = 2\n        nr = back(i, j + 1) + back(i + 1, j) + back(i, j - 1) + back(i - 1, j)\n        a[i][j] = 0\n        return nr\n\n    return back(0, 0)\n\nprint([numar_drumuri([[0] * n for _ in range(n)]) for n in range(1, 6)])",
+    "output": "[1, 2, 12, 184, 8512]"
+   },
+   {
+    "title": "Greșeala de evitat: marcajul care nu este șters",
+    "paragraphs": [
+     "Dacă nu punem 0 la ieșirea din apel, celulele rămân marcate și după revenire. Se găsește cel mult câte o variantă prin fiecare zonă, deci numărul drumurilor iese prea mic.",
+     "Observă diferența față de umplerea unei zone: acolo marcajul trebuie să rămână, deoarece vizităm fiecare celulă o singură dată. Aici vrem toate drumurile."
+    ],
+    "warning": "Rezultat greșit: sunt 12 drumuri. Pune a[i][j] = 0 înainte de return.",
+    "code": "# PROGRAM GREȘIT\ndef numar_drumuri(n):\n    a = [[0] * n for _ in range(n)]\n\n    def back(i, j):\n        if not (0 <= i < n and 0 <= j < n) or a[i][j] != 0:\n            return 0\n        if (i, j) == (n - 1, n - 1):\n            return 1\n        a[i][j] = 2    # GREȘIT: lipsește a[i][j] = 0 după apeluri\n        return back(i, j + 1) + back(i + 1, j) + back(i, j - 1) + back(i - 1, j)\n\n    return back(0, 0)\n\nprint(numar_drumuri(3))",
+    "output": "2"
+   },
+   {
+    "title": "Cel mai scurt drum",
+    "paragraphs": [
+     "Reținem cel mai bun drum și abandonăm ramurile care au ajuns deja la aceeași lungime. Estimarea poate fi mai bună: până la destinație mai sunt cel puțin (n - 1 - i) + (m - 1 - j) mutări.",
+     "Metoda este corectă, dar lentă pentru labirinturi mari. Parcurgerea în lățime, studiată la grafuri, găsește drumul cel mai scurt vizitând fiecare celulă o singură dată."
+    ],
+    "code": "def cel_mai_scurt(a):\n    n, m = len(a), len(a[0])\n    best = None\n    x = [(0, 0)]\n\n    def back(i, j):\n        nonlocal best\n        rest = (n - 1 - i) + (m - 1 - j)\n        if best is not None and len(x) + rest >= len(best):\n            return\n        if rest == 0:\n            best = x[:]\n            return\n        for p, q in (i, j - 1), (i - 1, j), (i + 1, j), (i, j + 1):\n            if 0 <= p < n and 0 <= q < m and a[p][q] == 0 and (p, q) not in x:\n                x.append((p, q))\n                back(p, q)\n                x.pop()\n\n    back(0, 0)\n    return best\n\na = [[0, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0], [1, 0, 1, 0]]\nd = cel_mai_scurt(a)\nprint(len(d) - 1, \"mutări:\", d)",
+    "output": "6 mutări: [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (2, 3), (3, 3)]"
+   },
+   {
+    "title": "Săritura calului",
+    "paragraphs": [
+     "Calul trebuie să viziteze toate căsuțele tablei, fiecare o singură dată. Din orice căsuță are cel mult 8 mutări: două căsuțe pe o direcție și una pe cealaltă.",
+     "În matrice scriem numărul pasului, iar 0 înseamnă nevizitat. Soluția este completă după n · n pași.",
+     "Pentru tabla 5 × 5, pornind dintr-un colț, backtracking simplu găsește soluția. Pentru table mai mari, timpul poate deveni uriaș."
+    ],
+    "code": "SAR = [(-2, 1), (-1, 2), (1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1)]\n\ndef cal(n):\n    t = [[0] * n for _ in range(n)]\n\n    def back(i, j, pas):\n        t[i][j] = pas\n        if pas == n * n:\n            return True\n        for di, dj in SAR:\n            p, q = i + di, j + dj\n            if 0 <= p < n and 0 <= q < n and t[p][q] == 0:\n                if back(p, q, pas + 1):\n                    return True\n        t[i][j] = 0\n        return False\n\n    return t if back(0, 0, 1) else None\n\nt = cal(5)\nprint(sorted(x for l in t for x in l) == list(range(1, 26)))\nfor linie in t:\n    print(\"\".join(f\"{x:3}\" for x in linie))\nprint(cal(4))",
+    "output": "True\n  1 20 17 12  3\n 16 11  2  7 18\n 21 24 19  4 13\n 10 15  6 23  8\n 25 22  9 14  5\nNone"
+   },
+   {
+    "title": "O ordine mai bună a încercărilor",
+    "paragraphs": [
+     "Regula lui Warnsdorff: din fiecare căsuță mergem întâi spre cea care are cele mai puține continuări libere. Căsuțele greu accesibile, precum colțurile, sunt vizitate devreme, cât mai pot fi atinse.",
+     "Regula schimbă numai ordinea încercărilor, deci algoritmul rămâne corect: dacă alegerea nu reușește, revine. Pentru tabla 8 × 8 găsește soluția aproape fără reveniri.",
+     "Numărul apelurilor este 64, câte unul pentru fiecare căsuță, dacă nu a fost nevoie de nicio revenire."
+    ],
+    "code": "SAR = [(-2, 1), (-1, 2), (1, 2), (2, 1), (2, -1), (1, -2), (-1, -2), (-2, -1)]\n\ndef cal(n):\n    t = [[0] * n for _ in range(n)]\n    apeluri = 0\n\n    def libere(i, j):\n        return [(i + a, j + b) for a, b in SAR\n                if 0 <= i + a < n and 0 <= j + b < n and t[i + a][j + b] == 0]\n\n    def back(i, j, pas):\n        nonlocal apeluri\n        apeluri += 1\n        t[i][j] = pas\n        if pas == n * n:\n            return True\n        for p, q in sorted(libere(i, j), key=lambda c: len(libere(*c))):\n            if back(p, q, pas + 1):\n                return True\n        t[i][j] = 0\n        return False\n\n    return back(0, 0, 1), apeluri\n\nprint(cal(5), cal(8))",
+    "output": "(True, 25) (True, 64)"
+   },
+   {
+    "title": "O problemă rezolvată: cuvântul din careu",
+    "paragraphs": [
+     "Într-o matrice de litere căutăm un cuvânt ale cărui litere sunt în celule vecine pe orizontală sau verticală. O celulă se folosește cel mult o dată.",
+     "Pornim din fiecare celulă. Dacă litera se potrivește, o marcăm temporar cu un semn și căutăm restul cuvântului printre vecini. La revenire punem litera înapoi.",
+     "Pentru „bob” avem nevoie de două litere b, dar careul conține una singură, iar celula ei este marcată. Fără marcaj, răspunsul ar fi fost greșit."
+    ],
+    "code": "def exista(careu, cuvant):\n    a = [list(l) for l in careu]\n    n, m = len(a), len(a[0])\n\n    def back(i, j, k):\n        if k == len(cuvant):\n            return True\n        if not (0 <= i < n and 0 <= j < m) or a[i][j] != cuvant[k]:\n            return False\n        a[i][j] = \"*\"\n        gasit = any(back(i + x, j + y, k + 1) for x, y in ((0, 1), (1, 0), (0, -1), (-1, 0)))\n        a[i][j] = cuvant[k]\n        return gasit\n\n    return any(back(i, j, 0) for i in range(n) for j in range(m))\n\ncareu = [\"graf\",\n         \"aobi\",\n         \"lcor\"]\nprint([exista(careu, c) for c in (\"graf\", \"obi\", \"bob\", \"rac\")])",
+    "output": "[True, True, False, False]"
+   },
+   {
+    "title": "Exemplu rezolvat: câte drumuri fără întoarcere?",
+    "paragraphs": [
+     "Într-o matrice 2 × 3 fără ziduri numărăm drumurile de la (0, 0) la (1, 2), fără să trecem de două ori prin aceeași celulă.",
+     "Drumurile sunt: dreapta, dreapta, jos; dreapta, jos, dreapta; jos, dreapta, dreapta; jos, dreapta, sus, dreapta, jos. În total 4."
+    ],
+    "code": "def back(i, j, viz, d):\n    if (i, j) == (1, 2):\n        print(d, end=\" \")\n        return\n    for p, q, c in (i, j + 1, \"E\"), (i + 1, j, \"S\"), (i, j - 1, \"V\"), (i - 1, j, \"N\"):\n        if 0 <= p < 2 and 0 <= q < 3 and (p, q) not in viz:\n            back(p, q, viz | {(p, q)}, d + c)\n\nback(0, 0, {(0, 0)}, \"\")",
+    "output": "EES ESE SEE SENES"
+   }
+  ],
+  "pitfalls": [
+   "Uiți marcarea și recursivitatea nu se mai oprește.",
+   "Uiți demarcarea când se cer toate drumurile.",
+   "Nu marchezi celula de pornire.",
+   "Verifici limitele după ce ai accesat matricea. Indicii negativi nu dau eroare în Python.",
+   "Folosești backtracking pentru drumul cel mai scurt într-un labirint mare.",
+   "Confunzi drumul curent cu toate celulele vizitate."
+  ],
+  "exercises": [
+   {
+    "q": "Câte mutări are cel mult calul dintr-un colț al tablei?",
+    "a": "2"
+   },
+   {
+    "q": "Ce lungime minimă are un drum între colțurile opuse ale unei matrice 6 × 4 fără ziduri, numărată în mutări?",
+    "a": "8: 5 pe verticală și 3 pe orizontală."
+   },
+   {
+    "q": "Ce schimbi în programul pentru labirint ca să permiți și mutările pe diagonală?",
+    "a": "Adaugi în DIR perechile (1, 1), (1, -1), (-1, 1), (-1, -1)."
+   },
+   {
+    "q": "Scrie o funcție care numără drumurile care merg numai la dreapta și în jos într-o matrice n × m fără ziduri.",
+    "a": "def drumuri(n, m, i=0, j=0):\n    if i == n - 1 and j == m - 1:\n        return 1\n    nr = 0\n    if i + 1 < n:\n        nr += drumuri(n, m, i + 1, j)\n    if j + 1 < m:\n        nr += drumuri(n, m, i, j + 1)\n    return nr"
+   },
+   {
+    "q": "De ce nu este nevoie de marcaje la exercițiul anterior?",
+    "a": "Mutările la dreapta și în jos nu se pot întoarce într-o celulă vizitată."
+   },
+   {
+    "q": "Pe o tablă 3 × 3, poate calul să viziteze toate căsuțele?",
+    "a": "Nu. Căsuța din centru nu poate fi atinsă din nicio altă căsuță."
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce se numește generalizat?",
+    "a": "Componentele soluției nu mai sunt numere simple, ci perechi sau structuri, iar lungimea soluției poate varia."
+   },
+   {
+    "q": "Care este diferența față de umplerea unei zone?",
+    "a": "Umplerea vizitează fiecare celulă o singură dată și nu demarchează. Backtracking explorează drumuri diferite prin aceleași celule."
+   },
+   {
+    "q": "Poate apărea RecursionError?",
+    "a": "Da, dacă drumul are peste aproximativ 1000 de celule."
+   },
+   {
+    "q": "Backtracking sau BFS pentru labirint?",
+    "a": "Pentru drumul cel mai scurt, BFS. Pentru toate drumurile sau drumuri cu condiții speciale, backtracking."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/backtracking-programare-dinamica/metoda-backtracking",
+    "label": "Metoda Backtracking"
+   },
+   {
+    "to": "/simulatoare/backtracking-labirint",
+    "label": "Simulator: labirint"
+   },
+   {
+    "to": "/invata/matrice/vecinii-unei-celule-in-matrice",
+    "label": "Vecinii unei celule"
+   }
+  ]
+ }
+]
