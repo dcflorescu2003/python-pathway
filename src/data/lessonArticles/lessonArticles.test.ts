@@ -217,6 +217,11 @@ describe("lesson articles", () => {
       "problema-reginelor · Greșeala de evitat: culoarea care nu este ștearsă",
       "backtracking-in-plan · Greșeala de evitat: celulele nemarcate",
       "backtracking-in-plan · Greșeala de evitat: marcajul care nu este șters",
+      "grafuri-neorientate · Greșeala de evitat: numărăm un singur capăt",
+      "grafuri-orientate · Greșeala de evitat: arcul citit în ambele sensuri",
+      "reprezentarea-grafurilor · Greșeala de evitat: linii care sunt aceeași listă",
+      "lanturi-cicluri-subgraf-graf-partial · Greșeala de evitat: dus-întors pe aceeași muchie",
+      "tipuri-de-grafuri · Greșeala de evitat: numai numărul muchiilor",
     ]);
   });
 

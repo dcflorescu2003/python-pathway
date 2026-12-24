@@ -1080,5 +1080,922 @@
     "label": "Vecinii unei celule"
    }
   ]
+ },
+ {
+  "slug": "grafuri-neorientate",
+  "chapterSlug": "grafuri",
+  "title": "Grafuri neorientate în Python: noduri, muchii, adiacență și grade",
+  "description": "Ce este un graf neorientat, când sunt două noduri adiacente, cum calculezi gradele și de ce suma lor este dublul numărului de muchii.",
+  "intro": [
+   "Într-o clasă, unii elevi sunt prieteni între ei. Pe o hartă, unele orașe sunt legate direct prin drumuri. Într-o rețea, unele calculatoare sunt conectate prin cablu. În toate situațiile avem obiecte și legături între ele.",
+   "Graful este modelul matematic comun. Nu contează unde desenăm obiectele, ci numai care dintre ele sunt legate."
+  ],
+  "sections": [
+   {
+    "title": "Definiția",
+    "paragraphs": [
+     "Un graf neorientat este o pereche G = (V, E). V este o mulțime finită și nevidă de noduri, numite și vârfuri. E este o mulțime de perechi neordonate de noduri distincte, numite muchii.",
+     "Scriem muchia dintre x și y sub forma [x, y]. Perechea este neordonată, deci [x, y] și [y, x] sunt aceeași muchie.",
+     "Lucrăm cu grafuri simple: nu există muchie de la un nod la el însuși și nici două muchii între aceleași noduri. Notăm cu n numărul de noduri și cu m numărul de muchii. Nodurile sunt, de obicei, 1, 2, ..., n.",
+     "Graful din figura 1 are 6 noduri și 6 muchii."
+    ],
+    "figure": {
+     "src": "/images/lectii/graf-neorientat.svg",
+     "alt": "Graf neorientat cu nodurile 1-6 și muchiile [1,2], [1,3], [2,3], [2,4], [3,4], [4,5]. Nodul 6 este izolat.",
+     "caption": "Figura 1. Un graf neorientat. Lângă fiecare nod este scris gradul lui.",
+     "width": 720,
+     "height": 340
+    }
+   },
+   {
+    "title": "Adiacență și incidență",
+    "paragraphs": [
+     "Două noduri sunt adiacente, sau vecine, dacă există o muchie între ele. În figură, 2 și 4 sunt adiacente, iar 1 și 4 nu sunt.",
+     "O muchie este incidentă cu fiecare dintre capetele ei. Muchia [2, 4] este incidentă cu 2 și cu 4. Două muchii sunt adiacente dacă au un capăt comun, de exemplu [1, 2] și [2, 4].",
+     "Reține: adiacența leagă obiecte de același fel, iar incidența leagă un nod de o muchie."
+    ]
+   },
+   {
+    "title": "Un graf în Python",
+    "paragraphs": [
+     "Cea mai directă descriere este numărul de noduri și lista muchiilor. Numai lista muchiilor nu este suficientă: nodul 6 nu apare în nicio muchie, deci nu am ști că există.",
+     "Pentru a verifica adiacența, căutăm perechea în ambele ordini. În lecția despre reprezentări vom vedea structuri mai rapide."
+    ],
+    "code": "n = 6\nmuchii = [(1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 5)]\n\ndef adiacente(x, y):\n    return (x, y) in muchii or (y, x) in muchii\n\nprint(\"noduri:\", n, \"muchii:\", len(muchii))\nprint(adiacente(4, 2), adiacente(1, 4))",
+    "output": "noduri: 6 muchii: 6\nTrue False"
+   },
+   {
+    "title": "Gradul unui nod",
+    "paragraphs": [
+     "Gradul nodului x, notat d(x), este numărul muchiilor incidente cu x. Într-un graf simplu este egal cu numărul vecinilor lui x.",
+     "Un nod cu gradul 0 se numește izolat. Un nod cu gradul 1 se numește terminal.",
+     "Parcurgem muchiile o singură dată. Fiecare muchie mărește gradul ambelor capete."
+    ],
+    "code": "n = 6\nmuchii = [(1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 5)]\n\ngrad = [0] * (n + 1)\nfor x, y in muchii:\n    grad[x] += 1\n    grad[y] += 1\n\nprint(\"grade:\", grad[1:])\nprint(\"izolate:\", [x for x in range(1, n + 1) if grad[x] == 0])\nprint(\"terminale:\", [x for x in range(1, n + 1) if grad[x] == 1])\nmaxim = max(grad[1:])\nprint(\"grad maxim:\", maxim, [x for x in range(1, n + 1) if grad[x] == maxim])",
+    "output": "grade: [2, 3, 3, 3, 1, 0]\nizolate: [6]\nterminale: [5]\ngrad maxim: 3 [2, 3, 4]"
+   },
+   {
+    "title": "Greșeala de evitat: numărăm un singur capăt",
+    "paragraphs": [
+     "Dacă mărim numai grad[x], fiecare muchie este numărată o singură dată. Nodul 5 pare izolat, deși este legat de 4."
+    ],
+    "warning": "Rezultat greșit. Într-un graf neorientat, muchia contează la ambele capete.",
+    "code": "# PROGRAM GREȘIT\nn = 6\nmuchii = [(1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 5)]\n\ngrad = [0] * (n + 1)\nfor x, y in muchii:\n    grad[x] += 1    # GREȘIT: lipsește grad[y] += 1\n\nprint(grad[1:])",
+    "output": "[2, 2, 1, 1, 0, 0]"
+   },
+   {
+    "title": "Suma gradelor",
+    "paragraphs": [
+     "Suma gradelor tuturor nodurilor este 2 · m. Fiecare muchie contribuie cu 1 la gradul fiecăruia dintre cele două capete, deci cu 2 la sumă.",
+     "Consecință: numărul nodurilor cu grad impar este par. Altfel, suma gradelor ar fi impară și nu ar putea fi egală cu 2 · m.",
+     "De exemplu, într-un grup de 5 elevi nu se poate ca fiecare să aibă exact 3 prieteni în grup: suma ar fi 15.",
+     "Programul verifică proprietățile pe 1000 de grafuri generate aleatoriu. Testul nu înlocuiește demonstrația, dar poate descoperi o eroare de program."
+    ],
+    "code": "import random\nfrom itertools import combinations\n\nrandom.seed(11)\ncorect = True\nfor _ in range(1000):\n    n = random.randint(1, 10)\n    perechi = list(combinations(range(1, n + 1), 2))\n    muchii = random.sample(perechi, random.randint(0, len(perechi)))\n    grad = [0] * (n + 1)\n    for x, y in muchii:\n        grad[x] += 1\n        grad[y] += 1\n    impare = sum(1 for g in grad if g % 2 == 1)\n    if sum(grad) != 2 * len(muchii) or impare % 2 != 0:\n        corect = False\nprint(corect)",
+    "output": "True"
+   },
+   {
+    "title": "Câte muchii poate avea un graf?",
+    "paragraphs": [
+     "Un graf simplu cu n noduri are cel mult n · (n - 1) / 2 muchii: numărul perechilor neordonate de noduri distincte. Minimul este 0.",
+     "Pentru fiecare dintre aceste perechi, muchia există sau nu există. Prin urmare, numărul grafurilor neorientate cu nodurile 1, 2, ..., n este 2 la puterea n · (n - 1) / 2.",
+     "Pentru 4 noduri sunt 64 de grafuri, iar pentru 10 noduri peste 35 de mii de miliarde."
+    ],
+    "code": "for n in range(1, 11):\n    maxim = n * (n - 1) // 2\n    print(n, maxim, 2 ** maxim)",
+    "output": "1 0 1\n2 1 2\n3 3 8\n4 6 64\n5 10 1024\n6 15 32768\n7 21 2097152\n8 28 268435456\n9 36 68719476736\n10 45 35184372088832"
+   },
+   {
+    "title": "Citirea unui graf din fișier",
+    "paragraphs": [
+     "În probleme, graful este dat de obicei prin n și m pe prima linie, apoi câte o muchie pe fiecare linie.",
+     "Citim toate numerele și le grupăm câte două. Metoda funcționează chiar dacă muchiile sunt scrise pe aceeași linie."
+    ],
+    "code": "# fișierul graf.txt conține:\n# 5 4\n# 1 2\n# 2 3\n# 3 1\n# 4 3\n\nwith open(\"graf.txt\") as f:\n    v = list(map(int, f.read().split()))\nn, m = v[0], v[1]\nmuchii = [(v[i], v[i + 1]) for i in range(2, 2 + 2 * m, 2)]\nprint(n, m, muchii)",
+    "output": "5 4 [(1, 2), (2, 3), (3, 1), (4, 3)]"
+   },
+   {
+    "title": "O problemă rezolvată: sunt datele corecte?",
+    "paragraphs": [
+     "Verificăm dacă o listă de perechi descrie un graf simplu cu nodurile 1, 2, ..., n. Fiecare capăt trebuie să fie între 1 și n, capetele să fie diferite, iar muchia să nu se repete, nici măcar în ordine inversă.",
+     "Pentru a compara ușor muchiile, le aducem la aceeași formă: capătul mai mic pe prima poziție."
+    ],
+    "code": "def erori(n, muchii):\n    vazute = set()\n    rezultat = []\n    for x, y in muchii:\n        if not (1 <= x <= n and 1 <= y <= n):\n            rezultat.append((x, y, \"nod inexistent\"))\n        elif x == y:\n            rezultat.append((x, y, \"buclă\"))\n        elif (min(x, y), max(x, y)) in vazute:\n            rezultat.append((x, y, \"repetată\"))\n        else:\n            vazute.add((min(x, y), max(x, y)))\n    return rezultat\n\nprint(erori(4, [(1, 2), (3, 3), (2, 1), (4, 5), (3, 4)]))\nprint(erori(3, [(1, 2), (2, 3)]))",
+    "output": "[(3, 3, 'buclă'), (2, 1, 'repetată'), (4, 5, 'nod inexistent')]\n[]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce muchii lipsesc?",
+    "paragraphs": [
+     "Un graf cu 5 noduri are gradele 4, 3, 3, 2, 2. Suma lor este 14, deci are 7 muchii.",
+     "Maximul pentru 5 noduri este 10. Lipsesc, așadar, 3 muchii până când toate nodurile sunt legate între ele."
+    ],
+    "code": "grade = [4, 3, 3, 2, 2]\nn = len(grade)\nm = sum(grade) // 2\nprint(m, n * (n - 1) // 2 - m)",
+    "output": "7 3"
+   }
+  ],
+  "pitfalls": [
+   "Consideri [1, 2] și [2, 1] două muchii diferite.",
+   "Uiți nodurile izolate, deoarece nu apar în lista muchiilor.",
+   "Mărești gradul unui singur capăt.",
+   "Confunzi adiacența cu incidența.",
+   "Folosești indicii 1, ..., n într-o listă cu numai n elemente. Rezervă n + 1 poziții.",
+   "Calculezi numărul maxim de muchii cu n · (n - 1), ca la grafurile orientate."
+  ],
+  "exercises": [
+   {
+    "q": "Un graf are 9 muchii. Cât este suma gradelor?",
+    "a": "18"
+   },
+   {
+    "q": "Există un graf simplu cu gradele 3, 3, 3, 1, 1?",
+    "a": "Nu. Suma gradelor este 11, un număr impar."
+   },
+   {
+    "q": "Câte muchii are cel mult un graf simplu cu 20 de noduri?",
+    "a": "190"
+   },
+   {
+    "q": "Câte noduri are cel puțin un graf simplu cu 16 muchii?",
+    "a": "7, deoarece pentru 6 noduri maximul este 15, iar pentru 7 este 21."
+   },
+   {
+    "q": "Scrie o funcție care returnează vecinii nodului x, în ordine crescătoare, folosind lista muchiilor.",
+    "a": "def vecini(muchii, x):\n    r = []\n    for a, b in muchii:\n        if a == x:\n            r.append(b)\n        elif b == x:\n            r.append(a)\n    return sorted(r)"
+   },
+   {
+    "q": "Un graf are 8 noduri, toate cu gradul 3. Câte muchii are?",
+    "a": "12: suma gradelor este 24."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nod și vârf înseamnă același lucru?",
+    "a": "Da. Ambii termeni sunt folosiți la grafuri."
+   },
+   {
+    "q": "Contează cum desenez graful?",
+    "a": "Nu. Două desene diferite reprezintă același graf dacă au aceleași noduri și aceleași muchii."
+   },
+   {
+    "q": "Un nod poate fi vecin cu el însuși?",
+    "a": "Nu, într-un graf simplu."
+   },
+   {
+    "q": "De ce numerotăm nodurile de la 1?",
+    "a": "Este convenția din manuale și din subiectele de examen. În Python lăsăm poziția 0 nefolosită."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/grafuri/grafuri-orientate",
+    "label": "Grafuri orientate"
+   },
+   {
+    "to": "/invata/grafuri/reprezentarea-grafurilor",
+    "label": "Reprezentarea grafurilor"
+   },
+   {
+    "to": "/invata/grafuri",
+    "label": "Capitolul Grafuri"
+   }
+  ]
+ },
+ {
+  "slug": "grafuri-orientate",
+  "chapterSlug": "grafuri",
+  "title": "Grafuri orientate în Python: arce, grad interior și exterior, circuite",
+  "description": "Ce este un arc, cum calculezi gradul interior și gradul exterior, ce sunt drumurile și circuitele și ce proprietate au gradele.",
+  "intro": [
+   "Pe o stradă cu sens unic poți merge numai într-o direcție. Pe o rețea socială poți urmări pe cineva care nu te urmărește. La un turneu, fiecare meci are un învingător și un învins.",
+   "Legăturile au un sens, iar modelul potrivit este graful orientat."
+  ],
+  "sections": [
+   {
+    "title": "Definiția",
+    "paragraphs": [
+     "Un graf orientat, sau digraf, este o pereche G = (V, U). V este mulțimea finită și nevidă a nodurilor, iar U este o mulțime de perechi ordonate de noduri distincte, numite arce.",
+     "Arcul (x, y) pleacă din x și ajunge în y. Nodul x este extremitatea inițială, iar y este extremitatea finală. Arcele (x, y) și (y, x) sunt diferite și pot exista amândouă.",
+     "Spunem că y este succesor al lui x și că x este predecesor al lui y.",
+     "Un graf orientat cu n noduri are cel mult n · (n - 1) arce, câte unul pentru fiecare pereche ordonată."
+    ],
+    "figure": {
+     "src": "/images/lectii/graf-orientat.svg",
+     "alt": "Graf orientat cu nodurile 1-5 și arcele (1,2), (2,3), (3,1), (2,4), (4,2), (4,5).",
+     "caption": "Figura 1. Un graf orientat. Între 2 și 4 există arce în ambele sensuri.",
+     "width": 720,
+     "height": 340
+    }
+   },
+   {
+    "title": "Gradul exterior și gradul interior",
+    "paragraphs": [
+     "Gradul exterior d⁺(x) este numărul arcelor care pleacă din x. Gradul interior d⁻(x) este numărul arcelor care ajung în x.",
+     "La fiecare arc (x, y) mărim gradul exterior al lui x și gradul interior al lui y."
+    ],
+    "code": "n = 5\narce = [(1, 2), (2, 3), (3, 1), (2, 4), (4, 2), (4, 5)]\n\next = [0] * (n + 1)\nint_ = [0] * (n + 1)\nfor x, y in arce:\n    ext[x] += 1\n    int_[y] += 1\n\nfor x in range(1, n + 1):\n    print(x, \"exterior:\", ext[x], \"interior:\", int_[x])",
+    "output": "1 exterior: 1 interior: 1\n2 exterior: 2 interior: 2\n3 exterior: 1 interior: 1\n4 exterior: 2 interior: 1\n5 exterior: 0 interior: 1"
+   },
+   {
+    "title": "Sumele gradelor",
+    "paragraphs": [
+     "Suma gradelor exterioare este m, deoarece fiecare arc pleacă dintr-un singur nod. Suma gradelor interioare este tot m, deoarece fiecare arc ajunge într-un singur nod.",
+     "Observă diferența față de graful neorientat, unde suma gradelor este 2 · m."
+    ],
+    "code": "n = 5\narce = [(1, 2), (2, 3), (3, 1), (2, 4), (4, 2), (4, 5)]\next = [sum(1 for x, y in arce if x == k) for k in range(1, n + 1)]\ninter = [sum(1 for x, y in arce if y == k) for k in range(1, n + 1)]\nprint(ext, inter)\nprint(sum(ext) == sum(inter) == len(arce))",
+    "output": "[1, 2, 1, 2, 0] [1, 2, 1, 1, 1]\nTrue"
+   },
+   {
+    "title": "Greșeala de evitat: arcul citit în ambele sensuri",
+    "paragraphs": [
+     "Dacă tratăm arcul ca pe o muchie, pierdem sensul. Programul afirmă că din 5 se poate merge direct în 4, deși există numai arcul (4, 5)."
+    ],
+    "warning": "Rezultat greșit. Într-un graf orientat verifici numai (x, y) in arce.",
+    "code": "# PROGRAM GREȘIT\narce = [(1, 2), (2, 3), (3, 1), (2, 4), (4, 2), (4, 5)]\n\ndef exista_arc(x, y):\n    return (x, y) in arce or (y, x) in arce    # GREȘIT: ignoră sensul\n\nprint(exista_arc(4, 5), exista_arc(5, 4))",
+    "output": "True True"
+   },
+   {
+    "title": "Drumuri",
+    "paragraphs": [
+     "Un drum este o succesiune de noduri x1, x2, ..., xk în care există arc de la fiecare nod la următorul. Arcele se parcurg numai în sensul lor. Lungimea drumului este numărul arcelor, adică k - 1.",
+     "Drumul este elementar dacă toate nodurile sunt distincte și este simplu dacă toate arcele sunt distincte.",
+     "În figură, 1, 2, 4, 5 este un drum elementar de lungime 3. Succesiunea 5, 4, 2 nu este drum, deoarece lipsește arcul (5, 4)."
+    ],
+    "code": "arce = {(1, 2), (2, 3), (3, 1), (2, 4), (4, 2), (4, 5)}\n\ndef este_drum(d):\n    return all((d[i], d[i + 1]) in arce for i in range(len(d) - 1))\n\ndef elementar(d):\n    return este_drum(d) and len(set(d)) == len(d)\n\nfor d in ([1, 2, 4, 5], [5, 4, 2], [1, 2, 4, 2, 3]):\n    print(d, este_drum(d), elementar(d))",
+    "output": "[1, 2, 4, 5] True True\n[5, 4, 2] False False\n[1, 2, 4, 2, 3] True False"
+   },
+   {
+    "title": "Circuite",
+    "paragraphs": [
+     "Un circuit este un drum simplu, de lungime cel puțin 2, în care primul nod coincide cu ultimul. Este elementar dacă, în afară de capete, nodurile sunt distincte.",
+     "În figură, 1, 2, 3, 1 este un circuit elementar de lungime 3, iar 2, 4, 2 este un circuit elementar de lungime 2.",
+     "În graful neorientat simplu, cel mai scurt ciclu are lungimea 3. În cel orientat, un circuit poate avea lungimea 2, deoarece (2, 4) și (4, 2) sunt arce diferite."
+    ],
+    "code": "arce = {(1, 2), (2, 3), (3, 1), (2, 4), (4, 2), (4, 5)}\n\ndef circuit_elementar(d):\n    legaturi = all((d[i], d[i + 1]) in arce for i in range(len(d) - 1))\n    return len(d) >= 3 and d[0] == d[-1] and legaturi and len(set(d[:-1])) == len(d) - 1\n\nprint(circuit_elementar([1, 2, 3, 1]), circuit_elementar([2, 4, 2]))\nprint(circuit_elementar([1, 2, 4, 2, 3, 1]), circuit_elementar([1, 3, 2, 1]))",
+    "output": "True True\nFalse False"
+   },
+   {
+    "title": "Surse și destinații finale",
+    "paragraphs": [
+     "Un nod cu gradul interior 0 nu poate fi atins din alt nod. Un nod cu gradul exterior 0 nu are nicio ieșire.",
+     "De exemplu, dacă arcul (x, y) înseamnă „x trebuie făcut înaintea lui y”, activitățile cu gradul interior 0 pot începe imediat."
+    ],
+    "code": "inainte = [(\"algoritm\", \"program\"), (\"citire\", \"program\"), (\"program\", \"testare\"), (\"testare\", \"publicare\")]\nactivitati = sorted({a for arc in inainte for a in arc})\nau_conditii = {y for x, y in inainte}\nau_urmari = {x for x, y in inainte}\nprint(\"pot începe:\", [a for a in activitati if a not in au_conditii])\nprint(\"finale:\", [a for a in activitati if a not in au_urmari])",
+    "output": "pot începe: ['algoritm', 'citire']\nfinale: ['publicare']"
+   },
+   {
+    "title": "Graful transpus",
+    "paragraphs": [
+     "Graful transpus are aceleași noduri, iar sensul fiecărui arc este inversat. Gradele interior și exterior se schimbă între ele.",
+     "Dacă în graful inițial există drum de la x la y, în cel transpus există drum de la y la x. Vom folosi proprietatea la componentele tare conexe."
+    ],
+    "code": "arce = [(1, 2), (2, 3), (3, 1), (2, 4), (4, 2), (4, 5)]\nprint([(y, x) for x, y in arce])",
+    "output": "[(2, 1), (3, 2), (1, 3), (4, 2), (2, 4), (5, 4)]"
+   },
+   {
+    "title": "O problemă rezolvată: celebritatea",
+    "paragraphs": [
+     "Într-un grup, arcul (x, y) înseamnă „x îl cunoaște pe y”. O celebritate este cunoscută de toți ceilalți și nu cunoaște pe nimeni.",
+     "Tradus în grade: gradul interior este n - 1, iar gradul exterior este 0. Poate exista cel mult o celebritate: dacă ar fi două, a doua ar trebui să o cunoască pe prima."
+    ],
+    "code": "def celebritate(n, arce):\n    ext = [0] * (n + 1)\n    inter = [0] * (n + 1)\n    for x, y in arce:\n        ext[x] += 1\n        inter[y] += 1\n    for x in range(1, n + 1):\n        if inter[x] == n - 1 and ext[x] == 0:\n            return x\n    return None\n\nprint(celebritate(4, [(1, 3), (2, 3), (4, 3), (1, 2), (4, 1)]))\nprint(celebritate(3, [(1, 2), (2, 3), (3, 1)]))",
+    "output": "3\nNone"
+   },
+   {
+    "title": "Exemplu rezolvat: clasamentul unui turneu",
+    "paragraphs": [
+     "Fiecare echipă joacă o dată cu fiecare alta, fără egaluri. Arcul (x, y) înseamnă „x a învins-o pe y”. Un astfel de graf orientat se numește turneu.",
+     "Gradul exterior este numărul victoriilor, iar gradul interior numărul înfrângerilor. Pentru fiecare echipă, suma lor este n - 1."
+    ],
+    "code": "meciuri = [(\"A\", \"B\"), (\"C\", \"A\"), (\"A\", \"D\"), (\"B\", \"C\"), (\"B\", \"D\"), (\"C\", \"D\")]\nechipe = sorted({e for m in meciuri for e in m})\nvictorii = {e: 0 for e in echipe}\nfor castigator, _ in meciuri:\n    victorii[castigator] += 1\nprint(victorii)\nprint(sum(victorii.values()), len(echipe) * (len(echipe) - 1) // 2)",
+    "output": "{'A': 2, 'B': 2, 'C': 2, 'D': 0}\n6 6"
+   }
+  ],
+  "pitfalls": [
+   "Tratezi (x, y) și (y, x) ca pe același arc.",
+   "Inversezi gradul interior cu cel exterior. Exterior înseamnă că arcul iese.",
+   "Folosești formula 2 · m pentru suma gradelor exterioare.",
+   "Numești drum o succesiune care parcurge un arc în sens invers.",
+   "Crezi că un circuit are cel puțin 3 arce.",
+   "Numești variabila int și ascunzi funcția int. În exemplu am folosit int_."
+  ],
+  "exercises": [
+   {
+    "q": "Câte arce are cel mult un graf orientat cu 7 noduri?",
+    "a": "42"
+   },
+   {
+    "q": "Gradele exterioare sunt 2, 0, 3, 1. Cât este suma gradelor interioare?",
+    "a": "6"
+   },
+   {
+    "q": "Se poate ca gradele interioare să fie 1, 1, 2 și cele exterioare 2, 2, 1?",
+    "a": "Nu. Sumele sunt 4 și 5, dar trebuie să fie egale."
+   },
+   {
+    "q": "Câte grafuri orientate cu nodurile 1, 2, 3 există?",
+    "a": "64: sunt 6 arce posibile, iar fiecare există sau nu există."
+   },
+   {
+    "q": "Scrie o funcție care returnează nodurile cu gradul interior egal cu gradul exterior.",
+    "a": "def echilibrate(n, arce):\n    dif = [0] * (n + 1)\n    for x, y in arce:\n        dif[x] += 1\n        dif[y] -= 1\n    return [x for x in range(1, n + 1) if dif[x] == 0]"
+   },
+   {
+    "q": "Într-un turneu cu 5 echipe, fără egaluri, câte arce sunt?",
+    "a": "10"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Un graf neorientat poate fi transformat într-unul orientat?",
+    "a": "Da. Înlocuiești muchia [x, y] cu arcele (x, y) și (y, x)."
+   },
+   {
+    "q": "Lanțurile există și la grafurile orientate?",
+    "a": "Da. La un lanț nu ținem cont de sensul arcelor, iar la un drum ținem cont."
+   },
+   {
+    "q": "Ce notații mai întâlnesc?",
+    "a": "Gradul exterior se notează d⁺, iar gradul interior d⁻."
+   },
+   {
+    "q": "Un nod poate avea ambele grade 0?",
+    "a": "Da, atunci este izolat."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/grafuri/grafuri-neorientate",
+    "label": "Grafuri neorientate"
+   },
+   {
+    "to": "/invata/grafuri/reprezentarea-grafurilor",
+    "label": "Reprezentarea grafurilor"
+   },
+   {
+    "to": "/invata/grafuri",
+    "label": "Capitolul Grafuri"
+   }
+  ]
+ },
+ {
+  "slug": "reprezentarea-grafurilor",
+  "chapterSlug": "grafuri",
+  "title": "Reprezentarea grafurilor în Python: matrice și liste de adiacență",
+  "description": "Matricea de adiacență, listele de adiacență, listele de succesori și predecesori: cum le construiești, cum le alegi și cum treci de la una la alta.",
+  "intro": [
+   "Desenul unui graf este util pentru om, dar programul are nevoie de o structură de date. Aceeași problemă poate fi rezolvată repede sau încet, în funcție de structura aleasă.",
+   "Întrebările cele mai frecvente sunt două: „sunt x și y vecini?” și „care sunt vecinii lui x?”. Fiecare reprezentare răspunde mai bine la una dintre ele."
+  ],
+  "sections": [
+   {
+    "title": "Matricea de adiacență",
+    "paragraphs": [
+     "Matricea a are n linii și n coloane. Elementul a[i][j] este 1 dacă există muchia [i, j] și 0 în caz contrar.",
+     "Rezervăm n + 1 linii și n + 1 coloane, iar linia 0 și coloana 0 rămân nefolosite. Astfel, nodul i corespunde liniei i.",
+     "Pentru graful neorientat marcăm ambele poziții, a[x][y] și a[y][x]."
+    ],
+    "figure": {
+     "src": "/images/lectii/graf-reprezentari.svg",
+     "alt": "Graful cu muchiile [1,2], [1,3], [2,3], [3,4], matricea lui de adiacență și listele de adiacență.",
+     "caption": "Figura 1. Același graf, reprezentat în trei moduri.",
+     "width": 720,
+     "height": 380
+    },
+    "code": "n = 4\nmuchii = [(1, 2), (1, 3), (2, 3), (3, 4)]\n\na = [[0] * (n + 1) for _ in range(n + 1)]\nfor x, y in muchii:\n    a[x][y] = a[y][x] = 1\n\nfor i in range(1, n + 1):\n    print(*a[i][1:])",
+    "output": "0 1 1 0\n1 0 1 0\n1 1 0 1\n0 0 1 0"
+   },
+   {
+    "title": "Ce citim din matrice",
+    "paragraphs": [
+     "La un graf neorientat, matricea este simetrică față de diagonala principală, iar diagonala conține numai 0. Suma liniei i este gradul nodului i. Suma tuturor elementelor este 2 · m.",
+     "La un graf orientat marcăm numai a[x][y] pentru arcul (x, y). Matricea nu mai este neapărat simetrică. Suma liniei i este gradul exterior, iar suma coloanei i este gradul interior."
+    ],
+    "code": "n = 4\narce = [(1, 2), (2, 3), (3, 1), (3, 4)]\n\na = [[0] * (n + 1) for _ in range(n + 1)]\nfor x, y in arce:\n    a[x][y] = 1\n\nfor i in range(1, n + 1):\n    exterior = sum(a[i])\n    interior = sum(a[k][i] for k in range(1, n + 1))\n    print(i, exterior, interior)",
+    "output": "1 1 1\n2 1 1\n3 2 1\n4 0 1"
+   },
+   {
+    "title": "Greșeala de evitat: linii care sunt aceeași listă",
+    "paragraphs": [
+     "Expresia [[0] * n] * n pune de n ori aceeași listă în matrice. Când modificăm o linie, se schimbă toate."
+    ],
+    "warning": "Matrice greșită. Creează linii separate: [[0] * (n + 1) for _ in range(n + 1)].",
+    "code": "# PROGRAM GREȘIT\nn = 3\na = [[0] * (n + 1)] * (n + 1)    # GREȘIT: aceeași linie de n + 1 ori\na[1][2] = a[2][1] = 1\nfor i in range(1, n + 1):\n    print(*a[i][1:])",
+    "output": "1 1 0\n1 1 0\n1 1 0"
+   },
+   {
+    "title": "Listele de adiacență",
+    "paragraphs": [
+     "Pentru fiecare nod păstrăm lista vecinilor. În Python, vecini este o listă de liste, iar vecini[x] conține nodurile adiacente cu x.",
+     "Gradul nodului x este len(vecini[x]). Ordinea vecinilor depinde de ordinea muchiilor. Multe probleme cer vecinii în ordine crescătoare, deci sortăm listele la sfârșit."
+    ],
+    "code": "n = 4\nmuchii = [(3, 4), (1, 3), (2, 3), (1, 2)]\n\nvecini = [[] for _ in range(n + 1)]\nfor x, y in muchii:\n    vecini[x].append(y)\n    vecini[y].append(x)\n\nfor x in range(1, n + 1):\n    vecini[x].sort()\n    print(x, vecini[x], \"grad\", len(vecini[x]))",
+    "output": "1 [2, 3] grad 2\n2 [1, 3] grad 2\n3 [1, 2, 4] grad 3\n4 [3] grad 1"
+   },
+   {
+    "title": "Succesori și predecesori",
+    "paragraphs": [
+     "La un graf orientat păstrăm lista succesorilor fiecărui nod. Dacă avem nevoie și de arcele care intră, păstrăm separat lista predecesorilor.",
+     "Lista predecesorilor este lista succesorilor din graful transpus."
+    ],
+    "code": "n = 4\narce = [(1, 2), (2, 3), (3, 1), (3, 4)]\n\nsucc = [[] for _ in range(n + 1)]\npred = [[] for _ in range(n + 1)]\nfor x, y in arce:\n    succ[x].append(y)\n    pred[y].append(x)\n\nprint(\"succesori:\", succ[1:])\nprint(\"predecesori:\", pred[1:])",
+    "output": "succesori: [[2], [3], [1, 4], []]\npredecesori: [[3], [1], [2], [3]]"
+   },
+   {
+    "title": "Listele de muchii și de arce",
+    "paragraphs": [
+     "Lista muchiilor ocupă cel mai puțin spațiu și este forma în care citim graful. Este potrivită când prelucrăm toate muchiile, de exemplu când le sortăm după cost.",
+     "Nu este potrivită pentru aflarea repetată a vecinilor: de fiecare dată trebuie să parcurgem toate muchiile."
+    ]
+   },
+   {
+    "title": "Cum alegem",
+    "paragraphs": [
+     "Matricea ocupă un spațiu proporțional cu n², chiar dacă graful are puține muchii. Verificarea adiacenței este imediată, dar aflarea vecinilor cere parcurgerea unei linii întregi.",
+     "Listele de adiacență ocupă un spațiu proporțional cu n + m. Vecinii sunt disponibili direct, dar verificarea adiacenței cere o căutare în listă.",
+     "Pentru un graf cu 10 000 de noduri și 20 000 de muchii, matricea are 100 de milioane de elemente, iar listele au în total 40 000. Pentru grafuri mari cu puține muchii alegem listele. Pentru grafuri mici sau dense, matricea este comodă."
+    ],
+    "code": "n, m = 10_000, 20_000\nprint(\"matrice:\", n * n)\nprint(\"liste:\", 2 * m, \"vecini în\", n, \"liste\")",
+    "output": "matrice: 100000000\nliste: 40000 vecini în 10000 liste"
+   },
+   {
+    "title": "Trecerea de la o reprezentare la alta",
+    "paragraphs": [
+     "Din matrice obținem listele alegând coloanele cu 1. Din liste obținem muchiile luând numai perechile cu x < y, ca să nu apară de două ori.",
+     "Dacă facem drumul complet și revenim la aceleași muchii, conversiile sunt corecte pentru exemplul ales."
+    ],
+    "code": "def matrice(n, muchii):\n    a = [[0] * (n + 1) for _ in range(n + 1)]\n    for x, y in muchii:\n        a[x][y] = a[y][x] = 1\n    return a\n\ndef liste(a):\n    n = len(a) - 1\n    return [[j for j in range(1, n + 1) if a[i][j]] for i in range(n + 1)]\n\ndef lista_muchii(vecini):\n    return [(x, y) for x in range(1, len(vecini)) for y in vecini[x] if x < y]\n\nmuchii = [(1, 2), (1, 3), (2, 3), (3, 4)]\nv = liste(matrice(4, muchii))\nprint(v[1:])\nprint(lista_muchii(v) == muchii)",
+    "output": "[[2, 3], [1, 3], [1, 2, 4], [3]]\nTrue"
+   },
+   {
+    "title": "Dicționare și mulțimi",
+    "paragraphs": [
+     "Dacă nodurile au nume, folosim un dicționar. Dacă vecinii sunt păstrați într-o mulțime, verificarea adiacenței este, în medie, imediată, iar vecinii comuni se obțin prin intersecție.",
+     "Mulțimile nu garantează o ordine, de aceea sortăm la afișare. Un nod izolat trebuie adăugat separat, deoarece nu apare în muchii."
+    ],
+    "code": "drumuri = [(\"Cluj\", \"Turda\"), (\"Cluj\", \"Dej\"), (\"Turda\", \"Alba\"), (\"Dej\", \"Bistrița\"), (\"Cluj\", \"Bistrița\")]\nvecini = {}\nfor x, y in drumuri:\n    vecini.setdefault(x, set()).add(y)\n    vecini.setdefault(y, set()).add(x)\nvecini.setdefault(\"Sulina\", set())\n\nprint(sorted(vecini[\"Cluj\"]))\nprint(\"Turda\" in vecini[\"Dej\"], len(vecini[\"Sulina\"]))\nprint(vecini[\"Cluj\"] & vecini[\"Dej\"])",
+    "output": "['Bistrița', 'Dej', 'Turda']\nFalse 0\n{'Bistrița'}"
+   },
+   {
+    "title": "O problemă rezolvată: verificarea unei matrice",
+    "paragraphs": [
+     "O matrice pătratică poate fi matricea de adiacență a unui graf neorientat simplu dacă îndeplinește trei condiții: are numai valori 0 și 1, are 0 pe diagonala principală și este simetrică.",
+     "Aici matricea este dată fără linia și coloana 0."
+    ],
+    "code": "def valida(a):\n    n = len(a)\n    for i in range(n):\n        if len(a[i]) != n or a[i][i] != 0:\n            return False\n        for j in range(n):\n            if a[i][j] not in (0, 1) or a[i][j] != a[j][i]:\n                return False\n    return True\n\nprint(valida([[0, 1, 0], [1, 0, 1], [0, 1, 0]]))\nprint(valida([[0, 1, 0], [0, 0, 1], [0, 1, 0]]))\nprint(valida([[1, 0], [0, 0]]))",
+    "output": "True\nFalse\nFalse"
+   },
+   {
+    "title": "Exemplu rezolvat: câte elemente de 1?",
+    "paragraphs": [
+     "Un graf neorientat cu 6 noduri are 8 muchii. Matricea lui are 36 de elemente. Fiecare muchie produce două valori de 1, deci sunt 16 de 1 și 20 de 0.",
+     "Pentru un graf orientat cu 6 noduri și 8 arce ar fi 8 de 1 și 28 de 0."
+    ],
+    "code": "n, m = 6, 8\nprint(2 * m, n * n - 2 * m)\nprint(m, n * n - m)",
+    "output": "16 20\n8 28"
+   }
+  ],
+  "pitfalls": [
+   "Construiești matricea cu [[0] * n] * n.",
+   "Marchezi un singur element la un graf neorientat.",
+   "Marchezi ambele elemente la un graf orientat.",
+   "Uiți linia și coloana 0 când calculezi dimensiunea sau când afișezi.",
+   "Folosești matricea pentru un graf cu zeci de mii de noduri.",
+   "Adaugi aceeași muchie de două ori în listele de adiacență. Matricea ascunde repetarea, listele nu."
+  ],
+  "exercises": [
+   {
+    "q": "Câte valori de 1 are matricea unui graf neorientat cu 15 muchii?",
+    "a": "30"
+   },
+   {
+    "q": "Listele succesorilor sunt 1: 2, 3; 2: 3; 3: 1. Care sunt predecesorii lui 3?",
+    "a": "1 și 2"
+   },
+   {
+    "q": "Ce reprezintă suma coloanei 4 la un graf orientat?",
+    "a": "Gradul interior al nodului 4."
+   },
+   {
+    "q": "Scrie o funcție care returnează matricea grafului complementar, având 1 exact acolo unde lipsesc muchii între noduri diferite. Matricea este dată fără linia 0.",
+    "a": "def complementar(a):\n    n = len(a)\n    return [[1 if i != j and a[i][j] == 0 else 0 for j in range(n)] for i in range(n)]"
+   },
+   {
+    "q": "Ce reprezentare alegi pentru un graf cu 50 de noduri, dacă verifici des adiacența?",
+    "a": "Matricea de adiacență: are numai 2500 de elemente, iar verificarea este imediată."
+   },
+   {
+    "q": "Câte elemente au în total listele de adiacență ale unui graf neorientat cu 12 muchii?",
+    "a": "24"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Pot folosi numpy pentru matrice?",
+    "a": "Da, dar listele de liste sunt suficiente și sunt acceptate peste tot."
+   },
+   {
+    "q": "Cum reprezint costurile muchiilor?",
+    "a": "În matrice pui costul în loc de 1. În liste păstrezi perechi de forma (vecin, cost)."
+   },
+   {
+    "q": "Trebuie sortate listele de adiacență?",
+    "a": "Numai dacă problema cere o ordine. La parcurgeri, ordinea vecinilor influențează ordinea vizitării."
+   },
+   {
+    "q": "De ce nu numerotăm de la 0?",
+    "a": "Se poate. Păstrează aceeași convenție în tot programul."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/grafuri/grafuri-neorientate",
+    "label": "Grafuri neorientate"
+   },
+   {
+    "to": "/invata/grafuri/grafuri-orientate",
+    "label": "Grafuri orientate"
+   },
+   {
+    "to": "/invata/matrice/creare-si-parcurgere-matrice",
+    "label": "Matrice ca liste de liste"
+   }
+  ]
+ },
+ {
+  "slug": "lanturi-cicluri-subgraf-graf-partial",
+  "chapterSlug": "grafuri",
+  "title": "Lanțuri și cicluri, subgraf și graf parțial în Python",
+  "description": "Diferența dintre lanț simplu și elementar, când avem un ciclu, ce este un subgraf și ce este un graf parțial, cu programe de verificare.",
+  "intro": [
+   "Dacă nu există drum direct între două orașe, mergem prin altele. Succesiunea orașelor prin care trecem formează un lanț. Dacă ne întoarcem de unde am plecat, fără să repetăm drumurile, avem un ciclu.",
+   "Uneori ne interesează numai o parte a hărții: câteva orașe sau câteva drumuri. Cele două feluri de a păstra o parte se numesc subgraf și graf parțial și sunt des confundate."
+  ],
+  "sections": [
+   {
+    "title": "Lanțul",
+    "paragraphs": [
+     "Într-un graf neorientat, un lanț este o succesiune de noduri x1, x2, ..., xk în care oricare două noduri consecutive sunt adiacente.",
+     "Lungimea lanțului este numărul muchiilor parcurse, adică k - 1, nu numărul nodurilor. Dacă o muchie este parcursă de două ori, se numără de două ori.",
+     "Pentru verificare căutăm fiecare pereche consecutivă în mulțimea muchiilor. Păstrăm muchiile în ambele ordini."
+    ],
+    "figure": {
+     "src": "/images/lectii/lant-ciclu.svg",
+     "alt": "Graf cu nodurile 1-5: triunghiurile 1,2,3 și 3,4,5 au nodul comun 3.",
+     "caption": "Figura 1. Graful folosit în lecție. Verde: lanțul elementar 1, 3, 4, 5.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "muchii = [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]\nE = set(muchii) | {(y, x) for x, y in muchii}\n\ndef este_lant(l):\n    return all((l[i], l[i + 1]) in E for i in range(len(l) - 1))\n\nprint(este_lant([1, 3, 4, 5]), \"lungime\", len([1, 3, 4, 5]) - 1)\nprint(este_lant([1, 4, 5]))",
+    "output": "True lungime 3\nFalse"
+   },
+   {
+    "title": "Lanț simplu și lanț elementar",
+    "paragraphs": [
+     "Un lanț este elementar dacă toate nodurile sunt distincte. Este simplu dacă toate muchiile sunt distincte.",
+     "Orice lanț elementar este și simplu: dacă o muchie s-ar repeta, s-ar repeta și capetele ei. Invers nu este adevărat. Lanțul 1, 2, 3, 4, 5, 3 este simplu, dar trece de două ori prin 3.",
+     "Pentru a compara muchiile, le scriem cu capătul mai mic pe prima poziție."
+    ],
+    "code": "muchii = [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]\nE = set(muchii) | {(y, x) for x, y in muchii}\n\ndef tip(l):\n    if not all((l[i], l[i + 1]) in E for i in range(len(l) - 1)):\n        return \"nu este lanț\"\n    if len(set(l)) == len(l):\n        return \"elementar și simplu\"\n    folosite = [tuple(sorted(l[i:i + 2])) for i in range(len(l) - 1)]\n    if len(set(folosite)) == len(folosite):\n        return \"simplu, neelementar\"\n    return \"nici simplu, nici elementar\"\n\nfor l in ([1, 2, 3, 4], [1, 2, 3, 4, 5, 3], [1, 2, 3, 2], [2, 4]):\n    print(l, tip(l))",
+    "output": "[1, 2, 3, 4] elementar și simplu\n[1, 2, 3, 4, 5, 3] simplu, neelementar\n[1, 2, 3, 2] nici simplu, nici elementar\n[2, 4] nu este lanț"
+   },
+   {
+    "title": "Ciclul",
+    "paragraphs": [
+     "Un ciclu este un lanț simplu, cu cel puțin o muchie, în care primul nod coincide cu ultimul. Este elementar dacă, în afară de primul și ultimul, nodurile sunt distincte două câte două.",
+     "Într-un graf simplu, un ciclu elementar are cel puțin 3 muchii.",
+     "Ciclul 1, 2, 3, 1 este elementar. Ciclul 1, 2, 3, 4, 5, 3, 1 nu este elementar, deoarece nodul 3 apare de două ori în interior."
+    ],
+    "code": "muchii = [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]\nE = set(muchii) | {(y, x) for x, y in muchii}\n\ndef este_ciclu(l):\n    if len(l) < 4 or l[0] != l[-1]:\n        return False\n    if not all((l[i], l[i + 1]) in E for i in range(len(l) - 1)):\n        return False\n    folosite = {tuple(sorted(l[i:i + 2])) for i in range(len(l) - 1)}\n    return len(folosite) == len(l) - 1\n\ndef ciclu_elementar(l):\n    return este_ciclu(l) and len(set(l[:-1])) == len(l) - 1\n\nfor l in ([1, 2, 3, 1], [1, 2, 3, 4, 5, 3, 1], [1, 2, 1]):\n    print(l, este_ciclu(l), ciclu_elementar(l))",
+    "output": "[1, 2, 3, 1] True True\n[1, 2, 3, 4, 5, 3, 1] True False\n[1, 2, 1] False False"
+   },
+   {
+    "title": "Greșeala de evitat: dus-întors pe aceeași muchie",
+    "paragraphs": [
+     "Succesiunea 1, 2, 1 începe și se termină în același nod, dar folosește aceeași muchie de două ori. Nu este ciclu.",
+     "O verificare care compară numai capetele ar accepta orice muchie drept ciclu."
+    ],
+    "warning": "Rezultat greșit. Verifică și că muchiile sunt distincte.",
+    "code": "# PROGRAM GREȘIT\nE = {(1, 2), (2, 1), (2, 3), (3, 2)}\n\ndef este_ciclu(l):\n    legaturi = all((l[i], l[i + 1]) in E for i in range(len(l) - 1))\n    return l[0] == l[-1] and legaturi    # GREȘIT: muchiile pot fi repetate\n\nprint(este_ciclu([1, 2, 1]))",
+    "output": "True"
+   },
+   {
+    "title": "Toate lanțurile elementare dintre două noduri",
+    "paragraphs": [
+     "Le generăm cu backtracking: extindem lanțul cu un vecin care nu se află deja în el.",
+     "Lista vecinilor este sortată, deci lanțurile apar în ordine lexicografică."
+    ],
+    "code": "muchii = [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]\nvecini = [[] for _ in range(6)]\nfor x, y in muchii:\n    vecini[x].append(y)\n    vecini[y].append(x)\nfor v in vecini:\n    v.sort()\n\ndef lanturi(l, final):\n    if l[-1] == final:\n        print(*l)\n        return\n    for y in vecini[l[-1]]:\n        if y not in l:\n            l.append(y)\n            lanturi(l, final)\n            l.pop()\n\nlanturi([1], 5)",
+    "output": "1 2 3 4 5\n1 2 3 5\n1 3 4 5\n1 3 5"
+   },
+   {
+    "title": "Subgraful",
+    "paragraphs": [
+     "Un subgraf se obține alegând o submulțime nevidă de noduri și păstrând toate muchiile grafului inițial care au ambele capete printre nodurile alese.",
+     "Altfel spus, eliminăm noduri, iar odată cu ele dispar muchiile incidente cu ele. Alte muchii nu avem voie să eliminăm.",
+     "Muchiile subgrafului sunt determinate complet de nodurile alese."
+    ],
+    "code": "def subgraf(muchii, noduri):\n    return [(x, y) for x, y in muchii if x in noduri and y in noduri]\n\nmuchii = [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]\nprint(subgraf(muchii, {1, 2, 3}))\nprint(subgraf(muchii, {1, 2, 4, 5}))",
+    "output": "[(1, 2), (1, 3), (2, 3)]\n[(1, 2), (4, 5)]"
+   },
+   {
+    "title": "Graful parțial",
+    "paragraphs": [
+     "Un graf parțial are toate nodurile grafului inițial și numai o parte dintre muchii. Eliminăm muchii, dar niciun nod.",
+     "Graful inițial este și subgraf, și graf parțial al lui însuși: în ambele cazuri putem alege să nu eliminăm nimic.",
+     "Figura 2 compară cele două noțiuni."
+    ],
+    "figure": {
+     "src": "/images/lectii/subgraf-graf-partial.svg",
+     "alt": "Trei desene: graful inițial, subgraful fără nodul 5 și graful parțial fără muchiile [1,3] și [4,5].",
+     "caption": "Figura 2. Subgraf: dispare un nod cu muchiile lui. Graf parțial: dispar numai muchii.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def este_graf_partial(n, muchii, n1, muchii1):\n    E = {frozenset(m) for m in muchii}\n    return n1 == n and all(frozenset(m) in E for m in muchii1)\n\nmuchii = [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]\nprint(este_graf_partial(5, muchii, 5, [(2, 1), (3, 4)]))\nprint(este_graf_partial(5, muchii, 5, [(1, 5)]))\nprint(este_graf_partial(5, muchii, 4, [(1, 2)]))",
+    "output": "True\nFalse\nFalse"
+   },
+   {
+    "title": "Câte sunt?",
+    "paragraphs": [
+     "Numărul grafurilor parțiale este 2 la puterea m: fiecare muchie rămâne sau dispare.",
+     "Numărul subgrafurilor este 2 la puterea n, minus 1: fiecare nod rămâne sau dispare, dar mulțimea nodurilor nu poate fi vidă.",
+     "Programul le generează pentru graful lecției și confirmă formulele."
+    ],
+    "code": "from itertools import combinations\n\nn = 5\nmuchii = [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]\npartiale = sum(1 for k in range(len(muchii) + 1) for _ in combinations(muchii, k))\nsubgrafuri = sum(1 for k in range(1, n + 1) for _ in combinations(range(1, n + 1), k))\nprint(partiale, 2 ** len(muchii))\nprint(subgrafuri, 2 ** n - 1)",
+    "output": "64 64\n31 31"
+   },
+   {
+    "title": "O problemă rezolvată: triunghiurile",
+    "paragraphs": [
+     "Căutăm toate ciclurile elementare de lungime 3. Pentru fiecare muchie (x, y) cu x < y căutăm vecinii comuni z mai mari decât y.",
+     "Condiția x < y < z garantează că fiecare triunghi apare o singură dată."
+    ],
+    "code": "def triunghiuri(n, muchii):\n    v = [set() for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].add(y)\n        v[y].add(x)\n    return [(x, y, z) for x in range(1, n + 1) for y in sorted(v[x]) if y > x\n            for z in sorted(v[x] & v[y]) if z > y]\n\nprint(triunghiuri(5, [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]))\nprint(triunghiuri(4, [(1, 2), (2, 3), (3, 4), (4, 1)]))",
+    "output": "[(1, 2, 3), (3, 4, 5)]\n[]"
+   },
+   {
+    "title": "Exemplu rezolvat: subgraf sau graf parțial?",
+    "paragraphs": [
+     "Graful are nodurile 1, 2, 3, 4 și muchiile [1, 2], [2, 3], [3, 4], [1, 4].",
+     "Nodurile 1, 2, 3 cu muchiile [1, 2], [2, 3] formează un subgraf: sunt toate muchiile dintre cele trei noduri.",
+     "Nodurile 1, 2, 3, 4 cu muchiile [1, 2], [3, 4] formează un graf parțial, nu un subgraf.",
+     "Nodurile 1, 2, 3 cu muchia [1, 2] nu formează nici subgraf, deoarece lipsește [2, 3], nici graf parțial, deoarece lipsește nodul 4. Este un subgraf al unui graf parțial."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Calculezi lungimea lanțului ca număr de noduri.",
+   "Numești elementar un lanț în care numai muchiile sunt distincte.",
+   "Consideri 1, 2, 1 un ciclu.",
+   "Elimini noduri și îl numești graf parțial.",
+   "Omiți dintr-un subgraf o muchie care are ambele capete păstrate.",
+   "Uiți că ultimul nod al ciclului îl repetă pe primul."
+  ],
+  "exercises": [
+   {
+    "q": "Care este lungimea lanțului 4, 2, 5, 1, 3?",
+    "a": "4"
+   },
+   {
+    "q": "Câte grafuri parțiale are un graf cu 5 muchii?",
+    "a": "32"
+   },
+   {
+    "q": "Câte subgrafuri are un graf cu 6 noduri?",
+    "a": "63"
+   },
+   {
+    "q": "În graful complet cu 4 noduri, câte cicluri elementare de lungime 3 sunt?",
+    "a": "4, câte unul pentru fiecare alegere de 3 noduri. Nu numărăm separat punctul de plecare sau sensul."
+   },
+   {
+    "q": "Scrie o funcție care returnează toate muchiile rămase după eliminarea nodului x.",
+    "a": "def fara_nod(muchii, x):\n    return [(a, b) for a, b in muchii if a != x and b != x]"
+   },
+   {
+    "q": "Un graf are 6 noduri și 9 muchii. Eliminăm un nod cu gradul 4. Câte muchii are subgraful obținut?",
+    "a": "5"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Un singur nod este lanț?",
+    "a": "Da, de lungime 0. Unele enunțuri cer cel puțin o muchie, deci citește definiția din problemă."
+   },
+   {
+    "q": "Care este corespondentul la grafurile orientate?",
+    "a": "Lanțului îi corespunde drumul, iar ciclului îi corespunde circuitul. Noțiunile de subgraf și graf parțial se definesc la fel, cu arce."
+   },
+   {
+    "q": "Subgraful poate avea noduri izolate?",
+    "a": "Da. Dacă dispar vecinii unui nod, acesta rămâne izolat."
+   },
+   {
+    "q": "De ce definiția subgrafului diferă în alte cărți?",
+    "a": "În engleză, subgraph permite adesea eliminarea oricăror muchii, iar noțiunea de aici se numește induced subgraph. La școală folosim definiția din lecție."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/grafuri/grafuri-neorientate",
+    "label": "Grafuri neorientate"
+   },
+   {
+    "to": "/invata/grafuri/tipuri-de-grafuri",
+    "label": "Tipuri de grafuri"
+   },
+   {
+    "to": "/invata/backtracking-programare-dinamica/metoda-backtracking",
+    "label": "Metoda Backtracking"
+   }
+  ]
+ },
+ {
+  "slug": "tipuri-de-grafuri",
+  "chapterSlug": "grafuri",
+  "title": "Tipuri de grafuri în Python: complet, bipartit, conex, eulerian, hamiltonian",
+  "description": "Cum recunoști un graf complet, regulat, bipartit, conex, tare conex, ponderat, hamiltonian sau eulerian, cu condiții și programe scurte.",
+  "intro": [
+   "Unele grafuri au proprietăți care simplifică problemele. Dacă știm că graful este conex, orice nod poate fi atins. Dacă toate gradele sunt pare, îl putem uneori desena fără să ridicăm creionul.",
+   "Lecția prezintă tipurile întâlnite cel mai des. Algoritmii mai rapizi urmează în capitolul următor."
+  ],
+  "sections": [
+   {
+    "title": "Graful complet",
+    "paragraphs": [
+     "Un graf neorientat este complet dacă oricare două noduri distincte sunt adiacente. Graful complet cu n noduri se notează Kn și are n · (n - 1) / 2 muchii. Fiecare nod are gradul n - 1.",
+     "Exemplu: la o întâlnire, fiecare dă mâna cu fiecare. Pentru 10 persoane sunt 45 de strângeri de mână.",
+     "Pentru un graf simplu este suficient să verificăm numărul muchiilor."
+    ],
+    "figure": {
+     "src": "/images/lectii/tipuri-grafuri.svg",
+     "alt": "Patru desene: graful complet K4, un graf bipartit, un graf cu două componente conexe și un ciclu cu 5 noduri.",
+     "caption": "Figura 1. Graf complet, bipartit, neconex și regulat.",
+     "width": 720,
+     "height": 450
+    },
+    "code": "def complet(n, muchii):\n    return len(muchii) == n * (n - 1) // 2\n\nprint(complet(4, [(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]))\nprint(complet(4, [(1, 2), (2, 3), (3, 4), (4, 1)]))",
+    "output": "True\nFalse"
+   },
+   {
+    "title": "Graful regulat și graful bipartit",
+    "paragraphs": [
+     "Un graf este regulat dacă toate nodurile au același grad. Orice graf complet este regulat, dar un ciclu cu 5 noduri este regulat fără să fie complet.",
+     "Un graf este bipartit dacă nodurile pot fi împărțite în două mulțimi nevide și disjuncte A și B, astfel încât fiecare muchie să aibă un capăt în A și celălalt în B. Este bipartit complet dacă fiecare nod din A este adiacent cu fiecare nod din B.",
+     "Verificarea unei împărțiri date este simplă. O împărțire poate fi și căutată: încercăm toate variantele, dar numai pentru grafuri mici."
+    ],
+    "code": "def regulat(n, muchii):\n    grad = [0] * (n + 1)\n    for x, y in muchii:\n        grad[x] += 1\n        grad[y] += 1\n    return len(set(grad[1:])) == 1\n\ndef bipartit(n, muchii):\n    for masca in range(1, 2 ** n - 1):\n        in_a = [False] + [masca >> i & 1 == 1 for i in range(n)]\n        if all(in_a[x] != in_a[y] for x, y in muchii):\n            return [i for i in range(1, n + 1) if in_a[i]], [i for i in range(1, n + 1) if not in_a[i]]\n    return None\n\nciclu5 = [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1)]\nciclu4 = [(1, 2), (2, 3), (3, 4), (4, 1)]\nprint(regulat(5, ciclu5), bipartit(5, ciclu5))\nprint(regulat(4, ciclu4), bipartit(4, ciclu4))",
+    "output": "True None\nTrue ([1, 3], [2, 4])"
+   },
+   {
+    "title": "Graful conex",
+    "paragraphs": [
+     "Un graf neorientat este conex dacă între oricare două noduri distincte există cel puțin un lanț. Graful cu un singur nod este conex.",
+     "Pornim dintr-un nod și adăugăm vecini cât timp mai găsim noduri noi. Graful este conex dacă ajungem în toate nodurile.",
+     "Un graf conex cu n noduri are cel puțin n - 1 muchii. Condiția este necesară, dar nu suficientă."
+    ],
+    "code": "def atinse(n, legaturi, start):\n    v = [[] for _ in range(n + 1)]\n    for x, y in legaturi:\n        v[x].append(y)\n    gasite = {start}\n    de_vizitat = [start]\n    while de_vizitat:\n        x = de_vizitat.pop()\n        for y in v[x]:\n            if y not in gasite:\n                gasite.add(y)\n                de_vizitat.append(y)\n    return gasite\n\ndef conex(n, muchii):\n    ambele = muchii + [(y, x) for x, y in muchii]\n    return len(atinse(n, ambele, 1)) == n\n\nprint(conex(4, [(1, 2), (2, 3), (3, 4)]))\nprint(conex(5, [(1, 2), (2, 3), (3, 1), (4, 5)]))",
+    "output": "True\nFalse"
+   },
+   {
+    "title": "Greșeala de evitat: numai numărul muchiilor",
+    "paragraphs": [
+     "Un graf cu cel puțin n - 1 muchii nu este neapărat conex. Contraexemplul are 5 noduri și 4 muchii: un triunghi și o muchie separată."
+    ],
+    "warning": "Rezultat greșit: din nodul 1 nu putem ajunge în 4. Verifică nodurile atinse.",
+    "code": "# PROGRAM GREȘIT\ndef conex(n, muchii):\n    return len(muchii) >= n - 1    # GREȘIT: condiție necesară, nu suficientă\n\nprint(conex(5, [(1, 2), (2, 3), (3, 1), (4, 5)]))",
+    "output": "True"
+   },
+   {
+    "title": "Graful tare conex",
+    "paragraphs": [
+     "Un graf orientat este tare conex dacă, pentru oricare două noduri distincte x și y, există drum de la x la y și drum de la y la x.",
+     "Este suficient să verificăm un singur nod: din 1 se ajunge în toate și din toate se ajunge în 1. Atunci, de la x la y mergem prin 1.",
+     "A doua condiție se verifică în graful transpus, pornind tot din 1."
+    ],
+    "code": "def atinse(n, arce, start):\n    gasite = {start}\n    schimbat = True\n    while schimbat:\n        schimbat = False\n        for x, y in arce:\n            if x in gasite and y not in gasite:\n                gasite.add(y)\n                schimbat = True\n    return gasite\n\ndef tare_conex(n, arce):\n    transpus = [(y, x) for x, y in arce]\n    return len(atinse(n, arce, 1)) == n and len(atinse(n, transpus, 1)) == n\n\nprint(tare_conex(3, [(1, 2), (2, 3), (3, 1)]))\nprint(tare_conex(3, [(1, 2), (2, 3), (1, 3)]))",
+    "output": "True\nFalse"
+   },
+   {
+    "title": "Graful ponderat",
+    "paragraphs": [
+     "Într-un graf ponderat, fiecare muchie sau arc are un cost: distanță, timp, preț. Costul unui lanț este suma costurilor muchiilor lui.",
+     "Lanțul cu cele mai puține muchii nu este neapărat cel mai ieftin. În exemplu, legătura directă costă 10, iar ocolul prin 2 costă 7."
+    ],
+    "code": "cost = {(1, 2): 3, (2, 3): 4, (1, 3): 10}\n\ndef cost_lant(l):\n    total = 0\n    for x, y in zip(l, l[1:]):\n        total += cost[min(x, y), max(x, y)]\n    return total\n\nprint(cost_lant([1, 3]), cost_lant([1, 2, 3]))",
+    "output": "10 7"
+   },
+   {
+    "title": "Graful hamiltonian",
+    "paragraphs": [
+     "Un ciclu hamiltonian este un ciclu elementar care trece prin toate nodurile grafului. Un graf care conține un astfel de ciclu se numește hamiltonian.",
+     "Nu se cunoaște o metodă rapidă pentru cazul general. Folosim backtracking: fixăm nodul 1 și adăugăm vecini nevizitați. La final verificăm muchia de întoarcere.",
+     "Condiție suficientă, teorema lui Dirac: dacă un graf simplu are n noduri, n este cel puțin 3 și fiecare nod are gradul cel puțin n / 2, graful este hamiltonian. Condiția nu este necesară: un ciclu cu 6 noduri este hamiltonian, deși toate gradele sunt 2."
+    ],
+    "code": "def ciclu_hamiltonian(n, muchii):\n    if n < 3:\n        return None\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    l = [1]\n\n    def back():\n        if len(l) == n:\n            return 1 in v[l[-1]]\n        for y in v[l[-1]]:\n            if y not in l:\n                l.append(y)\n                if back():\n                    return True\n                l.pop()\n        return False\n\n    return l + [1] if back() else None\n\nprint(ciclu_hamiltonian(5, [(1, 2), (1, 3), (2, 4), (3, 4), (3, 5), (4, 5)]))\nprint(ciclu_hamiltonian(4, [(1, 2), (1, 3), (1, 4)]))",
+    "output": "[1, 2, 4, 5, 3, 1]\nNone"
+   },
+   {
+    "title": "Graful eulerian",
+    "paragraphs": [
+     "Un ciclu eulerian conține fiecare muchie a grafului exact o dată. Poate trece de mai multe ori prin același nod. Un graf care conține un astfel de ciclu se numește eulerian.",
+     "Teoremă: un graf fără noduri izolate, cu cel puțin o muchie, este eulerian dacă și numai dacă este conex și toate gradele sunt pare.",
+     "Condiția este ușor de verificat. Construirea ciclului urmează în capitolul de algoritmi.",
+     "Problema a pornit de la cele șapte poduri din Königsberg, studiate de Euler în 1736. Acolo, toate cele patru zone aveau un număr impar de poduri, deci plimbarea cerută era imposibilă."
+    ],
+    "figure": {
+     "src": "/images/lectii/eulerian-hamiltonian.svg",
+     "alt": "Stânga: două triunghiuri cu nodul comun 3, graf eulerian și nehamiltonian. Dreapta: pătratul 1,2,3,4 cu diagonala [1,3], graf hamiltonian și neeulerian.",
+     "caption": "Figura 2. Cele două proprietăți sunt independente.",
+     "width": 720,
+     "height": 340
+    },
+    "code": "def eulerian(n, muchii):\n    v = [[] for _ in range(n + 1)]\n    for x, y in muchii:\n        v[x].append(y)\n        v[y].append(x)\n    if n < 3 or any(len(v[x]) == 0 or len(v[x]) % 2 == 1 for x in range(1, n + 1)):\n        return False\n    gasite = {1}\n    de_vizitat = [1]\n    while de_vizitat:\n        for y in v[de_vizitat.pop()]:\n            if y not in gasite:\n                gasite.add(y)\n                de_vizitat.append(y)\n    return len(gasite) == n\n\nprint(eulerian(5, [(1, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 5)]))\nprint(eulerian(4, [(1, 2), (2, 3), (3, 4), (4, 1), (1, 3)]))\nprint(eulerian(6, [(1, 2), (2, 3), (3, 1), (4, 5), (5, 6), (6, 4)]))",
+    "output": "True\nFalse\nFalse"
+   },
+   {
+    "title": "Eulerian și hamiltonian: nu le confunda",
+    "paragraphs": [
+     "Eulerian înseamnă toate muchiile, fiecare o dată. Hamiltonian înseamnă toate nodurile, fiecare o dată.",
+     "Două triunghiuri cu un nod comun formează un graf eulerian, dar nehamiltonian: orice ciclu prin toate nodurile ar trece de două ori prin nodul comun.",
+     "Un pătrat cu o diagonală este hamiltonian, dar nu eulerian, deoarece două noduri au gradul 3. Triunghiul este și eulerian, și hamiltonian."
+    ]
+   },
+   {
+    "title": "Exemplu rezolvat: ce fel de graf este K5?",
+    "paragraphs": [
+     "Graful complet cu 5 noduri are 10 muchii și toate gradele 4. Este regulat și conex.",
+     "Este eulerian, deoarece este conex și toate gradele sunt pare. Este hamiltonian, de exemplu prin ciclul 1, 2, 3, 4, 5, 1.",
+     "În general, pentru n cel puțin 3, Kn este hamiltonian întotdeauna, dar este eulerian numai când n este impar."
+    ],
+    "code": "for n in range(3, 9):\n    grad = n - 1\n    print(f\"K{n}: grad {grad}, eulerian: {grad % 2 == 0}\")",
+    "output": "K3: grad 2, eulerian: True\nK4: grad 3, eulerian: False\nK5: grad 4, eulerian: True\nK6: grad 5, eulerian: False\nK7: grad 6, eulerian: True\nK8: grad 7, eulerian: False"
+   }
+  ],
+  "pitfalls": [
+   "Confunzi ciclul eulerian cu cel hamiltonian.",
+   "Verifici numai gradele pare și uiți conexitatea.",
+   "Crezi că n - 1 muchii garantează conexitatea.",
+   "Folosești noțiunea de tare conex la un graf neorientat.",
+   "Consideri teorema lui Dirac o condiție necesară.",
+   "Alegi lanțul cu cele mai puține muchii când se cere costul minim."
+  ],
+  "exercises": [
+   {
+    "q": "Câte muchii are K12?",
+    "a": "66"
+   },
+   {
+    "q": "Câte muchii are un graf bipartit complet cu mulțimi de 3 și 5 noduri?",
+    "a": "15"
+   },
+   {
+    "q": "Un graf conex are gradele 2, 2, 4, 2, 2. Este eulerian?",
+    "a": "Da. Este conex și toate gradele sunt pare."
+   },
+   {
+    "q": "Un graf cu 7 noduri are toate gradele cel puțin 4. Este hamiltonian?",
+    "a": "Da, prin teorema lui Dirac: 4 este mai mare decât 7 / 2."
+   },
+   {
+    "q": "Câte muchii trebuie adăugate cel puțin unui ciclu cu 4 noduri pentru a obține K4?",
+    "a": "2, cele două diagonale."
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă un graf este bipartit pentru mulțimile date A și B, care conțin împreună toate nodurile.",
+    "a": "def verifica(muchii, A, B):\n    if not A or not B or set(A) & set(B):\n        return False\n    return all((x in A and y in B) or (x in B and y in A) for x, y in muchii)"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Graful cu un singur nod este conex?",
+    "a": "Da. Nu există două noduri distincte între care să lipsească lanțul."
+   },
+   {
+    "q": "Ce este graful orientat complet?",
+    "a": "În manuale, un graf orientat în care între oricare două noduri distincte există cel puțin un arc. Pot fi mai multe asemenea grafuri cu același n."
+   },
+   {
+    "q": "De ce este greu de găsit un ciclu hamiltonian?",
+    "a": "Nu se cunoaște un algoritm polinomial pentru orice graf. Backtracking poate cere un timp exponențial."
+   },
+   {
+    "q": "Un graf neconex poate fi eulerian?",
+    "a": "Nu, dacă nu are noduri izolate. Dacă are, unele definiții ignoră nodurile izolate. Verifică definiția din enunț."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/grafuri/grafuri-neorientate",
+    "label": "Grafuri neorientate"
+   },
+   {
+    "to": "/invata/grafuri/lanturi-cicluri-subgraf-graf-partial",
+    "label": "Lanțuri, cicluri, subgraf, graf parțial"
+   },
+   {
+    "to": "/simulatoare/bfs-vs-dfs",
+    "label": "Simulator: BFS și DFS"
+   }
+  ]
  }
 ]

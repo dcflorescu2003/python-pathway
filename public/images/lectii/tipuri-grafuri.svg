@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" role="img">
+  <title>Tipuri de grafuri</title>
+  <desc>complet, bipartit, neconex, regulat</desc>
+  <rect x="0" y="0" width="720" height="450" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="185" y="46" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">complet, K4</text>
+  <path d="M115 100 L255 100" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M115 100 L255 190" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M115 100 L115 190" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M255 100 L255 190" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M255 100 L115 190" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M255 190 L115 190" stroke="#7a84a8" stroke-width="2.5"/>
+  <circle cx="115" cy="100" r="21" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="115" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <circle cx="255" cy="100" r="21" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="255" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">2</text>
+  <circle cx="255" cy="190" r="21" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="255" y="196" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">3</text>
+  <circle cx="115" cy="190" r="21" fill="#0f2f26" stroke="#00e5a0" stroke-width="2.5"/>
+  <text x="115" y="196" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <text x="535" y="46" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7cc4ff" text-anchor="middle">bipartit: {1, 2} și {3, 4, 5}</text>
+  <path d="M465 105 L605 88" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M465 105 L605 145" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M465 180 L605 145" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M465 180 L605 202" stroke="#7a84a8" stroke-width="2.5"/>
+  <circle cx="465" cy="105" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="465" y="111" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <circle cx="465" cy="180" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="465" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">2</text>
+  <circle cx="605" cy="88" r="21" fill="#2a2214" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="605" y="94" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">3</text>
+  <circle cx="605" cy="145" r="21" fill="#2a2214" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="605" y="151" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">4</text>
+  <circle cx="605" cy="202" r="21" fill="#2a2214" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="605" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">5</text>
+  <text x="185" y="248" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">neconex: două componente</text>
+  <path d="M70 302 L70 392" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M70 392 L150 347" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M70 302 L150 347" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M240 302 L240 392" stroke="#7a84a8" stroke-width="2.5"/>
+  <circle cx="70" cy="302" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="70" y="308" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <circle cx="70" cy="392" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="70" y="398" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">2</text>
+  <circle cx="150" cy="347" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="150" y="353" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">3</text>
+  <circle cx="240" cy="302" r="21" fill="#2a2214" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="240" y="308" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">4</text>
+  <circle cx="240" cy="392" r="21" fill="#2a2214" stroke="#ffb84d" stroke-width="2.5"/>
+  <text x="240" y="398" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">5</text>
+  <text x="535" y="248" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">regulat: toate gradele 2</text>
+  <path d="M535 290 L600 336" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M600 336 L575 409" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M575 409 L495 409" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M495 409 L470 336" stroke="#7a84a8" stroke-width="2.5"/>
+  <path d="M535 290 L470 336" stroke="#7a84a8" stroke-width="2.5"/>
+  <circle cx="535" cy="290" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="535" y="296" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <circle cx="600" cy="336" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="600" y="342" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <circle cx="575" cy="409" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="575" y="415" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <circle cx="495" cy="409" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="495" y="415" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">4</text>
+  <circle cx="470" cy="336" r="21" fill="#1c2030" stroke="#5a6280" stroke-width="2.5"/>
+  <text x="470" y="342" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+</svg>
