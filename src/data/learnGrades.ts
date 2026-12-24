@@ -53,7 +53,7 @@ export function sectionsForGrade(grade: Grade): LearningSection[] {
     { id: "multimi", title: "Mulțimi", resources: [...chapters("multimi"), ...articleResources("multimi")] },
     { id: "siruri", title: "Șiruri de caractere", resources: [...chapters("siruri-de-caractere"), ...articleResources("siruri-de-caractere")] },
     { id: "dictionare", title: "Tupluri și dicționare", resources: [...chapters("tupluri-dictionare-multimi"), ...articleResources("tupluri-dictionare-multimi")] },
-    { id: "matrice", title: "Matrice", resources: [...chapters("matrice"), ...articleResources("matrice")] },
+    { id: "matrice", title: "Matrice și structuri imbricate", resources: [...chapters("matrice"), ...articleResources("matrice")] },
     { id: "recursivitate", title: "Recursivitate", resources: [...chapters("recursivitate"), ...articleResources("recursivitate"), ...simulationResources("Recursivitate")] },
     { id: "divide", title: "Divide et Impera și Greedy", resources: [...chapters("greedy-divide-et-impera"), ...articleResources("greedy-divide-et-impera"), ...simulationResources("Divide et Impera"), ...simulationResources("Greedy")] },
     { id: "eficienta", title: "Eficiența algoritmilor și sume parțiale", resources: [...chapters("eficienta-si-sume-partiale"), ...articleResources("eficienta-si-sume-partiale")] },

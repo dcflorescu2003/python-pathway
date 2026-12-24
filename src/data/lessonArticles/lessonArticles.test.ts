@@ -171,6 +171,18 @@ describe("lesson articles", () => {
       "frecvente-si-grupari · Greșeala de evitat: += pentru o cheie nouă",
       "frecvente-si-grupari · Greșeala de evitat: lista înlocuită la fiecare pas",
       "dictionare-aplicatii · Greșeala de evitat: apelul în locul funcției",
+      "creare-si-parcurgere-matrice · Greșeala de evitat: [[0] * m] * n",
+      "prelucrari-pe-linii-si-coloane · Greșeala de evitat: limitele inversate",
+      "prelucrari-pe-linii-si-coloane · Greșeala de evitat: contorul inițializat o singură dată",
+      "diagonale-si-zone-matrice-patratica · Greșeala de evitat: a[i][n - i]",
+      "vecinii-unei-celule-in-matrice · Greșeala de evitat: indicele -1 nu dă eroare",
+      "vecinii-unei-celule-in-matrice · Greșeala de evitat: actualizarea pe loc",
+      "transformarea-matricelor · Greșeala de evitat: fiecare pereche schimbată de două ori",
+      "transformarea-matricelor · Greșeala de evitat: ștergerea în timpul parcurgerii",
+      "tablouri-bidimensionale-numpy · Greșeala de evitat: depășirea tipului",
+      "tablouri-bidimensionale-numpy · Greșeala de evitat: secvența nu este o copie",
+      "structuri-imbricate · Greșeala de evitat: modificarea unui caracter din listă",
+      "structuri-imbricate · Greșeala de evitat: același dicționar adăugat de mai multe ori",
     ]);
   });
 

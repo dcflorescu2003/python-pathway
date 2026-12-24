@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Zonele dintre diagonale</title>
+  <desc>nord, est, sud, vest.</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="192" y="40" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="222" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="260" y="40" width="60" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="290" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">N</text>
+  <rect x="328" y="40" width="60" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="358" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">N</text>
+  <rect x="396" y="40" width="60" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="426" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">N</text>
+  <rect x="464" y="40" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="494" y="72" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="192" y="100" width="60" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="222" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">V</text>
+  <rect x="260" y="100" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="290" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="328" y="100" width="60" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="358" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">N</text>
+  <rect x="396" y="100" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="426" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="464" y="100" width="60" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="494" y="132" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">E</text>
+  <rect x="192" y="160" width="60" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="222" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">V</text>
+  <rect x="260" y="160" width="60" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="290" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">V</text>
+  <rect x="328" y="160" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="358" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="396" y="160" width="60" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="426" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">E</text>
+  <rect x="464" y="160" width="60" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="494" y="192" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">E</text>
+  <rect x="192" y="220" width="60" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="222" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">V</text>
+  <rect x="260" y="220" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="290" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="328" y="220" width="60" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="358" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">S</text>
+  <rect x="396" y="220" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="426" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="464" y="220" width="60" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="494" y="252" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">E</text>
+  <rect x="192" y="280" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="222" y="312" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <rect x="260" y="280" width="60" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="290" y="312" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">S</text>
+  <rect x="328" y="280" width="60" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="358" y="312" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">S</text>
+  <rect x="396" y="280" width="60" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="426" y="312" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">S</text>
+  <rect x="464" y="280" width="60" height="52" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="494" y="312" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">·</text>
+  <text x="200" y="360" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">N: i &lt; j și i + j &lt; n - 1</text>
+  <text x="520" y="360" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">S: i &gt; j și i + j &gt; n - 1</text>
+  <text x="200" y="388" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">V: i &gt; j și i + j &lt; n - 1</text>
+  <text x="520" y="388" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">E: i &lt; j și i + j &gt; n - 1</text>
+</svg>

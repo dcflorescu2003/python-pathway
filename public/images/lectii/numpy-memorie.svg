@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" width="720" height="390" role="img">
+  <title>Listă de liste și tablou NumPy</title>
+  <desc>referințe față de zonă continuă</desc>
+  <rect x="0" y="0" width="720" height="390" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="24" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="start">listă de liste</text>
+  <rect x="40" y="56" width="90" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="85" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">a[0]</text>
+  <path d="M136 82 L250 82 M239 77 L250 82 L239 87" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="258" y="56" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="293" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <rect x="362" y="56" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="397" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">8</text>
+  <rect x="466" y="56" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="501" y="88" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="40" y="126" width="90" height="52" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="85" y="158" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#ffb84d" text-anchor="middle">a[1]</text>
+  <path d="M136 152 L250 152 M239 147 L250 152 L239 157" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="258" y="126" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="293" y="158" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <rect x="362" y="126" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="397" y="158" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">9</text>
+  <rect x="466" y="126" width="70" height="52" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="501" y="158" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#eef0f6" text-anchor="middle">4</text>
+  <text x="620" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">linii și numere</text>
+  <text x="620" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">în locuri diferite</text>
+  <path d="M24 204 L696 204" stroke="#7f869e" stroke-width="1" stroke-dasharray="6 6"/>
+  <text x="24" y="240" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="start">tablou NumPy</text>
+  <rect x="120" y="258" width="78" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="159" y="292" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">5</text>
+  <rect x="200" y="258" width="78" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="239" y="292" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">8</text>
+  <rect x="280" y="258" width="78" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="319" y="292" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <rect x="360" y="258" width="78" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="399" y="292" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">2</text>
+  <rect x="440" y="258" width="78" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="479" y="292" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">9</text>
+  <rect x="520" y="258" width="78" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="559" y="292" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <text x="159" y="336" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">0</text>
+  <text x="239" y="336" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">1</text>
+  <text x="319" y="336" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">2</text>
+  <text x="399" y="336" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">3</text>
+  <text x="479" y="336" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">4</text>
+  <text x="559" y="336" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7f869e" text-anchor="middle">5</text>
+  <text x="360" y="370" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">a[1, 2] se află la poziția 1 · 3 + 2 = 5</text>
+</svg>

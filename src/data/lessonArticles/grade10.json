@@ -3362,241 +3362,6 @@
   ]
  },
  {
-  "slug": "creare-si-parcurgere-matrice",
-  "chapterSlug": "matrice",
-  "title": "Matrice în Python: creare corectă, citire și parcurgeri",
-  "description": "Cum construiești o matrice ca listă de liste, capcana [[0]*m]*n, citirea, afișarea și parcurgerea pe linii și coloane.",
-  "intro": [
-   "O matrice cu n linii și m coloane se reprezintă în Python ca o listă de n liste, fiecare cu m elemente. Elementul de pe linia i și coloana j este a[i][j], cu numerotare de la 0.",
-   "Crearea corectă este primul pas: o greșeală aici face ca toate liniile să se modifice simultan."
-  ],
-  "sections": [
-   {
-    "title": "1. Crearea corectă",
-    "paragraphs": [
-     "[[0] * m for _ in range(n)] creează n liste distincte. Forma [[0] * m] * n repetă aceeași listă de n ori, așa că modificarea unei linii apare pe toate."
-    ],
-    "code": "n, m = 3, 4\na = [[0] * m for _ in range(n)]\na[0][1] = 5\nprint(a)\nb = [[0] * m] * n\nb[0][1] = 5\nprint(b)",
-    "output": "[[0, 5, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]\n[[0, 5, 0, 0], [0, 5, 0, 0], [0, 5, 0, 0]]"
-   },
-   {
-    "title": "2. Citirea și afișarea",
-    "paragraphs": [
-     "Fiecare linie de intrare se transformă cu split și map(int, ...). La afișare unim elementele unei linii cu spații."
-    ],
-    "code": "linii = [\"1 2 3\", \"4 5 6\"]\na = [list(map(int, l.split())) for l in linii]\nfor rand in a:\n    print(\" \".join(map(str, rand)))\nprint(len(a), len(a[0]))",
-    "output": "1 2 3\n4 5 6\n2 3"
-   },
-   {
-    "title": "3. Parcurgerea pe linii și pe coloane",
-    "paragraphs": [
-     "Pe linii, indicele exterior este i. Pe coloane inversăm buclele: j în exterior, i în interior."
-    ],
-    "code": "a = [[1, 2, 3], [4, 5, 6]]\nprint([sum(r) for r in a])\nprint([sum(a[i][j] for i in range(len(a))) for j in range(len(a[0]))])\nprint(max(max(r) for r in a))",
-    "output": "[6, 15]\n[5, 7, 9]\n6"
-   },
-   {
-    "title": "4. Transpusa",
-    "paragraphs": [
-     "Transpusa are liniile matricei inițiale drept coloane: t[j][i] = a[i][j]. zip(*a) o calculează direct."
-    ],
-    "code": "a = [[1, 2, 3], [4, 5, 6]]\nt = [[a[i][j] for i in range(len(a))] for j in range(len(a[0]))]\nprint(t)\nprint([list(c) for c in zip(*a)])",
-    "output": "[[1, 4], [2, 5], [3, 6]]\n[[1, 4], [2, 5], [3, 6]]"
-   }
-  ],
-  "pitfalls": [
-   "[[0]*m]*n creează linii partajate.",
-   "a[i][j]: întâi linia, apoi coloana.",
-   "len(a) dă numărul de linii, len(a[0]) numărul de coloane."
-  ],
-  "exercises": [
-   {
-    "q": "Ce dimensiuni are [[0]*5 for _ in range(2)]?",
-    "a": "2 linii, 5 coloane."
-   },
-   {
-    "q": "Cum calculezi suma tuturor elementelor?",
-    "a": "sum(sum(r) for r in a)."
-   },
-   {
-    "q": "Cum afli suma coloanei j?",
-    "a": "sum(r[j] for r in a)."
-   },
-   {
-    "q": "Ce produce zip(*[[1,2],[3,4]])?",
-    "a": "Perechile (1, 3) și (2, 4)."
-   },
-   {
-    "q": "Cum numeri elementele pare?",
-    "a": "sum(1 for r in a for x in r if x % 2 == 0)."
-   }
-  ],
-  "faq": [
-   {
-    "q": "Există un tip matrice în Python?",
-    "a": "Nu în limbajul de bază; folosim liste de liste (sau biblioteca numpy)."
-   },
-   {
-    "q": "De ce nu e bine [[0] * m] * n?",
-    "a": "Creează n referințe către aceeași linie: modifici un element și se schimbă în toate liniile. Folosește [[0] * m for _ in range(n)]."
-   },
-   {
-    "q": "Cum citesc o matrice de la tastatură?",
-    "a": "Pentru fiecare linie: a.append(list(map(int, input().split())))."
-   }
-  ]
- },
- {
-  "slug": "diagonale-si-zone-matrice-patratica",
-  "chapterSlug": "matrice",
-  "title": "Matrice pătratică: diagonale, zone și parcurgere în spirală",
-  "description": "Diagonala principală și secundară, zonele de deasupra și de sub diagonale și parcurgerea în spirală, cu exemple rezolvate.",
-  "intro": [
-   "Într-o matrice pătratică n × n, relația dintre i și j descrie poziția față de diagonale. Aceste condiții apar foarte des la bacalaureat."
-  ],
-  "sections": [
-   {
-    "title": "1. Diagonalele",
-    "paragraphs": [
-     "Pe diagonala principală i == j. Pe cea secundară i + j == n - 1."
-    ],
-    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(a)\nprint([a[i][i] for i in range(n)])\nprint([a[i][n - 1 - i] for i in range(n)])",
-    "output": "[1, 5, 9]\n[3, 5, 7]"
-   },
-   {
-    "title": "2. Zonele",
-    "paragraphs": [
-     "Deasupra diagonalei principale: i < j; sub ea: i > j. Deasupra secundarei: i + j < n - 1; sub ea: i + j > n - 1. Combinând condițiile obținem cele patru triunghiuri (nord, sud, est, vest)."
-    ],
-    "code": "a = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]\nn = len(a)\nprint(sum(a[i][j] for i in range(n) for j in range(n) if i < j))\nprint([a[i][j] for i in range(n) for j in range(n) if i < j and i + j < n - 1])",
-    "output": "36\n[2, 3]"
-   },
-   {
-    "title": "3. Parcurgerea în spirală",
-    "paragraphs": [
-     "Menținem patru margini (sus, jos, stânga, dreapta) și le strângem după fiecare latură parcursă."
-    ],
-    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nsus, jos, st, dr = 0, 2, 0, 2\nr = []\nwhile sus <= jos and st <= dr:\n    r += [a[sus][j] for j in range(st, dr + 1)]; sus += 1\n    r += [a[i][dr] for i in range(sus, jos + 1)]; dr -= 1\n    if sus <= jos:\n        r += [a[jos][j] for j in range(dr, st - 1, -1)]; jos -= 1\n    if st <= dr:\n        r += [a[i][st] for i in range(jos, sus - 1, -1)]; st += 1\nprint(r)",
-    "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
-   }
-  ],
-  "pitfalls": [
-   "Diagonala secundară este i + j == n - 1, nu i + j == n (indicii pornesc de la 0).",
-   "La n impar, elementul central aparține ambelor diagonale."
-  ],
-  "exercises": [
-   {
-    "q": "Ce condiție descrie sub diagonala principală?",
-    "a": "i > j."
-   },
-   {
-    "q": "Câte elemente are diagonala principală la n = 5?",
-    "a": "5."
-   },
-   {
-    "q": "Cum verifici că o matrice e simetrică?",
-    "a": "a[i][j] == a[j][i] pentru toți i, j."
-   },
-   {
-    "q": "Care e elementul central la n = 3?",
-    "a": "a[1][1]."
-   },
-   {
-    "q": "Câte elemente sunt strict deasupra diagonalei principale la n = 4?",
-    "a": "6 (n(n-1)/2)."
-   }
-  ],
-  "faq": [
-   {
-    "q": "Cum recunosc elementele de pe diagonala principală?",
-    "a": "Au indicii egali: i == j."
-   },
-   {
-    "q": "Și pe diagonala secundară?",
-    "a": "Pentru o matrice n × n, i + j == n - 1 (cu indici de la 0)."
-   },
-   {
-    "q": "Ce elemente sunt deasupra diagonalei principale?",
-    "a": "Cele cu j > i; cele de sub ea au j < i."
-   }
-  ]
- },
- {
-  "slug": "vecinii-unei-celule-in-matrice",
-  "chapterSlug": "matrice",
-  "title": "Vecinii unei celule: deplasări în matrice și umplere (flood fill)",
-  "description": "Cum parcurgi vecinii unei celule cu vectori de direcție, cum eviți ieșirea din matrice și cum numeri zonele conectate.",
-  "intro": [
-   "Multe probleme pe hărți (labirinturi, insule) cer vecinii unei celule. În loc de patru condiții separate, folosim vectori de direcție."
-  ],
-  "sections": [
-   {
-    "title": "1. Vectori de direcție",
-    "paragraphs": [
-     "di și dj conțin deplasările sus, dreapta, jos, stânga. Verificăm mereu că vecinul este în interiorul matricei."
-    ],
-    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn, m = 3, 3\ndi, dj = [-1, 0, 1, 0], [0, 1, 0, -1]\ni, j = 0, 1\nfor k in range(4):\n    x, y = i + di[k], j + dj[k]\n    if 0 <= x < n and 0 <= y < m:\n        print(a[x][y], end=\" \")",
-    "output": "3 5 1 "
-   },
-   {
-    "title": "2. Bordarea",
-    "paragraphs": [
-     "O alternativă este să înconjurăm matricea cu o margine de valori speciale, ca să nu mai verificăm limitele."
-    ],
-    "code": "a = [[1, 2], [3, 4]]\nb = [[0] * 4] + [[0] + r + [0] for r in a] + [[0] * 4]\nfor r in b:\n    print(r)",
-    "output": "[0, 0, 0, 0]\n[0, 1, 2, 0]\n[0, 3, 4, 0]\n[0, 0, 0, 0]"
-   },
-   {
-    "title": "3. Numărarea insulelor",
-    "paragraphs": [
-     "Pentru fiecare 1 nevizitat pornim o umplere care marchează toată zona; numărul de porniri este numărul de insule."
-    ],
-    "code": "h = [\"11000\", \"11011\", \"00010\", \"10000\"]\na = [list(map(int, r)) for r in h]\nn, m = len(a), len(a[0])\ndef umple(i, j):\n    st = [(i, j)]\n    while st:\n        x, y = st.pop()\n        if 0 <= x < n and 0 <= y < m and a[x][y] == 1:\n            a[x][y] = 0\n            st += [(x+1, y), (x-1, y), (x, y+1), (x, y-1)]\nnr = 0\nfor i in range(n):\n    for j in range(m):\n        if a[i][j] == 1:\n            nr += 1\n            umple(i, j)\nprint(nr)",
-    "output": "3"
-   }
-  ],
-  "pitfalls": [
-   "Verifică limitele înainte de a accesa a[x][y]; indicii negativi nu dau eroare în Python, ci citesc de la capăt!",
-   "Marchează celula ca vizitată ca să nu intri în buclă infinită."
-  ],
-  "exercises": [
-   {
-    "q": "Câți vecini are un colț (4 direcții)?",
-    "a": "2."
-   },
-   {
-    "q": "Câți vecini are o celulă interioară pe 8 direcții?",
-    "a": "8."
-   },
-   {
-    "q": "De ce a[-1][0] nu dă eroare?",
-    "a": "-1 înseamnă ultima linie în Python."
-   },
-   {
-    "q": "Ce dimensiune are matricea bordată pentru n × m?",
-    "a": "(n+2) × (m+2)."
-   },
-   {
-    "q": "Câte insule are ['101','000','101']?",
-    "a": "4."
-   }
-  ],
-  "faq": [
-   {
-    "q": "De ce folosim vectori de deplasare dx și dy?",
-    "a": "Scriu o singură buclă pentru toți vecinii, în loc de patru sau opt condiții separate."
-   },
-   {
-    "q": "Cum evit ieșirea din matrice?",
-    "a": "Verifici 0 <= i < n și 0 <= j < m înainte de a accesa vecinul."
-   },
-   {
-    "q": "Ce diferă între 4 și 8 vecini?",
-    "a": "Cu 4 vecini te miști sus, jos, stânga, dreapta; cu 8 adaugi și cele patru diagonale."
-   }
-  ]
- },
- {
   "slug": "tupluri-in-python",
   "chapterSlug": "tupluri-dictionare-multimi",
   "title": "Tupluri în Python: creare, despachetare și când le folosești",
@@ -4551,6 +4316,1375 @@
    {
     "to": "/invata/matrice/creare-si-parcurgere-matrice",
     "label": "Urmează: matrice"
+   }
+  ]
+ },
+ {
+  "slug": "creare-si-parcurgere-matrice",
+  "chapterSlug": "matrice",
+  "title": "Matrice în Python ca listă de liste: creare, citire, afișare și copiere",
+  "description": "Ce este modelul mixt, cum construiești o matrice ca listă de liste, cum o citești din fișier și de ce [[0] * m] * n este o capcană.",
+  "intro": [
+   "O foaie de calcul, o tablă de șah, locurile dintr-o sală de cinema, pixelii unei imagini: toate sunt așezate pe linii și coloane. Pentru a găsi o valoare avem nevoie de două numere, nu de unul.",
+   "În Python construim astfel de tabele cu ce știm deja: o listă ale cărei elemente sunt tot liste. Fiecare listă interioară este o linie."
+  ],
+  "sections": [
+   {
+    "title": "Modelul mixt",
+    "paragraphs": [
+     "Un model mixt combină structuri simple: elementele unei colecții sunt, la rândul lor, colecții. Lista de liste este cel mai cunoscut exemplu, dar există și liste de tupluri, liste de dicționare sau dicționare cu valori liste.",
+     "Matricea este o listă de liste în care toate liniile au același număr de elemente. Spunem că are n linii și m coloane.",
+     "Liniile și coloanele sunt numerotate de la 0. Figura 1 arată o matrice cu 3 linii și 4 coloane."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-indici.svg",
+     "alt": "Matrice cu liniile 5 8 1 7; 2 9 4 6; 3 0 11 12. Indicii liniilor sunt 0-2, ai coloanelor 0-3. Elementul a[1][2] este 4.",
+     "caption": "Figura 1. Primul indice este linia, al doilea este coloana.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Accesul la elemente",
+    "paragraphs": [
+     "Expresia a[i] este linia i, adică o listă. Expresia a[i][j] este elementul de pe linia i și coloana j. Numărul de linii este len(a), iar numărul de coloane este len(a[0]), dacă matricea are cel puțin o linie.",
+     "Putem modifica un element, a[i][j] = x, sau o linie întreagă, a[i] = [...]. Pentru o coloană nu există o expresie la fel de simplă."
+    ],
+    "code": "a = [[5, 8, 1, 7],\n     [2, 9, 4, 6],\n     [3, 0, 11, 12]]\nprint(len(a), len(a[0]))\nprint(a[1], a[1][2], a[-1][-1])\na[1][2] = 40\nprint(a[1])",
+    "output": "3 4\n[2, 9, 4, 6] 4 12\n[2, 9, 40, 6]"
+   },
+   {
+    "title": "Crearea unei matrice cu aceeași valoare",
+    "paragraphs": [
+     "Avem nevoie de n liste diferite, fiecare cu m elemente. Comprehensiunea [[0] * m for _ in range(n)] construiește câte o listă nouă la fiecare pas.",
+     "Înmulțirea [0] * m este sigură, deoarece numerele nu pot fi modificate. Problema apare numai când înmulțim o listă de liste."
+    ],
+    "code": "n, m = 2, 3\na = [[0] * m for _ in range(n)]\na[0][1] = 7\nprint(a)",
+    "output": "[[0, 7, 0], [0, 0, 0]]"
+   },
+   {
+    "title": "Greșeala de evitat: [[0] * m] * n",
+    "paragraphs": [
+     "Expresia creează o singură linie și o repetă de n ori. Toate liniile sunt același obiect din memorie, deci o modificare apare peste tot, ca în figura 2.",
+     "Programul nu dă eroare, iar matricea afișată la început pare corectă. Greșeala se vede abia după prima atribuire."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-linii-comune.svg",
+     "alt": "La stânga, a[0] și a[1] duc la aceeași listă 0 7 0. La dreapta, fiecare duce la lista ei: 0 7 0 și 0 0 0.",
+     "caption": "Figura 2. Stânga: o singură linie, folosită de două ori. Dreapta: două linii independente.",
+     "width": 720,
+     "height": 330
+    },
+    "warning": "Rezultat greșit: s-au schimbat ambele linii. Scrie [[0] * 3 for _ in range(2)].",
+    "code": "# PROGRAM GREȘIT\na = [[0] * 3] * 2    # GREȘIT: aceeași linie de două ori\na[0][1] = 7\nprint(a)\nprint(a[0] is a[1])",
+    "output": "[[0, 7, 0], [0, 7, 0]]\nTrue"
+   },
+   {
+    "title": "Matrice generate după o regulă",
+    "paragraphs": [
+     "Dacă elementul depinde de poziție, scriem o comprehensiune în alta. Cea interioară produce o linie, cea exterioară toate liniile.",
+     "Prima matrice conține numerele de la 1 la n · m, pe linii: elementul de pe poziția (i, j) este i * m + j + 1. A doua este o tablă de șah cu 0 și 1."
+    ],
+    "code": "n, m = 3, 4\na = [[i * m + j + 1 for j in range(m)] for i in range(n)]\nb = [[(i + j) % 2 for j in range(m)] for i in range(n)]\nprint(a)\nprint(b)",
+    "output": "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]\n[[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1]]"
+   },
+   {
+    "title": "Afișarea pe linii",
+    "paragraphs": [
+     "Instrucțiunea print(a) scrie totul pe un singur rând, cu paranteze. Pentru forma de tabel parcurgem liniile și afișăm fiecare listă cu *.",
+     "Dacă numerele au lungimi diferite, coloanele nu se aliniază. Un f-string cu lățime fixă rezolvă problema."
+    ],
+    "code": "a = [[5, 120, 1], [30, 9, 1000]]\nfor linie in a:\n    print(*linie)\nfor linie in a:\n    print(\"\".join(f\"{x:6}\" for x in linie))",
+    "output": "5 120 1\n30 9 1000\n     5   120     1\n    30     9  1000"
+   },
+   {
+    "title": "Citirea de la tastatură",
+    "paragraphs": [
+     "De obicei, prima linie conține n și m, iar următoarele n linii conțin câte m numere. Pentru fiecare linie aplicăm split și int.",
+     "La citire nu avem nevoie de m, dar putem verifica dacă fiecare linie are exact m elemente. Verificarea descoperă repede datele greșite.",
+     "În exemplu se introduc valorile 2 3, apoi 4 1 7 și 0 5 2."
+    ],
+    "code": "n, m = map(int, input().split())\na = [[int(x) for x in input().split()] for _ in range(n)]\nprint(a)\nprint(all(len(linie) == m for linie in a))",
+    "output": "[[4, 1, 7], [0, 5, 2]]\nTrue"
+   },
+   {
+    "title": "Citirea din fișier",
+    "paragraphs": [
+     "Dacă fișierul conține numai elementele, fără n și m, fiecare linie nevidă devine o linie a matricei. Dimensiunile rezultă din date.",
+     "Condiția if linie.strip() sare peste liniile goale, care ar produce liste vide."
+    ],
+    "code": "# fișierul matrice.txt conține:\n# 4 1 7 2\n# 0 5 2 8\n# 9 3 6 1\n\nwith open(\"matrice.txt\") as f:\n    a = [[int(x) for x in linie.split()] for linie in f if linie.strip()]\nprint(len(a), \"linii,\", len(a[0]), \"coloane\")\nprint(a[2])",
+    "output": "3 linii, 4 coloane\n[9, 3, 6, 1]"
+   },
+   {
+    "title": "Copierea unei matrice",
+    "paragraphs": [
+     "Atribuirea b = a nu copiază nimic. Nici a.copy() sau a[:] nu este suficient: se creează o listă exterioară nouă, dar liniile rămân comune.",
+     "Copiem fiecare linie: b = [linie[:] for linie in a]. Pentru structuri cu mai multe niveluri folosim deepcopy din modulul copy."
+    ],
+    "code": "a = [[1, 2], [3, 4]]\nb = a[:]\nc = [linie[:] for linie in a]\na[0][0] = 100\nprint(b)\nprint(c)",
+    "output": "[[100, 2], [3, 4]]\n[[1, 2], [3, 4]]"
+   },
+   {
+    "title": "Linii de lungimi diferite",
+    "paragraphs": [
+     "O listă de liste poate avea linii cu număr diferit de elemente. Nu mai este o matrice, dar este utilă: elevii din mai multe clase, divizorii mai multor numere, triunghiul lui Pascal.",
+     "La parcurgere folosim len(a[i]) pentru fiecare linie, nu len(a[0]).",
+     "În triunghiul lui Pascal, fiecare element interior este suma celor două de deasupra."
+    ],
+    "code": "t = [[1]]\nfor i in range(1, 5):\n    sus = t[-1]\n    linie = [1] + [sus[j - 1] + sus[j] for j in range(1, i)] + [1]\n    t.append(linie)\nfor linie in t:\n    print(*linie)",
+    "output": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1"
+   },
+   {
+    "title": "O problemă rezolvată: sala de cinema",
+    "paragraphs": [
+     "O sală are n rânduri și m locuri pe rând. Rezervările sunt perechi (rând, loc), numerotate de la 1. Afișăm sala cu X pentru locurile ocupate și punct pentru cele libere.",
+     "Scădem 1 din fiecare număr, deoarece în program indicii încep de la 0. Elementele matricei sunt șiruri, iar la afișare lipim fiecare linie cu join."
+    ],
+    "code": "n, m = 3, 5\nsala = [[\".\"] * m for _ in range(n)]\nfor rand, loc in [(1, 3), (2, 2), (2, 3), (3, 5)]:\n    sala[rand - 1][loc - 1] = \"X\"\nfor linie in sala:\n    print(\"\".join(linie))\nprint(\"libere:\", sum(linie.count(\".\") for linie in sala))",
+    "output": "..X..\n.XX..\n....X\nlibere: 11"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Matricea are 2 linii și 3 coloane, cu elementul i * 10 + j. Linia 0 este 0, 1, 2, iar linia 1 este 10, 11, 12.",
+     "a[1][2] este 12, a[0][-1] este 2, iar len(a[1]) este 3. Suma este 17."
+    ],
+    "code": "a = [[i * 10 + j for j in range(3)] for i in range(2)]\nprint(a)\nprint(a[1][2] + a[0][-1] + len(a[1]))",
+    "output": "[[0, 1, 2], [10, 11, 12]]\n17"
+   }
+  ],
+  "pitfalls": [
+   "Creezi matricea cu [[0] * m] * n.",
+   "Inversezi indicii: a[coloană][linie].",
+   "Scrii a[i, j]. La liste apare TypeError. Forma merge numai la NumPy.",
+   "Copiezi matricea cu a[:] și modifici fără să vrei originalul.",
+   "Uiți că în enunțuri liniile sunt numerotate deseori de la 1.",
+   "Folosești len(a[0]) pentru o matrice fără linii."
+  ],
+  "exercises": [
+   {
+    "q": "Ce valori au len(a) și len(a[0]) pentru a = [[1, 2, 3], [4, 5, 6]]?",
+    "a": "2 și 3"
+   },
+   {
+    "q": "Construiește o matrice 4 × 4 în care elementul (i, j) este maximul dintre i și j.",
+    "a": "[[max(i, j) for j in range(4)] for i in range(4)]"
+   },
+   {
+    "q": "Construiește tabla înmulțirii de la 1 la 9.",
+    "a": "[[i * j for j in range(1, 10)] for i in range(1, 10)]"
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă o listă de liste este matrice.",
+    "a": "def este_matrice(a):\n    return len(a) > 0 and all(len(l) == len(a[0]) for l in a)"
+   },
+   {
+    "q": "Transformă lista v, cu n · m elemente, într-o matrice cu m coloane.",
+    "a": "a = [v[i:i + m] for i in range(0, len(v), m)]"
+   },
+   {
+    "q": "Transformă o matrice într-o listă simplă, pe linii.",
+    "a": "v = [x for linie in a for x in linie]"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Matrice sau tablou bidimensional?",
+    "a": "În informatica de liceu, ambele denumiri sunt folosite pentru aceeași idee: elemente așezate pe linii și coloane."
+   },
+   {
+    "q": "De ce întâi linia și apoi coloana?",
+    "a": "a[i] este o listă, adică o linie. Al doilea indice alege un element din ea."
+   },
+   {
+    "q": "Pot avea elementele tipuri diferite?",
+    "a": "Da, dar de obicei o matrice conține valori de același fel."
+   },
+   {
+    "q": "Există matrice cu trei dimensiuni?",
+    "a": "Da, ca listă de matrice: a[k][i][j]. Un exemplu este o imagine color."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/matrice/prelucrari-pe-linii-si-coloane",
+    "label": "Prelucrări pe linii și coloane"
+   },
+   {
+    "to": "/invata/matrice/diagonale-si-zone-matrice-patratica",
+    "label": "Diagonale și zone"
+   },
+   {
+    "to": "/invata/liste-organizare/operatori-si-copierea-listelor",
+    "label": "Copierea listelor"
+   }
+  ]
+ },
+ {
+  "slug": "prelucrari-pe-linii-si-coloane",
+  "chapterSlug": "matrice",
+  "title": "Parcurgerea matricelor în Python: sume, maxime și proprietăți pe linii și coloane",
+  "description": "Parcurgeri pe linii și pe coloane, sume, maxime cu poziție, căutare și verificarea unor proprietăți, cu probleme rezolvate.",
+  "intro": [
+   "Aproape orice problemă cu matrice este o problemă de listă aplicată de mai multe ori: o dată pentru fiecare linie sau pentru fiecare coloană.",
+   "Greșelile vin din amestecarea indicilor și din inițializări puse în locul nepotrivit. Le urmărim atent pe amândouă."
+  ],
+  "sections": [
+   {
+    "title": "Două feluri de parcurgere",
+    "paragraphs": [
+     "Pe linii: indicele i al liniei este în bucla exterioară. Pe coloane: indicele j al coloanei este în bucla exterioară. În ambele cazuri, elementul se scrie a[i][j].",
+     "Figura 1 arată ordinea în care sunt vizitate elementele. Fiecare parcurgere face n · m pași."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-parcurgeri.svg",
+     "alt": "Matricea 1 2 3 / 4 5 6. Pe linii: 1, 2, 3, 4, 5, 6. Pe coloane: 1, 4, 2, 5, 3, 6.",
+     "caption": "Figura 1. Schimbăm ordinea buclelor, nu și ordinea indicilor.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "a = [[1, 2, 3], [4, 5, 6]]\nn, m = len(a), len(a[0])\nfor i in range(n):\n    for j in range(m):\n        print(a[i][j], end=\" \")\nprint()\nfor j in range(m):\n    for i in range(n):\n        print(a[i][j], end=\" \")",
+    "output": "1 2 3 4 5 6\n1 4 2 5 3 6"
+   },
+   {
+    "title": "Greșeala de evitat: limitele inversate",
+    "paragraphs": [
+     "Pentru o matrice care nu este pătratică, indicele liniei merge până la n, iar cel al coloanei până la m. Dacă le inversăm, programul depășește matricea.",
+     "La matricele pătratice greșeala nu se vede, de aceea testăm și cu n diferit de m."
+    ],
+    "warning": "Program greșit. Scrie range(len(a)) pentru linii și range(len(a[0])) pentru coloane.",
+    "code": "# PROGRAM GREȘIT\na = [[1, 2, 3], [4, 5, 6]]    # 2 linii, 3 coloane\ns = 0\nfor i in range(3):            # GREȘIT: sunt numai 2 linii\n    for j in range(2):\n        s += a[i][j]\nprint(s)",
+    "output": "IndexError: list index out of range"
+   },
+   {
+    "title": "Când nu avem nevoie de indici",
+    "paragraphs": [
+     "Dacă nu folosim pozițiile, parcurgem direct liniile și elementele. Codul este mai scurt și nu putem greși limitele.",
+     "Funcțiile pentru liste se aplică fiecărei linii: sum(linie), max(linie), linie.count(x). Pentru toată matricea combinăm rezultatele."
+    ],
+    "code": "a = [[4, 0, 7], [0, 5, 2]]\nprint(sum(sum(linie) for linie in a))\nprint(max(max(linie) for linie in a))\nprint(sum(linie.count(0) for linie in a))\nprint(sum(1 for linie in a for x in linie if x % 2 == 0))",
+    "output": "18\n7\n2\n4"
+   },
+   {
+    "title": "Sume pe linii și pe coloane",
+    "paragraphs": [
+     "Suma fiecărei linii se obține cu sum. Pentru coloane adunăm a[i][j] pentru toate valorile lui i, cu j fixat.",
+     "Varianta cu zip(*a) grupează elementele de pe aceeași coloană: steluța trimite fiecare linie ca argument separat. Coloanele sunt returnate ca tupluri."
+    ],
+    "code": "a = [[4, 1, 7], [0, 5, 2]]\nn, m = len(a), len(a[0])\nprint([sum(linie) for linie in a])\nprint([sum(a[i][j] for i in range(n)) for j in range(m)])\nprint([sum(c) for c in zip(*a)])",
+    "output": "[12, 7]\n[4, 6, 9]\n[4, 6, 9]"
+   },
+   {
+    "title": "Greșeala de evitat: contorul inițializat o singură dată",
+    "paragraphs": [
+     "Când calculăm câte o sumă pentru fiecare linie, s trebuie să redevină 0 la începutul fiecărei linii, deci în interiorul primei bucle.",
+     "Dacă s = 0 stă înaintea ambelor bucle, sumele se cumulează. Regula este generală: inițializarea se pune chiar înaintea buclei pe care o servește."
+    ],
+    "warning": "Rezultat greșit: suma liniei 1 este 7, nu 19. Mută s = 0 în interiorul primei bucle.",
+    "code": "# PROGRAM GREȘIT\na = [[4, 1, 7], [0, 5, 2]]\ns = 0    # GREȘIT: trebuie reluată pentru fiecare linie\nfor linie in a:\n    for x in linie:\n        s += x\n    print(s)",
+    "output": "12\n19"
+   },
+   {
+    "title": "Maximul și poziția lui",
+    "paragraphs": [
+     "Pornim de la elementul a[0][0], cu poziția (0, 0), și actualizăm când găsim o valoare strict mai mare. Astfel reținem prima apariție, în ordinea parcurgerii pe linii.",
+     "Nu pornim de la 0: pentru o matrice cu toate elementele negative, rezultatul ar fi greșit."
+    ],
+    "code": "def maxim(a):\n    li = co = 0\n    for i in range(len(a)):\n        for j in range(len(a[i])):\n            if a[i][j] > a[li][co]:\n                li, co = i, j\n    return a[li][co], li, co\n\nprint(maxim([[-4, -9], [-2, -7], [-2, -3]]))",
+    "output": "(-2, 1, 0)"
+   },
+   {
+    "title": "Căutarea unei valori",
+    "paragraphs": [
+     "Când valoarea se află într-o funcție, return oprește ambele bucle. Instrucțiunea break ar opri numai bucla interioară.",
+     "Pentru „există sau nu” este suficient any(x in linie for linie in a)."
+    ],
+    "code": "def cauta(a, x):\n    for i in range(len(a)):\n        for j in range(len(a[i])):\n            if a[i][j] == x:\n                return i, j\n    return None\n\na = [[4, 1, 7], [0, 5, 2]]\nprint(cauta(a, 5), cauta(a, 9))\nprint(any(7 in linie for linie in a))",
+    "output": "(1, 1) None\nTrue"
+   },
+   {
+    "title": "Proprietăți ale liniilor și coloanelor",
+    "paragraphs": [
+     "Scriem o funcție pentru proprietatea unei liste, apoi o aplicăm fiecărei linii sau fiecărei coloane. Problema mare devine una mică, repetată.",
+     "Exemplul află liniile ordonate crescător și coloanele cu toate elementele distincte. Coloana j este lista [linie[j] for linie in a]."
+    ],
+    "code": "def crescatoare(L):\n    return all(L[k] <= L[k + 1] for k in range(len(L) - 1))\n\na = [[1, 3, 3], [5, 2, 8], [1, 4, 9]]\nprint([i for i in range(3) if crescatoare(a[i])])\nfor j in range(3):\n    coloana = [linie[j] for linie in a]\n    if len(set(coloana)) == len(coloana):\n        print(\"coloana\", j, coloana)",
+    "output": "[0, 2]\ncoloana 1 [3, 2, 4]\ncoloana 2 [3, 8, 9]"
+   },
+   {
+    "title": "Sortarea liniilor",
+    "paragraphs": [
+     "Metoda sort aplicată matricei ordonează liniile între ele: compară primul element, iar la egalitate pe următorul. Cu key alegem criteriul, de exemplu suma liniei.",
+     "Pentru a ordona elementele din interiorul fiecărei linii apelăm sort pentru fiecare linie."
+    ],
+    "code": "a = [[3, 1, 2], [2, 8, 1], [2, 0, 5]]\nprint(sorted(a))\nprint(sorted(a, key=sum))\nfor linie in a:\n    linie.sort()\nprint(a)",
+    "output": "[[2, 0, 5], [2, 8, 1], [3, 1, 2]]\n[[3, 1, 2], [2, 0, 5], [2, 8, 1]]\n[[1, 2, 3], [1, 2, 8], [0, 2, 5]]"
+   },
+   {
+    "title": "O problemă rezolvată: catalogul clasei",
+    "paragraphs": [
+     "Liniile sunt elevii, coloanele sunt materiile. Calculăm media fiecărui elev și media fiecărei materii, apoi materia cu media cea mai mare.",
+     "Numele elevilor și materiile se află în liste separate, în aceeași ordine cu liniile și coloanele."
+    ],
+    "code": "elevi = [\"Ana\", \"Dan\", \"Mia\"]\nmaterii = [\"info\", \"mate\"]\nnote = [[10, 8], [7, 9], [10, 7]]\nfor nume, linie in zip(elevi, note):\n    print(f\"{nume}: {sum(linie) / len(linie):.2f}\")\nmedii = [sum(c) / len(c) for c in zip(*note)]\nk = medii.index(max(medii))\nprint(materii[k], medii)",
+    "output": "Ana: 9.00\nDan: 8.00\nMia: 8.50\ninfo [9.0, 8.0]"
+   },
+   {
+    "title": "O problemă rezolvată: punct șa",
+    "paragraphs": [
+     "Un element este punct șa dacă este minim pe linia lui și maxim pe coloana lui. Calculăm întâi minimul fiecărei linii și maximul fiecărei coloane.",
+     "Fără această pregătire am recalcula minimul și maximul pentru fiecare element, adică n · m · (n + m) pași. Cu pregătirea sunt suficiente câteva parcurgeri, deci O(n · m)."
+    ],
+    "code": "a = [[4, 9, 7], [8, 9, 11], [3, 6, 5]]\nmin_l = [min(linie) for linie in a]\nmax_c = [max(c) for c in zip(*a)]\nfor i in range(3):\n    for j in range(3):\n        if a[i][j] == min_l[i] and a[i][j] == max_c[j]:\n            print(\"punct șa:\", a[i][j], \"la\", (i, j))",
+    "output": "punct șa: 8 la (1, 0)"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Bucla exterioară parcurge coloanele. Pentru j = 0, maximul coloanei 2, 6 este 6. Pentru j = 1, maximul din 9, 1 este 9. Pentru j = 2, maximul din 4, 5 este 5.",
+     "Suma maximelor este 20."
+    ],
+    "code": "a = [[2, 9, 4], [6, 1, 5]]\ns = 0\nfor j in range(3):\n    m = a[0][j]\n    for i in range(1, 2):\n        if a[i][j] > m:\n            m = a[i][j]\n    s += m\nprint(s)",
+    "output": "20"
+   }
+  ],
+  "pitfalls": [
+   "Scrii a[j][i] la parcurgerea pe coloane.",
+   "Inițializezi suma o singură dată pentru toate liniile.",
+   "Pornești maximul de la 0.",
+   "Folosești break și crezi că oprește ambele bucle.",
+   "Testezi numai matrice pătratice.",
+   "Modifici variabila x din for x in linie și te aștepți să se schimbe matricea."
+  ],
+  "exercises": [
+   {
+    "q": "Câte elemente vizitează parcurgerea unei matrice cu 20 de linii și 30 de coloane?",
+    "a": "600"
+   },
+   {
+    "q": "Scrie expresia pentru suma elementelor de pe coloana k.",
+    "a": "sum(linie[k] for linie in a)"
+   },
+   {
+    "q": "Scrie o funcție care returnează indicele liniei cu suma maximă.",
+    "a": "def linie_max(a):\n    sume = [sum(l) for l in a]\n    return sume.index(max(sume))"
+   },
+   {
+    "q": "Mărește cu 1 toate elementele unei matrice, pe loc.",
+    "a": "for i in range(len(a)):\n    for j in range(len(a[i])):\n        a[i][j] += 1"
+   },
+   {
+    "q": "Câte linii au toate elementele nule?",
+    "a": "sum(1 for l in a if not any(l))"
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă toate coloanele au aceeași sumă.",
+    "a": "def coloane_egale(a):\n    return len({sum(c) for c in zip(*a)}) == 1"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce variantă este mai bună, cu indici sau fără?",
+    "a": "Fără indici, când avem nevoie numai de valori. Cu indici, când contează poziția sau când modificăm elementele."
+   },
+   {
+    "q": "Ce complexitate are parcurgerea?",
+    "a": "O(n · m). Pentru o matrice pătratică cu n linii, O(n²)."
+   },
+   {
+    "q": "Este zip(*a) permis la teste?",
+    "a": "De obicei da, dar trebuie să știi și varianta cu două bucle."
+   },
+   {
+    "q": "Cum opresc două bucle deodată?",
+    "a": "Cel mai clar este să pui codul într-o funcție și să folosești return."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/matrice/diagonale-si-zone-matrice-patratica",
+    "label": "Diagonale și zone"
+   },
+   {
+    "to": "/invata/matrice/creare-si-parcurgere-matrice",
+    "label": "Crearea matricelor"
+   },
+   {
+    "to": "/invata/liste-organizare/citirea-si-parcurgerea-listelor",
+    "label": "Parcurgerea listelor"
+   }
+  ]
+ },
+ {
+  "slug": "diagonale-si-zone-matrice-patratica",
+  "chapterSlug": "matrice",
+  "title": "Matrice pătratică în Python: diagonale, zone, simetrie și pătrat magic",
+  "description": "Condițiile pentru diagonala principală și secundară, zonele de deasupra și de dedesubt, zonele dintre diagonale, cu programe și figuri.",
+  "intro": [
+   "O matrice este pătratică dacă are la fel de multe linii și coloane. Numai la astfel de matrice vorbim despre diagonale.",
+   "Toate zonele se descriu prin relații simple între i, j și n. Dacă înțelegi de unde vin relațiile, nu trebuie să le memorezi."
+  ],
+  "sections": [
+   {
+    "title": "Diagonala principală",
+    "paragraphs": [
+     "Pornește din colțul din stânga sus. Pe ea, linia și coloana sunt egale: i == j. Elementele sunt a[0][0], a[1][1], ..., a[n - 1][n - 1].",
+     "Pentru a o parcurge este suficientă o singură buclă. Două bucle cu if i == j dau același rezultat, dar fac n² pași în loc de n."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(a)\nprint([a[i][i] for i in range(n)])\nprint(sum(a[i][i] for i in range(n)))",
+    "output": "[1, 5, 9]\n15"
+   },
+   {
+    "title": "Diagonala secundară",
+    "paragraphs": [
+     "Pornește din colțul din dreapta sus. Când coborâm o linie, coloana scade cu 1, deci suma i + j rămâne constantă. În colțul (0, n - 1) suma este n - 1.",
+     "Condiția este i + j == n - 1, deci elementul de pe linia i este a[i][n - 1 - i]. Figura 1 arată ambele diagonale."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-diagonale.svg",
+     "alt": "Matrice 5 pe 5 cu diagonala principală, i = j, verde și diagonala secundară, i + j = n - 1, portocalie. În centru se întâlnesc.",
+     "caption": "Figura 1. Pentru n impar, cele două diagonale au un element comun.",
+     "width": 720,
+     "height": 420
+    },
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(a)\nprint([a[i][n - 1 - i] for i in range(n)])",
+    "output": "[3, 5, 7]"
+   },
+   {
+    "title": "Greșeala de evitat: a[i][n - i]",
+    "paragraphs": [
+     "Pentru numerotarea de la 1, diagonala secundară are i + j = n + 1. Pentru numerotarea de la 0 este i + j = n - 1. Dacă amestecăm regulile, obținem a[i][n - i].",
+     "La i = 0, indicele n depășește linia, iar programul se oprește."
+    ],
+    "warning": "Program greșit. Verifică formula pentru i = 0: trebuie să obții ultima coloană, n - 1.",
+    "code": "# PROGRAM GREȘIT\na = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(a)\nfor i in range(n):\n    print(a[i][n - i])    # GREȘIT: corect este n - 1 - i",
+    "output": "IndexError: list index out of range"
+   },
+   {
+    "title": "Suma ambelor diagonale",
+    "paragraphs": [
+     "Dacă n este impar, elementul din centru aparține ambelor diagonale. Dacă adunăm sumele lor, îl numărăm de două ori.",
+     "Îl scădem o dată. Pentru n par, diagonalele nu au elemente comune."
+    ],
+    "code": "def suma_diagonale(a):\n    n = len(a)\n    s = sum(a[i][i] + a[i][n - 1 - i] for i in range(n))\n    if n % 2 == 1:\n        s -= a[n // 2][n // 2]\n    return s\n\nprint(suma_diagonale([[1, 2, 3], [4, 5, 6], [7, 8, 9]]))\nprint(suma_diagonale([[1, 2], [3, 4]]))",
+    "output": "25\n10"
+   },
+   {
+    "title": "Deasupra și dedesubtul diagonalei principale",
+    "paragraphs": [
+     "Deasupra diagonalei principale, coloana este mai mare decât linia: i < j. Dedesubt, i > j. Fiecare zonă are n(n - 1)/2 elemente.",
+     "Putem pune condiția într-un if sau, mai eficient, în limitele buclei: pentru i < j, j pornește de la i + 1."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(a)\ndeasupra = [a[i][j] for i in range(n) for j in range(i + 1, n)]\ndedesubt = [a[i][j] for i in range(n) for j in range(i)]\nprint(deasupra, dedesubt)",
+    "output": "[2, 3, 6] [4, 7, 8]"
+   },
+   {
+    "title": "Zonele diagonalei secundare",
+    "paragraphs": [
+     "Deasupra diagonalei secundare, i + j < n - 1. Dedesubt, i + j > n - 1.",
+     "Pentru limitele buclei: pe linia i, deasupra se află coloanele de la 0 la n - 2 - i, deci range(n - 1 - i). Dedesubt, coloanele de la n - i la n - 1."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(a)\nprint([a[i][j] for i in range(n) for j in range(n - 1 - i)])\nprint([a[i][j] for i in range(n) for j in range(n - i, n)])",
+    "output": "[1, 2, 4]\n[6, 8, 9]"
+   },
+   {
+    "title": "Cele patru zone dintre diagonale",
+    "paragraphs": [
+     "Cele două diagonale împart matricea în patru zone: nord, est, sud și vest. Fiecare este descrisă de două condiții, câte una pentru fiecare diagonală. Figura 2 le arată.",
+     "Nordul este deasupra ambelor diagonale: i < j și i + j < n - 1. Sudul este dedesubtul ambelor: i > j și i + j > n - 1. Vestul: i > j și i + j < n - 1. Estul: i < j și i + j > n - 1.",
+     "Exemplul verifică pe o matrice 5 × 5 că fiecare zonă are același număr de elemente."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-zone.svg",
+     "alt": "Matrice 5 pe 5 împărțită de diagonale în patru zone: N sus, E la dreapta, S jos, V la stânga.",
+     "caption": "Figura 2. N, E, S, V: zonele dintre diagonale. Diagonalele nu fac parte din nicio zonă.",
+     "width": 720,
+     "height": 420
+    },
+    "code": "n = 5\nzone = {\"nord\": 0, \"sud\": 0, \"vest\": 0, \"est\": 0}\nfor i in range(n):\n    for j in range(n):\n        if i < j and i + j < n - 1:\n            zone[\"nord\"] += 1\n        elif i > j and i + j > n - 1:\n            zone[\"sud\"] += 1\n        elif i > j and i + j < n - 1:\n            zone[\"vest\"] += 1\n        elif i < j and i + j > n - 1:\n            zone[\"est\"] += 1\nprint(zone)",
+    "output": "{'nord': 4, 'sud': 4, 'vest': 4, 'est': 4}"
+   },
+   {
+    "title": "Paralelele la diagonale",
+    "paragraphs": [
+     "Pe orice paralelă la diagonala principală, diferența j - i este constantă. Pe orice paralelă la cea secundară, suma i + j este constantă.",
+     "Astfel, elementele se pot grupa cu un dicționar: cheia este diferența sau suma. Sunt 2n - 1 paralele în fiecare direcție."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\ng = {}\nfor i in range(3):\n    for j in range(3):\n        g.setdefault(j - i, []).append(a[i][j])\nfor k in sorted(g):\n    print(k, g[k])",
+    "output": "-2 [7]\n-1 [4, 8]\n0 [1, 5, 9]\n1 [2, 6]\n2 [3]"
+   },
+   {
+    "title": "Matrice simetrică și matrice unitate",
+    "paragraphs": [
+     "O matrice pătratică este simetrică față de diagonala principală dacă a[i][j] == a[j][i] pentru orice i și j. Este suficient să verificăm perechile cu i < j.",
+     "Matricea unitate are 1 pe diagonala principală și 0 în rest."
+    ],
+    "code": "def simetrica(a):\n    n = len(a)\n    return all(a[i][j] == a[j][i] for i in range(n) for j in range(i + 1, n))\n\nprint(simetrica([[1, 7, 3], [7, 5, 4], [3, 4, 9]]))\nprint(simetrica([[1, 2], [3, 1]]))\nprint([[int(i == j) for j in range(3)] for i in range(3)])",
+    "output": "True\nFalse\n[[1, 0, 0], [0, 1, 0], [0, 0, 1]]"
+   },
+   {
+    "title": "O problemă rezolvată: pătratul magic",
+    "paragraphs": [
+     "Un pătrat magic are aceeași sumă pe fiecare linie, pe fiecare coloană și pe cele două diagonale. Varianta clasică folosește numerele de la 1 la n², fiecare o dată.",
+     "Punem toate sumele într-o mulțime. Dacă are un singur element, toate sunt egale. Verificăm separat și valorile folosite."
+    ],
+    "code": "def magic(a):\n    n = len(a)\n    sume = {sum(l) for l in a} | {sum(c) for c in zip(*a)}\n    sume.add(sum(a[i][i] for i in range(n)))\n    sume.add(sum(a[i][n - 1 - i] for i in range(n)))\n    valori = sorted(x for l in a for x in l)\n    return len(sume) == 1 and valori == list(range(1, n * n + 1))\n\nprint(magic([[2, 7, 6], [9, 5, 1], [4, 3, 8]]))\nprint(magic([[5, 5], [5, 5]]))",
+    "output": "True\nFalse"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Elementul (i, j) este 1 deasupra diagonalei principale, 2 pe diagonală și 3 dedesubt, deoarece se verifică pe rând i < j și i == j.",
+     "Pentru n = 4 sunt 6 elemente deasupra, 4 pe diagonală și 6 dedesubt. Suma este 6 · 1 + 4 · 2 + 6 · 3 = 32."
+    ],
+    "code": "n = 4\na = [[1 if i < j else 2 if i == j else 3 for j in range(n)] for i in range(n)]\nfor linie in a:\n    print(*linie)\nprint(sum(map(sum, a)))",
+    "output": "2 1 1 1\n3 2 1 1\n3 3 2 1\n3 3 3 2\n32"
+   }
+  ],
+  "pitfalls": [
+   "Folosești diagonale pentru o matrice care nu este pătratică.",
+   "Scrii n - i în loc de n - 1 - i.",
+   "Numeri centrul de două ori când n este impar.",
+   "Parcurgi toată matricea pentru o singură diagonală.",
+   "Incluzi diagonala în zonă: i <= j în loc de i < j.",
+   "Aplici formulele pentru numerotarea de la 1 într-un program cu indici de la 0."
+  ],
+  "exercises": [
+   {
+    "q": "Pentru n = 6, pe ce coloană se află elementul diagonalei secundare de pe linia 2?",
+    "a": "3, deoarece 6 − 1 − 2 = 3."
+   },
+   {
+    "q": "Câte elemente sunt strict sub diagonala principală pentru n = 10?",
+    "a": "45"
+   },
+   {
+    "q": "Unde se află elementul (3, 1) într-o matrice 5 × 5, față de cele două diagonale?",
+    "a": "Sub diagonala principală, deoarece 3 > 1, și pe diagonala secundară, deoarece 3 + 1 = 4."
+   },
+   {
+    "q": "Scrie o funcție care interschimbă elementele celor două diagonale, linie cu linie.",
+    "a": "def schimba(a):\n    n = len(a)\n    for i in range(n):\n        a[i][i], a[i][n - 1 - i] = a[i][n - 1 - i], a[i][i]"
+   },
+   {
+    "q": "Scrie o funcție care verifică dacă toate elementele de sub diagonala principală sunt 0.",
+    "a": "def superior(a):\n    return all(a[i][j] == 0 for i in range(len(a)) for j in range(i))"
+   },
+   {
+    "q": "Câte elemente are zona de nord pentru n = 6?",
+    "a": "6: pe liniile 0 și 1 sunt 4, respectiv 2 elemente."
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce i + j este constant pe diagonala secundară?",
+    "a": "La fiecare pas linia crește cu 1, iar coloana scade cu 1. Suma nu se schimbă."
+   },
+   {
+    "q": "Ce este urma unei matrice?",
+    "a": "Suma elementelor de pe diagonala principală."
+   },
+   {
+    "q": "Pot folosi range cu pas negativ pentru diagonala secundară?",
+    "a": "Da: for i, j in zip(range(n), range(n - 1, -1, -1)). Formula n - 1 - i este mai scurtă."
+   },
+   {
+    "q": "Cum rețin zonele?",
+    "a": "Testează cu un colț sau cu un element de la margine. Pentru n = 5, elementul (0, 2) este în nord: 0 < 2 și 0 + 2 < 4."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/matrice/vecinii-unei-celule-in-matrice",
+    "label": "Vecinii unei celule și bordarea"
+   },
+   {
+    "to": "/invata/matrice/prelucrari-pe-linii-si-coloane",
+    "label": "Linii și coloane"
+   },
+   {
+    "to": "/invata/matrice/transformarea-matricelor",
+    "label": "Transpunere și rotire"
+   }
+  ]
+ },
+ {
+  "slug": "vecinii-unei-celule-in-matrice",
+  "chapterSlug": "matrice",
+  "title": "Vecinii unei celule în matrice: vectori de direcție și bordare în Python",
+  "description": "Cum parcurgi cei 4 sau 8 vecini ai unui element, cum eviți ieșirea din matrice și capcana indicilor negativi și cum funcționează bordarea.",
+  "intro": [
+   "Într-un joc de tip Minesweeper, fiecare căsuță arată câte mine se află în jurul ei. Într-o imagine, un pixel se compară cu cei din apropiere. Pe o hartă ne mutăm dintr-o căsuță în cea vecină.",
+   "Toate folosesc aceeași operație: vizitarea vecinilor unui element. Dificultatea apare la margini, unde unii vecini nu există."
+  ],
+  "sections": [
+   {
+    "title": "Vecinii pe patru direcții",
+    "paragraphs": [
+     "Elementul (i, j) are vecinii (i - 1, j) sus, (i, j + 1) dreapta, (i + 1, j) jos și (i, j - 1) stânga. Un element din colț are numai doi, iar unul de pe margine trei.",
+     "În loc de patru if-uri aproape identice, folosim o listă cu deplasările, numită și vectori de direcție. Figura 1 arată deplasările."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-vecini.svg",
+     "alt": "Celula (i, j) în centru, înconjurată de opt vecini, cu deplasările lor de la (-1, -1) la (1, 1). Cei patru vecini direcți sunt verzi, cei de pe diagonale albaștri.",
+     "caption": "Figura 1. Deplasările către cei 8 vecini. Cei 4 vecini direcți sunt cu verde.",
+     "width": 720,
+     "height": 400
+    },
+    "code": "DIR = [(-1, 0), (0, 1), (1, 0), (0, -1)]\na = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\ni, j = 1, 1\nfor di, dj in DIR:\n    print(a[i + di][j + dj], end=\" \")",
+    "output": "2 6 8 4"
+   },
+   {
+    "title": "Verificarea limitelor",
+    "paragraphs": [
+     "Înainte de a accesa vecinul (x, y), verificăm 0 <= x < n și 0 <= y < m. Punem condiția într-o funcție, ca programul să rămână clar.",
+     "Funcția vecini returnează lista valorilor vecine și funcționează oriunde, inclusiv în colțuri."
+    ],
+    "code": "DIR = [(-1, 0), (0, 1), (1, 0), (0, -1)]\n\ndef vecini(a, i, j):\n    R = []\n    for di, dj in DIR:\n        x, y = i + di, j + dj\n        if 0 <= x < len(a) and 0 <= y < len(a[0]):\n            R.append(a[x][y])\n    return R\n\na = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(vecini(a, 1, 1), vecini(a, 0, 0), vecini(a, 1, 2))",
+    "output": "[2, 6, 8, 4] [2, 4] [3, 9, 5]"
+   },
+   {
+    "title": "Greșeala de evitat: indicele -1 nu dă eroare",
+    "paragraphs": [
+     "În Python, a[-1] este ultima linie, iar a[i][-1] ultimul element al liniei. Dacă uităm să verificăm limitele de jos, vecinul de sus al primei linii este luat din ultima linie.",
+     "Programul nu se oprește, ci calculează greșit. De aceea scriem mereu 0 <= x < n, nu numai x < n."
+    ],
+    "warning": "Rezultat greșit: vecinii lui 1 sunt 2 și 4, cu suma 6. S-au adăugat 7 și 3 din partea opusă.",
+    "code": "# PROGRAM GREȘIT\na = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\ni, j = 0, 0\ns = 0\nfor di, dj in [(-1, 0), (0, 1), (1, 0), (0, -1)]:\n    x, y = i + di, j + dj\n    if x < 3 and y < 3:    # GREȘIT: lipsește verificarea x >= 0 și y >= 0\n        s += a[x][y]\nprint(s)",
+    "output": "16"
+   },
+   {
+    "title": "Cei opt vecini",
+    "paragraphs": [
+     "Cei opt vecini includ și diagonalele. Deplasările sunt toate perechile cu di și dj din {-1, 0, 1}, în afară de (0, 0), care este chiar elementul.",
+     "Le generăm cu o comprehensiune. Numărul vecinilor este 8 în interior, 5 pe margine și 3 în colț, dacă matricea are cel puțin două linii și două coloane."
+    ],
+    "code": "D8 = [(di, dj) for di in (-1, 0, 1) for dj in (-1, 0, 1) if (di, dj) != (0, 0)]\nprint(len(D8))\nn, m = 3, 4\nfor i in range(n):\n    print(*[sum(0 <= i + di < n and 0 <= j + dj < m for di, dj in D8)\n            for j in range(m)])",
+    "output": "8\n3 5 5 3\n5 8 8 5\n3 5 5 3"
+   },
+   {
+    "title": "Bordarea matricei",
+    "paragraphs": [
+     "Bordarea adaugă o ramă în jurul matricei: o linie sus, una jos, o coloană la stânga și una la dreapta. Astfel, orice element din matricea inițială are toți cei opt vecini, deci nu mai verificăm limitele.",
+     "Elementul (i, j) ajunge pe poziția (i + 1, j + 1). Matricea bordată are n + 2 linii și m + 2 coloane. Figura 2 arată rezultatul.",
+     "Valoarea din ramă se alege după problemă: 0 pentru sume, o valoare foarte mică pentru maxime, un semn de zid pentru labirint."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-bordare.svg",
+     "alt": "Matricea 1 2 3 / 4 5 6 înconjurată de o ramă de zerouri. Rezultă 4 linii și 5 coloane.",
+     "caption": "Figura 2. Rama cu zerouri. Elementele inițiale se află pe liniile 1-2 și coloanele 1-3.",
+     "width": 720,
+     "height": 360
+    },
+    "code": "def bordeaza(a, v):\n    m = len(a[0])\n    b = [[v] * (m + 2)]\n    for linie in a:\n        b.append([v] + linie + [v])\n    b.append([v] * (m + 2))\n    return b\n\nfor linie in bordeaza([[1, 2, 3], [4, 5, 6]], 0):\n    print(*linie)",
+    "output": "0 0 0 0 0\n0 1 2 3 0\n0 4 5 6 0\n0 0 0 0 0"
+   },
+   {
+    "title": "Suma vecinilor, cu bordare",
+    "paragraphs": [
+     "După bordare, elementele inițiale se află pe liniile 1, ..., n și coloanele 1, ..., m. Adunăm direct cei patru vecini, fără nicio condiție.",
+     "Rezultatul se scrie într-o matrice nouă, de dimensiunea inițială, deci scădem 1 din indici sau construim liniile în ordine."
+    ],
+    "code": "def sume_vecini(a):\n    n, m = len(a), len(a[0])\n    b = [[0] * (m + 2)] + [[0] + l + [0] for l in a] + [[0] * (m + 2)]\n    return [[b[i - 1][j] + b[i][j + 1] + b[i + 1][j] + b[i][j - 1]\n             for j in range(1, m + 1)] for i in range(1, n + 1)]\n\nfor linie in sume_vecini([[1, 2, 3], [4, 5, 6], [7, 8, 9]]):\n    print(*linie)",
+    "output": "6 9 8\n13 20 17\n12 21 14"
+   },
+   {
+    "title": "O problemă rezolvată: harta minelor",
+    "paragraphs": [
+     "Matricea conține 1 pentru mină și 0 pentru liber. Construim harta: * pentru mine, iar pentru celelalte căsuțe numărul minelor din cei opt vecini.",
+     "Numărăm vecinii cu valoarea 1, cu verificarea limitelor. Elementele hărții sunt șiruri, ca să le putem lipi la afișare."
+    ],
+    "code": "D8 = [(di, dj) for di in (-1, 0, 1) for dj in (-1, 0, 1) if (di, dj) != (0, 0)]\n\ndef harta(a):\n    n, m = len(a), len(a[0])\n    for i in range(n):\n        r = \"\"\n        for j in range(m):\n            if a[i][j] == 1:\n                r += \"*\"\n            else:\n                r += str(sum(a[i + di][j + dj] for di, dj in D8\n                             if 0 <= i + di < n and 0 <= j + dj < m))\n        print(r)\n\nharta([[1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 0]])",
+    "output": "*211\n12*1\n0111"
+   },
+   {
+    "title": "O problemă rezolvată: maxime locale",
+    "paragraphs": [
+     "Un element este maxim local dacă este strict mai mare decât toți vecinii lui direcți. Pe o hartă cu altitudini, maximele locale sunt vârfurile.",
+     "Folosim all pentru condiția „mai mare decât toți”. Elementele de la margine se compară numai cu vecinii existenți."
+    ],
+    "code": "def varfuri(a):\n    n, m = len(a), len(a[0])\n    R = []\n    for i in range(n):\n        for j in range(m):\n            V = [a[x][y] for x, y in ((i-1, j), (i, j+1), (i+1, j), (i, j-1))\n                 if 0 <= x < n and 0 <= y < m]\n            if all(a[i][j] > v for v in V):\n                R.append((i, j))\n    return R\n\nprint(varfuri([[1, 5, 2], [3, 4, 9], [8, 6, 7]]))",
+    "output": "[(0, 1), (1, 2), (2, 0)]"
+   },
+   {
+    "title": "Greșeala de evitat: actualizarea pe loc",
+    "paragraphs": [
+     "Uneori, noua valoare a fiecărui element depinde de vechile valori ale vecinilor. Dacă scriem rezultatele în aceeași matrice, elementele următoare văd valori deja schimbate.",
+     "În exemplu, fiecare element ar trebui să devină suma dintre el și vecinul din stânga. Soluția este scrierea într-o matrice nouă."
+    ],
+    "warning": "Prima matrice este greșită. Citește din matricea veche și scrie într-una nouă.",
+    "code": "# PROGRAM GREȘIT\na = [[1, 1, 1, 1]]\nfor j in range(1, 4):\n    a[0][j] = a[0][j] + a[0][j - 1]    # GREȘIT: vecinul este deja modificat\nprint(a)\n\na = [[1, 1, 1, 1]]\nb = [linie[:] for linie in a]\nfor j in range(1, 4):\n    b[0][j] = a[0][j] + a[0][j - 1]\nprint(b)",
+    "output": "[[1, 2, 3, 4]]\n[[1, 2, 2, 2]]"
+   },
+   {
+    "title": "O problemă rezolvată: drumul unui robot",
+    "paragraphs": [
+     "Robotul pornește din (0, 0) și primește comenzi: N, E, S, V. Nu poate ieși din matrice și nu poate intra în celulele cu 1, care sunt ziduri. Comenzile imposibile sunt ignorate.",
+     "Un dicționar asociază fiecărei litere deplasarea ei. Calculăm noua poziție, o verificăm, apoi ne mutăm."
+    ],
+    "code": "harta = [[0, 0, 1], [1, 0, 0], [0, 0, 0]]\nPAS = {\"N\": (-1, 0), \"E\": (0, 1), \"S\": (1, 0), \"V\": (0, -1)}\ni = j = ignorate = 0\nfor c in \"NEESESS\":\n    x, y = i + PAS[c][0], j + PAS[c][1]\n    if 0 <= x < 3 and 0 <= y < 3 and harta[x][y] == 0:\n        i, j = x, y\n    else:\n        ignorate += 1\nprint((i, j), \"comenzi ignorate:\", ignorate)",
+    "output": "(2, 2) comenzi ignorate: 3"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Programul numără perechile de elemente vecine egale. Fiecare element se compară numai cu vecinul din dreapta și cu cel de jos, ca o pereche să nu fie numărată de două ori.",
+     "Pe linii: 1-1 pe prima linie și 2-2 pe a doua. Pe coloane: 1-1 pe prima coloană și 2-2 pe ultima. Rezultatul este 4."
+    ],
+    "code": "a = [[1, 1, 2], [1, 2, 2]]\nnr = 0\nfor i in range(2):\n    for j in range(3):\n        if j + 1 < 3 and a[i][j] == a[i][j + 1]:\n            nr += 1\n        if i + 1 < 2 and a[i][j] == a[i + 1][j]:\n            nr += 1\nprint(nr)",
+    "output": "4"
+   }
+  ],
+  "pitfalls": [
+   "Verifici numai limitele de sus și uiți indicii negativi.",
+   "Verifici limitele după ce ai accesat elementul.",
+   "Incluzi deplasarea (0, 0) printre vecini.",
+   "Bordezi matricea și uiți că indicii s-au deplasat cu 1.",
+   "Modifici matricea în timp ce calculezi valori care depind de vecini.",
+   "Alegi pentru ramă o valoare care schimbă rezultatul, de exemplu 0 la căutarea minimului."
+  ],
+  "exercises": [
+   {
+    "q": "Câți vecini, din cei opt, are elementul (0, 3) într-o matrice 5 × 5?",
+    "a": "5, fiind pe marginea de sus, dar nu în colț."
+   },
+   {
+    "q": "Ce dimensiuni are o matrice 7 × 9 după bordare?",
+    "a": "9 × 11"
+   },
+   {
+    "q": "Ce valoare pui în ramă dacă vrei să afli minimul vecinilor?",
+    "a": "O valoare mai mare decât toate elementele, de exemplu float(\"inf\")."
+   },
+   {
+    "q": "Scrie o funcție care returnează elementele de pe marginea unei matrice cu cel puțin două linii și două coloane, pornind din stânga sus, în sensul acelor de ceasornic.",
+    "a": "def margine(a):\n    n, m = len(a), len(a[0])\n    R = a[0][:]\n    R += [a[i][m - 1] for i in range(1, n)]\n    R += [a[n - 1][j] for j in range(m - 2, -1, -1)]\n    R += [a[i][0] for i in range(n - 2, 0, -1)]\n    return R"
+   },
+   {
+    "q": "Cum elimini rama unei matrice bordate b?",
+    "a": "a = [linie[1:-1] for linie in b[1:-1]]"
+   },
+   {
+    "q": "Câte perechi de elemente vecine pe orizontală sau verticală are o matrice n × m?",
+    "a": "n(m − 1) + m(n − 1)"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Bordare sau verificarea limitelor?",
+    "a": "Ambele sunt corecte. Verificarea nu consumă memorie în plus. Bordarea simplifică formulele când sunt mulți vecini."
+   },
+   {
+    "q": "Contează ordinea direcțiilor?",
+    "a": "Pentru sume și numărări, nu. Pentru drumuri, ordinea stabilește care variantă este încercată prima."
+   },
+   {
+    "q": "De ce acceptă Python indici negativi?",
+    "a": "Sunt utili pentru accesul la ultimele elemente. La matrice trebuie să fim atenți să nu apară din greșeală."
+   },
+   {
+    "q": "Unde mai folosesc vecinii?",
+    "a": "La umplerea unei zone, la labirinturi și la grafuri, studiate mai târziu."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/matrice/transformarea-matricelor",
+    "label": "Transpunere, rotire, inserări"
+   },
+   {
+    "to": "/invata/matrice/diagonale-si-zone-matrice-patratica",
+    "label": "Diagonale și zone"
+   },
+   {
+    "to": "/invata/tupluri-dictionare-multimi/dictionare-aplicatii",
+    "label": "Dicționare: aplicații"
+   }
+  ]
+ },
+ {
+  "slug": "transformarea-matricelor",
+  "chapterSlug": "matrice",
+  "title": "Transformarea matricelor în Python: transpunere, rotire, inserări și ștergeri",
+  "description": "Cum transpui și rotești o matrice, cum inserezi și ștergi linii și coloane, cum o parcurgi în spirală și cum aduni și înmulțești matrice.",
+  "intro": [
+   "Rotim o fotografie, adăugăm o coloană într-un tabel, ștergem un rând greșit. În spatele fiecărei operații se află o transformare a matricei.",
+   "Pentru fiecare transformare căutăm răspunsul la o singură întrebare: unde ajunge elementul de pe poziția (i, j)?"
+  ],
+  "sections": [
+   {
+    "title": "Transpusa",
+    "paragraphs": [
+     "Liniile devin coloane: elementul (i, j) ajunge pe poziția (j, i). O matrice cu n linii și m coloane devine una cu m linii și n coloane.",
+     "Construim liniile noi: linia j a rezultatului este coloana j a matricei inițiale. Varianta scurtă folosește zip(*a), dar liniile obținute sunt tupluri, deci le transformăm în liste."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6]]\nt = [[a[i][j] for i in range(len(a))] for j in range(len(a[0]))]\nprint(t)\nprint([list(c) for c in zip(*a)] == t)",
+    "output": "[[1, 4], [2, 5], [3, 6]]\nTrue"
+   },
+   {
+    "title": "Transpunerea pe loc",
+    "paragraphs": [
+     "Pentru o matrice pătratică nu avem nevoie de alta. Interschimbăm a[i][j] cu a[j][i], dar numai pentru perechile cu i < j.",
+     "Elementele de pe diagonala principală rămân pe loc."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nn = len(a)\nfor i in range(n):\n    for j in range(i + 1, n):\n        a[i][j], a[j][i] = a[j][i], a[i][j]\nfor linie in a:\n    print(*linie)",
+    "output": "1 4 7\n2 5 8\n3 6 9"
+   },
+   {
+    "title": "Greșeala de evitat: fiecare pereche schimbată de două ori",
+    "paragraphs": [
+     "Dacă j parcurge toate coloanele, perechea (0, 1) este interschimbată la pasul i = 0, j = 1 și din nou la i = 1, j = 0. A doua schimbare o anulează pe prima.",
+     "La final, matricea este exact cea de la început. Limita corectă este range(i + 1, n)."
+    ],
+    "warning": "Rezultat greșit: matricea nu s-a schimbat. Transpusa este [[1, 3], [2, 4]].",
+    "code": "# PROGRAM GREȘIT\na = [[1, 2], [3, 4]]\nfor i in range(2):\n    for j in range(2):    # GREȘIT: trebuie range(i + 1, 2)\n        a[i][j], a[j][i] = a[j][i], a[i][j]\nprint(a)",
+    "output": "[[1, 2], [3, 4]]"
+   },
+   {
+    "title": "Rotirea cu 90 de grade",
+    "paragraphs": [
+     "La rotirea în sensul acelor de ceasornic, prima linie devine ultima coloană. Pentru o matrice cu n linii, elementul (i, j) ajunge pe poziția (j, n - 1 - i). Figura 1 arată rezultatul.",
+     "Aceeași rotire se obține inversând ordinea liniilor și transpunând. În Python: zip(*a[::-1]).",
+     "Pentru sens invers transpunem întâi, apoi inversăm ordinea liniilor."
+    ],
+    "figure": {
+     "src": "/images/lectii/matrice-rotire.svg",
+     "alt": "Matricea 1 2 3 / 4 5 6 rotită la dreapta devine 4 1 / 5 2 / 6 3. Prima linie, 1 2 3, devine ultima coloană.",
+     "caption": "Figura 1. Linia verde devine ultima coloană.",
+     "width": 720,
+     "height": 340
+    },
+    "code": "def rotire(a):\n    n, m = len(a), len(a[0])\n    b = [[0] * n for _ in range(m)]\n    for i in range(n):\n        for j in range(m):\n            b[j][n - 1 - i] = a[i][j]\n    return b\n\na = [[1, 2, 3], [4, 5, 6]]\nprint(rotire(a))\nprint([list(c) for c in zip(*a[::-1])] == rotire(a))\nprint([list(c) for c in zip(*a)][::-1])",
+    "output": "[[4, 1], [5, 2], [6, 3]]\nTrue\n[[3, 6], [2, 5], [1, 4]]"
+   },
+   {
+    "title": "Oglindirea",
+    "paragraphs": [
+     "Oglindirea stânga-dreapta inversează fiecare linie. Oglindirea sus-jos inversează ordinea liniilor.",
+     "Secvențele cu pas -1 creează o matrice nouă în primul caz. În al doilea, a[::-1] creează numai lista exterioară, iar liniile rămân comune cu matricea inițială. Dacă urmează modificări, copiem și liniile."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6]]\nprint([linie[::-1] for linie in a])\nprint([linie[:] for linie in a[::-1]])",
+    "output": "[[3, 2, 1], [6, 5, 4]]\n[[4, 5, 6], [1, 2, 3]]"
+   },
+   {
+    "title": "Interschimbarea liniilor și a coloanelor",
+    "paragraphs": [
+     "Două linii se interschimbă dintr-o singură instrucțiune, deoarece fiecare linie este un element al listei exterioare.",
+     "Pentru coloane interschimbăm câte două elemente pe fiecare linie."
+    ],
+    "code": "a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\na[0], a[2] = a[2], a[0]\nprint(a)\nfor linie in a:\n    linie[0], linie[1] = linie[1], linie[0]\nprint(a)",
+    "output": "[[7, 8, 9], [4, 5, 6], [1, 2, 3]]\n[[8, 7, 9], [5, 4, 6], [2, 1, 3]]"
+   },
+   {
+    "title": "Inserarea unei linii sau a unei coloane",
+    "paragraphs": [
+     "O linie nouă se inserează cu a.insert(p, linie). Linia trebuie să aibă m elemente, altfel structura nu mai este matrice.",
+     "O coloană nouă înseamnă câte o inserare pe fiecare linie. Exemplul adaugă la sfârșit coloana sumelor, apoi un cap de tabel."
+    ],
+    "code": "a = [[4, 1], [0, 5]]\nfor linie in a:\n    linie.append(sum(linie))\na.insert(0, [\"x\", \"y\", \"suma\"])\nfor linie in a:\n    print(*linie)\ncol = [\"nr\", 1, 2]\nfor linie, v in zip(a, col):\n    linie.insert(0, v)\nprint(a)",
+    "output": "x y suma\n4 1 5\n0 5 5\n[['nr', 'x', 'y', 'suma'], [1, 4, 1, 5], [2, 0, 5, 5]]"
+   },
+   {
+    "title": "Ștergerea liniilor și a coloanelor",
+    "paragraphs": [
+     "del a[i] șterge linia i. Pentru coloana j ștergem elementul j din fiecare linie: del linie[j].",
+     "Dacă ștergem liniile care respectă o condiție, construim o matrice nouă cu cele pe care le păstrăm. Astfel evităm salturile peste linii."
+    ],
+    "code": "a = [[1, 2, 3], [0, 0, 0], [0, 0, 0], [4, 5, 6]]\na = [linie for linie in a if any(linie)]\nprint(a)\nfor linie in a:\n    del linie[1]\nprint(a)",
+    "output": "[[1, 2, 3], [4, 5, 6]]\n[[1, 3], [4, 6]]"
+   },
+   {
+    "title": "Greșeala de evitat: ștergerea în timpul parcurgerii",
+    "paragraphs": [
+     "Dacă ștergem linia curentă în timp ce parcurgem matricea, următoarea linie îi ia locul, iar bucla trece peste ea. Din două linii nule alăturate rămâne una.",
+     "Aceeași greșeală apare la liste simple. Construim o matrice nouă sau parcurgem indicii de la ultimul la primul."
+    ],
+    "warning": "Rezultat greșit: a rămas o linie nulă. Scrie a = [linie for linie in a if any(linie)].",
+    "code": "# PROGRAM GREȘIT\na = [[1, 2], [0, 0], [0, 0], [3, 4]]\nfor linie in a:\n    if not any(linie):\n        a.remove(linie)    # GREȘIT: bucla sare peste linia următoare\nprint(a)",
+    "output": "[[1, 2], [0, 0], [3, 4]]"
+   },
+   {
+    "title": "Adunarea și înmulțirea matricelor",
+    "paragraphs": [
+     "Două matrice cu aceleași dimensiuni se adună element cu element.",
+     "Pentru produsul a · b, numărul de coloane al lui a trebuie să fie egal cu numărul de linii al lui b. Elementul (i, j) este suma produselor dintre linia i din a și coloana j din b.",
+     "Pentru matrice n × n, algoritmul are trei bucle, deci face n³ înmulțiri. În general, a · b și b · a sunt diferite."
+    ],
+    "code": "def produs(a, b):\n    n, p, m = len(a), len(b), len(b[0])\n    return [[sum(a[i][k] * b[k][j] for k in range(p)) for j in range(m)]\n            for i in range(n)]\n\na = [[1, 2], [3, 4]]\nb = [[0, 1], [1, 0]]\nprint([[a[i][j] + b[i][j] for j in range(2)] for i in range(2)])\nprint(produs(a, b), produs(b, a))\nprint(produs([[1, 2, 3]], [[4], [5], [6]]))",
+    "output": "[[1, 3], [4, 4]]\n[[2, 1], [4, 3]] [[3, 4], [1, 2]]\n[[32]]"
+   },
+   {
+    "title": "O problemă rezolvată: parcurgerea în spirală",
+    "paragraphs": [
+     "Vizităm elementele pornind din stânga sus, spre dreapta, apoi în jos, spre stânga și în sus, din ce în ce mai spre interior.",
+     "O soluție scurtă folosește ce am învățat: luăm prima linie, o eliminăm, apoi rotim restul la stânga, astfel încât următoarea porțiune să ajungă sus. Repetăm până când matricea se golește.",
+     "Pentru matrice mari, varianta cu patru limite care se apropie este mai eficientă, deoarece nu reconstruiește matricea."
+    ],
+    "code": "def spirala(a):\n    a = [linie[:] for linie in a]\n    R = []\n    while a:\n        R += a.pop(0)\n        a = [list(c) for c in zip(*a)][::-1]\n    return R\n\nprint(spirala([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]))\nprint(spirala([[1], [2], [3]]))",
+    "output": "[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]\n[1, 2, 3]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Se inversează ordinea liniilor: [3, 4], [1, 2]. Apoi se transpune: prima linie este prima coloană, 3, 1, iar a doua 4, 2.",
+     "Este rotirea matricei cu 90 de grade, în sensul acelor de ceasornic."
+    ],
+    "code": "a = [[1, 2], [3, 4]]\na = a[::-1]\nb = [[a[i][j] for i in range(2)] for j in range(2)]\nprint(b)",
+    "output": "[[3, 1], [4, 2]]"
+   }
+  ],
+  "pitfalls": [
+   "Parcurgi toate perechile la transpunerea pe loc.",
+   "Încerci transpunerea pe loc pentru o matrice care nu este pătratică.",
+   "Inversezi n cu m la dimensiunile rezultatului.",
+   "Uiți că zip produce tupluri, care nu pot fi modificate.",
+   "Inserezi o linie cu alt număr de elemente.",
+   "Ștergi linii în timp ce parcurgi matricea."
+  ],
+  "exercises": [
+   {
+    "q": "Ce dimensiuni are transpusa unei matrice 3 × 7?",
+    "a": "7 × 3"
+   },
+   {
+    "q": "De câte ori trebuie rotită o matrice cu 90 de grade pentru a reveni la forma inițială?",
+    "a": "De 4 ori."
+   },
+   {
+    "q": "Scrie expresia pentru rotirea cu 180 de grade.",
+    "a": "[linie[::-1] for linie in a[::-1]]"
+   },
+   {
+    "q": "Se poate înmulți o matrice 2 × 3 cu una 3 × 4? Ce dimensiuni are rezultatul?",
+    "a": "Da, deoarece 3 = 3. Rezultatul este 2 × 4."
+   },
+   {
+    "q": "Scrie o funcție care elimină linia i și coloana j dintr-o matrice, fără să o modifice pe cea inițială.",
+    "a": "def fara(a, i, j):\n    return [l[:j] + l[j + 1:] for k, l in enumerate(a) if k != i]"
+   },
+   {
+    "q": "Mută prima coloană la sfârșit, pe fiecare linie.",
+    "a": "for linie in a:\n    linie.append(linie.pop(0))"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce zip(*a) transpune matricea?",
+    "a": "Steluța trimite liniile ca argumente separate. zip grupează primele elemente, apoi pe cele de pe poziția a doua și tot așa, deci formează coloanele."
+   },
+   {
+    "q": "Transpusa transpusei este matricea inițială?",
+    "a": "Da, pentru orice matrice."
+   },
+   {
+    "q": "Produsul element cu element este același lucru cu produsul matricelor?",
+    "a": "Nu. Primul înmulțește elementele de pe aceeași poziție. Al doilea combină linii cu coloane."
+   },
+   {
+    "q": "Unde se folosește înmulțirea matricelor?",
+    "a": "În grafica pe calculator, la rotirea imaginilor 3D, în statistică și în rețelele neuronale."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/matrice/tablouri-bidimensionale-numpy",
+    "label": "Tablouri bidimensionale cu NumPy"
+   },
+   {
+    "to": "/invata/matrice/prelucrari-pe-linii-si-coloane",
+    "label": "Linii și coloane"
+   },
+   {
+    "to": "/invata/matrice/vecinii-unei-celule-in-matrice",
+    "label": "Vecini și bordare"
+   }
+  ]
+ },
+ {
+  "slug": "tablouri-bidimensionale-numpy",
+  "chapterSlug": "matrice",
+  "title": "Tablouri bidimensionale cu NumPy: dimensiune fixă, tip unic și memorie",
+  "description": "Prin ce diferă un tablou NumPy de o listă de liste: shape, dtype, acces a[i, j], operații pe tot tabloul, memorie ocupată și capcane.",
+  "intro": [
+   "Lista de liste este flexibilă: liniile pot crește, iar elementele pot avea orice tip. Flexibilitatea costă memorie și timp. Pentru tabele mari cu numere există o altă structură, tabloul bidimensional.",
+   "Un tablou are dimensiunile stabilite la creare și toate elementele de același tip. În Python îl oferă biblioteca NumPy, folosită în știință, statistică și prelucrarea imaginilor."
+  ],
+  "sections": [
+   {
+    "title": "Instalare și primul tablou",
+    "paragraphs": [
+     "NumPy nu face parte din Python, deci se instalează separat, cu pip install numpy. În programe se importă, prin convenție, cu numele scurt np.",
+     "Funcția np.array construiește un tablou dintr-o listă de liste. Toate liniile trebuie să aibă aceeași lungime.",
+     "Atributele, scrise fără paranteze, descriu tabloul: shape conține dimensiunile, ndim numărul lor, iar size numărul total de elemente."
+    ],
+    "code": "import numpy as np\n\na = np.array([[5, 8, 1], [2, 9, 4]])\nprint(a)\nprint(a.shape, a.ndim, a.size)\nn, m = a.shape\nprint(n, m)",
+    "output": "[[5 8 1]\n [2 9 4]]\n(2, 3) 2 6\n2 3"
+   },
+   {
+    "title": "Tablouri create direct",
+    "paragraphs": [
+     "np.zeros((n, m)) creează un tablou plin cu 0. Dimensiunile se dau ca tuplu, de aceea apar două perechi de paranteze. Tipul implicit este real, deci pentru întregi precizăm dtype=int.",
+     "np.full completează cu o valoare aleasă, iar np.arange urmat de reshape așază numere consecutive pe linii și coloane."
+    ],
+    "code": "import numpy as np\n\nprint(np.zeros((2, 3)))\nprint(np.zeros((2, 3), dtype=int))\nprint(np.full((2, 2), 7))\nprint(np.arange(1, 7).reshape(2, 3))",
+    "output": "[[0. 0. 0.]\n [0. 0. 0.]]\n[[0 0 0]\n [0 0 0]]\n[[7 7]\n [7 7]]\n[[1 2 3]\n [4 5 6]]"
+   },
+   {
+    "title": "Lista de liste și tabloul în memorie",
+    "paragraphs": [
+     "Lista de liste păstrează referințe: lista exterioară duce la linii, iar liniile duc la obiectele numere, aflate în locuri diferite din memorie. Figura 1 compară cele două structuri.",
+     "Tabloul păstrează valorile una lângă alta, într-o singură zonă. Poziția elementului (i, j) se calculează direct: i * m + j.",
+     "De aici rezultă atât viteza, cât și cele două restricții: dimensiuni fixe și tip unic."
+    ],
+    "figure": {
+     "src": "/images/lectii/numpy-memorie.svg",
+     "alt": "Lista de liste: lista exterioară cu referințe spre două linii separate. Tabloul NumPy: valorile 5 8 1 2 9 4 una lângă alta, într-o singură zonă.",
+     "caption": "Figura 1. Lista de liste folosește referințe. Tabloul așază valorile una după alta.",
+     "width": 720,
+     "height": 390
+    }
+   },
+   {
+    "title": "Accesul la elemente, linii și coloane",
+    "paragraphs": [
+     "Elementul se scrie a[i, j]. Forma a[i][j] funcționează și ea, dar a[i, j] este cea recomandată.",
+     "Două puncte înseamnă „toate”: a[i, :] este linia i, iar a[:, j] este coloana j. La listele de liste, coloana cerea o buclă.",
+     "Putem lua și o zonă dreptunghiulară: a[0:2, 1:3]."
+    ],
+    "code": "import numpy as np\n\na = np.arange(1, 13).reshape(3, 4)\nprint(a)\nprint(a[1, 2], a[1][2])\nprint(a[1, :], a[:, 2])\nprint(a[0:2, 1:3])",
+    "output": "[[ 1  2  3  4]\n [ 5  6  7  8]\n [ 9 10 11 12]]\n7 7\n[5 6 7 8] [ 3  7 11]\n[[2 3]\n [6 7]]"
+   },
+   {
+    "title": "Tipul elementelor: dtype",
+    "paragraphs": [
+     "Toate elementele au tipul arătat de dtype. Pentru întregi, cele mai folosite sunt int8, int16, int32 și int64. Numărul din nume este dimensiunea în biți. Un întreg pe b biți cu semn acoperă valorile de la -2ᵇ⁻¹ la 2ᵇ⁻¹ - 1.",
+     "Dacă lista conține și întregi, și numere reale, tabloul devine real.",
+     "Funcția np.iinfo arată limitele unui tip întreg."
+    ],
+    "code": "import numpy as np\n\nprint(np.array([[1, 2], [3, 4.5]]).dtype)\nfor t in np.int8, np.int16, np.int32:\n    print(t.__name__, np.iinfo(t).min, np.iinfo(t).max)",
+    "output": "float64\nint8 -128 127\nint16 -32768 32767\nint32 -2147483648 2147483647"
+   },
+   {
+    "title": "Necesarul de memorie",
+    "paragraphs": [
+     "Memoria ocupată de elemente este n · m · octeți pe element. Atributul nbytes o returnează, iar itemsize arată câți octeți are un element.",
+     "Pentru 1000 × 1000 de elemente int32 sunt necesari 4 milioane de octeți. Dacă valorile sunt note de la 1 la 10, ajunge int8, de patru ori mai puțin.",
+     "Alegem cel mai mic tip în care încap sigur toate valorile, inclusiv rezultatele calculelor."
+    ],
+    "code": "import numpy as np\n\nfor t in np.int8, np.int32, np.float64:\n    a = np.zeros((1000, 1000), dtype=t)\n    print(a.dtype, a.itemsize, a.nbytes)",
+    "output": "int8 1 1000000\nint32 4 4000000\nfloat64 8 8000000"
+   },
+   {
+    "title": "Greșeala de evitat: depășirea tipului",
+    "paragraphs": [
+     "Întregii din Python pot fi oricât de mari. Elementele unui tablou NumPy nu: dacă rezultatul unui calcul între tablouri nu încape, el „se întoarce” de la celălalt capăt al intervalului.",
+     "Pentru int8, 100 + 100 devine -56, adică 200 - 256. În calculele dintre tablouri nu apare nicio eroare, deci greșeala trece ușor neobservată."
+    ],
+    "warning": "Rezultat greșit: 100 + 100 = 200. Folosește un tip mai mare, de exemplu int32.",
+    "code": "# PROGRAM GREȘIT\nimport numpy as np\n\na = np.array([[100, 50]], dtype=np.int8)\nb = np.array([[100, 50]], dtype=np.int8)\nprint(a + b)    # GREȘIT: 200 nu încape în int8",
+    "output": "[[-56 100]]"
+   },
+   {
+    "title": "Valori reale într-un tablou întreg",
+    "paragraphs": [
+     "Tipul nu se schimbă la atribuire. Dacă punem 3.9 într-un tablou de întregi, zecimalele se pierd fără avertisment și rămâne 3. Din -3.9 rămâne -3.",
+     "Un text care nu este număr produce ValueError. Dacă avem nevoie de valori reale, creăm tabloul cu dtype=float."
+    ],
+    "code": "import numpy as np\n\na = np.zeros((1, 3), dtype=int)\na[0, 0] = 3.9\na[0, 1] = -3.9\nprint(a)\ntry:\n    a[0, 2] = \"zece\"\nexcept ValueError:\n    print(\"textul nu poate fi memorat\")",
+    "output": "[[ 3 -3  0]]\ntextul nu poate fi memorat"
+   },
+   {
+    "title": "Operații pe tot tabloul",
+    "paragraphs": [
+     "Operatorii se aplică fiecărui element: a * 2 dublează valorile, a + b adună pozițiile corespunzătoare. La liste, * 2 ar repeta liniile.",
+     "Metodele sum, max și min primesc axa: axis=0 calculează pentru fiecare coloană, axis=1 pentru fiecare linie. Fără axă, rezultatul este pentru tot tabloul.",
+     "Transpusa este a.T, iar produsul matricelor se scrie a @ b."
+    ],
+    "code": "import numpy as np\n\na = np.array([[4, 1, 7], [0, 5, 2]])\nprint(a * 2)\nprint(a.sum(), a.sum(axis=0), a.sum(axis=1))\nprint(a.T)\nprint([[1, 2]] * 2)",
+    "output": "[[ 8  2 14]\n [ 0 10  4]]\n19 [4 6 9] [12  7]\n[[4 0]\n [1 5]\n [7 2]]\n[[1, 2], [1, 2]]"
+   },
+   {
+    "title": "Greșeala de evitat: secvența nu este o copie",
+    "paragraphs": [
+     "La liste, L[1:3] creează o listă nouă. La tablouri, o secvență este o vedere asupra aceleiași memorii, deci modificarea ei schimbă tabloul inițial.",
+     "Pentru o copie independentă folosim metoda copy."
+    ],
+    "warning": "Tabloul inițial s-a modificat fără să vrem. Scrie linie = a[0, :].copy().",
+    "code": "# PROGRAM GREȘIT\nimport numpy as np\n\na = np.array([[1, 2, 3], [4, 5, 6]])\nlinie = a[0, :]    # GREȘIT dacă vrem o copie\nlinie[0] = 100\nprint(a)\nc = a[1, :].copy()\nc[0] = 100\nprint(a[1, :])",
+    "output": "[[100   2   3]\n [  4   5   6]]\n[4 5 6]"
+   },
+   {
+    "title": "O problemă rezolvată: conturul unei hărți",
+    "paragraphs": [
+     "O hartă cu altitudini este un tablou. Vrem numărul punctelor cu altitudinea peste 500, procentul lor și harta cu 1 pentru aceste puncte.",
+     "Comparația a > 500 produce un tablou de valori logice. Suma lui este numărul valorilor adevărate, iar astype(int) le transformă în 0 și 1."
+    ],
+    "code": "import numpy as np\n\na = np.array([[320, 510, 640], [480, 700, 390], [150, 520, 500]])\npeste = a > 500\nprint(peste.sum(), f\"{peste.sum() / a.size:.0%}\")\nprint(peste.astype(int))",
+    "output": "4 44%\n[[0 1 1]\n [0 1 0]\n [0 1 0]]"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "Tabloul conține numerele 0-5 pe două linii: 0, 1, 2 și 3, 4, 5. Coloana 1 este 1, 4 și devine 10, 40.",
+     "Suma pe linii este 0 + 10 + 2 = 12 și 3 + 40 + 5 = 48."
+    ],
+    "code": "import numpy as np\n\na = np.arange(6).reshape(2, 3)\na[:, 1] = a[:, 1] * 10\nprint(a.sum(axis=1), a.shape)",
+    "output": "[12 48] (2, 3)"
+   }
+  ],
+  "pitfalls": [
+   "Scrii np.zeros(3, 4). Dimensiunile trebuie date ca tuplu: np.zeros((3, 4)).",
+   "Uiți dtype=int și obții numere reale.",
+   "Alegi un tip prea mic pentru rezultatele calculelor.",
+   "Crezi că o secvență este o copie.",
+   "Folosești append ca la liste. Un tablou nu își schimbă dimensiunea.",
+   "Confunzi a * b, element cu element, cu a @ b, produsul matricelor."
+  ],
+  "exercises": [
+   {
+    "q": "Câți octeți ocupă elementele unui tablou 200 × 300 de tip int16?",
+    "a": "120000, deoarece 200 · 300 · 2 = 120000."
+   },
+   {
+    "q": "Ce tip întreg este suficient pentru valori între -1000 și 1000?",
+    "a": "int16"
+   },
+   {
+    "q": "Scrie expresia pentru ultima coloană a tabloului a.",
+    "a": "a[:, -1]"
+   },
+   {
+    "q": "Ce afișează np.zeros((2, 2), dtype=int).shape?",
+    "a": "(2, 2)"
+   },
+   {
+    "q": "Pe ce poziție din memorie, numărată de la 0, se află elementul (2, 3) al unui tablou 5 × 10 așezat pe linii?",
+    "a": "23, deoarece 2 · 10 + 3 = 23."
+   },
+   {
+    "q": "Cum transformi un tablou în listă de liste?",
+    "a": "a.tolist()"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Când aleg NumPy și când lista de liste?",
+    "a": "Lista de liste pentru probleme obișnuite, dimensiuni variabile și valori de tipuri diferite. NumPy pentru tabele mari cu numere și calcule pe tot tabloul."
+   },
+   {
+    "q": "Pot folosi NumPy la teste?",
+    "a": "De obicei nu, dacă enunțul nu îl cere. Verifică regulile și stăpânește varianta cu liste."
+   },
+   {
+    "q": "De ce este NumPy mai rapid?",
+    "a": "Valorile sunt alăturate în memorie, iar operațiile pe tot tabloul sunt executate de cod compilat, nu de bucle Python."
+   },
+   {
+    "q": "Cum adaug totuși o linie?",
+    "a": "np.vstack creează un tablou nou, cu linia adăugată. Tabloul inițial nu se schimbă."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/matrice/creare-si-parcurgere-matrice",
+    "label": "Matrice ca listă de liste"
+   },
+   {
+    "to": "/invata/matrice/transformarea-matricelor",
+    "label": "Transformarea matricelor"
+   },
+   {
+    "to": "/invata/matrice/structuri-imbricate",
+    "label": "Structuri imbricate"
+   }
+  ]
+ },
+ {
+  "slug": "structuri-imbricate",
+  "chapterSlug": "matrice",
+  "title": "Structuri imbricate în Python: liste de dicționare și dicționare imbricate",
+  "description": "Cum reprezinți date reale cu structuri combinate, cum accesezi, modifici, filtrezi și grupezi informațiile și cum alegi modelul potrivit.",
+  "intro": [
+   "Datele reale au mai multe niveluri: o școală are clase, o clasă are elevi, un elev are note la mai multe materii. O singură listă sau un singur dicționar nu ajunge.",
+   "Combinăm structurile cunoscute: liste de șiruri, liste de dicționare, dicționare cu valori liste, dicționare de dicționare. Cheia este să știm, la fiecare nivel, cu ce structură lucrăm."
+  ],
+  "sections": [
+   {
+    "title": "Liste de șiruri",
+    "paragraphs": [
+     "O listă de șiruri seamănă cu o matrice de caractere: L[i] este un cuvânt, iar L[i][j] un caracter. Este potrivită pentru hărți, labirinturi și careuri.",
+     "Diferența este că șirurile nu pot fi modificate. L[i] = \"nou\" este permis, L[i][j] = \"x\" nu este."
+    ],
+    "code": "harta = [\"#####\",\n         \"#.S.#\",\n         \"#####\"]\nprint(harta[1][2], len(harta), len(harta[0]))\nprint(sum(linie.count(\"#\") for linie in harta))\nharta[1] = harta[1].replace(\".\", \" \", 1)\nprint(harta[1])",
+    "output": "S 3 5\n12\n# S.#"
+   },
+   {
+    "title": "Greșeala de evitat: modificarea unui caracter din listă",
+    "paragraphs": [
+     "Lista exterioară poate fi modificată, dar elementele ei sunt șiruri imutabile. Atribuirea harta[1][1] = \"x\" produce TypeError.",
+     "Dacă avem multe modificări, transformăm fiecare șir în listă de caractere: h = [list(l) for l in harta]. La afișare lipim cu join."
+    ],
+    "warning": "Program greșit la ultima linie. Lucrează cu matricea de caractere h.",
+    "code": "# PROGRAM GREȘIT\nharta = [\"...\", \"...\"]\nh = [list(l) for l in harta]\nh[0][1] = \"x\"\nprint(\"\".join(h[0]))\nharta[0][1] = \"x\"    # GREȘIT: elementul este un șir",
+    "output": ".x.\nTypeError: 'str' object does not support item assignment"
+   },
+   {
+    "title": "Liste de dicționare",
+    "paragraphs": [
+     "Fiecare dicționar este o înregistrare cu aceleași chei: un elev, un produs, o carte. Lista păstrează ordinea și permite sortarea. Figura 1 arată structura.",
+     "Accesul se citește de la stânga la dreapta: elevi[1][\"nume\"] este numele elevului de pe poziția 1.",
+     "Față de un tuplu, dicționarul este mai clar: e[\"media\"] spune mai mult decât e[2]."
+    ],
+    "figure": {
+     "src": "/images/lectii/structuri-imbricate.svg",
+     "alt": "Lista elevi are trei elemente. Elementul 1 este dicționarul cu nume Dan, clasa 10B, media 8.2. elevi[1][nume] este Dan.",
+     "caption": "Figura 1. Întâi alegem elementul din listă, apoi cheia din dicționar.",
+     "width": 720,
+     "height": 400
+    },
+    "code": "elevi = [{\"nume\": \"Ana\", \"clasa\": \"10A\", \"media\": 9.5},\n         {\"nume\": \"Dan\", \"clasa\": \"10B\", \"media\": 8.2},\n         {\"nume\": \"Mia\", \"clasa\": \"10A\", \"media\": 9.8}]\nprint(elevi[1][\"nume\"], len(elevi))\nelevi[1][\"media\"] = 8.6\nfor e in elevi:\n    print(f\"{e['nume']:<5}{e['clasa']} {e['media']:.2f}\")",
+    "output": "Dan 3\nAna  10A 9.50\nDan  10B 8.60\nMia  10A 9.80"
+   },
+   {
+    "title": "Filtrare și sortare",
+    "paragraphs": [
+     "Filtrăm cu o comprehensiune și o condiție asupra unei chei. Sortăm cu key, care primește o înregistrare și returnează valoarea după care comparăm.",
+     "Pentru mai multe criterii returnăm un tuplu. Minusul schimbă ordinea numai pentru numere."
+    ],
+    "code": "elevi = [{\"nume\": \"Vlad\", \"media\": 9.5}, {\"nume\": \"Ana\", \"media\": 9.5},\n         {\"nume\": \"Dan\", \"media\": 7}]\nbuni = [e[\"nume\"] for e in elevi if e[\"media\"] >= 9]\nprint(buni)\nelevi.sort(key=lambda e: (-e[\"media\"], e[\"nume\"]))\nprint([e[\"nume\"] for e in elevi])\nprint(max(elevi, key=lambda e: len(e[\"nume\"]))[\"nume\"])",
+    "output": "['Vlad', 'Ana']\n['Ana', 'Vlad', 'Dan']\nVlad"
+   },
+   {
+    "title": "Dicționare cu valori liste",
+    "paragraphs": [
+     "Când o cheie are mai multe valori, valoarea este o listă. Exemplul clasic: notele fiecărui elev.",
+     "Pentru parcurgere folosim items. Media se calculează pentru fiecare listă, cu atenție la listele vide."
+    ],
+    "code": "note = {\"Ana\": [10, 9], \"Dan\": [7], \"Mia\": []}\nnote[\"Dan\"].append(8)\nfor nume, L in note.items():\n    if L:\n        print(nume, sum(L) / len(L))\n    else:\n        print(nume, \"fără note\")",
+    "output": "Ana 9.5\nDan 7.5\nMia fără note"
+   },
+   {
+    "title": "Dicționare de dicționare",
+    "paragraphs": [
+     "Pentru căutare după nume și mai multe informații despre fiecare, folosim un dicționar de dicționare. Accesul are două chei: d[nume][câmp].",
+     "Dacă poate lipsi cheia exterioară, d.get(nume, {}).get(câmp, implicit) evită KeyError la ambele niveluri."
+    ],
+    "code": "orase = {\"Cluj-Napoca\": {\"judet\": \"Cluj\", \"rau\": \"Someșul Mic\"},\n         \"Arad\": {\"judet\": \"Arad\", \"rau\": \"Mureș\"}}\nprint(orase[\"Arad\"][\"rau\"])\norase[\"Arad\"][\"vizitat\"] = True\nprint(orase.get(\"Iași\", {}).get(\"rau\", \"necunoscut\"))\nprint([o for o, info in orase.items() if info.get(\"vizitat\")])",
+    "output": "Mureș\nnecunoscut\n['Arad']"
+   },
+   {
+    "title": "Greșeala de evitat: același dicționar adăugat de mai multe ori",
+    "paragraphs": [
+     "Dacă folosim un singur dicționar și îi schimbăm valorile înainte de fiecare append, lista conține de mai multe ori același obiect. Toate înregistrările arată ca ultima.",
+     "Creăm un dicționar nou la fiecare pas, în interiorul buclei."
+    ],
+    "warning": "Rezultat greșit: Ana a dispărut. Scrie elevi.append({\"nume\": nume}).",
+    "code": "# PROGRAM GREȘIT\nelevi = []\ne = {}                    # GREȘIT: un singur dicționar pentru toți\nfor nume in [\"Ana\", \"Dan\"]:\n    e[\"nume\"] = nume\n    elevi.append(e)\nprint(elevi)\nprint([{\"nume\": x} for x in [\"Ana\", \"Dan\"]])",
+    "output": "[{'nume': 'Dan'}, {'nume': 'Dan'}]\n[{'nume': 'Ana'}, {'nume': 'Dan'}]"
+   },
+   {
+    "title": "Schimbarea modelului",
+    "paragraphs": [
+     "Aceleași date pot fi reprezentate în mai multe feluri. Lista de dicționare este bună pentru sortare, iar dicționarul după nume pentru căutare. Trecem de la una la alta cu o comprehensiune.",
+     "Gruparea după clasă folosește tiparul cu setdefault. Dacă doi elevi au același nume, cheia nume nu este potrivită: alegem un cod unic."
+    ],
+    "code": "elevi = [{\"nume\": \"Ana\", \"clasa\": \"10A\"}, {\"nume\": \"Dan\", \"clasa\": \"10B\"},\n         {\"nume\": \"Mia\", \"clasa\": \"10A\"}]\ndupa_nume = {e[\"nume\"]: e for e in elevi}\nprint(dupa_nume[\"Dan\"][\"clasa\"])\nclase = {}\nfor e in elevi:\n    clase.setdefault(e[\"clasa\"], []).append(e[\"nume\"])\nprint(clase)",
+    "output": "10B\n{'10A': ['Ana', 'Mia'], '10B': ['Dan']}"
+   },
+   {
+    "title": "O problemă rezolvată: înregistrări din fișier",
+    "paragraphs": [
+     "Fișierul carti.csv are pe prima linie numele câmpurilor, iar pe următoarele datele, separate prin punct și virgulă. Construim o listă de dicționare cu orice câmpuri ar conține fișierul.",
+     "zip leagă numele câmpurilor de valorile liniei, iar dict transformă perechile în dicționar. Anul se convertește separat.",
+     "Pentru fișiere CSV complexe, cu separatori în interiorul câmpurilor, folosim modulul csv."
+    ],
+    "code": "# fișierul carti.csv conține:\n# titlu;autor;an\n# Baltagul;Mihail Sadoveanu;1930\n# Ion;Liviu Rebreanu;1920\n# Enigma Otiliei;George Călinescu;1938\n\nwith open(\"carti.csv\", encoding=\"utf-8\") as f:\n    campuri = f.readline().strip().split(\";\")\n    carti = [dict(zip(campuri, l.strip().split(\";\"))) for l in f if l.strip()]\nfor c in carti:\n    c[\"an\"] = int(c[\"an\"])\nprint(carti[0])\nprint([c[\"titlu\"] for c in sorted(carti, key=lambda c: c[\"an\"])])",
+    "output": "{'titlu': 'Baltagul', 'autor': 'Mihail Sadoveanu', 'an': 1930}\n['Ion', 'Baltagul', 'Enigma Otiliei']"
+   },
+   {
+    "title": "O problemă rezolvată: situația unei clase",
+    "paragraphs": [
+     "Fiecare elev are note la mai multe materii: un dicționar de dicționare de liste. Calculăm media fiecărei materii, apoi media generală a elevului.",
+     "Urmărim tipul la fiecare nivel: catalog este dicționar, materii este dicționar, L este listă de note."
+    ],
+    "code": "catalog = {\"Ana\": {\"info\": [10, 9], \"mate\": [8]},\n           \"Dan\": {\"info\": [7], \"mate\": [9, 10]}}\nfor nume, materii in catalog.items():\n    medii = {m: sum(L) / len(L) for m, L in materii.items()}\n    generala = sum(medii.values()) / len(medii)\n    print(nume, medii, f\"{generala:.2f}\")",
+    "output": "Ana {'info': 9.5, 'mate': 8.0} 8.75\nDan {'info': 7.0, 'mate': 9.5} 8.25"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "d[\"a\"] este lista [1, 2, 3], iar d[\"a\"][1] este 2. d[\"b\"][\"x\"] este lista [5, 6], iar ultimul ei element este 6.",
+     "len(d) este 2, numărul cheilor exterioare. Suma este 10."
+    ],
+    "code": "d = {\"a\": [1, 2, 3], \"b\": {\"x\": [5, 6]}}\nprint(d[\"a\"][1] + d[\"b\"][\"x\"][-1] + len(d))",
+    "output": "10"
+   }
+  ],
+  "pitfalls": [
+   "Pierzi evidența tipului la un nivel și folosești un indice în loc de cheie.",
+   "Refolosești același dicționar pentru toate înregistrările.",
+   "Încerci să modifici un caracter dintr-o listă de șiruri.",
+   "Scrii numele câmpurilor diferit: „Nume” și „nume” sunt chei diferite.",
+   "Alegi drept cheie o valoare care se poate repeta.",
+   "Copiezi o structură imbricată cu copy și uiți că nivelurile interioare rămân comune."
+  ],
+  "exercises": [
+   {
+    "q": "Pentru d = {\"x\": [{\"y\": 5}, {\"y\": 8}]}, cum accesezi valoarea 8?",
+    "a": "d[\"x\"][1][\"y\"]"
+   },
+   {
+    "q": "Ce model alegi pentru: prețurile pe zile ale mai multor produse, o tablă de X și 0, lista cărților dintr-o bibliotecă?",
+    "a": "Dicționar cu valori liste, listă de liste, listă de dicționare."
+   },
+   {
+    "q": "Scrie expresia pentru media vârstelor din lista de dicționare p, cu cheia varsta.",
+    "a": "sum(x[\"varsta\"] for x in p) / len(p)"
+   },
+   {
+    "q": "Scrie o funcție care numără înregistrările pentru fiecare valoare a unui câmp.",
+    "a": "def numara(L, camp):\n    f = {}\n    for e in L:\n        f[e[camp]] = f.get(e[camp], 0) + 1\n    return f"
+   },
+   {
+    "q": "Transformă dicționarul {\"Ana\": 9, \"Dan\": 8} într-o listă de dicționare cu cheile nume și nota.",
+    "a": "[{\"nume\": k, \"nota\": v} for k, v in d.items()]"
+   },
+   {
+    "q": "Cum faci o copie complet independentă a unei structuri imbricate?",
+    "a": "from copy import deepcopy\nc = deepcopy(d)"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Câte niveluri pot avea?",
+    "a": "Oricâte, dar peste trei niveluri codul devine greu de urmărit. Folosește funcții sau clase."
+   },
+   {
+    "q": "Ce este JSON?",
+    "a": "Un format text pentru date imbricate, foarte asemănător cu listele și dicționarele din Python. Modulul json face conversia."
+   },
+   {
+    "q": "Listă de dicționare sau dicționar de liste?",
+    "a": "Primul model ține împreună informațiile unei înregistrări. Al doilea ține împreună valorile unei coloane."
+   },
+   {
+    "q": "Când trec la clase?",
+    "a": "Când înregistrările au și operații proprii, nu numai date."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/matrice/creare-si-parcurgere-matrice",
+    "label": "Matrice ca listă de liste"
+   },
+   {
+    "to": "/invata/tupluri-dictionare-multimi/frecvente-si-grupari",
+    "label": "Frecvențe și grupări"
+   },
+   {
+    "to": "/invata/subprograme/introducere-poo-clase-obiecte",
+    "label": "Introducere în clase și obiecte"
    }
   ]
  },

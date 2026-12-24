@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+  <title>Parcurgere pe linii și pe coloane</title>
+  <desc>1 2 3 4 5 6 și 1 4 2 5 3 6</desc>
+  <rect x="0" y="0" width="720" height="330" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="180" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#00e5a0" text-anchor="middle">pe linii</text>
+  <text x="540" y="40" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#ffb84d" text-anchor="middle">pe coloane</text>
+  <rect x="66" y="66" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="100" y="103" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="146" y="66" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="180" y="103" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <rect x="226" y="66" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="260" y="103" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <rect x="66" y="138" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="100" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">4</text>
+  <rect x="146" y="138" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="180" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <rect x="226" y="138" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="260" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">6</text>
+  <rect x="426" y="66" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="460" y="103" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">1</text>
+  <rect x="506" y="66" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="540" y="103" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">2</text>
+  <rect x="586" y="66" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="620" y="103" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">3</text>
+  <rect x="426" y="138" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="460" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">4</text>
+  <rect x="506" y="138" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="540" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">5</text>
+  <rect x="586" y="138" width="68" height="60" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="620" y="175" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#eef0f6" text-anchor="middle">6</text>
+  <path d="M74 118 L286 118 M275 113 L286 118 L275 123" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M74 190 L286 190 M275 185 L286 190 L275 195" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M438 72 L438 194 M443 183 L438 194 L433 183" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <path d="M518 72 L518 194 M523 183 L518 194 L513 183" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <path d="M598 72 L598 194 M603 183 L598 194 L593 183" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="180" y="254" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">1 2 3 4 5 6</text>
+  <text x="540" y="254" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">1 4 2 5 3 6</text>
+  <text x="180" y="296" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">for i ... for j ...</text>
+  <text x="540" y="296" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">for j ... for i ...</text>
+</svg>

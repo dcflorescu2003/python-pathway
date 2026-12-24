@@ -106,9 +106,9 @@ export const learnChapters: LearnChapter[] = [
     chapterId: "x2",
     number: 11,
     grade: 10,
-    title: "Matrice (tablouri bidimensionale)",
+    title: "Matrice și structuri imbricate",
     description:
-      "Matrice ca listă de liste în Python: creare corectă, citire, parcurgeri pe linii și coloane, diagonale, zone ale matricei pătratice și vecinii unei celule.",
+      "Matrice ca listă de liste în Python: creare, parcurgeri, diagonale, vecini și bordare, transpunere și rotire, tablouri NumPy, liste de dicționare și dicționare imbricate.",
   },
   {
     slug: "recursivitate",
