@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+  <title>Structura alternativă</title>
+  <desc>n mod 2 = 0</desc>
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M360 46 L500 96 L360 146 L220 96 Z" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="360" y="102" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">n mod 2 = 0 ?</text>
+  <path d="M220 96 L150 96" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M150 96 L150 166 M155 155 L150 166 L145 155" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M500 96 L570 96" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M570 96 L570 166 M575 155 L570 166 L565 155" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="185" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">DA</text>
+  <text x="535" y="84" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7cc4ff" text-anchor="middle">NU</text>
+  <rect x="70" y="172" width="160" height="56" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="150" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">scrie par</text>
+  <rect x="490" y="172" width="160" height="56" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="570" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">scrie impar</text>
+  <path d="M150 228 L150 270 L570 270 L570 228" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M360 270 L360 300 M365 289 L360 300 L355 289" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <text x="360" y="326" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">După decizie, drumurile se unesc.</text>
+</svg>

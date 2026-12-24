@@ -1,0 +1,2606 @@
+[
+ {
+  "slug": "algoritmi-variabile-citire-scriere",
+  "number": 1,
+  "title": "Algoritmi, variabile, citire și scriere",
+  "description": "Ce este un algoritm și ce este pseudocodul, cum funcționează variabilele și atribuirea, cum citești date și cum afișezi rezultate, cu exemple rulabile.",
+  "intro": [
+   "Când îi explici unui coleg cum ajunge la tine, îi dai pași în ordine: ia autobuzul 5, coboară la a treia stație, mergi la dreapta. Dacă sari un pas sau îl spui neclar, colegul se rătăcește.",
+   "Un calculator are nevoie de aceeași claritate, numai că nu poate ghici nimic. De aceea învățăm întâi să scriem pașii corect, apoi să îi traducem într-un limbaj de programare."
+  ],
+  "sections": [
+   {
+    "title": "Ce este un algoritm",
+    "paragraphs": [
+     "Un algoritm este o succesiune finită de pași clari care, pornind de la date de intrare, ajunge la date de ieșire. Împărțirea a două numere pe hârtie este un algoritm.",
+     "Un algoritm trebuie să fie clar: fiecare pas are un singur înțeles. Trebuie să fie finit: se termină după un număr finit de pași. Trebuie să fie general: rezolvă toate problemele de același fel, nu un singur caz.",
+     "Căutăm, în plus, algoritmi corecți și eficienți: dau rezultatul bun pentru orice date permise, cu cât mai puține operații."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-algoritm.svg",
+     "alt": "Schema: date de intrare 6 și 7, algoritm citire, calcul, afișare, date de ieșire 13.",
+     "caption": "Figura 1. Datele intră, algoritmul le prelucrează, rezultatul iese.",
+     "width": 720,
+     "height": 300
+    }
+   },
+   {
+    "title": "Ce este pseudocodul",
+    "paragraphs": [
+     "Pseudocodul este o scriere a algoritmilor aflată între limba română și un limbaj de programare. Are puține reguli, dar este suficient de precis pentru a putea fi tradus în Python sau C++.",
+     "Îl întâlnești în manuale și la examenul de bacalaureat. Avantajul lui: te concentrezi pe idee, nu pe detaliile unui limbaj.",
+     "Nu există un standard unic. Unele cărți scriu săgeata ←, altele <-. În editorul nostru funcționează ambele, cu sau fără diacritice."
+    ]
+   },
+   {
+    "title": "Variabile și atribuire",
+    "paragraphs": [
+     "O variabilă este un loc din memorie care are un nume și păstrează o valoare. Valoarea se poate schimba în timpul executării.",
+     "Atribuirea se scrie x <- expresie. Întâi se calculează expresia din dreapta, apoi rezultatul este păstrat în variabila din stânga. Valoarea veche se pierde.",
+     "De aceea x <- x + 1 este corect: ia valoarea lui x, adună 1 și păstrează rezultatul tot în x. Nu este o egalitate din matematică."
+    ],
+    "code": "x <- 5\ny <- x * 2\nx <- x + 1\nscrie x, y",
+    "python": "x = 5\ny = x * 2\nx = x + 1\nprint(x, y)",
+    "output": "6 10"
+   },
+   {
+    "title": "Tabelul de urmărire",
+    "paragraphs": [
+     "Pentru a verifica un algoritm fără calculator, facem un tabel. Pe fiecare linie scriem instrucțiunea executată și valorile variabilelor după ea.",
+     "Observă că y rămâne 10 și după ce x devine 6. Atribuirea copiază valoarea din acel moment. Nu creează o legătură permanentă între x și y."
+    ],
+    "table": {
+     "head": [
+      "Instrucțiunea",
+      "x",
+      "y"
+     ],
+     "rows": [
+      [
+       "x <- 5",
+       "5",
+       "-"
+      ],
+      [
+       "y <- x * 2",
+       "5",
+       "10"
+      ],
+      [
+       "x <- x + 1",
+       "6",
+       "10"
+      ],
+      [
+       "scrie x, y",
+       "6",
+       "10"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Citirea datelor",
+    "paragraphs": [
+     "Instrucțiunea citeste ia valori de la utilizator și le păstrează în variabile. Putem citi mai multe odată, separând numele prin virgulă.",
+     "Ordinea contează: prima valoare ajunge în prima variabilă. În editor scrii fiecare valoare pe câte o linie.",
+     "Schimbă datele de intrare și rulează din nou: algoritmul rămâne același, dar rezultatul se modifică. Aceasta înseamnă că este general."
+    ],
+    "code": "citeste a, b\nscrie a + b",
+    "input": "6\n7",
+    "python": "a = int(input())\nb = int(input())\nprint(a + b)",
+    "output": "13"
+   },
+   {
+    "title": "Scrierea rezultatelor",
+    "paragraphs": [
+     "Instrucțiunea scrie afișează valori și texte. Textele se pun între ghilimele și sunt afișate exact așa cum le-ai scris. Un nume de variabilă fără ghilimele este înlocuit cu valoarea lui.",
+     "În editorul nostru, valorile separate prin virgulă apar pe același rând, despărțite prin spațiu, iar fiecare scrie începe un rând nou. La examen, urmează precizările din enunț: uneori valorile sunt afișate una după alta, pe același rând."
+    ],
+    "code": "citeste a, b\nscrie \"Suma este\", a + b\nscrie \"a + b\"",
+    "input": "6\n7",
+    "output": "Suma este 13\na + b"
+   },
+   {
+    "title": "Interschimbarea a două valori",
+    "paragraphs": [
+     "Vrem ca a să primească valoarea lui b, iar b valoarea lui a. Gândește-te la două pahare, unul cu apă și unul cu suc. Ai nevoie de un al treilea pahar.",
+     "Variabila aux păstrează valoarea lui a înainte ca aceasta să fie înlocuită."
+    ],
+    "table": {
+     "head": [
+      "Instrucțiunea",
+      "a",
+      "b",
+      "aux"
+     ],
+     "rows": [
+      [
+       "citeste a, b",
+       "4",
+       "9",
+       "-"
+      ],
+      [
+       "aux <- a",
+       "4",
+       "9",
+       "4"
+      ],
+      [
+       "a <- b",
+       "9",
+       "9",
+       "4"
+      ],
+      [
+       "b <- aux",
+       "9",
+       "4",
+       "4"
+      ]
+     ]
+    },
+    "code": "citeste a, b\naux <- a\na <- b\nb <- aux\nscrie a, b",
+    "input": "4\n9",
+    "python": "a = int(input())\nb = int(input())\na, b = b, a\nprint(a, b)",
+    "output": "9 4"
+   },
+   {
+    "title": "Greșeala de evitat: fără variabilă auxiliară",
+    "paragraphs": [
+     "După a <- b, valoarea inițială a lui a nu mai există nicăieri. A doua atribuire copiază valoarea lui b înapoi în b."
+    ],
+    "warning": "Rezultat greșit: ambele variabile au valoarea 9, iar 4 s-a pierdut. Salvează întâi valoarea lui a în aux.",
+    "code": "a <- 4\nb <- 9\na <- b\nb <- a\nscrie a, b",
+    "output": "9 9"
+   },
+   {
+    "title": "Un algoritm complet: restul la cumpărături",
+    "paragraphs": [
+     "Cunoaștem prețul unui caiet, numărul caietelor și suma plătită. Calculăm costul și restul.",
+     "Aproape orice algoritm simplu are trei părți: citirea datelor, prelucrarea și scrierea rezultatelor. Instrucțiunile se execută pe rând, de sus în jos. Aceasta este structura liniară."
+    ],
+    "code": "citeste pret, bucati, platit\ncost <- pret * bucati\nrest <- platit - cost\nscrie \"Cost:\", cost\nscrie \"Rest:\", rest",
+    "input": "7\n4\n50",
+    "python": "pret = int(input())\nbucati = int(input())\nplatit = int(input())\ncost = pret * bucati\nrest = platit - cost\nprint(\"Cost:\", cost)\nprint(\"Rest:\", rest)",
+    "output": "Cost: 28\nRest: 22"
+   }
+  ],
+  "pitfalls": [
+   "Folosești o variabilă înainte să îi dai o valoare.",
+   "Inversezi atribuirea: 5 <- x nu are sens. În stânga stă mereu o variabilă.",
+   "Citești x <- x + 1 ca pe o ecuație.",
+   "Pui ghilimele în jurul unei variabile: scrie \"x\" afișează litera x.",
+   "Citești datele în altă ordine decât cea din enunț.",
+   "Interschimbi două valori fără variabilă auxiliară."
+  ],
+  "exercises": [
+   {
+    "q": "Ce afișează secvența?\na <- 2\nb <- a + 3\na <- b * a\nscrie a, b",
+    "a": "10 5"
+   },
+   {
+    "q": "Scrie algoritmul care citește latura unui pătrat și afișează perimetrul și aria.",
+    "a": "citeste l\nscrie 4 * l, l * l"
+   },
+   {
+    "q": "Interschimbă a, b, c circular: a primește b, b primește c, c primește vechiul a.",
+    "a": "aux <- a\na <- b\nb <- c\nc <- aux"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Pseudocodul poate fi rulat?",
+    "a": "De obicei nu, deoarece nu este un limbaj real. Editorul PyRo îl interpretează direct în browser, ca să poți testa ideile."
+   },
+   {
+    "q": "Trebuie să declar tipul variabilelor?",
+    "a": "Nu este obligatoriu în editorul nostru. În enunțuri apare des precizarea în paranteză, de exemplu: citește n (număr natural)."
+   },
+   {
+    "q": "Ce este mai bine de învățat întâi, pseudocodul sau Python?",
+    "a": "Le poți învăța în paralel. Fiecare algoritm din lecțiile noastre are și varianta în Python."
+   },
+   {
+    "q": "Numele variabilelor contează?",
+    "a": "Pentru calculator, nu. Pentru cititor, da: suma spune mai mult decât s1."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/operatori-si-expresii",
+    "label": "Operatori și expresii"
+   },
+   {
+    "to": "/pseudocod/probleme/structura-liniara",
+    "label": "Probleme cu structura liniară"
+   },
+   {
+    "to": "/pseudocod/simulator",
+    "label": "Simulator pas cu pas"
+   }
+  ]
+ },
+ {
+  "slug": "operatori-si-expresii",
+  "number": 2,
+  "title": "Operatori și expresii în pseudocod",
+  "description": "Operatorii aritmetici, div și mod, partea întreagă, ordinea operațiilor, operatorii relaționali și logici, cu exemple rulabile și capcane.",
+  "intro": [
+   "Ai 17 bomboane și le împarți la 5 copii. Fiecare primește 3, iar 2 rămân. Ambele rezultate sunt utile, iar în pseudocod fiecare are operatorul lui: div și mod.",
+   "O expresie combină valori, variabile și operatori și are întotdeauna un singur rezultat."
+  ],
+  "sections": [
+   {
+    "title": "Operatorii aritmetici",
+    "paragraphs": [
+     "Adunarea, scăderea și înmulțirea se scriu +, -, *. Semnul înmulțirii nu poate lipsi: scriem 2 * a, nu 2a.",
+     "Împărțirea / este cea reală: 7 / 2 este 3.5. Nu confunda această valoare cu câtul întreg."
+    ],
+    "code": "a <- 7\nb <- 2\nscrie a + b, a - b, a * b\nscrie a / b",
+    "python": "a = 7\nb = 2\nprint(a + b, a - b, a * b)\nprint(a / b)",
+    "output": "9 5 14\n3.5"
+   },
+   {
+    "title": "Câtul și restul: div și mod",
+    "paragraphs": [
+     "Pentru numere naturale, a div b este câtul împărțirii întregi, iar a mod b este restul. Numărul b trebuie să fie diferit de 0.",
+     "Legătura dintre ele este teorema împărțirii cu rest: a = b * (a div b) + a mod b, iar restul este mai mic decât b.",
+     "În Python, câtul se scrie a // b, iar restul a % b."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-div-mod.svg",
+     "alt": "17 puncte grupate câte 5: trei grupe complete și două puncte rămase.",
+     "caption": "Figura 1. 17 div 5 = 3 grupe complete, 17 mod 5 = 2 puncte rămase.",
+     "width": 720,
+     "height": 300
+    },
+    "code": "a <- 17\nb <- 5\nscrie a div b\nscrie a mod b\nscrie b * (a div b) + a mod b",
+    "python": "a, b = 17, 5\nprint(a // b)\nprint(a % b)\nprint(b * (a // b) + a % b)",
+    "output": "3\n2\n17"
+   },
+   {
+    "title": "Partea întreagă",
+    "paragraphs": [
+     "În subiectele de examen apare notația [x], adică partea întreagă a lui x: cel mai mare număr întreg mai mic sau egal cu x.",
+     "Pentru numere naturale, [a / b] este același lucru cu a div b. Notația [rad(n)] înseamnă partea întreagă a rădăcinii pătrate."
+    ],
+    "code": "n <- 17\nscrie [n / 5]\nscrie [rad(n)]",
+    "python": "from math import isqrt\nn = 17\nprint(n // 5)\nprint(isqrt(n))",
+    "output": "3\n4"
+   },
+   {
+    "title": "Cifrele unui număr",
+    "paragraphs": [
+     "Împărțirea la 10 separă ultima cifră. n mod 10 este ultima cifră, iar n div 10 este numărul fără ultima cifră.",
+     "Combinate, obținem orice cifră. Pentru cifra zecilor eliminăm întâi unitățile: n div 10 mod 10."
+    ],
+    "table": {
+     "head": [
+      "Expresia",
+      "Valoarea pentru 4725",
+      "Ce reprezintă"
+     ],
+     "rows": [
+      [
+       "n mod 10",
+       "5",
+       "cifra unităților"
+      ],
+      [
+       "n div 10",
+       "472",
+       "numărul fără ultima cifră"
+      ],
+      [
+       "n div 10 mod 10",
+       "2",
+       "cifra zecilor"
+      ],
+      [
+       "n mod 100",
+       "25",
+       "ultimele două cifre"
+      ],
+      [
+       "n div 1000",
+       "4",
+       "prima cifră, la un număr de 4 cifre"
+      ]
+     ]
+    },
+    "code": "n <- 4725\nscrie n mod 10\nscrie n div 10\nscrie n div 10 mod 10\nscrie n mod 100",
+    "output": "5\n472\n2\n25"
+   },
+   {
+    "title": "Ordinea operațiilor",
+    "paragraphs": [
+     "Întâi se calculează parantezele. Urmează *, /, div și mod, care au aceeași prioritate. La final se fac + și -.",
+     "Operatorii cu aceeași prioritate se efectuează de la stânga la dreapta. De aceea 100 div 7 * 2 înseamnă (100 div 7) * 2, adică 28.",
+     "Folosim numai paranteze rotunde, oricât de multe. Parantezele drepte au alt rol: partea întreagă."
+    ],
+    "code": "a <- 4\nb <- 10\nscrie a + b / 2\nscrie (a + b) / 2\nscrie 100 div 7 * 2\nscrie 100 div (7 * 2)",
+    "output": "9\n7\n28\n7"
+   },
+   {
+    "title": "Greșeala de evitat: media fără paranteze",
+    "paragraphs": [
+     "Vrem media numerelor 4 și 10. Fără paranteze, numai b este împărțit la 2."
+    ],
+    "warning": "Rezultat greșit: media este 7, nu 9. Scrie (a + b) / 2.",
+    "code": "a <- 4\nb <- 10\nmedia <- a + b / 2\nscrie media",
+    "output": "9"
+   },
+   {
+    "title": "Operatorii relaționali",
+    "paragraphs": [
+     "O comparație are rezultatul adevărat sau fals. Operatorii sunt =, <>, <, <=, >, >=. În manuale vei întâlni și scrierile ≠, ≤, ≥.",
+     "În pseudocod, = compară două valori, iar <- atribuie. În Python, comparația se scrie ==, iar atribuirea =.",
+     "Editorul afișează true pentru adevărat și false pentru fals."
+    ],
+    "code": "x <- 7\nscrie x > 3\nscrie x = 8\nscrie x <> 8\nscrie x mod 2 = 1",
+    "output": "true\nfalse\ntrue\ntrue"
+   },
+   {
+    "title": "Operatorii logici",
+    "paragraphs": [
+     "Condițiile se combină cu si, sau, nu. Expresia p si q este adevărată numai dacă ambele sunt adevărate. Expresia p sau q este adevărată dacă cel puțin una este adevărată.",
+     "Ordinea este: nu, apoi si, apoi sau. Când le combini, pune paranteze, chiar dacă nu ar fi obligatorii."
+    ],
+    "table": {
+     "head": [
+      "p",
+      "q",
+      "p si q",
+      "p sau q",
+      "nu p"
+     ],
+     "rows": [
+      [
+       "fals",
+       "fals",
+       "fals",
+       "fals",
+       "adevărat"
+      ],
+      [
+       "fals",
+       "adevărat",
+       "fals",
+       "adevărat",
+       "adevărat"
+      ],
+      [
+       "adevărat",
+       "fals",
+       "fals",
+       "adevărat",
+       "fals"
+      ],
+      [
+       "adevărat",
+       "adevărat",
+       "adevărat",
+       "adevărat",
+       "fals"
+      ]
+     ]
+    },
+    "code": "x <- 7\nscrie x >= 1 si x <= 10\nscrie x < 1 sau x > 10\nscrie nu (x = 7)",
+    "output": "true\nfalse\nfalse"
+   },
+   {
+    "title": "Negarea unei condiții compuse",
+    "paragraphs": [
+     "Negarea schimbă fiecare comparație și schimbă si cu sau. Opusul lui x >= 1 si x <= 10 este x < 1 sau x > 10.",
+     "Regula se numește legea lui De Morgan. O vei folosi la transformarea structurii repeta în cat timp.",
+     "Programul verifică regula pentru trei valori. Numărul de pe fiecare rând este x, urmat de cele două rezultate, care trebuie să fie egale."
+    ],
+    "code": "pentru x <- 0, 12, 6 executa\n  scrie x, nu (x >= 1 si x <= 10), x < 1 sau x > 10\nsfarsit pentru",
+    "output": "0 true true\n6 false false\n12 true true"
+   },
+   {
+    "title": "Exemplu rezolvat: ore și minute",
+    "paragraphs": [
+     "Un film durează 135 de minute. Orele sunt câtul împărțirii la 60, iar minutele rămase sunt restul."
+    ],
+    "code": "citeste t\nscrie t div 60, \"ore și\", t mod 60, \"minute\"",
+    "input": "135",
+    "python": "t = int(input())\nprint(t // 60, \"ore și\", t % 60, \"minute\")",
+    "output": "2 ore și 15 minute"
+   }
+  ],
+  "pitfalls": [
+   "Confunzi / cu div: 7 / 2 este 3.5, iar 7 div 2 este 3.",
+   "Inversezi div cu mod.",
+   "Uiți semnul înmulțirii: 2a în loc de 2 * a.",
+   "Scrii 1 <= x <= 10. În pseudocod scrie x >= 1 si x <= 10.",
+   "Crezi că opusul lui x > 5 este x < 5. Corect este x <= 5.",
+   "Împarți la o variabilă care poate fi 0."
+  ],
+  "exercises": [
+   {
+    "q": "Cât este 5 mod 8 și 5 div 8?",
+    "a": "5 mod 8 = 5, iar 5 div 8 = 0."
+   },
+   {
+    "q": "Scrie expresia pentru cifra sutelor lui n.",
+    "a": "n div 100 mod 10"
+   },
+   {
+    "q": "Scrie condiția ca x să fie număr par de două cifre.",
+    "a": "x mod 2 = 0 si x >= 10 si x <= 99"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce rezultat au div și mod pentru numere negative?",
+    "a": "Convențiile diferă între limbaje. La școală lucrăm, în general, cu numere naturale."
+   },
+   {
+    "q": "Cum aflu dacă a este divizibil cu b?",
+    "a": "Verifici a mod b = 0, pentru b diferit de 0."
+   },
+   {
+    "q": "Ridicarea la putere are operator?",
+    "a": "În pseudocod nu există un operator general acceptat. Folosim înmulțiri repetate. În Python se scrie a ** b."
+   },
+   {
+    "q": "Ce prioritate au comparațiile?",
+    "a": "Se calculează după operațiile aritmetice și înaintea operatorilor logici."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/structura-alternativa-daca",
+    "label": "Structura alternativă"
+   },
+   {
+    "to": "/pseudocod/probleme/operatii-cu-div-si-mod",
+    "label": "Probleme cu div și mod"
+   },
+   {
+    "to": "/invata/recapitulare-fundamente/operatori-python",
+    "label": "Operatorii în Python"
+   }
+  ]
+ },
+ {
+  "slug": "structura-alternativa-daca",
+  "number": 3,
+  "title": "Structura alternativă: dacă…atunci…altfel",
+  "description": "Cum ia un algoritm decizii: forma simplă și completă, decizii imbricate, condiții compuse, maximul a trei numere și anul bisect.",
+  "intro": [
+   "Dacă plouă, iei umbrela. Altfel, o lași acasă. Alegi unul dintre două drumuri, în funcție de o condiție.",
+   "Algoritmii fac același lucru cu structura alternativă, numită și structură de decizie."
+  ],
+  "sections": [
+   {
+    "title": "Forma completă",
+    "paragraphs": [
+     "Condiția este calculată o singură dată. Dacă este adevărată, se execută instrucțiunile de după atunci. Altfel, se execută cele de după altfel. Niciodată nu se execută ambele ramuri.",
+     "După sfarsit daca, algoritmul continuă cu instrucțiunea următoare."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-daca.svg",
+     "alt": "Schemă logică: condiția n mod 2 = 0, cu ramura DA spre par și ramura NU spre impar.",
+     "caption": "Figura 1. Se parcurge o singură ramură.",
+     "width": 720,
+     "height": 340
+    },
+    "code": "citeste n\ndaca n mod 2 = 0 atunci\n  scrie \"par\"\naltfel\n  scrie \"impar\"\nsfarsit daca",
+    "input": "14",
+    "python": "n = int(input())\nif n % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")",
+    "output": "par"
+   },
+   {
+    "title": "Forma simplă",
+    "paragraphs": [
+     "Ramura altfel poate lipsi. Dacă atunci condiția este falsă, nu se execută nimic și trecem mai departe.",
+     "Exemplul calculează valoarea absolută: schimbăm semnul numai dacă numărul este negativ."
+    ],
+    "code": "citeste x\ndaca x < 0 atunci\n  x <- -x\nsfarsit daca\nscrie x",
+    "input": "-8",
+    "python": "x = int(input())\nif x < 0:\n    x = -x\nprint(x)",
+    "output": "8"
+   },
+   {
+    "title": "Scrierea din subiectele de examen",
+    "paragraphs": [
+     "În subiecte, blocurile sunt marcate cu linii verticale, iar sfârșitul lor cu un pătrățel. Editorul nostru recunoaște o variantă a acestei scrieri: bara | la începutul rândului și |[] la final.",
+     "Indentarea, adică alinierea cu spații, nu schimbă rezultatul în pseudocod, dar arată clar ce instrucțiuni aparțin fiecărei ramuri. În Python, indentarea este obligatorie."
+    ],
+    "code": "citeste n\ndaca n mod 2 = 0 atunci\n| scrie \"par\"\n| altfel\n| scrie \"impar\"\n|[]",
+    "input": "9",
+    "output": "impar"
+   },
+   {
+    "title": "Decizii imbricate",
+    "paragraphs": [
+     "Pentru mai mult de două cazuri, punem o decizie în interiorul alteia. Semnul unui număr are trei variante.",
+     "Pe ramura altfel știm deja că x nu este pozitiv. De aceea este suficientă o singură verificare în plus."
+    ],
+    "code": "citeste x\ndaca x > 0 atunci\n  scrie \"pozitiv\"\naltfel\n  daca x < 0 atunci\n    scrie \"negativ\"\n  altfel\n    scrie \"zero\"\n  sfarsit daca\nsfarsit daca",
+    "input": "-3",
+    "python": "x = int(input())\nif x > 0:\n    print(\"pozitiv\")\nelif x < 0:\n    print(\"negativ\")\nelse:\n    print(\"zero\")",
+    "output": "negativ"
+   },
+   {
+    "title": "Ordinea verificărilor",
+    "paragraphs": [
+     "La o serie de praguri, prima condiție adevărată decide. Pornim de la pragul cel mai mare.",
+     "Pentru media 9, algoritmul se oprește la a doua verificare. Condiția medie >= 5 nu mai este testată."
+    ],
+    "code": "citeste medie\ndaca medie >= 9.5 atunci\n  scrie \"excelent\"\naltfel\n  daca medie >= 8 atunci\n    scrie \"bine\"\n  altfel\n    daca medie >= 5 atunci\n      scrie \"promovat\"\n    altfel\n      scrie \"corigent\"\n    sfarsit daca\n  sfarsit daca\nsfarsit daca",
+    "input": "9",
+    "output": "bine"
+   },
+   {
+    "title": "Greșeala de evitat: praguri în ordine inversă",
+    "paragraphs": [
+     "Dacă verificăm întâi medie >= 5, orice medie de promovare se oprește acolo. Celelalte mesaje nu mai pot apărea."
+    ],
+    "warning": "Rezultat greșit: pentru 9.8 trebuia afișat „excelent”. Începe cu pragul cel mai mare.",
+    "code": "medie <- 9.8\ndaca medie >= 5 atunci\n  scrie \"promovat\"\naltfel\n  daca medie >= 9.5 atunci\n    scrie \"excelent\"\n  sfarsit daca\nsfarsit daca",
+    "output": "promovat"
+   },
+   {
+    "title": "Maximul a trei numere",
+    "paragraphs": [
+     "Presupunem că primul număr este maximul. Comparăm apoi pe rând celelalte valori și corectăm presupunerea.",
+     "Metoda se extinde ușor la oricâte valori și folosește numai decizii simple, independente."
+    ],
+    "table": {
+     "head": [
+      "Pasul",
+      "Condiția",
+      "maxim"
+     ],
+     "rows": [
+      [
+       "maxim <- a",
+       "-",
+       "5"
+      ],
+      [
+       "b > maxim",
+       "12 > 5, adevărat",
+       "12"
+      ],
+      [
+       "c > maxim",
+       "9 > 12, fals",
+       "12"
+      ]
+     ]
+    },
+    "code": "citeste a, b, c\nmaxim <- a\ndaca b > maxim atunci\n  maxim <- b\nsfarsit daca\ndaca c > maxim atunci\n  maxim <- c\nsfarsit daca\nscrie maxim",
+    "input": "5\n12\n9",
+    "python": "a = int(input())\nb = int(input())\nc = int(input())\nmaxim = a\nif b > maxim:\n    maxim = b\nif c > maxim:\n    maxim = c\nprint(maxim)",
+    "output": "12"
+   },
+   {
+    "title": "Condiții compuse: anul bisect",
+    "paragraphs": [
+     "Un an este bisect dacă se divide cu 4, dar nu cu 100, sau dacă se divide cu 400. Anul 1900 nu a fost bisect, iar 2000 a fost.",
+     "Traducem fraza direct într-o condiție cu si și sau."
+    ],
+    "code": "citeste an\ndaca (an mod 4 = 0 si an mod 100 <> 0) sau an mod 400 = 0 atunci\n  scrie \"bisect\"\naltfel\n  scrie \"nu este bisect\"\nsfarsit daca",
+    "input": "1900",
+    "python": "an = int(input())\nif an % 4 == 0 and an % 100 != 0 or an % 400 == 0:\n    print(\"bisect\")\nelse:\n    print(\"nu este bisect\")",
+    "output": "nu este bisect"
+   },
+   {
+    "title": "Exemplu rezolvat: triunghi valid",
+    "paragraphs": [
+     "Trei numere pozitive pot fi laturile unui triunghi dacă fiecare este mai mic decât suma celorlalte două. Toate cele trei condiții trebuie îndeplinite, deci le legăm prin si."
+    ],
+    "code": "citeste a, b, c\ndaca a < b + c si b < a + c si c < a + b atunci\n  scrie \"triunghi\"\naltfel\n  scrie \"nu se poate\"\nsfarsit daca",
+    "input": "3\n4\n8",
+    "output": "nu se poate"
+   },
+   {
+    "title": "Cum testezi o decizie",
+    "paragraphs": [
+     "Alege date pentru fiecare ramură și pentru fiecare limită. Pentru condiția medie >= 5 testează 4.99, 5 și 5.01.",
+     "Pentru anul bisect sunt necesare cel puțin patru teste: 2023, 2024, 1900 și 2000. Fiecare verifică altă parte a condiției."
+    ],
+    "table": {
+     "head": [
+      "An",
+      "Divizibil cu 4",
+      "Divizibil cu 100",
+      "Divizibil cu 400",
+      "Bisect"
+     ],
+     "rows": [
+      [
+       "2023",
+       "nu",
+       "nu",
+       "nu",
+       "nu"
+      ],
+      [
+       "2024",
+       "da",
+       "nu",
+       "nu",
+       "da"
+      ],
+      [
+       "1900",
+       "da",
+       "da",
+       "nu",
+       "nu"
+      ],
+      [
+       "2000",
+       "da",
+       "da",
+       "da",
+       "da"
+      ]
+     ]
+    }
+   }
+  ],
+  "pitfalls": [
+   "Folosești <- în loc de = în condiție.",
+   "Uiți sfarsit daca la deciziile imbricate.",
+   "Ordonezi greșit pragurile.",
+   "Tratezi numai două cazuri când există trei. Valoarea 0 este uitată cel mai des.",
+   "Folosești sau în loc de si la un interval.",
+   "Verifici a doua oară, pe altfel, o condiție deja cunoscută."
+  ],
+  "exercises": [
+   {
+    "q": "Scrie algoritmul care afișează DA dacă n este divizibil și cu 3, și cu 5, altfel NU.",
+    "a": "citeste n\ndaca n mod 3 = 0 si n mod 5 = 0 atunci\n  scrie \"DA\"\naltfel\n  scrie \"NU\"\nsfarsit daca"
+   },
+   {
+    "q": "Afișează două numere citite în ordine crescătoare.",
+    "a": "citeste a, b\ndaca a > b atunci\n  aux <- a\n  a <- b\n  b <- aux\nsfarsit daca\nscrie a, b"
+   },
+   {
+    "q": "Un magazin acordă 10 lei reducere pentru cumpărături de cel puțin 100 de lei. Afișează suma de plată.",
+    "a": "citeste s\ndaca s >= 100 atunci\n  s <- s - 10\nsfarsit daca\nscrie s"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Pot avea mai multe instrucțiuni pe o ramură?",
+    "a": "Da, oricâte, inclusiv alte decizii."
+   },
+   {
+    "q": "Cum se scrie elif în pseudocod?",
+    "a": "Pui o decizie nouă pe ramura altfel. elif din Python este o scriere mai scurtă pentru același lucru."
+   },
+   {
+    "q": "Ce se întâmplă dacă două valori sunt egale la maxim?",
+    "a": "Condiția cu > este falsă, iar maximul rămâne neschimbat. Rezultatul este corect."
+   },
+   {
+    "q": "Condiția poate fi foarte lungă?",
+    "a": "Da, dar este mai clar să o împarți sau să păstrezi rezultate intermediare în variabile."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/structura-repetitiva-cat-timp",
+    "label": "Structura cât timp"
+   },
+   {
+    "to": "/pseudocod/probleme/structura-alternativa",
+    "label": "Probleme cu decizii"
+   },
+   {
+    "to": "/invata/recapitulare-fundamente/if-elif-else-si-match",
+    "label": "Decizii în Python"
+   }
+  ]
+ },
+ {
+  "slug": "structura-repetitiva-cat-timp",
+  "number": 4,
+  "title": "Structura repetitivă cât timp…execută",
+  "description": "Bucla cu test inițial: cum funcționează, tabelul de urmărire, bucle infinite, citirea până la o valoare și numărarea pașilor.",
+  "intro": [
+   "Cât timp mai sunt farfurii murdare, speli una. Nu știi de la început câte sunt. Știi numai când te oprești.",
+   "Structura cât timp repetă instrucțiuni atâta vreme cât o condiție este adevărată."
+  ],
+  "sections": [
+   {
+    "title": "Cum funcționează",
+    "paragraphs": [
+     "Condiția este verificată înaintea fiecărei repetări. Dacă este adevărată, se execută corpul buclei, apoi se verifică din nou. Când devine falsă, algoritmul trece mai departe.",
+     "De aceea se numește structură cu test inițial. Dacă este falsă de la început, corpul nu se execută deloc."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-cat-timp.svg",
+     "alt": "Schemă logică: condiția este verificată, corpul se execută pe ramura DA și revine la condiție; ramura NU iese.",
+     "caption": "Figura 1. Testul se face înaintea corpului.",
+     "width": 720,
+     "height": 360
+    },
+    "code": "i <- 1\ncat timp i <= 4 executa\n  scrie i\n  i <- i + 1\nsfarsit cat timp\nscrie \"gata, i =\", i",
+    "python": "i = 1\nwhile i <= 4:\n    print(i)\n    i = i + 1\nprint(\"gata, i =\", i)",
+    "output": "1\n2\n3\n4\ngata, i = 5"
+   },
+   {
+    "title": "Trei lucruri obligatorii",
+    "paragraphs": [
+     "Inițializarea: variabilele din condiție au valori înainte de buclă. Condiția: spune când continuăm. Modificarea: în corp, ceva trebuie să schimbe valoarea condiției.",
+     "După buclă, condiția este sigur falsă. În exemplul anterior, i are valoarea 5, nu 4."
+    ],
+    "table": {
+     "head": [
+      "Verificarea",
+      "i",
+      "i <= 4",
+      "Se afișează"
+     ],
+     "rows": [
+      [
+       "1",
+       "1",
+       "adevărat",
+       "1"
+      ],
+      [
+       "2",
+       "2",
+       "adevărat",
+       "2"
+      ],
+      [
+       "3",
+       "3",
+       "adevărat",
+       "3"
+      ],
+      [
+       "4",
+       "4",
+       "adevărat",
+       "4"
+      ],
+      [
+       "5",
+       "5",
+       "fals",
+       "-"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Greșeala de evitat: bucla infinită",
+    "paragraphs": [
+     "Dacă uităm să modificăm i, condiția rămâne adevărată pentru totdeauna. Un program real nu s-ar mai opri. Editorul întrerupe executarea după 10 000 de repetări."
+    ],
+    "warning": "Algoritm greșit: lipsește i <- i + 1, deci bucla nu se termină.",
+    "code": "i <- 1\ns <- 0\ncat timp i <= 4 executa\n  s <- s + i\nsfarsit cat timp\nscrie s",
+    "output": "Eroare: Buclă infinită detectată (limita: 10000 iterații)"
+   },
+   {
+    "title": "Suma cu test inițial",
+    "paragraphs": [
+     "Un acumulator este o variabilă în care strângem un rezultat. Pentru sumă pornește de la 0. Aici adunăm numerele impare până la n.",
+     "Contorul crește cu 2, deci vizităm numai valorile de care avem nevoie."
+    ],
+    "table": {
+     "head": [
+      "i",
+      "s după adunare"
+     ],
+     "rows": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "3",
+       "4"
+      ],
+      [
+       "5",
+       "9"
+      ],
+      [
+       "7",
+       "16"
+      ],
+      [
+       "9",
+       "25"
+      ]
+     ]
+    },
+    "code": "citeste n\ns <- 0\ni <- 1\ncat timp i <= n executa\n  s <- s + i\n  i <- i + 2\nsfarsit cat timp\nscrie s",
+    "input": "9",
+    "python": "n = int(input())\ns = 0\ni = 1\nwhile i <= n:\n    s = s + i\n    i = i + 2\nprint(s)",
+    "output": "25"
+   },
+   {
+    "title": "Citirea până la o valoare specială",
+    "paragraphs": [
+     "Nu știm câte note sunt. Convenim că 0 încheie șirul. Valoarea specială se numește santinelă și nu trebuie prelucrată.",
+     "Citim prima valoare înainte de buclă, iar următoarele la sfârșitul corpului. Astfel, fiecare valoare este verificată înainte de a fi folosită."
+    ],
+    "code": "s <- 0\nk <- 0\nciteste x\ncat timp x <> 0 executa\n  s <- s + x\n  k <- k + 1\n  citeste x\nsfarsit cat timp\nscrie k, s",
+    "input": "9\n7\n10\n0",
+    "python": "s = 0\nk = 0\nx = int(input())\nwhile x != 0:\n    s = s + x\n    k = k + 1\n    x = int(input())\nprint(k, s)",
+    "output": "3 26"
+   },
+   {
+    "title": "Împărțiri repetate",
+    "paragraphs": [
+     "De câte ori se poate împărți un număr exact la 2? Împărțim cât timp restul este 0 și numărăm.",
+     "Bucla se oprește sigur: numărul scade la fiecare pas. Condiția n > 0 este necesară, deoarece 0 se împarte la nesfârșit exact la 2."
+    ],
+    "table": {
+     "head": [
+      "n",
+      "k"
+     ],
+     "rows": [
+      [
+       "40",
+       "0"
+      ],
+      [
+       "20",
+       "1"
+      ],
+      [
+       "10",
+       "2"
+      ],
+      [
+       "5",
+       "3"
+      ]
+     ]
+    },
+    "code": "citeste n\nk <- 0\ncat timp n > 0 si n mod 2 = 0 executa\n  n <- n div 2\n  k <- k + 1\nsfarsit cat timp\nscrie k, n",
+    "input": "40",
+    "python": "n = int(input())\nk = 0\nwhile n > 0 and n % 2 == 0:\n    n = n // 2\n    k = k + 1\nprint(k, n)",
+    "output": "3 5"
+   },
+   {
+    "title": "Dublarea și numărul mic de pași",
+    "paragraphs": [
+     "Câți ani sunt necesari ca o sumă de 1 leu, dublată anual, să depășească 1 000 000 de lei? Dublarea crește foarte repede, deci răspunsul este mic."
+    ],
+    "code": "suma <- 1\nani <- 0\ncat timp suma <= 1000000 executa\n  suma <- suma * 2\n  ani <- ani + 1\nsfarsit cat timp\nscrie ani, suma",
+    "output": "20 1048576"
+   },
+   {
+    "title": "Bucle una în alta",
+    "paragraphs": [
+     "Corpul unei bucle poate conține altă buclă. Pentru fiecare linie i, bucla interioară afișează numerele de la 1 la i. Contorul j trebuie reinițializat la fiecare linie.",
+     "Editorul începe un rând nou la fiecare scrie, deci construim numărul întreg înainte de afișare."
+    ],
+    "code": "i <- 1\ncat timp i <= 4 executa\n  numar <- 0\n  j <- 1\n  cat timp j <= i executa\n    numar <- numar * 10 + j\n    j <- j + 1\n  sfarsit cat timp\n  scrie numar\n  i <- i + 1\nsfarsit cat timp",
+    "output": "1\n12\n123\n1234"
+   },
+   {
+    "title": "Exemplu rezolvat: ce date dau un rezultat cerut?",
+    "paragraphs": [
+     "O cerință frecventă la examen: scrie o valoare pentru care algoritmul afișează un anumit rezultat. Algoritmul de mai jos afișează câte cifre are n.",
+     "Pentru rezultatul 0 trebuie ca bucla să nu se execute niciodată, deci n = 0. Observăm astfel și o limită a algoritmului: numărul 0 are, de fapt, o cifră."
+    ],
+    "code": "citeste n\nk <- 0\ncat timp n <> 0 executa\n  k <- k + 1\n  n <- n div 10\nsfarsit cat timp\nscrie k",
+    "input": "0",
+    "output": "0"
+   }
+  ],
+  "pitfalls": [
+   "Uiți inițializarea contorului sau a sumei.",
+   "Uiți instrucțiunea care modifică valoarea din condiție.",
+   "Scrii condiția de oprire în loc de cea de continuare.",
+   "Prelucrezi santinela.",
+   "Crezi că după buclă contorul are ultima valoare folosită în corp.",
+   "Nu reinițializezi contorul buclei interioare."
+  ],
+  "exercises": [
+   {
+    "q": "De câte ori se execută corpul?\ni <- 10\ncat timp i > 0 executa\n  i <- i - 3\nsfarsit cat timp",
+    "a": "De 4 ori: 10, 7, 4, 1. Apoi i devine -2."
+   },
+   {
+    "q": "Citește numere până la primul număr negativ și afișează cel mai mare număr citit înaintea lui. Se citește cel puțin un număr nenegativ.",
+    "a": "citeste x\nmaxim <- x\ncat timp x >= 0 executa\n  daca x > maxim atunci\n    maxim <- x\n  sfarsit daca\n  citeste x\nsfarsit cat timp\nscrie maxim"
+   },
+   {
+    "q": "Afișează cel mai mic număr de forma 3 la puterea k, mai mare decât n.",
+    "a": "citeste n\np <- 1\ncat timp p <= n executa\n  p <- p * 3\nsfarsit cat timp\nscrie p"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Când folosesc cât timp și când pentru?",
+    "a": "Folosește pentru când știi numărul repetărilor. Folosește cât timp când știi numai condiția de oprire."
+   },
+   {
+    "q": "Corpul poate să nu se execute deloc?",
+    "a": "Da, dacă prima verificare este falsă."
+   },
+   {
+    "q": "Cum opresc bucla mai devreme?",
+    "a": "Adaugi o condiție, de exemplu cat timp i <= n si gasit = 0."
+   },
+   {
+    "q": "De ce apare mesajul despre buclă infinită?",
+    "a": "Condiția nu a devenit falsă în 10 000 de repetări. Verifică întâi dacă modifici variabila din condiție."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/structura-repetitiva-pentru",
+    "label": "Structura pentru"
+   },
+   {
+    "to": "/pseudocod/lectii/structura-repetitiva-repeta-pana-cand",
+    "label": "Structura repetă"
+   },
+   {
+    "to": "/invata/recapitulare-fundamente/bucla-while",
+    "label": "Bucla while în Python"
+   }
+  ]
+ },
+ {
+  "slug": "structura-repetitiva-pentru",
+  "number": 5,
+  "title": "Structura repetitivă pentru…execută",
+  "description": "Bucla cu număr cunoscut de pași: contor, pas, sume, produse, numărare, maximul valorilor citite și transformarea în cât timp.",
+  "intro": [
+   "Urci o scară cu 12 trepte. Știi de la început câți pași faci. Pentru astfel de repetări folosim structura pentru.",
+   "Contorul, limitele și pasul stau pe același rând, deci bucla este mai scurtă și greșelile sunt mai rare."
+  ],
+  "sections": [
+   {
+    "title": "Cum funcționează",
+    "paragraphs": [
+     "În pentru i <- a, b executa, contorul i ia pe rând valorile a, a + 1, ..., b. Corpul se execută pentru fiecare valoare. Limita finală este inclusă.",
+     "Dacă a este mai mic sau egal cu b, sunt b - a + 1 repetări. Dacă a este mai mare decât b, corpul nu se execută deloc.",
+     "În Python, range(a, b + 1) produce aceleași valori: limita din dreapta nu este inclusă, de aceea adunăm 1."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-pentru.svg",
+     "alt": "Axa valorilor lui i de la 1 la 4 și, sub fiecare, pătratul: 1, 4, 9, 16.",
+     "caption": "Figura 1. Contorul trece prin toate valorile, inclusiv prin limite.",
+     "width": 720,
+     "height": 300
+    },
+    "code": "citeste n\npentru i <- 1, n executa\n  scrie i, i * i\nsfarsit pentru",
+    "input": "4",
+    "python": "n = int(input())\nfor i in range(1, n + 1):\n    print(i, i * i)",
+    "output": "1 1\n2 4\n3 9\n4 16"
+   },
+   {
+    "title": "Pasul",
+    "paragraphs": [
+     "A treia valoare este pasul. Pentru pas negativ, contorul scade. Dacă limita finală nu este atinsă exact, bucla se oprește înaintea ei.",
+     "Exemplul merge de la 10 spre 1, din 4 în 4: 10, 6, 2. Următoarea valoare ar fi -2, sub limită."
+    ],
+    "code": "pentru i <- 10, 1, -4 executa\n  scrie i\nsfarsit pentru",
+    "python": "for i in range(10, 0, -4):\n    print(i)",
+    "output": "10\n6\n2"
+   },
+   {
+    "title": "Suma și produsul",
+    "paragraphs": [
+     "Suma pornește de la 0, deoarece 0 nu schimbă rezultatul adunării. Produsul pornește de la 1, din același motiv, la înmulțire.",
+     "Produsul 1 * 2 * ... * n se numește n factorial și se notează n!. Pentru n = 5, suma este 15, iar produsul 120."
+    ],
+    "table": {
+     "head": [
+      "i",
+      "s",
+      "p"
+     ],
+     "rows": [
+      [
+       "înainte",
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "3",
+       "2"
+      ],
+      [
+       "3",
+       "6",
+       "6"
+      ],
+      [
+       "4",
+       "10",
+       "24"
+      ],
+      [
+       "5",
+       "15",
+       "120"
+      ]
+     ]
+    },
+    "code": "citeste n\ns <- 0\np <- 1\npentru i <- 1, n executa\n  s <- s + i\n  p <- p * i\nsfarsit pentru\nscrie s, p",
+    "input": "5",
+    "python": "n = int(input())\ns = 0\np = 1\nfor i in range(1, n + 1):\n    s = s + i\n    p = p * i\nprint(s, p)",
+    "output": "15 120"
+   },
+   {
+    "title": "Greșeala de evitat: produsul inițializat cu 0",
+    "paragraphs": [
+     "Orice număr înmulțit cu 0 dă 0. Produsul nu mai poate crește niciodată."
+    ],
+    "warning": "Rezultat greșit: 5! este 120. Produsul se inițializează cu 1.",
+    "code": "p <- 0\npentru i <- 1, 5 executa\n  p <- p * i\nsfarsit pentru\nscrie p",
+    "output": "0"
+   },
+   {
+    "title": "Numărarea cu un contor",
+    "paragraphs": [
+     "Citim n numere și numărăm câte sunt pare. Contorul k crește cu 1 numai când condiția este adevărată.",
+     "Nu păstrăm toate numerele: fiecare este prelucrat imediat, apoi înlocuit de următorul."
+    ],
+    "code": "citeste n\nk <- 0\npentru i <- 1, n executa\n  citeste x\n  daca x mod 2 = 0 atunci\n    k <- k + 1\n  sfarsit daca\nsfarsit pentru\nscrie k",
+    "input": "5\n4\n7\n10\n3\n8",
+    "python": "n = int(input())\nk = 0\nfor i in range(1, n + 1):\n    x = int(input())\n    if x % 2 == 0:\n        k = k + 1\nprint(k)",
+    "output": "3"
+   },
+   {
+    "title": "Maximul valorilor citite",
+    "paragraphs": [
+     "Inițializăm maximul cu prima valoare citită, apoi continuăm de la a doua. Dacă l-am inițializa cu 0, algoritmul ar greși când toate numerele sunt negative."
+    ],
+    "table": {
+     "head": [
+      "i",
+      "x",
+      "maxim"
+     ],
+     "rows": [
+      [
+       "înainte",
+       "-7",
+       "-7"
+      ],
+      [
+       "2",
+       "-2",
+       "-2"
+      ],
+      [
+       "3",
+       "-9",
+       "-2"
+      ],
+      [
+       "4",
+       "-5",
+       "-2"
+      ]
+     ]
+    },
+    "code": "citeste n\nciteste x\nmaxim <- x\npentru i <- 2, n executa\n  citeste x\n  daca x > maxim atunci\n    maxim <- x\n  sfarsit daca\nsfarsit pentru\nscrie maxim",
+    "input": "4\n-7\n-2\n-9\n-5",
+    "output": "-2"
+   },
+   {
+    "title": "Bucle imbricate",
+    "paragraphs": [
+     "Pentru fiecare valoare a lui i, bucla interioară parcurge toate valorile lui j. Afișăm perechile cu i mai mic decât j, deci j pornește de la i + 1.",
+     "Pentru n = 4 sunt 3 + 2 + 1 = 6 perechi. În general sunt n * (n - 1) div 2."
+    ],
+    "code": "citeste n\nk <- 0\npentru i <- 1, n - 1 executa\n  pentru j <- i + 1, n executa\n    scrie i, j\n    k <- k + 1\n  sfarsit pentru\nsfarsit pentru\nscrie \"perechi:\", k",
+    "input": "4",
+    "output": "1 2\n1 3\n1 4\n2 3\n2 4\n3 4\nperechi: 6"
+   },
+   {
+    "title": "Transformarea în cât timp",
+    "paragraphs": [
+     "La examen se cere adesea un algoritm echivalent, cu alt tip de structură. Un algoritm echivalent afișează același rezultat pentru orice date de intrare permise.",
+     "Orice buclă pentru cu pas pozitiv se transformă astfel: inițializăm contorul înainte de buclă, verificăm i <= limita și mărim contorul la sfârșitul corpului.",
+     "Atenție la valorile neobișnuite: pentru n = 0, ambele variante trebuie să afișeze 0."
+    ],
+    "code": "citeste n\ns <- 0\ni <- 1\ncat timp i <= n executa\n  s <- s + i * i\n  i <- i + 1\nsfarsit cat timp\nscrie s",
+    "input": "4",
+    "python": "n = int(input())\ns = 0\ni = 1\nwhile i <= n:\n    s = s + i * i\n    i = i + 1\nprint(s)",
+    "output": "30"
+   },
+   {
+    "title": "Exemplu rezolvat: șirul lui Fibonacci",
+    "paragraphs": [
+     "Primii doi termeni sunt 1 și 1, iar fiecare dintre următorii este suma celor doi dinaintea lui. Păstrăm numai ultimii doi termeni.",
+     "La fiecare pas afișăm primul termen, calculăm suma, apoi deplasăm valorile. Ordinea atribuirilor este importantă."
+    ],
+    "code": "citeste n\na <- 1\nb <- 1\npentru i <- 1, n executa\n  scrie a\n  c <- a + b\n  a <- b\n  b <- c\nsfarsit pentru",
+    "input": "7",
+    "python": "n = int(input())\na, b = 1, 1\nfor i in range(n):\n    print(a)\n    a, b = b, a + b",
+    "output": "1\n1\n2\n3\n5\n8\n13"
+   }
+  ],
+  "pitfalls": [
+   "Inițializezi produsul cu 0.",
+   "Pui inițializarea sumei în interiorul buclei și o pierzi la fiecare pas.",
+   "Modifici contorul în corpul buclei pentru.",
+   "Uiți că ambele limite sunt incluse și numeri b - a repetări.",
+   "În Python uiți + 1 la range.",
+   "Inițializezi maximul cu 0 când valorile pot fi negative."
+  ],
+  "exercises": [
+   {
+    "q": "De câte ori se execută corpul pentru i <- 5, 20, 5 executa?",
+    "a": "De 4 ori: 5, 10, 15, 20."
+   },
+   {
+    "q": "Calculează x la puterea n prin înmulțiri repetate, pentru n natural.",
+    "a": "citeste x, n\np <- 1\npentru i <- 1, n executa\n  p <- p * x\nsfarsit pentru\nscrie p"
+   },
+   {
+    "q": "Calculează suma 1 * 2 + 2 * 3 + ... + n * (n + 1).",
+    "a": "citeste n\ns <- 0\npentru i <- 1, n executa\n  s <- s + i * (i + 1)\nsfarsit pentru\nscrie s"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce valoare are contorul după buclă?",
+    "a": "Depinde de limbaj. Nu te baza pe ea. Dacă ai nevoie de valoare, păstreaz-o în altă variabilă."
+   },
+   {
+    "q": "Contorul se poate numi altfel decât i?",
+    "a": "Da. Literele i, j, k sunt doar o tradiție."
+   },
+   {
+    "q": "Suma 1 + 2 + ... + n are nevoie de buclă?",
+    "a": "Nu. Formula n * (n + 1) div 2 dă direct rezultatul."
+   },
+   {
+    "q": "Pot ieși din pentru mai devreme?",
+    "a": "În pseudocod folosim, în acest caz, cât timp, cu o condiție potrivită."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/structura-repetitiva-cat-timp",
+    "label": "Structura cât timp"
+   },
+   {
+    "to": "/pseudocod/probleme/sume-produse-si-siruri-recurente",
+    "label": "Probleme cu sume și produse"
+   },
+   {
+    "to": "/invata/recapitulare-fundamente/bucla-for-si-range",
+    "label": "Bucla for în Python"
+   }
+  ]
+ },
+ {
+  "slug": "structura-repetitiva-repeta-pana-cand",
+  "number": 6,
+  "title": "Structura repetitivă repetă…până când",
+  "description": "Bucla cu test final: cum funcționează, comparația cu cât timp, validarea datelor și transformarea între structuri, cerută la examen.",
+  "intro": [
+   "Introduci codul PIN, apoi telefonul îl verifică. Dacă este greșit, îl introduci din nou. Nu se poate verifica un cod înainte de a fi scris, deci acțiunea are loc cel puțin o dată.",
+   "Structura repetă execută întâi corpul și verifică abia apoi."
+  ],
+  "sections": [
+   {
+    "title": "Cum funcționează",
+    "paragraphs": [
+     "Se execută corpul, apoi se verifică condiția. Dacă este falsă, corpul se repetă. Când devine adevărată, bucla se oprește.",
+     "Observă diferența: după pana cand scriem condiția de oprire. La cat timp scriem condiția de continuare."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-repeta.svg",
+     "alt": "Schemă logică: corpul se execută, apoi condiția; ramura NU revine la corp, ramura DA iese.",
+     "caption": "Figura 1. Testul se face după corp, deci corpul se execută cel puțin o dată.",
+     "width": 720,
+     "height": 360
+    },
+    "code": "i <- 1\nrepeta\n  scrie i\n  i <- i + 1\npana cand i > 4",
+    "python": "i = 1\nwhile True:\n    print(i)\n    i = i + 1\n    if i > 4:\n        break",
+    "output": "1\n2\n3\n4"
+   },
+   {
+    "title": "Test inițial și test final",
+    "paragraphs": [
+     "Pentru aceleași date, cele două structuri pot da rezultate diferite. Diferența apare când condiția de la cat timp este falsă de la început.",
+     "Rulează exemplul: i pornește de la 10. Bucla cat timp nu afișează nimic, iar repeta afișează o dată."
+    ],
+    "table": {
+     "head": [
+      "",
+      "cat timp",
+      "repeta"
+     ],
+     "rows": [
+      [
+       "Testul",
+       "înaintea corpului",
+       "după corp"
+      ],
+      [
+       "Număr minim de executări",
+       "0",
+       "1"
+      ],
+      [
+       "Condiția scrisă",
+       "de continuare",
+       "de oprire"
+      ],
+      [
+       "Se oprește când",
+       "condiția este falsă",
+       "condiția este adevărată"
+      ]
+     ]
+    },
+    "code": "i <- 10\ncat timp i <= 4 executa\n  scrie \"cat timp\", i\n  i <- i + 1\nsfarsit cat timp\ni <- 10\nrepeta\n  scrie \"repeta\", i\n  i <- i + 1\npana cand i > 4",
+    "output": "repeta 10"
+   },
+   {
+    "title": "Numărul de cifre",
+    "paragraphs": [
+     "Exemplul clasic este numărarea cifrelor. Numărul 0 are o cifră. Cu repeta, corpul se execută o dată și obținem corect 1, fără caz special.",
+     "Cu cat timp n <> 0, rezultatul pentru 0 ar fi fost 0."
+    ],
+    "code": "citeste n\nk <- 0\nrepeta\n  k <- k + 1\n  n <- n div 10\npana cand n = 0\nscrie k",
+    "input": "0",
+    "python": "n = int(input())\nk = 0\nwhile True:\n    k = k + 1\n    n = n // 10\n    if n == 0:\n        break\nprint(k)",
+    "output": "1"
+   },
+   {
+    "title": "Validarea datelor citite",
+    "paragraphs": [
+     "Cerem o notă între 1 și 10. Repetăm citirea până când valoarea este corectă. Valorile greșite sunt ignorate.",
+     "Corpul conține citirea, deci variabila are o valoare în momentul verificării."
+    ],
+    "code": "repeta\n  citeste nota\npana cand nota >= 1 si nota <= 10\nscrie \"Nota acceptată:\", nota",
+    "input": "15\n0\n8",
+    "output": "Nota acceptată: 8"
+   },
+   {
+    "title": "Greșeala de evitat: condiția de continuare",
+    "paragraphs": [
+     "Dacă scriem după pana cand condiția de continuare, bucla se oprește prea devreme. Vrem numerele de la 1 la 4, dar condiția i <= 4 este adevărată imediat."
+    ],
+    "warning": "Rezultat greșit: se afișează numai 1. După „pana cand” se scrie condiția de oprire, i > 4.",
+    "code": "i <- 1\nrepeta\n  scrie i\n  i <- i + 1\npana cand i <= 4",
+    "output": "1"
+   },
+   {
+    "title": "Din repetă în cât timp",
+    "paragraphs": [
+     "Regula generală: scriem corpul o dată, apoi îl punem într-o buclă cat timp cu negația condiției de oprire.",
+     "De multe ori putem evita copierea corpului. Dacă știm că prima verificare ar fi adevărată, folosim direct cat timp. Dacă nu știm, păstrăm copia corpului.",
+     "Exemplul transformă numărarea cifrelor. Condiția n = 0 devine n <> 0."
+    ],
+    "code": "citeste n\nk <- 1\nn <- n div 10\ncat timp n <> 0 executa\n  k <- k + 1\n  n <- n div 10\nsfarsit cat timp\nscrie k",
+    "input": "4072",
+    "python": "n = int(input())\nk = 1\nn = n // 10\nwhile n != 0:\n    k = k + 1\n    n = n // 10\nprint(k)",
+    "output": "4"
+   },
+   {
+    "title": "Din cât timp în repetă",
+    "paragraphs": [
+     "Aici apare capcana: cat timp poate să nu execute corpul deloc, iar repeta îl execută sigur. De aceea punem bucla repeta într-o decizie cu aceeași condiție.",
+     "Fără decizie, algoritmii nu sunt echivalenți. Pentru n = 0, suma ar rămâne corectă în acest exemplu, dar în altele rezultatul s-ar schimba."
+    ],
+    "code": "citeste n\ns <- 0\ndaca n <> 0 atunci\n  repeta\n    s <- s + n mod 10\n    n <- n div 10\n  pana cand n = 0\nsfarsit daca\nscrie s",
+    "input": "352",
+    "output": "10"
+   },
+   {
+    "title": "Negarea condiției",
+    "paragraphs": [
+     "Transformările cer negarea corectă. Schimbăm fiecare comparație cu opusul ei, iar si devine sau, respectiv sau devine si."
+    ],
+    "table": {
+     "head": [
+      "Condiția de oprire",
+      "Condiția pentru cat timp"
+     ],
+     "rows": [
+      [
+       "n = 0",
+       "n <> 0"
+      ],
+      [
+       "i > n",
+       "i <= n"
+      ],
+      [
+       "x < 0",
+       "x >= 0"
+      ],
+      [
+       "a = b sau k > 10",
+       "a <> b si k <= 10"
+      ],
+      [
+       "x >= 1 si x <= 10",
+       "x < 1 sau x > 10"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Exemplu rezolvat: cifra de control",
+    "paragraphs": [
+     "Adunăm cifrele unui număr. Dacă suma are mai multe cifre, repetăm operația până când rămâne una singură. Pentru 9875: 9 + 8 + 7 + 5 = 29, apoi 2 + 9 = 11, apoi 1 + 1 = 2.",
+     "Bucla exterioară are test final, deoarece adunarea trebuie făcută cel puțin o dată. După fiecare rundă, suma devine noul număr."
+    ],
+    "code": "citeste n\nrepeta\n  s <- 0\n  cat timp n > 0 executa\n    s <- s + n mod 10\n    n <- n div 10\n  sfarsit cat timp\n  n <- s\n  scrie n\npana cand n < 10",
+    "input": "9875",
+    "python": "n = int(input())\nwhile True:\n    s = 0\n    while n > 0:\n        s = s + n % 10\n        n = n // 10\n    n = s\n    print(n)\n    if n < 10:\n        break",
+    "output": "29\n11\n2"
+   }
+  ],
+  "pitfalls": [
+   "Scrii după pana cand condiția de continuare.",
+   "Transformi cat timp în repeta fără decizia de protecție.",
+   "Negi greșit: opusul lui > este <=, nu <.",
+   "Uiți să schimbi si cu sau la negare.",
+   "Folosești repeta la citirea până la 0 și prelucrezi și valoarea 0.",
+   "Aștepți ca Python să aibă repeat. Se scrie cu while True și break."
+  ],
+  "exercises": [
+   {
+    "q": "De câte ori se execută corpul?\ni <- 1\nrepeta\n  i <- i * 3\npana cand i > 50",
+    "a": "De 4 ori: i devine 3, 9, 27, 81."
+   },
+   {
+    "q": "Transformă în cat timp:\nrepeta\n  scrie x\n  x <- x - 2\npana cand x < 0",
+    "a": "scrie x\nx <- x - 2\ncat timp x >= 0 executa\n  scrie x\n  x <- x - 2\nsfarsit cat timp"
+   },
+   {
+    "q": "Citește perechi de numere până când cele două numere citite sunt egale. Afișează câte perechi s-au citit, inclusiv ultima.",
+    "a": "k <- 0\nrepeta\n  citeste a, b\n  k <- k + 1\npana cand a = b\nscrie k"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce structuri are Python?",
+    "a": "Numai while și for. Testul final se obține cu while True și break."
+   },
+   {
+    "q": "Dar C++?",
+    "a": "Are do ... while, cu test final, dar acolo se scrie condiția de continuare, nu cea de oprire."
+   },
+   {
+    "q": "Pot înlocui orice structură repetitivă cu cât timp?",
+    "a": "Da. Structura cât timp este suficientă pentru orice repetare."
+   },
+   {
+    "q": "La examen contează ce structură aleg?",
+    "a": "Când enunțul cere un anumit tip, da. Citește cu atenție: „cu test inițial” înseamnă cat timp sau pentru, după caz, iar „cu test final” înseamnă repeta."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/structura-repetitiva-cat-timp",
+    "label": "Structura cât timp"
+   },
+   {
+    "to": "/pseudocod/lectii/numarul-de-cifre-si-suma-cifrelor",
+    "label": "Numărul de cifre și suma cifrelor"
+   },
+   {
+    "to": "/pseudocod/simulator",
+    "label": "Simulator pas cu pas"
+   }
+  ]
+ },
+ {
+  "slug": "numarul-de-cifre-si-suma-cifrelor",
+  "number": 7,
+  "title": "Numărul de cifre și suma cifrelor unui număr",
+  "description": "Descompunerea în cifre cu mod 10 și div 10: numărare, sumă, cifra maximă, prima cifră, cifre cu o proprietate și construirea unui număr nou.",
+  "intro": [
+   "Un sertar conține bile numerotate, dar poți lua numai bila de deasupra. După ce o iei, o vezi pe următoarea. La un număr, bila de deasupra este ultima cifră.",
+   "Foarte multe probleme cu bucle folosesc această idee: luăm ultima cifră, o prelucrăm, o eliminăm."
+  ],
+  "sections": [
+   {
+    "title": "Schema generală",
+    "paragraphs": [
+     "Doi pași se repetă: c <- n mod 10 ia ultima cifră, iar n <- n div 10 o elimină. Ne oprim când n devine 0.",
+     "Cifrele apar de la dreapta la stânga: pentru 352 obținem 2, 5, 3. Schema rămâne aceeași în toate problemele. Se schimbă numai ce facem cu cifra c."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-cifre.svg",
+     "alt": "Numărul 352 pierde pe rând cifrele 2, 5 și 3 și devine 35, 3 și 0.",
+     "caption": "Figura 1. La fiecare pas, mod 10 ia cifra, iar div 10 o elimină.",
+     "width": 720,
+     "height": 320
+    },
+    "code": "citeste n\ncat timp n <> 0 executa\n  c <- n mod 10\n  scrie c\n  n <- n div 10\nsfarsit cat timp",
+    "input": "352",
+    "python": "n = int(input())\nwhile n != 0:\n    c = n % 10\n    print(c)\n    n = n // 10",
+    "output": "2\n5\n3"
+   },
+   {
+    "title": "Numărul de cifre",
+    "paragraphs": [
+     "Numărăm de câte ori putem elimina o cifră. Folosim repeta pentru ca 0 să aibă, corect, o cifră.",
+     "Pentru 352, bucla se execută de 3 ori."
+    ],
+    "code": "citeste n\nk <- 0\nrepeta\n  k <- k + 1\n  n <- n div 10\npana cand n = 0\nscrie k",
+    "input": "352",
+    "python": "n = int(input())\nprint(len(str(n)))",
+    "output": "3"
+   },
+   {
+    "title": "Suma cifrelor",
+    "paragraphs": [
+     "Acumulatorul s pornește de la 0 și adună fiecare cifră. Pentru 0 suma este 0, deci testul inițial este potrivit."
+    ],
+    "table": {
+     "head": [
+      "n înainte",
+      "n mod 10",
+      "s",
+      "n după"
+     ],
+     "rows": [
+      [
+       "352",
+       "2",
+       "2",
+       "35"
+      ],
+      [
+       "35",
+       "5",
+       "7",
+       "3"
+      ],
+      [
+       "3",
+       "3",
+       "10",
+       "0"
+      ]
+     ]
+    },
+    "code": "citeste n\ns <- 0\ncat timp n <> 0 executa\n  s <- s + n mod 10\n  n <- n div 10\nsfarsit cat timp\nscrie s",
+    "input": "352",
+    "python": "n = int(input())\ns = 0\nwhile n != 0:\n    s = s + n % 10\n    n = n // 10\nprint(s)",
+    "output": "10"
+   },
+   {
+    "title": "Greșeala de evitat: numărul inițial s-a pierdut",
+    "paragraphs": [
+     "După buclă, n este 0. Dacă trebuie să îl folosim din nou, îl copiem înainte.",
+     "Vrem să verificăm dacă 18 se divide cu suma cifrelor lui, 9."
+    ],
+    "warning": "Rezultat greșit: se folosește 0 în loc de 18. Salvează numărul: copie <- n, apoi calculează copie mod s.",
+    "code": "n <- 18\ns <- 0\ncat timp n <> 0 executa\n  s <- s + n mod 10\n  n <- n div 10\nsfarsit cat timp\nscrie \"Restul lui\", n, \"la\", s, \"este\", n mod s",
+    "output": "Restul lui 0 la 9 este 0"
+   },
+   {
+    "title": "Cifra maximă",
+    "paragraphs": [
+     "Cea mai mică cifră posibilă este 0, deci maximul poate porni de la 0. Pentru cifra minimă pornim de la 9.",
+     "Aici inițializarea cu o valoare fixă este corectă, deoarece știm între ce limite sunt cifrele."
+    ],
+    "code": "citeste n\nmaxim <- 0\ncat timp n <> 0 executa\n  c <- n mod 10\n  daca c > maxim atunci\n    maxim <- c\n  sfarsit daca\n  n <- n div 10\nsfarsit cat timp\nscrie maxim",
+    "input": "47192",
+    "python": "n = int(input())\nmaxim = 0\nwhile n != 0:\n    c = n % 10\n    if c > maxim:\n        maxim = c\n    n = n // 10\nprint(maxim)",
+    "output": "9"
+   },
+   {
+    "title": "Prima cifră",
+    "paragraphs": [
+     "Eliminăm cifre cât timp numărul are cel puțin două. Rămâne prima cifră. Condiția este n >= 10, nu n <> 0."
+    ],
+    "code": "citeste n\ncat timp n >= 10 executa\n  n <- n div 10\nsfarsit cat timp\nscrie n",
+    "input": "4725",
+    "python": "n = int(input())\nwhile n >= 10:\n    n = n // 10\nprint(n)",
+    "output": "4"
+   },
+   {
+    "title": "Cifre cu o proprietate",
+    "paragraphs": [
+     "Adăugăm o decizie în schemă. Numărăm cifrele impare și calculăm produsul lor. Produsul pornește de la 1.",
+     "Dacă nu există cifre impare, produsul rămâne 1, deși nu am înmulțit nimic. De aceea verificăm contorul înainte de afișare."
+    ],
+    "table": {
+     "head": [
+      "c",
+      "impară?",
+      "k",
+      "p"
+     ],
+     "rows": [
+      [
+       "4",
+       "nu",
+       "0",
+       "1"
+      ],
+      [
+       "7",
+       "da",
+       "1",
+       "7"
+      ],
+      [
+       "2",
+       "nu",
+       "1",
+       "7"
+      ],
+      [
+       "5",
+       "da",
+       "2",
+       "35"
+      ],
+      [
+       "3",
+       "da",
+       "3",
+       "105"
+      ]
+     ]
+    },
+    "code": "citeste n\nk <- 0\np <- 1\ncat timp n <> 0 executa\n  c <- n mod 10\n  daca c mod 2 = 1 atunci\n    k <- k + 1\n    p <- p * c\n  sfarsit daca\n  n <- n div 10\nsfarsit cat timp\ndaca k = 0 atunci\n  scrie \"nu are cifre impare\"\naltfel\n  scrie k, p\nsfarsit daca",
+    "input": "35274",
+    "output": "3 105"
+   },
+   {
+    "title": "Un număr nou, cu cifrele în aceeași ordine",
+    "paragraphs": [
+     "Construim numărul format numai din cifrele pare ale lui n. Cifrele vin de la dreapta la stânga, deci fiecare trebuie pusă în fața celor deja adăugate.",
+     "Variabila p reține puterea lui 10 pentru poziția următoare. Adunăm c * p, apoi înmulțim p cu 10."
+    ],
+    "table": {
+     "head": [
+      "c",
+      "nou",
+      "p"
+     ],
+     "rows": [
+      [
+       "înainte",
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "6",
+       "6",
+       "10"
+      ],
+      [
+       "4",
+       "46",
+       "100"
+      ],
+      [
+       "8",
+       "846",
+       "1000"
+      ],
+      [
+       "2",
+       "2846",
+       "10000"
+      ]
+     ]
+    },
+    "code": "citeste n\nnou <- 0\np <- 1\ncat timp n <> 0 executa\n  c <- n mod 10\n  daca c mod 2 = 0 atunci\n    nou <- nou + c * p\n    p <- p * 10\n  sfarsit daca\n  n <- n div 10\nsfarsit cat timp\nscrie nou",
+    "input": "28461",
+    "python": "n = int(input())\nnou = 0\np = 1\nwhile n != 0:\n    c = n % 10\n    if c % 2 == 0:\n        nou = nou + c * p\n        p = p * 10\n    n = n // 10\nprint(nou)",
+    "output": "2846"
+   },
+   {
+    "title": "Exemplu rezolvat: câte numere au suma cifrelor dată?",
+    "paragraphs": [
+     "Numărăm numerele de două cifre care au suma cifrelor 10. Bucla pentru parcurge numerele, iar bucla interioară calculează suma.",
+     "Lucrăm cu o copie: dacă am modifica direct contorul x, am strica bucla exterioară."
+    ],
+    "code": "k <- 0\npentru x <- 10, 99 executa\n  copie <- x\n  s <- 0\n  cat timp copie <> 0 executa\n    s <- s + copie mod 10\n    copie <- copie div 10\n  sfarsit cat timp\n  daca s = 10 atunci\n    k <- k + 1\n  sfarsit daca\nsfarsit pentru\nscrie k",
+    "python": "k = 0\nfor x in range(10, 100):\n    if x // 10 + x % 10 == 10:\n        k = k + 1\nprint(k)",
+    "output": "9"
+   }
+  ],
+  "pitfalls": [
+   "Uiți n <- n div 10 și bucla nu se mai oprește.",
+   "Inversezi pașii: elimini cifra înainte să o folosești.",
+   "Folosești n după buclă, deși este 0.",
+   "Numeri 0 cifre pentru numărul 0.",
+   "Uiți să reinițializezi suma pentru fiecare număr verificat.",
+   "Înmulțești p cu 10 și când cifra nu este adăugată."
+  ],
+  "exercises": [
+   {
+    "q": "Scrie algoritmul care verifică dacă n conține cifra 7. Afișează DA sau NU.",
+    "a": "citeste n\ngasit <- 0\ncat timp n <> 0 executa\n  daca n mod 10 = 7 atunci\n    gasit <- 1\n  sfarsit daca\n  n <- n div 10\nsfarsit cat timp\ndaca gasit = 1 atunci\n  scrie \"DA\"\naltfel\n  scrie \"NU\"\nsfarsit daca"
+   },
+   {
+    "q": "Afișează cifra minimă a unui număr natural nenul.",
+    "a": "citeste n\nminim <- 9\ncat timp n <> 0 executa\n  daca n mod 10 < minim atunci\n    minim <- n mod 10\n  sfarsit daca\n  n <- n div 10\nsfarsit cat timp\nscrie minim"
+   },
+   {
+    "q": "Ce afișează algoritmul pentru cifre impare, dacă n = 2468?",
+    "a": "nu are cifre impare"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce folosim mod 10?",
+    "a": "Scrierea obișnuită este în baza 10. Pentru cifrele din baza 2 folosim mod 2 și div 2."
+   },
+   {
+    "q": "Pot obține cifrele de la stânga la dreapta?",
+    "a": "Da, dacă afli întâi cea mai mare putere a lui 10 potrivită. În Python poți parcurge textul str(n)."
+   },
+   {
+    "q": "Metoda merge pentru numere negative?",
+    "a": "Lucrează cu valoarea absolută, apoi tratează semnul separat."
+   },
+   {
+    "q": "Care este complexitatea?",
+    "a": "Bucla se execută o dată pentru fiecare cifră, deci numărul pașilor este proporțional cu numărul cifrelor."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/oglinditul-unui-numar-si-palindrom",
+    "label": "Oglinditul și palindromul"
+   },
+   {
+    "to": "/pseudocod/probleme/cifrele-unui-numar",
+    "label": "Probleme cu cifre"
+   },
+   {
+    "to": "/invata/prelucrari-numerice/cifrele-unui-numar",
+    "label": "Cifrele unui număr în Python"
+   }
+  ]
+ },
+ {
+  "slug": "oglinditul-unui-numar-si-palindrom",
+  "number": 8,
+  "title": "Oglinditul unui număr și numere palindrom",
+  "description": "Cum construiești oglinditul cifră cu cifră, cum verifici un palindrom, ce se întâmplă cu zerourile finale și probleme rezolvate.",
+  "intro": [
+   "Scrie 1234 pe o foaie și citește-l de la dreapta la stânga: 4321. Acesta este oglinditul. Numărul 1221 se citește la fel în ambele sensuri, deci este palindrom."
+  ],
+  "sections": [
+   {
+    "title": "Ideea",
+    "paragraphs": [
+     "Luăm cifrele de la coadă și le lipim la dreapta unui număr nou. Pentru a face loc unei cifre, înmulțim numărul cu 10, apoi o adunăm: ogl <- ogl * 10 + c.",
+     "Prima cifră extrasă, ultima din n, ajunge prima în oglindit."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-oglindit.svg",
+     "alt": "Trei pași pentru 1234: n scade la 123, 12, 1, 0, iar oglinditul crește la 4, 43, 432, 4321.",
+     "caption": "Figura 1. n pierde cifre, iar ogl le primește.",
+     "width": 720,
+     "height": 350
+    }
+   },
+   {
+    "title": "Algoritmul",
+    "paragraphs": [
+     "Oglinditul pornește de la 0. La prima adăugare, 0 * 10 + c este chiar c."
+    ],
+    "table": {
+     "head": [
+      "n",
+      "n mod 10",
+      "ogl"
+     ],
+     "rows": [
+      [
+       "1234",
+       "-",
+       "0"
+      ],
+      [
+       "1234",
+       "4",
+       "4"
+      ],
+      [
+       "123",
+       "3",
+       "43"
+      ],
+      [
+       "12",
+       "2",
+       "432"
+      ],
+      [
+       "1",
+       "1",
+       "4321"
+      ]
+     ]
+    },
+    "code": "citeste n\nogl <- 0\ncat timp n <> 0 executa\n  ogl <- ogl * 10 + n mod 10\n  n <- n div 10\nsfarsit cat timp\nscrie ogl",
+    "input": "1234",
+    "python": "n = int(input())\nogl = 0\nwhile n != 0:\n    ogl = ogl * 10 + n % 10\n    n = n // 10\nprint(ogl)",
+    "output": "4321"
+   },
+   {
+    "title": "Zerourile de la final",
+    "paragraphs": [
+     "Oglinditul lui 2300 este 32, nu 0032: un număr nu păstrează zerouri în față. De aceea oglinditul poate avea mai puține cifre.",
+     "Consecință: oglinditul oglinditului nu este întotdeauna numărul inițial. Pentru 2300 obținem 23."
+    ],
+    "code": "citeste n\npentru k <- 1, 2 executa\n  ogl <- 0\n  cat timp n <> 0 executa\n    ogl <- ogl * 10 + n mod 10\n    n <- n div 10\n  sfarsit cat timp\n  scrie ogl\n  n <- ogl\nsfarsit pentru",
+    "input": "2300",
+    "output": "32\n23"
+   },
+   {
+    "title": "Verificarea palindromului",
+    "paragraphs": [
+     "Un număr este palindrom dacă este egal cu oglinditul lui. Bucla îl distruge pe n, deci păstrăm o copie înainte."
+    ],
+    "code": "citeste n\ncopie <- n\nogl <- 0\ncat timp n <> 0 executa\n  ogl <- ogl * 10 + n mod 10\n  n <- n div 10\nsfarsit cat timp\ndaca copie = ogl atunci\n  scrie \"DA\"\naltfel\n  scrie \"NU\"\nsfarsit daca",
+    "input": "4554",
+    "python": "n = int(input())\ncopie = n\nogl = 0\nwhile n != 0:\n    ogl = ogl * 10 + n % 10\n    n = n // 10\nif copie == ogl:\n    print(\"DA\")\nelse:\n    print(\"NU\")",
+    "output": "DA"
+   },
+   {
+    "title": "Greșeala de evitat: comparația cu n",
+    "paragraphs": [
+     "După buclă, n este 0. Comparația n = ogl este falsă pentru orice număr nenul, chiar și pentru un palindrom."
+    ],
+    "warning": "Rezultat greșit: 121 este palindrom. Compară ogl cu o copie a valorii inițiale.",
+    "code": "n <- 121\nogl <- 0\ncat timp n <> 0 executa\n  ogl <- ogl * 10 + n mod 10\n  n <- n div 10\nsfarsit cat timp\ndaca n = ogl atunci\n  scrie \"DA\"\naltfel\n  scrie \"NU\"\nsfarsit daca",
+    "output": "NU"
+   },
+   {
+    "title": "Palindroamele dintr-un interval",
+    "paragraphs": [
+     "Parcurgem numerele de la a la b și verificăm fiecare număr. Variabilele copie și ogl se reinițializează la fiecare pas."
+    ],
+    "code": "citeste a, b\nk <- 0\npentru x <- a, b executa\n  copie <- x\n  ogl <- 0\n  cat timp copie <> 0 executa\n    ogl <- ogl * 10 + copie mod 10\n    copie <- copie div 10\n  sfarsit cat timp\n  daca ogl = x atunci\n    scrie x\n    k <- k + 1\n  sfarsit daca\nsfarsit pentru\nscrie \"total:\", k",
+    "input": "95\n125",
+    "python": "a = int(input())\nb = int(input())\nk = 0\nfor x in range(a, b + 1):\n    if str(x) == str(x)[::-1]:\n        print(x)\n        k = k + 1\nprint(\"total:\", k)",
+    "output": "99\n101\n111\n121\ntotal: 4"
+   },
+   {
+    "title": "Numai jumătate din cifre",
+    "paragraphs": [
+     "Pentru a verifica un palindrom este suficient să construim jumătate din oglindit. Ne oprim când partea construită devine cel puțin cât partea rămasă.",
+     "La un număr par de cifre, comparăm n cu jum. La un număr impar, cifra din mijloc a ajuns în jum și o eliminăm cu div 10. Numerele nenule terminate în 0 nu sunt palindroame și sunt tratate separat."
+    ],
+    "table": {
+     "head": [
+      "n",
+      "jum"
+     ],
+     "rows": [
+      [
+       "12321",
+       "0"
+      ],
+      [
+       "1232",
+       "1"
+      ],
+      [
+       "123",
+       "12"
+      ],
+      [
+       "12",
+       "123"
+      ]
+     ]
+    },
+    "code": "citeste n\njum <- 0\ndaca n mod 10 = 0 si n <> 0 atunci\n  scrie \"NU\"\naltfel\n  cat timp n > jum executa\n    jum <- jum * 10 + n mod 10\n    n <- n div 10\n  sfarsit cat timp\n  daca n = jum sau n = jum div 10 atunci\n    scrie \"DA\"\n  altfel\n    scrie \"NU\"\n  sfarsit daca\nsfarsit daca",
+    "input": "12321",
+    "output": "DA"
+   },
+   {
+    "title": "Exemplu rezolvat: cel mai mic palindrom mai mare decât n",
+    "paragraphs": [
+     "Mărim n cu 1 și verificăm, până când găsim un palindrom. Folosim test final, deoarece trebuie făcut cel puțin un pas.",
+     "Bucla se oprește sigur: există palindroame oricât de mari."
+    ],
+    "code": "citeste n\nrepeta\n  n <- n + 1\n  copie <- n\n  ogl <- 0\n  cat timp copie <> 0 executa\n    ogl <- ogl * 10 + copie mod 10\n    copie <- copie div 10\n  sfarsit cat timp\npana cand ogl = n\nscrie n",
+    "input": "1234",
+    "python": "n = int(input())\nn = n + 1\nwhile str(n) != str(n)[::-1]:\n    n = n + 1\nprint(n)",
+    "output": "1331"
+   }
+  ],
+  "pitfalls": [
+   "Scrii ogl + c în loc de ogl * 10 + c.",
+   "Nu salvezi numărul inițial.",
+   "Uiți să reinițializezi ogl la fiecare număr verificat.",
+   "Aștepți ca oglinditul lui 120 să fie 021.",
+   "Inițializezi ogl cu 1.",
+   "Crezi că oglinditul are mereu același număr de cifre."
+  ],
+  "exercises": [
+   {
+    "q": "Care este oglinditul lui 5080?",
+    "a": "805"
+   },
+   {
+    "q": "Câte palindroame de două cifre există?",
+    "a": "9: 11, 22, ..., 99."
+   },
+   {
+    "q": "Afișează suma dintre un număr și oglinditul lui.",
+    "a": "citeste n\ncopie <- n\nogl <- 0\ncat timp n <> 0 executa\n  ogl <- ogl * 10 + n mod 10\n  n <- n div 10\nsfarsit cat timp\nscrie copie + ogl"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Numerele de o cifră sunt palindroame?",
+    "a": "Da, inclusiv 0."
+   },
+   {
+    "q": "De ce nu folosim texte în pseudocod?",
+    "a": "Majoritatea cerințelor cer lucrul cu cifre prin div și mod. În Python, str(n)[::-1] este o variantă scurtă."
+   },
+   {
+    "q": "Oglinditul poate depăși limitele de memorie?",
+    "a": "În C++, da, dacă tipul este prea mic. În Python, numerele întregi pot fi oricât de mari."
+   },
+   {
+    "q": "Cum verific un cuvânt palindrom?",
+    "a": "Compari prima literă cu ultima, a doua cu penultima și așa mai departe."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/numarul-de-cifre-si-suma-cifrelor",
+    "label": "Cifrele unui număr"
+   },
+   {
+    "to": "/pseudocod/probleme/cifrele-unui-numar",
+    "label": "Probleme cu cifre"
+   },
+   {
+    "to": "/invata/prelucrari-numerice/construirea-numerelor-adaugare-la-dreapta",
+    "label": "Construirea numerelor în Python"
+   }
+  ]
+ },
+ {
+  "slug": "divizorii-si-multiplii-unui-numar",
+  "number": 9,
+  "title": "Divizorii și multiplii unui număr",
+  "description": "Afișarea, numărarea și suma divizorilor, metoda rapidă cu perechi până la radical, divizori proprii și improprii, multiplii dintr-un interval.",
+  "intro": [
+   "Ai 12 pătrate și vrei să formezi un dreptunghi. Poți face 1 pe 12, 2 pe 6 sau 3 pe 4. Laturile posibile sunt exact divizorii lui 12."
+  ],
+  "sections": [
+   {
+    "title": "Definiția",
+    "paragraphs": [
+     "d este divizor al lui n dacă împărțirea lui n la d are restul 0: n mod d = 0, cu d diferit de 0. Atunci n este multiplu al lui d.",
+     "Orice număr n mai mare decât 1 are divizorii 1 și n, numiți improprii. Ceilalți divizori, dacă există, se numesc proprii. Pentru 12, divizorii proprii sunt 2, 3, 4 și 6."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-divizori.svg",
+     "alt": "Perechile de divizori ai lui 36: 1 și 36, 2 și 18, 3 și 12, 4 și 9, 6 și 6.",
+     "caption": "Figura 1. Divizorii lui 36 formează perechi cu produsul 36.",
+     "width": 720,
+     "height": 330
+    }
+   },
+   {
+    "title": "Toți divizorii",
+    "paragraphs": [
+     "Încercăm fiecare valoare de la 1 la n. Metoda este simplă și corectă, dar face n verificări."
+    ],
+    "code": "citeste n\npentru d <- 1, n executa\n  daca n mod d = 0 atunci\n    scrie d\n  sfarsit daca\nsfarsit pentru",
+    "input": "12",
+    "python": "n = int(input())\nfor d in range(1, n + 1):\n    if n % d == 0:\n        print(d)",
+    "output": "1\n2\n3\n4\n6\n12"
+   },
+   {
+    "title": "Numărul și suma divizorilor",
+    "paragraphs": [
+     "Un contor numără divizorii, iar un acumulator îi adună. Ambele pornesc de la 0."
+    ],
+    "table": {
+     "head": [
+      "d divizor",
+      "k",
+      "s"
+     ],
+     "rows": [
+      [
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "2",
+       "3"
+      ],
+      [
+       "3",
+       "3",
+       "6"
+      ],
+      [
+       "4",
+       "4",
+       "10"
+      ],
+      [
+       "6",
+       "5",
+       "16"
+      ],
+      [
+       "12",
+       "6",
+       "28"
+      ]
+     ]
+    },
+    "code": "citeste n\nk <- 0\ns <- 0\npentru d <- 1, n executa\n  daca n mod d = 0 atunci\n    k <- k + 1\n    s <- s + d\n  sfarsit daca\nsfarsit pentru\nscrie k, s",
+    "input": "12",
+    "python": "n = int(input())\nk = 0\ns = 0\nfor d in range(1, n + 1):\n    if n % d == 0:\n        k = k + 1\n        s = s + d\nprint(k, s)",
+    "output": "6 28"
+   },
+   {
+    "title": "Divizorii proprii",
+    "paragraphs": [
+     "Pornim de la 2 și ne oprim la n div 2. Niciun divizor diferit de n nu este mai mare decât jumătatea lui n.",
+     "Numărul de verificări scade la aproape jumătate. Dacă nu afișăm nimic, numărul nu are divizori proprii."
+    ],
+    "code": "citeste n\nk <- 0\npentru d <- 2, n div 2 executa\n  daca n mod d = 0 atunci\n    scrie d\n    k <- k + 1\n  sfarsit daca\nsfarsit pentru\ndaca k = 0 atunci\n  scrie \"nu are divizori proprii\"\nsfarsit daca",
+    "input": "18",
+    "python": "n = int(input())\nk = 0\nfor d in range(2, n // 2 + 1):\n    if n % d == 0:\n        print(d)\n        k = k + 1\nif k == 0:\n    print(\"nu are divizori proprii\")",
+    "output": "2\n3\n6\n9"
+   },
+   {
+    "title": "Metoda rapidă: perechi până la radical",
+    "paragraphs": [
+     "Dacă d este divizor, atunci și n div d este divizor. Unul dintre ei nu depășește radicalul lui n. Este suficient să căutăm cât timp d * d <= n.",
+     "Pentru n = 1 000 000 facem 1 000 de verificări în loc de un milion.",
+     "Când n este pătrat perfect, d și n div d sunt egale la capăt: pentru 36, perechea 6 și 6. Divizorul trebuie numărat o singură dată."
+    ],
+    "table": {
+     "head": [
+      "d",
+      "n div d",
+      "k"
+     ],
+     "rows": [
+      [
+       "1",
+       "36",
+       "2"
+      ],
+      [
+       "2",
+       "18",
+       "4"
+      ],
+      [
+       "3",
+       "12",
+       "6"
+      ],
+      [
+       "4",
+       "9",
+       "8"
+      ],
+      [
+       "5",
+       "-",
+       "8"
+      ],
+      [
+       "6",
+       "6",
+       "9"
+      ]
+     ]
+    },
+    "code": "citeste n\nk <- 0\nd <- 1\ncat timp d * d <= n executa\n  daca n mod d = 0 atunci\n    k <- k + 1\n    daca d <> n div d atunci\n      k <- k + 1\n    sfarsit daca\n  sfarsit daca\n  d <- d + 1\nsfarsit cat timp\nscrie k",
+    "input": "36",
+    "python": "n = int(input())\nk = 0\nd = 1\nwhile d * d <= n:\n    if n % d == 0:\n        k = k + 1\n        if d != n // d:\n            k = k + 1\n    d = d + 1\nprint(k)",
+    "output": "9"
+   },
+   {
+    "title": "Greșeala de evitat: perechea numărată dublu",
+    "paragraphs": [
+     "Dacă adunăm mereu 2, pătratele perfecte ies greșit."
+    ],
+    "warning": "Rezultat greșit: 36 are 9 divizori. Verifică dacă d este diferit de n div d.",
+    "code": "n <- 36\nk <- 0\nd <- 1\ncat timp d * d <= n executa\n  daca n mod d = 0 atunci\n    k <- k + 2\n  sfarsit daca\n  d <- d + 1\nsfarsit cat timp\nscrie k",
+    "output": "10"
+   },
+   {
+    "title": "Multiplii unui număr",
+    "paragraphs": [
+     "Primii k multipli nenuli ai lui n sunt n, 2 * n, ..., k * n. Îi obținem prin înmulțire, fără nicio verificare."
+    ],
+    "code": "citeste n, k\npentru i <- 1, k executa\n  scrie n * i\nsfarsit pentru",
+    "input": "7\n5",
+    "python": "n = int(input())\nk = int(input())\nfor i in range(1, k + 1):\n    print(n * i)",
+    "output": "7\n14\n21\n28\n35"
+   },
+   {
+    "title": "Câți multipli sunt într-un interval?",
+    "paragraphs": [
+     "Multiplii lui n de la 1 la b sunt în număr de b div n. Pentru intervalul [a, b], cu a cel puțin 1, îi scădem pe cei mai mici decât a.",
+     "Formula este b div n - (a - 1) div n. Nu avem nevoie de nicio buclă. Pentru 7 și intervalul [10, 50]: 7 - 1 = 6 multipli, de la 14 la 49."
+    ],
+    "code": "citeste n, a, b\nscrie b div n - (a - 1) div n",
+    "input": "7\n10\n50",
+    "python": "n = int(input())\na = int(input())\nb = int(input())\nprint(b // n - (a - 1) // n)",
+    "output": "6"
+   },
+   {
+    "title": "Exemplu rezolvat: numărul cu cei mai mulți divizori",
+    "paragraphs": [
+     "Dintre numerele de la 1 la n, îl căutăm pe cel cu cei mai mulți divizori. La egalitate îl păstrăm pe cel mai mic, deoarece comparăm cu >, nu cu >=."
+    ],
+    "code": "citeste n\nmaxim <- 0\npentru x <- 1, n executa\n  k <- 0\n  pentru d <- 1, x executa\n    daca x mod d = 0 atunci\n      k <- k + 1\n    sfarsit daca\n  sfarsit pentru\n  daca k > maxim atunci\n    maxim <- k\n    numar <- x\n  sfarsit daca\nsfarsit pentru\nscrie numar, maxim",
+    "input": "50",
+    "python": "n = int(input())\nmaxim = 0\nfor x in range(1, n + 1):\n    k = 0\n    for d in range(1, x + 1):\n        if x % d == 0:\n            k = k + 1\n    if k > maxim:\n        maxim = k\n        numar = x\nprint(numar, maxim)",
+    "output": "48 10"
+   }
+  ],
+  "pitfalls": [
+   "Scrii d mod n în loc de n mod d.",
+   "Începi cu d = 0 și împarți la 0.",
+   "Incluzi 1 și n printre divizorii proprii.",
+   "Numeri dublu radicalul unui pătrat perfect.",
+   "Oprești căutarea la d * d < n și pierzi radicalul.",
+   "Confunzi divizorii, care sunt finiți, cu multiplii, care sunt oricât de mulți."
+  ],
+  "exercises": [
+   {
+    "q": "Câți divizori are 49?",
+    "a": "3: 1, 7, 49."
+   },
+   {
+    "q": "Afișează cel mai mic divizor mai mare decât 1 al lui n, pentru n cel puțin 2.",
+    "a": "citeste n\nd <- 2\ncat timp n mod d <> 0 executa\n  d <- d + 1\nsfarsit cat timp\nscrie d"
+   },
+   {
+    "q": "Câte numere de la 1 la 100 se divid cu 3 sau cu 5?",
+    "a": "47: 33 + 20 - 6. Cele 6 numere divizibile cu 15 au fost numărate de două ori."
+   }
+  ],
+  "faq": [
+   {
+    "q": "1 are divizori proprii?",
+    "a": "Nu. Singurul lui divizor este 1."
+   },
+   {
+    "q": "Ce numere au un număr impar de divizori?",
+    "a": "Pătratele perfecte: radicalul lor formează o pereche cu el însuși."
+   },
+   {
+    "q": "0 are divizori?",
+    "a": "Orice număr nenul îl împarte pe 0. De aceea problemele cer, de obicei, numere nenule."
+   },
+   {
+    "q": "Până unde caut divizorii proprii?",
+    "a": "Până la n div 2 cu metoda simplă sau până la radical cu metoda perechilor."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/numar-prim-si-numar-perfect",
+    "label": "Număr prim și număr perfect"
+   },
+   {
+    "to": "/pseudocod/probleme/divizori-si-numere-prime",
+    "label": "Probleme cu divizori"
+   },
+   {
+    "to": "/invata/prelucrari-numerice/divizorii-unui-numar",
+    "label": "Divizorii în Python"
+   }
+  ]
+ },
+ {
+  "slug": "numar-prim-si-numar-perfect",
+  "number": 10,
+  "title": "Număr prim și număr perfect",
+  "description": "Verificarea unui număr prim, varianta rapidă până la radical, numerele prime dintr-un interval, descompunerea în factori și numerele perfecte.",
+  "intro": [
+   "Cu 7 pătrate nu poți forma decât un dreptunghi de 1 pe 7. Numărul 7 este prim. Numerele prime sunt „cărămizile” din care se obțin toate celelalte numere prin înmulțire."
+  ],
+  "sections": [
+   {
+    "title": "Definiția numărului prim",
+    "paragraphs": [
+     "Un număr natural este prim dacă are exact doi divizori: 1 și el însuși. Primele numere prime sunt 2, 3, 5, 7, 11, 13.",
+     "Numărul 1 nu este prim, deoarece are un singur divizor. Numărul 0 nu este prim. Numărul 2 este singurul număr prim par.",
+     "Un număr mai mare decât 1 care nu este prim se numește compus."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-prim.svg",
+     "alt": "Numerele de la 1 la 30 într-un tabel; cele 10 numere prime sunt marcate cu verde.",
+     "caption": "Figura 1. Numerele prime până la 30.",
+     "width": 720,
+     "height": 300
+    }
+   },
+   {
+    "title": "Prima variantă: numărăm divizorii",
+    "paragraphs": [
+     "Aplicăm direct definiția. Este ușor de înțeles, dar face n verificări. Condiția k = 2 rezolvă corect și cazul n = 1."
+    ],
+    "code": "citeste n\nk <- 0\npentru d <- 1, n executa\n  daca n mod d = 0 atunci\n    k <- k + 1\n  sfarsit daca\nsfarsit pentru\ndaca k = 2 atunci\n  scrie \"prim\"\naltfel\n  scrie \"nu este prim\"\nsfarsit daca",
+    "input": "1",
+    "output": "nu este prim"
+   },
+   {
+    "title": "Varianta rapidă",
+    "paragraphs": [
+     "Dacă n are un divizor propriu, atunci are și unul care nu depășește radicalul lui n. Căutăm de la 2, cât timp d * d <= n.",
+     "Variabila prim este un indicator: 1 înseamnă că nu am găsit încă niciun divizor. La primul divizor găsit devine 0, iar bucla se oprește.",
+     "Pentru n = 97 verificăm numai 2, 3, 4, ..., 9, deoarece 10 * 10 este mai mare decât 97."
+    ],
+    "code": "citeste n\nprim <- 1\ndaca n < 2 atunci\n  prim <- 0\nsfarsit daca\nd <- 2\ncat timp d * d <= n si prim = 1 executa\n  daca n mod d = 0 atunci\n    prim <- 0\n  sfarsit daca\n  d <- d + 1\nsfarsit cat timp\ndaca prim = 1 atunci\n  scrie \"DA\"\naltfel\n  scrie \"NU\"\nsfarsit daca",
+    "input": "97",
+    "python": "n = int(input())\nprim = n >= 2\nd = 2\nwhile d * d <= n and prim:\n    if n % d == 0:\n        prim = False\n    d = d + 1\nprint(\"DA\" if prim else \"NU\")",
+    "output": "DA"
+   },
+   {
+    "title": "Greșeala de evitat: indicatorul repus pe 1",
+    "paragraphs": [
+     "Indicatorul se schimbă o singură dată. Dacă adăugăm altfel prim <- 1, ultimul d verificat decide singur, iar divizorii găsiți înainte sunt uitați."
+    ],
+    "warning": "Rezultat greșit: 15 nu este prim, dar indicatorul a revenit la 1. Elimină ramura altfel.",
+    "code": "n <- 15\nprim <- 1\npentru d <- 2, n - 1 executa\n  daca n mod d = 0 atunci\n    prim <- 0\n  altfel\n    prim <- 1\n  sfarsit daca\nsfarsit pentru\nscrie prim",
+    "output": "1"
+   },
+   {
+    "title": "Primele numere prime",
+    "paragraphs": [
+     "Afișăm primele m numere prime. Nu știm până unde trebuie să căutăm, deci bucla exterioară este cât timp, iar contorul crește numai când găsim un număr prim."
+    ],
+    "code": "citeste m\nk <- 0\nx <- 2\ncat timp k < m executa\n  prim <- 1\n  d <- 2\n  cat timp d * d <= x si prim = 1 executa\n    daca x mod d = 0 atunci\n      prim <- 0\n    sfarsit daca\n    d <- d + 1\n  sfarsit cat timp\n  daca prim = 1 atunci\n    scrie x\n    k <- k + 1\n  sfarsit daca\n  x <- x + 1\nsfarsit cat timp",
+    "input": "8",
+    "python": "m = int(input())\nk = 0\nx = 2\nwhile k < m:\n    prim = True\n    d = 2\n    while d * d <= x and prim:\n        if x % d == 0:\n            prim = False\n        d = d + 1\n    if prim:\n        print(x)\n        k = k + 1\n    x = x + 1",
+    "output": "2\n3\n5\n7\n11\n13\n17\n19"
+   },
+   {
+    "title": "Descompunerea în factori primi",
+    "paragraphs": [
+     "Împărțim n la 2 cât timp se poate, apoi la 3 și așa mai departe. Pentru fiecare factor reținem puterea p.",
+     "Nu trebuie să verificăm dacă d este prim. Factorii mai mici au fost deja eliminați, deci un d compus nu mai poate împărți restul rămas."
+    ],
+    "table": {
+     "head": [
+      "d",
+      "n după împărțiri",
+      "p"
+     ],
+     "rows": [
+      [
+       "2",
+       "45",
+       "3"
+      ],
+      [
+       "3",
+       "5",
+       "2"
+      ],
+      [
+       "4",
+       "5",
+       "0"
+      ],
+      [
+       "5",
+       "1",
+       "1"
+      ]
+     ]
+    },
+    "code": "citeste n\nd <- 2\ncat timp n > 1 executa\n  p <- 0\n  cat timp n mod d = 0 executa\n    p <- p + 1\n    n <- n div d\n  sfarsit cat timp\n  daca p > 0 atunci\n    scrie d, p\n  sfarsit daca\n  d <- d + 1\nsfarsit cat timp",
+    "input": "360",
+    "python": "n = int(input())\nd = 2\nwhile n > 1:\n    p = 0\n    while n % d == 0:\n        p = p + 1\n        n = n // d\n    if p > 0:\n        print(d, p)\n    d = d + 1",
+    "output": "2 3\n3 2\n5 1"
+   },
+   {
+    "title": "Numărul perfect",
+    "paragraphs": [
+     "Un număr natural nenul este perfect dacă este egal cu suma divizorilor săi mai mici decât el. Suma îl include pe 1. De exemplu, 28 = 1 + 2 + 4 + 7 + 14.",
+     "Căutăm divizori până la n div 2. Pentru n = 1, suma este 0, deci 1 nu este perfect."
+    ],
+    "code": "citeste n\ns <- 0\npentru d <- 1, n div 2 executa\n  daca n mod d = 0 atunci\n    s <- s + d\n  sfarsit daca\nsfarsit pentru\ndaca s = n si n > 0 atunci\n  scrie \"DA\"\naltfel\n  scrie \"NU\"\nsfarsit daca",
+    "input": "28",
+    "python": "n = int(input())\ns = 0\nfor d in range(1, n // 2 + 1):\n    if n % d == 0:\n        s = s + d\nprint(\"DA\" if s == n and n > 0 else \"NU\")",
+    "output": "DA"
+   },
+   {
+    "title": "Abundent, deficient, perfect",
+    "paragraphs": [
+     "Dacă suma divizorilor mai mici decât n depășește numărul, el se numește abundent. Dacă este mai mică decât numărul, se numește deficient.",
+     "Numerele perfecte sunt rare: până la 10 000 sunt numai 6, 28, 496 și 8128."
+    ],
+    "table": {
+     "head": [
+      "n",
+      "Divizorii mai mici decât n",
+      "Suma",
+      "Tipul"
+     ],
+     "rows": [
+      [
+       "6",
+       "1, 2, 3",
+       "6",
+       "perfect"
+      ],
+      [
+       "8",
+       "1, 2, 4",
+       "7",
+       "deficient"
+      ],
+      [
+       "12",
+       "1, 2, 3, 4, 6",
+       "16",
+       "abundent"
+      ],
+      [
+       "13",
+       "1",
+       "1",
+       "deficient"
+      ]
+     ]
+    }
+   },
+   {
+    "title": "Exemplu rezolvat: suma a două numere prime",
+    "paragraphs": [
+     "Scriem un număr par mai mare decât 2 ca sumă de două numere prime. Pentru fiecare a, verificăm simultan dacă a și n - a au divizori.",
+     "Afișăm perechile cu a cel mult n div 2, ca să nu repetăm aceeași pereche în ordine inversă."
+    ],
+    "code": "citeste n\npentru a <- 2, n div 2 executa\n  b <- n - a\n  ok <- 1\n  d <- 2\n  cat timp d * d <= b si ok = 1 executa\n    daca b mod d = 0 atunci\n      ok <- 0\n    sfarsit daca\n    daca a mod d = 0 si d < a atunci\n      ok <- 0\n    sfarsit daca\n    d <- d + 1\n  sfarsit cat timp\n  daca ok = 1 atunci\n    scrie a, b\n  sfarsit daca\nsfarsit pentru",
+    "input": "24",
+    "output": "5 19\n7 17\n11 13"
+   }
+  ],
+  "pitfalls": [
+   "Consideri 1 număr prim.",
+   "Repui indicatorul pe 1 în interiorul buclei.",
+   "Folosești d * d < n: pentru 9, 25, 49 rezultatul este greșit.",
+   "Uiți să reinițializezi indicatorul pentru fiecare număr.",
+   "La numere perfecte aduni și numărul însuși.",
+   "Verifici separat numai împărțirea la 2, 3, 5 și 7: 121 = 11 * 11 ar părea prim."
+  ],
+  "exercises": [
+   {
+    "q": "Este 143 prim?",
+    "a": "Nu: 143 = 11 * 13."
+   },
+   {
+    "q": "Câte valori ale lui d se verifică pentru n = 53, dacă bucla merge cât timp d * d <= n?",
+    "a": "6: de la 2 la 7."
+   },
+   {
+    "q": "Afișează cel mai mare număr prim mai mic sau egal cu n, pentru n cel puțin 2.",
+    "a": "citeste n\nn <- n + 1\nrepeta\n  n <- n - 1\n  prim <- 1\n  d <- 2\n  cat timp d * d <= n si prim = 1 executa\n    daca n mod d = 0 atunci\n      prim <- 0\n    sfarsit daca\n    d <- d + 1\n  sfarsit cat timp\npana cand prim = 1\nscrie n"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce scriem d * d <= n și nu d <= rad(n)?",
+    "a": "Evităm numerele reale și erorile lor de rotunjire."
+   },
+   {
+    "q": "Câte numere prime există?",
+    "a": "O infinitate. Demonstrația îi este atribuită lui Euclid."
+   },
+   {
+    "q": "Există numere perfecte impare?",
+    "a": "Nu se cunoaște niciunul și nici nu s-a demonstrat că nu există."
+   },
+   {
+    "q": "Cum găsesc rapid toate numerele prime până la n?",
+    "a": "Cu ciurul lui Eratostene, care elimină pe rând multiplii fiecărui număr prim."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/divizorii-si-multiplii-unui-numar",
+    "label": "Divizori și multipli"
+   },
+   {
+    "to": "/pseudocod/probleme/divizori-si-numere-prime",
+    "label": "Probleme cu numere prime"
+   },
+   {
+    "to": "/invata/prelucrari-numerice/descompunerea-in-factori-primi",
+    "label": "Factori primi în Python"
+   }
+  ]
+ },
+ {
+  "slug": "cmmdc-si-cmmmc",
+  "number": 11,
+  "title": "CMMDC și CMMMC: algoritmul lui Euclid",
+  "description": "Cel mai mare divizor comun prin scăderi și prin împărțiri, de ce funcționează algoritmul lui Euclid, cel mai mic multiplu comun și fracții.",
+  "intro": [
+   "Ai o placă de 48 pe 18 centimetri și vrei să o tai în pătrate egale, cât mai mari, fără rest. Latura pătratului este cel mai mare divizor comun: 6 centimetri."
+  ],
+  "sections": [
+   {
+    "title": "Definițiile",
+    "paragraphs": [
+     "Cel mai mare divizor comun, cmmdc, este cel mai mare număr care îi împarte exact pe amândoi. Cel mai mic multiplu comun, cmmmc, este cel mai mic număr nenul care se împarte exact la amândoi.",
+     "Pentru 48 și 18, divizorii comuni sunt 1, 2, 3 și 6, deci cmmdc = 6. Cel mai mic multiplu comun este 144.",
+     "Două numere cu cmmdc egal cu 1 se numesc prime între ele, chiar dacă niciunul nu este prim: 8 și 15."
+    ],
+    "figure": {
+     "src": "/images/lectii/pseudocod-euclid.svg",
+     "alt": "Dreptunghiul 48 pe 18 împărțit în două pătrate de 18, un pătrat de 12 și două pătrate de 6.",
+     "caption": "Figura 1. Tăiem mereu cel mai mare pătrat posibil. Ultimul are latura 6.",
+     "width": 720,
+     "height": 330
+    }
+   },
+   {
+    "title": "Metoda directă",
+    "paragraphs": [
+     "Pornim de la cel mai mic dintre numere și coborâm până la primul divizor comun. Bucla se oprește sigur, deoarece 1 îi împarte pe amândoi.",
+     "Pentru numere mari, metoda poate face foarte mulți pași."
+    ],
+    "code": "citeste a, b\nd <- a\ndaca b < a atunci\n  d <- b\nsfarsit daca\ncat timp a mod d <> 0 sau b mod d <> 0 executa\n  d <- d - 1\nsfarsit cat timp\nscrie d",
+    "input": "48\n18",
+    "output": "6"
+   },
+   {
+    "title": "Euclid prin scăderi repetate",
+    "paragraphs": [
+     "Dacă un număr îi împarte exact pe a și pe b, îl împarte și pe a - b. Perechile (a, b) și (a - b, b) au aceiași divizori comuni, deci același cmmdc.",
+     "Scădem mereu numărul mai mic din cel mai mare. Când devin egale, am găsit răspunsul. Ambele numere trebuie să fie nenule."
+    ],
+    "table": {
+     "head": [
+      "a",
+      "b"
+     ],
+     "rows": [
+      [
+       "48",
+       "18"
+      ],
+      [
+       "30",
+       "18"
+      ],
+      [
+       "12",
+       "18"
+      ],
+      [
+       "12",
+       "6"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ]
+    },
+    "code": "citeste a, b\ncat timp a <> b executa\n  daca a > b atunci\n    a <- a - b\n  altfel\n    b <- b - a\n  sfarsit daca\nsfarsit cat timp\nscrie a",
+    "input": "48\n18",
+    "python": "a = int(input())\nb = int(input())\nwhile a != b:\n    if a > b:\n        a = a - b\n    else:\n        b = b - a\nprint(a)",
+    "output": "6"
+   },
+   {
+    "title": "Euclid prin împărțiri repetate",
+    "paragraphs": [
+     "Mai multe scăderi ale aceluiași număr înseamnă, de fapt, o împărțire. Înlocuim perechea (a, b) cu (b, a mod b) și continuăm cât timp b este nenul.",
+     "Dacă a este mai mic decât b, primul pas le schimbă automat între ele. Metoda funcționează și când unul dintre numere este 0, celălalt fiind nenul."
+    ],
+    "table": {
+     "head": [
+      "a",
+      "b",
+      "r = a mod b"
+     ],
+     "rows": [
+      [
+       "48",
+       "18",
+       "12"
+      ],
+      [
+       "18",
+       "12",
+       "6"
+      ],
+      [
+       "12",
+       "6",
+       "0"
+      ],
+      [
+       "6",
+       "0",
+       "stop"
+      ]
+     ]
+    },
+    "code": "citeste a, b\ncat timp b <> 0 executa\n  r <- a mod b\n  a <- b\n  b <- r\nsfarsit cat timp\nscrie a",
+    "input": "48\n18",
+    "python": "a = int(input())\nb = int(input())\nwhile b != 0:\n    r = a % b\n    a = b\n    b = r\nprint(a)",
+    "output": "6"
+   },
+   {
+    "title": "Cât de rapidă este metoda?",
+    "paragraphs": [
+     "Pentru 100 000 și 2, varianta cu scăderi are nevoie de 49 999 de pași, iar cea cu împărțiri de unul singur.",
+     "Algoritmul de mai jos numără pașii ambelor variante pentru aceleași date. Am ales numere mai mici, ca rezultatul să apară imediat."
+    ],
+    "code": "citeste a, b\nx <- a\ny <- b\ns <- 0\ncat timp x <> y executa\n  daca x > y atunci\n    x <- x - y\n  altfel\n    y <- y - x\n  sfarsit daca\n  s <- s + 1\nsfarsit cat timp\nk <- 0\ncat timp b <> 0 executa\n  r <- a mod b\n  a <- b\n  b <- r\n  k <- k + 1\nsfarsit cat timp\nscrie \"scăderi:\", s, \"împărțiri:\", k",
+    "input": "1000\n3",
+    "output": "scăderi: 335 împărțiri: 2"
+   },
+   {
+    "title": "Greșeala de evitat: ordinea atribuirilor",
+    "paragraphs": [
+     "Restul trebuie păstrat înainte ca a să se schimbe. Dacă facem întâi a <- b, atunci a mod b este mereu 0."
+    ],
+    "warning": "Rezultat greșit: cmmdc(48, 18) este 6. Calculează întâi r <- a mod b.",
+    "code": "a <- 48\nb <- 18\ncat timp b <> 0 executa\n  a <- b\n  b <- a mod b\nsfarsit cat timp\nscrie a",
+    "output": "18"
+   },
+   {
+    "title": "Cel mai mic multiplu comun",
+    "paragraphs": [
+     "Pentru numere naturale nenule, a * b = cmmdc * cmmmc. Deci cmmmc este a * b împărțit la cmmdc.",
+     "Euclid modifică a și b, de aceea păstrăm copii. Împărțim înainte de înmulțire, ca să lucrăm cu numere mai mici: x div cmmdc * y. Împărțirea este exactă."
+    ],
+    "code": "citeste x, y\na <- x\nb <- y\ncat timp b <> 0 executa\n  r <- a mod b\n  a <- b\n  b <- r\nsfarsit cat timp\nscrie \"cmmdc =\", a\nscrie \"cmmmc =\", x div a * y",
+    "input": "48\n18",
+    "python": "from math import gcd\nx = int(input())\ny = int(input())\nprint(\"cmmdc =\", gcd(x, y))\nprint(\"cmmmc =\", x // gcd(x, y) * y)",
+    "output": "cmmdc = 6\ncmmmc = 144"
+   },
+   {
+    "title": "Simplificarea unei fracții",
+    "paragraphs": [
+     "Împărțim numărătorul și numitorul la cmmdc-ul lor. Rezultatul este fracția ireductibilă. Pentru 42/56, cmmdc este 14, deci obținem 3/4."
+    ],
+    "code": "citeste p, q\na <- p\nb <- q\ncat timp b <> 0 executa\n  r <- a mod b\n  a <- b\n  b <- r\nsfarsit cat timp\nscrie p div a, q div a",
+    "input": "42\n56",
+    "output": "3 4"
+   },
+   {
+    "title": "Cmmdc pentru mai multe numere",
+    "paragraphs": [
+     "Calculăm cmmdc al primelor două, apoi cmmdc dintre rezultat și al treilea și așa mai departe. Pornim cu d = 0, deoarece cmmdc(0, x) = x."
+    ],
+    "table": {
+     "head": [
+      "Numărul citit",
+      "d"
+     ],
+     "rows": [
+      [
+       "înainte",
+       "0"
+      ],
+      [
+       "48",
+       "48"
+      ],
+      [
+       "36",
+       "12"
+      ],
+      [
+       "60",
+       "12"
+      ],
+      [
+       "30",
+       "6"
+      ]
+     ]
+    },
+    "code": "citeste n\nd <- 0\npentru i <- 1, n executa\n  citeste x\n  cat timp x <> 0 executa\n    r <- d mod x\n    d <- x\n    x <- r\n  sfarsit cat timp\nsfarsit pentru\nscrie d",
+    "input": "4\n48\n36\n60\n30",
+    "python": "from math import gcd\nn = int(input())\nd = 0\nfor i in range(n):\n    d = gcd(d, int(input()))\nprint(d)",
+    "output": "6"
+   },
+   {
+    "title": "Exemplu rezolvat: autobuzele",
+    "paragraphs": [
+     "Două autobuze pleacă împreună la ora 6. Unul pleacă din 12 în 12 minute, celălalt din 18 în 18. După cât timp pleacă din nou împreună?",
+     "Răspunsul este cmmmc(12, 18) = 36 de minute. Verificare: cmmdc = 6, iar 12 * 18 div 6 = 36."
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Folosești varianta cu scăderi când un număr este 0: bucla nu se oprește.",
+   "Schimbi ordinea atribuirilor și pierzi restul.",
+   "Afișezi b în loc de a la final. b este 0.",
+   "Calculezi cmmmc cu a și b după ce au fost modificate.",
+   "Crezi că numere prime între ele înseamnă numere prime.",
+   "Verifici a mod d = 0 și b mod d = 0 în condiția de continuare, deși aceea este condiția de oprire."
+  ],
+  "exercises": [
+   {
+    "q": "Calculează cmmdc(84, 30) cu împărțiri repetate.",
+    "a": "(84, 30), (30, 24), (24, 6), (6, 0). Rezultatul este 6."
+   },
+   {
+    "q": "Care este cmmmc pentru două numere prime diferite p și q?",
+    "a": "p * q"
+   },
+   {
+    "q": "Verifică dacă două numere citite sunt prime între ele. Afișează DA sau NU.",
+    "a": "citeste a, b\ncat timp b <> 0 executa\n  r <- a mod b\n  a <- b\n  b <- r\nsfarsit cat timp\ndaca a = 1 atunci\n  scrie \"DA\"\naltfel\n  scrie \"NU\"\nsfarsit daca"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Cât este cmmdc(0, 0)?",
+    "a": "Nu există un cel mai mare divizor comun în sensul obișnuit. Unele limbaje returnează, prin convenție, 0."
+   },
+   {
+    "q": "Pot folosi descompunerea în factori primi?",
+    "a": "Da, dar Euclid este mult mai rapid pentru numere mari."
+   },
+   {
+    "q": "Ordinea numerelor contează?",
+    "a": "Nu. Dacă a este mai mic decât b, prima împărțire le schimbă locul."
+   },
+   {
+    "q": "Ce funcție are Python?",
+    "a": "math.gcd pentru cmmdc și, din versiunea 3.9, math.lcm pentru cmmmc."
+   }
+  ],
+  "related": [
+   {
+    "to": "/pseudocod/lectii/divizorii-si-multiplii-unui-numar",
+    "label": "Divizori și multipli"
+   },
+   {
+    "to": "/pseudocod/probleme/divizori-si-numere-prime",
+    "label": "Probleme cu divizori"
+   },
+   {
+    "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+    "label": "Euclid în Python"
+   }
+  ]
+ }
+]

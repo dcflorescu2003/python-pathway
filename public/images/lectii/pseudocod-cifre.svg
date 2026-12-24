@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+  <title>Cifrele lui 352</title>
+  <desc>mod 10 și div 10</desc>
+  <rect x="0" y="0" width="720" height="320" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="90" y="66" width="120" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="150" y="97" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">352</text>
+  <path d="M216 91 L290 91 M279 86 L290 91 L279 96" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="253" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#ffb84d" text-anchor="middle">mod 10</text>
+  <rect x="296" y="66" width="60" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="326" y="97" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">2</text>
+  <path d="M390 91 L464 91 M453 86 L464 91 L453 96" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="427" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#00e5a0" text-anchor="middle">div 10</text>
+  <rect x="470" y="66" width="120" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="97" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">35</text>
+  <rect x="90" y="138" width="120" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="150" y="169" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">35</text>
+  <path d="M216 163 L290 163 M279 158 L290 163 L279 168" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="253" y="154" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#ffb84d" text-anchor="middle">mod 10</text>
+  <rect x="296" y="138" width="60" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="326" y="169" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">5</text>
+  <path d="M390 163 L464 163 M453 158 L464 163 L453 168" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="427" y="154" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#00e5a0" text-anchor="middle">div 10</text>
+  <rect x="470" y="138" width="120" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="169" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">3</text>
+  <rect x="90" y="210" width="120" height="50" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="150" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">3</text>
+  <path d="M216 235 L290 235 M279 230 L290 235 L279 240" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="253" y="226" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#ffb84d" text-anchor="middle">mod 10</text>
+  <rect x="296" y="210" width="60" height="50" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="326" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">3</text>
+  <path d="M390 235 L464 235 M453 230 L464 235 L453 240" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="427" y="226" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#00e5a0" text-anchor="middle">div 10</text>
+  <rect x="470" y="210" width="120" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="241" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="150" y="54" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">n</text>
+  <text x="326" y="54" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">cifra</text>
+  <text x="530" y="54" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">n nou</text>
+  <text x="360" y="302" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Când n devine 0, bucla se oprește.</text>
+</svg>

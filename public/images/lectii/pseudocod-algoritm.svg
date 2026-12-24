@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+  <title>Algoritm</title>
+  <desc>intrare, prelucrare, ieșire</desc>
+  <rect x="0" y="0" width="720" height="300" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="30" y="100" width="170" height="80" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="115" y="147" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#7cc4ff" text-anchor="middle">6, 7</text>
+  <rect x="265" y="70" width="190" height="140" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="360" y="119" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">citește a, b</text>
+  <text x="360" y="146" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">s = a + b</text>
+  <text x="360" y="173" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">scrie s</text>
+  <rect x="520" y="100" width="170" height="80" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="605" y="147" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="22" font-weight="600" fill="#00e5a0" text-anchor="middle">13</text>
+  <path d="M204 140 L260 140 M249 135 L260 140 L249 145" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <path d="M459 140 L515 140 M504 135 L515 140 L504 145" fill="none" stroke="#7a84a8" stroke-width="2"/>
+  <text x="115" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">date de intrare</text>
+  <text x="360" y="54" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#eef0f6" text-anchor="middle">algoritm</text>
+  <text x="605" y="82" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">date de ieșire</text>
+  <text x="360" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Alte date de intrare, același algoritm, alt rezultat.</text>
+</svg>

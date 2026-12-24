@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+  <title>Pentru</title>
+  <desc>i de la 1 la 4</desc>
+  <rect x="0" y="0" width="720" height="300" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M110 90 L610 90" stroke="#7a84a8" stroke-width="2"/>
+  <circle cx="174" cy="90" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="174" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <path d="M174 116 L174 158 M179 147 L174 158 L169 147" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="134" y="164" width="80" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="174" y="195" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <path d="M200 66 L272 66 M261 61 L272 66 L261 71" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <circle cx="298" cy="90" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="298" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">2</text>
+  <path d="M298 116 L298 158 M303 147 L298 158 L293 147" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="258" y="164" width="80" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="298" y="195" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <path d="M324 66 L396 66 M385 61 L396 66 L385 71" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <circle cx="422" cy="90" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="422" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">3</text>
+  <path d="M422 116 L422 158 M427 147 L422 158 L417 147" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="382" y="164" width="80" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="422" y="195" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">9</text>
+  <path d="M448 66 L520 66 M509 61 L520 66 L509 71" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <circle cx="546" cy="90" r="21" fill="#16263a" stroke="#7cc4ff" stroke-width="2.5"/>
+  <text x="546" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <path d="M546 116 L546 158 M551 147 L546 158 L541 147" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="506" y="164" width="80" height="50" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="546" y="195" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">16</text>
+  <text x="360" y="56" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#ffb84d" text-anchor="middle">+1</text>
+  <text x="52" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#eef0f6" text-anchor="middle">i</text>
+  <text x="66" y="196" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#eef0f6" text-anchor="middle">i · i</text>
+  <text x="360" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Corpul se execută de 4 ori: 4 - 1 + 1.</text>
+</svg>

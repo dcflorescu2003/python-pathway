@@ -95,6 +95,69 @@ function preprocessVisualSyntax(code: string): string {
   return result.join('\n');
 }
 
+// Negative values are wrapped so that "5-b" with b = -3 becomes 5-(-3), not 5--3.
+const scalarLiteral = (value: number | string | boolean): string =>
+  typeof value === 'number' && value < 0 ? `(${value})` : String(value);
+
+// Split "scrie" arguments at commas, ignoring commas inside quotes or parentheses.
+function splitTopLevel(content: string): string[] {
+  const parts: string[] = [];
+  let quote = '', depth = 0, current = '';
+  for (const ch of content) {
+    if (quote) { if (ch === quote) quote = ''; }
+    else if (ch === '"' || ch === "'") quote = ch;
+    else if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth--;
+    else if (ch === ',' && depth === 0) { parts.push(current.trim()); current = ''; continue; }
+    current += ch;
+  }
+  parts.push(current.trim());
+  return parts;
+}
+
+// "div" has the same precedence as *, / and mod and is left-associative:
+// its left operand is the whole multiplicative chain before it, its right operand a single factor.
+function applyIntegerDivision(expression: string): string {
+  let e = expression;
+  for (;;) {
+    const masked = e.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, (t) => '_'.repeat(t.length));
+    const m = /(?<![\p{L}\p{N}_])div(?![\p{L}\p{N}_])/iu.exec(masked);
+    if (!m) return e;
+
+    let start = m.index;
+    let depth = 0;
+    while (start > 0) {
+      const ch = masked[start - 1];
+      if (ch === ')' || ch === ']') depth++;
+      else if (ch === '(' || ch === '[') { if (depth === 0) break; depth--; }
+      else if (depth === 0) {
+        if ('<>=!&|,'.includes(ch)) break;
+        // A + or - after an operand is binary, so the chain starts after it.
+        if ((ch === '+' || ch === '-') && /[\p{L}\p{N}_)\].]\s*$/u.test(masked.slice(0, start - 1))) break;
+      }
+      start--;
+    }
+
+    let end = m.index + 3;
+    while (/\s/.test(masked[end] ?? '')) end++;
+    if (masked[end] === '-' || masked[end] === '+') end++;
+    while (/[\p{L}\p{N}_.]/u.test(masked[end] ?? '')) end++;
+    while (masked[end] === '(' || masked[end] === '[') {
+      let open = 0;
+      do {
+        if (masked[end] === '(' || masked[end] === '[') open++;
+        else if (masked[end] === ')' || masked[end] === ']') open--;
+        end++;
+      } while (open > 0 && end < masked.length);
+    }
+
+    const left = e.slice(start, m.index).trim();
+    const right = e.slice(m.index + 3, end).trim();
+    if (!left || !right) return e;
+    e = `${e.slice(0, start)} Math.floor((${left})/(${right})) ${e.slice(end)}`;
+  }
+}
+
 export function interpretPseudocode(code: string, input: string, trace?: TraceOptions): InterpreterResult {
   // Preprocess: convert visual syntax (|, |[]) to standard pseudocode
   const preprocessedCode = preprocessVisualSyntax(code);
@@ -156,11 +219,6 @@ export function interpretPseudocode(code: string, input: string, trace?: TraceOp
     // "nu" negates the whole operand until the next logical operator / closing paren
     jsExpr = jsExpr.replace(/(^|[\s(]) ! \s*((?:[^&|()]|\([^()]*\))+)/g, (_m, pre, operand) => `${pre}!(${operand.trim()})`);
     
-    // Handle div operator (integer division) - must be done after variable replacement
-    const handleDiv = (expression: string): string => {
-      return expression.replace(/(\S+)\s+div\s+(\S+)/gi, (_, a, b) => `Math.floor(${a}/${b})`);
-    };
-    
     // Replace variable names with their values (sorted by length descending to avoid partial matches)
     const sortedVars = Object.entries(variables).sort((a, b) => b[0].length - a[0].length);
     for (const [name, value] of sortedVars) {
@@ -171,7 +229,7 @@ export function interpretPseudocode(code: string, input: string, trace?: TraceOp
         // Skip arrays, handle them separately
         continue;
       } else {
-        jsExpr = jsExpr.replace(regex, String(value));
+        jsExpr = jsExpr.replace(regex, scalarLiteral(value));
       }
     }
     
@@ -184,7 +242,7 @@ export function interpretPseudocode(code: string, input: string, trace?: TraceOp
         for (const [name, value] of sortedVars) {
           if (!Array.isArray(value)) {
             const regex = new RegExp(`\\b${name}\\b`, 'g');
-            idxExpr = idxExpr.replace(regex, String(value));
+            idxExpr = idxExpr.replace(regex, scalarLiteral(value));
           }
         }
         try {
@@ -203,7 +261,7 @@ export function interpretPseudocode(code: string, input: string, trace?: TraceOp
     jsExpr = jsExpr.replace(/(^|[^A-Za-z0-9_\]])\[([^\[\]]+)\]/g, (_m, pre, inner) => `${pre}Math.floor(${inner})`);
 
     // Apply div operator handling
-    jsExpr = handleDiv(jsExpr);
+    jsExpr = applyIntegerDivision(jsExpr);
 
     if (trace) {
       // The simulator evaluates only scalar expressions, never arbitrary JavaScript.
@@ -351,7 +409,7 @@ export function interpretPseudocode(code: string, input: string, trace?: TraceOp
     // Handle scrie (write output)
     if (lineLower.startsWith('scrie')) {
       const content = line.substring(6).trim();
-      const parts = content.split(',').map(p => p.trim());
+      const parts = splitTopLevel(content);
       const outputParts = parts.map(part => {
         const val = evaluateExpression(part);
         return String(val);

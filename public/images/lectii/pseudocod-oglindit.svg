@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img">
+  <title>Oglinditul</title>
+  <desc>1234 devine 4321</desc>
+  <rect x="0" y="0" width="720" height="350" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="135" y="60" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">n</text>
+  <text x="295" y="60" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">cifra</text>
+  <text x="520" y="60" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">ogl</text>
+  <rect x="60" y="74" width="150" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="135" y="101" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">1234</text>
+  <rect x="230" y="74" width="130" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="295" y="101" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">4</text>
+  <rect x="380" y="74" width="280" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="101" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">0 · 10 + 4 = 4</text>
+  <rect x="60" y="126" width="150" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="135" y="153" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">123</text>
+  <rect x="230" y="126" width="130" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="295" y="153" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">3</text>
+  <rect x="380" y="126" width="280" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="153" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">4 · 10 + 3 = 43</text>
+  <rect x="60" y="178" width="150" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="135" y="205" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">12</text>
+  <rect x="230" y="178" width="130" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="295" y="205" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">2</text>
+  <rect x="380" y="178" width="280" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="205" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">43 · 10 + 2 = 432</text>
+  <rect x="60" y="230" width="150" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="135" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <rect x="230" y="230" width="130" height="44" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="295" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#ffb84d" text-anchor="middle">1</text>
+  <rect x="380" y="230" width="280" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">432 · 10 + 1 = 4321</text>
+  <text x="360" y="322" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Înmulțirea cu 10 face loc cifrei următoare.</text>
+</svg>
