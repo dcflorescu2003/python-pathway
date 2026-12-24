@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Desfășurarea lui fact(3)</title>
+  <desc>coborâre 3, 2, 1, 0; întoarcere 1, 1, 2, 6</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="190" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#7cc4ff" text-anchor="middle">apeluri</text>
+  <text x="530" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#00e5a0" text-anchor="middle">rezultate</text>
+  <rect x="90" y="56" width="200" height="54" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="190" y="89" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">fact(3)</text>
+  <rect x="430" y="56" width="200" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="89" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">3 * 2 = 6</text>
+  <path d="M190 112 L190 138 M195 127 L190 138 L185 127" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <path d="M530 138 L530 112 M525 123 L530 112 L535 123" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="90" y="140" width="200" height="54" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="190" y="173" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">fact(2)</text>
+  <rect x="430" y="140" width="200" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="173" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">2 * 1 = 2</text>
+  <path d="M190 196 L190 222 M195 211 L190 222 L185 211" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <path d="M530 222 L530 196 M525 207 L530 196 L535 207" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="90" y="224" width="200" height="54" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="190" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">fact(1)</text>
+  <rect x="430" y="224" width="200" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="530" y="257" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">1 * 1 = 1</text>
+  <path d="M190 280 L190 306 M195 295 L190 306 L185 295" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <path d="M530 306 L530 280 M525 291 L530 280 L535 291" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <rect x="90" y="308" width="200" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="190" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">fact(0)</text>
+  <rect x="430" y="308" width="200" height="54" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="530" y="341" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">1</text>
+  <path d="M294 335 L424 335 M413 330 L424 335 L413 340" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="359" y="322" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">n == 0</text>
+  <text x="360" y="396" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Cazul de bază oprește coborârea. Apoi fiecare apel își termină calculul.</text>
+</svg>

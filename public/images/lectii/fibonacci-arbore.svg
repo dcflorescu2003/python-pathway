@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>Arborele apelurilor pentru F(5)</title>
+  <desc>15 apeluri; F(3) de 2 ori, F(2) de 3 ori.</desc>
+  <rect x="0" y="0" width="720" height="420" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <path d="M400 58 L240 92" stroke="#7f869e" stroke-width="2"/>
+  <path d="M400 58 L570 92" stroke="#7f869e" stroke-width="2"/>
+  <path d="M240 128 L140 162" stroke="#7f869e" stroke-width="2"/>
+  <path d="M240 128 L340 162" stroke="#7f869e" stroke-width="2"/>
+  <path d="M570 128 L500 162" stroke="#7f869e" stroke-width="2"/>
+  <path d="M570 128 L640 162" stroke="#7f869e" stroke-width="2"/>
+  <path d="M140 198 L80 232" stroke="#7f869e" stroke-width="2"/>
+  <path d="M140 198 L200 232" stroke="#7f869e" stroke-width="2"/>
+  <path d="M340 198 L300 232" stroke="#7f869e" stroke-width="2"/>
+  <path d="M340 198 L380 232" stroke="#7f869e" stroke-width="2"/>
+  <path d="M500 198 L460 232" stroke="#7f869e" stroke-width="2"/>
+  <path d="M500 198 L540 232" stroke="#7f869e" stroke-width="2"/>
+  <path d="M80 268 L40 302" stroke="#7f869e" stroke-width="2"/>
+  <path d="M80 268 L120 302" stroke="#7f869e" stroke-width="2"/>
+  <rect x="367" y="21" width="66" height="38" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="400" y="45" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">F(5)</text>
+  <rect x="207" y="91" width="66" height="38" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="240" y="115" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#00e5a0" text-anchor="middle">F(4)</text>
+  <rect x="537" y="91" width="66" height="38" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="570" y="115" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7cc4ff" text-anchor="middle">F(3)</text>
+  <rect x="107" y="161" width="66" height="38" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="140" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7cc4ff" text-anchor="middle">F(3)</text>
+  <rect x="307" y="161" width="66" height="38" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="340" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">F(2)</text>
+  <rect x="467" y="161" width="66" height="38" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="500" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">F(2)</text>
+  <rect x="607" y="161" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="640" y="185" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(1)</text>
+  <rect x="47" y="231" width="66" height="38" rx="10" fill="#2a2214" stroke="#ffb84d" stroke-width="2"/>
+  <text x="80" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#ffb84d" text-anchor="middle">F(2)</text>
+  <rect x="167" y="231" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="200" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(1)</text>
+  <rect x="267" y="231" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="300" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(1)</text>
+  <rect x="347" y="231" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="380" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(0)</text>
+  <rect x="427" y="231" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="460" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(1)</text>
+  <rect x="507" y="231" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="540" y="255" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(0)</text>
+  <rect x="7" y="301" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="40" y="325" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(1)</text>
+  <rect x="87" y="301" width="66" height="38" rx="10" fill="#1c2030" stroke="#3a4058" stroke-width="2"/>
+  <text x="120" y="325" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#eef0f6" text-anchor="middle">F(0)</text>
+  <text x="360" y="376" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">15 apeluri pentru F(5). Portocaliu: F(2), de trei ori. Albastru: F(3), de două ori.</text>
+  <text x="360" y="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Cu memorare, fiecare valoare se calculează o singură dată.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+  <title>Recursivitate indirectă</title>
+  <desc>par(3), impar(2), par(1), impar(0): False.</desc>
+  <rect x="0" y="0" width="720" height="300" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="20" y="70" width="140" height="60" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="90" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">par(3)</text>
+  <path d="M164 100 L190 100 M179 95 L190 100 L179 105" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="194" y="70" width="140" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="264" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#00e5a0" text-anchor="middle">impar(2)</text>
+  <path d="M338 100 L364 100 M353 95 L364 100 L353 105" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="368" y="70" width="140" height="60" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="438" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#7cc4ff" text-anchor="middle">par(1)</text>
+  <path d="M512 100 L538 100 M527 95 L538 100 L527 105" fill="none" stroke="#aeb4c8" stroke-width="2"/>
+  <rect x="542" y="70" width="140" height="60" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="612" y="106" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#00e5a0" text-anchor="middle">impar(0)</text>
+  <path d="M612 134 L612 176 M617 165 L612 176 L607 165" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="612" y="202" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">False</text>
+  <path d="M560 196 L150 196 M161 201 L150 196 L161 191" fill="none" stroke="#ffb84d" stroke-width="2"/>
+  <text x="90" y="202" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#ffb84d" text-anchor="middle">False</text>
+  <text x="360" y="44" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">fiecare funcție o apelează pe cealaltă, cu n mai mic</text>
+  <text x="360" y="232" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">rezultatul se întoarce neschimbat</text>
+  <text x="360" y="270" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">3 nu este par.</text>
+</svg>

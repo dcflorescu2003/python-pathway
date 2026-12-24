@@ -117,7 +117,7 @@ export const learnChapters: LearnChapter[] = [
     grade: 10,
     title: "Recursivitate",
     description:
-      "Funcții recursive în Python: cazul de bază, stiva de apeluri, exemple pe numere, liste și șiruri, memoizare pentru Fibonacci și alegerea între recursiv și iterativ.",
+      "Funcții recursive în Python: cazul de bază, stiva de apeluri, recursivitate indirectă, prelucrări numerice, liste și șiruri, memoizare, generări și umplerea unei zone.",
   },
   {
     slug: "greedy-divide-et-impera",

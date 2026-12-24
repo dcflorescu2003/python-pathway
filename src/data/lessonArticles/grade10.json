@@ -5691,165 +5691,952 @@
  {
   "slug": "cum-functioneaza-recursivitatea",
   "chapterSlug": "recursivitate",
-  "title": "Cum funcționează recursivitatea: condiția de oprire și stiva de apeluri",
-  "description": "Funcții recursive pas cu pas: cazul de bază, autoapelul, stiva de apeluri, ce se execută înainte și după apel.",
+  "title": "Recursivitatea în Python: condiția de oprire, autoapelul și recursivitatea indirectă",
+  "description": "Ce este o funcție recursivă, cum o scrii în doi pași, cum verifici că se oprește și ce înseamnă recursivitate directă și indirectă.",
   "intro": [
-   "O funcție este recursivă dacă se apelează pe ea însăși. Orice funcție recursivă corectă are o condiție de oprire (cazul de bază) și un autoapel care se apropie de acea condiție."
+   "Ești într-o coadă lungă și vrei să afli pe ce loc te afli. Îl întrebi pe cel din față. El nu știe, așa că îl întreabă pe următorul. Primul din coadă răspunde „1”, iar răspunsul se întoarce, crescând cu 1 la fiecare persoană.",
+   "Aceasta este ideea recursivității: o problemă se rezolvă cu ajutorul aceleiași probleme, dar mai mici, până când răspunsul se știe direct."
   ],
   "sections": [
    {
-    "title": "1. Cazul de bază și autoapelul",
+    "title": "Definiții recursive",
     "paragraphs": [
-     "Pentru n! avem 0! = 1 (cazul de bază) și n! = n · (n-1)!."
+     "Factorialul se poate defini fără puncte de suspensie: 0! = 1, iar n! = n · (n - 1)! pentru n > 0. Definiția folosește chiar noțiunea definită, dar pentru o valoare mai mică.",
+     "O funcție este recursivă dacă se apelează pe ea însăși. Traducerea definiției în Python este aproape literală.",
+     "Funcția presupune că n este număr natural."
     ],
-    "code": "def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\nprint(fact(5))",
-    "output": "120"
+    "code": "def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(0), fact(1), fact(5))",
+    "output": "1 1 120"
    },
    {
-    "title": "2. Înainte și după apel",
+    "title": "Cele două părți obligatorii",
     "paragraphs": [
-     "Instrucțiunile scrise înaintea autoapelului se execută la coborâre, cele de după — la revenire, în ordine inversă."
+     "Condiția de oprire, numită și caz de bază, este situația în care răspunsul se știe fără alt apel. Aici: n == 0.",
+     "Pasul recursiv reduce problema la una mai mică și combină rezultatul. Aici: n * fact(n - 1).",
+     "Fiecare apel trebuie să ne apropie de condiția de oprire. Figura 1 arată cum se desfășoară fact(3) și cum se întorc rezultatele."
     ],
-    "code": "def f(n):\n    if n == 0:\n        return\n    print(\"coboara\", n)\n    f(n - 1)\n    print(\"revine\", n)\nf(3)",
-    "output": "coboara 3\ncoboara 2\ncoboara 1\nrevine 1\nrevine 2\nrevine 3"
+    "figure": {
+     "src": "/images/lectii/recursiv-factorial.svg",
+     "alt": "fact(3) cere fact(2), care cere fact(1), care cere fact(0). La întoarcere se obțin 1, 1, 2 și 6.",
+     "caption": "Figura 1. Apelurile coboară până la cazul de bază, apoi rezultatele urcă.",
+     "width": 720,
+     "height": 420
+    }
    },
    {
-    "title": "3. Stiva de apeluri",
+    "title": "Cum gândim o funcție recursivă",
     "paragraphs": [
-     "Fiecare apel are propriile variabile locale, păstrate pe stivă până la revenire. Python limitează adâncimea la aproximativ 1000 de apeluri, iar o recursivitate fără oprire dă RecursionError."
+     "Nu încercăm să urmărim în minte toate apelurile. Răspundem la trei întrebări. Pentru ce valoare știu răspunsul imediat? Dacă aș avea deja rezultatul pentru o problemă mai mică, cum l-aș folosi? Ajung sigur la cazul de bază?",
+     "Exemplu: suma 1 + 2 + ... + n. Pentru n = 0 suma este 0. Dacă știu suma până la n - 1, adaug n. La fiecare apel n scade cu 1, deci ajunge la 0."
     ],
-    "code": "import sys\nprint(sys.getrecursionlimit())",
-    "output": "1000"
+    "code": "def suma(n):\n    if n == 0:\n        return 0\n    return suma(n - 1) + n\n\nprint(suma(4), suma(100))",
+    "output": "10 5050"
+   },
+   {
+    "title": "Greșeala de evitat: lipsa condiției de oprire",
+    "paragraphs": [
+     "Fără condiție de oprire, funcția se apelează mereu. Fiecare apel ocupă memorie, deci programul nu poate continua la nesfârșit.",
+     "Python limitează numărul de apeluri active, implicit la aproximativ 1000, și oprește programul cu RecursionError."
+    ],
+    "warning": "Program greșit. Adaugă if n == 0: return 0 înainte de apelul recursiv.",
+    "code": "# PROGRAM GREȘIT\ndef suma(n):\n    return suma(n - 1) + n    # GREȘIT: lipsește cazul de bază\n\nprint(suma(4))",
+    "output": "RecursionError: maximum recursion depth exceeded"
+   },
+   {
+    "title": "Greșeala de evitat: cazul de bază ocolit",
+    "paragraphs": [
+     "Condiția de oprire există, dar unele apeluri trec pe lângă ea. Dacă scădem 2 la fiecare pas, pornind de la 5 ajungem la 3, 1, -1, -3. Valoarea 0 nu este atinsă niciodată.",
+     "Condiția potrivită este n <= 0 sau câte un caz de bază pentru fiecare valoare la care putem ajunge. Din același motiv, fact(-1) nu se oprește."
+    ],
+    "warning": "Program greșit pentru numere impare. Scrie if n <= 0: return 0.",
+    "code": "# PROGRAM GREȘIT\ndef suma_din_doi(n):\n    if n == 0:    # GREȘIT: pentru n impar, 0 nu este atins\n        return 0\n    return n + suma_din_doi(n - 2)\n\nprint(suma_din_doi(6))\nprint(suma_din_doi(5))",
+    "output": "12\nRecursionError: maximum recursion depth exceeded"
+   },
+   {
+    "title": "Greșeala de evitat: rezultatul nereturnat",
+    "paragraphs": [
+     "Dacă scriem apelul recursiv fără return, rezultatul lui se pierde, iar funcția returnează None. Greșeala apare mai ales când funcția are mai multe ramuri.",
+     "Regula: dacă funcția trebuie să returneze ceva, fiecare ramură trebuie să aibă return."
+    ],
+    "warning": "Rezultat greșit pentru 725: corect este 7. Scrie return prima_cifra(n // 10).",
+    "code": "# PROGRAM GREȘIT\ndef prima_cifra(n):\n    if n < 10:\n        return n\n    prima_cifra(n // 10)    # GREȘIT: lipsește return\n\nprint(prima_cifra(7), prima_cifra(725))",
+    "output": "7 None"
+   },
+   {
+    "title": "Funcții recursive care nu returnează nimic",
+    "paragraphs": [
+     "O funcție recursivă poate numai să afișeze sau să modifice date. Atunci cazul de bază se scrie cu return simplu sau punem lucrul util într-un if.",
+     "Exemplul numără invers. Pentru n = 0 funcția nu face nimic, deci se oprește."
+    ],
+    "code": "def numara(n):\n    if n > 0:\n        print(n, end=\" \")\n        numara(n - 1)\n\nnumara(5)",
+    "output": "5 4 3 2 1"
+   },
+   {
+    "title": "Recursivitatea indirectă",
+    "paragraphs": [
+     "Recursivitatea este directă dacă funcția se apelează pe ea însăși. Este indirectă dacă funcția A apelează funcția B, iar B o apelează pe A.",
+     "Exemplul clasic: un număr natural nenul este par dacă n - 1 este impar și impar dacă n - 1 este par. Este o ilustrare a mecanismului, nu o metodă practică: n % 2 dă răspunsul imediat.",
+     "Condiția de oprire trebuie să existe și aici. Este suficient ca lanțul de apeluri să ajungă sigur la ea."
+    ],
+    "figure": {
+     "src": "/images/lectii/recursiv-indirect.svg",
+     "alt": "par(3) apelează impar(2), care apelează par(1), care apelează impar(0). Rezultatul este False.",
+     "caption": "Figura 2. Recursivitate indirectă: cele două funcții se apelează una pe alta.",
+     "width": 720,
+     "height": 300
+    },
+    "code": "def par(n):\n    if n == 0:\n        return True\n    return impar(n - 1)\n\ndef impar(n):\n    if n == 0:\n        return False\n    return par(n - 1)\n\nprint(par(6), impar(6), par(7))",
+    "output": "True False False"
+   },
+   {
+    "title": "Mai multe apeluri în aceeași funcție",
+    "paragraphs": [
+     "O funcție se poate apela de două sau mai multe ori. Exemplul construiește un șir după regula: s(0) = \"A\", iar s(n) = s(n - 1) + \"B\" + s(n - 1).",
+     "Lungimea se dublează aproximativ la fiecare pas: 1, 3, 7, 15, adică 2ⁿ⁺¹ - 1. Dacă folosim rezultatul de două ori, îl păstrăm într-o variabilă, ca să nu îl calculăm din nou."
+    ],
+    "code": "def s(n):\n    if n == 0:\n        return \"A\"\n    x = s(n - 1)\n    return x + \"B\" + x\n\nfor n in range(3):\n    print(n, s(n), len(s(n)))",
+    "output": "0 A 1\n1 ABA 3\n2 ABABABA 7"
+   },
+   {
+    "title": "O problemă rezolvată: strângerile de mână",
+    "paragraphs": [
+     "La o întâlnire sunt n persoane și fiecare dă mâna cu fiecare. Câte strângeri de mână au loc?",
+     "Pentru o singură persoană, 0. Când vine persoana cu numărul n, ea dă mâna cu cele n - 1 dinainte, deci h(n) = h(n - 1) + n - 1.",
+     "Verificăm cu formula n(n - 1)/2. Pentru n = 0 rezultatul este tot 0, de aceea condiția este n <= 1."
+    ],
+    "code": "def h(n):\n    if n <= 1:\n        return 0\n    return h(n - 1) + n - 1\n\nprint([h(n) for n in range(7)])\nprint(all(h(n) == n * (n - 1) // 2 for n in range(200)))",
+    "output": "[0, 0, 1, 3, 6, 10, 15]\nTrue"
+   },
+   {
+    "title": "Exemplu rezolvat: ce returnează funcția?",
+    "paragraphs": [
+     "f(10) = 10 + f(7) = 10 + 7 + f(4) = 10 + 7 + 4 + f(1) = 10 + 7 + 4 + 1 + f(-2). Pentru -2 condiția n <= 0 este adevărată, deci se returnează 0.",
+     "Rezultatul este 22."
+    ],
+    "code": "def f(n):\n    if n <= 0:\n        return 0\n    return n + f(n - 3)\n\nprint(f(10))",
+    "output": "22"
    }
   ],
   "pitfalls": [
-   "Lipsa cazului de bază duce la RecursionError.",
-   "Argumentul trebuie să se apropie de cazul de bază (n - 1, n // 10).",
-   "Valoarea întoarsă de autoapel trebuie folosită (return)."
+   "Uiți condiția de oprire.",
+   "Scrii condiția de oprire după apelul recursiv.",
+   "Apelezi funcția cu aceeași valoare, deci problema nu se micșorează.",
+   "Uiți return în fața apelului recursiv.",
+   "Alegi un caz de bază care nu este atins pentru toate datele.",
+   "Încerci să urmărești în minte zeci de apeluri, în loc să verifici formula pentru un pas."
   ],
   "exercises": [
    {
-    "q": "Ce afișează f(2) din secțiunea 2?",
-    "a": "coboara 2, coboara 1, revine 1, revine 2."
+    "q": "Care este cazul de bază pentru funcția fact din lecție? Dar pasul recursiv?",
+    "a": "Cazul de bază: n == 0, rezultat 1. Pasul recursiv: n * fact(n - 1)."
    },
    {
-    "q": "Care e cazul de bază la suma cifrelor?",
-    "a": "n == 0 întoarce 0."
+    "q": "Scrie recursiv o funcție care calculează aⁿ, pentru n natural.",
+    "a": "def putere(a, n):\n    if n == 0:\n        return 1\n    return a * putere(a, n - 1)"
    },
    {
-    "q": "Ce adâncime are fact(5)?",
-    "a": "6 apeluri (5..0)."
+    "q": "Ce returnează f(6) dacă def f(n): return 1 if n < 2 else 2 * f(n // 2)?",
+    "a": "4: f(6) = 2 · f(3) = 2 · 2 · f(1) = 4."
    },
    {
-    "q": "Ce se întâmplă cu fact(-1)?",
-    "a": "Nu atinge niciodată 0: RecursionError."
+    "q": "Scrie recursiv suma pătratelor 1² + 2² + ... + n².",
+    "a": "def patrate(n):\n    if n == 0:\n        return 0\n    return n * n + patrate(n - 1)"
    },
    {
-    "q": "Scrie recursiv suma 1+...+n.",
-    "a": "return 0 if n == 0 else n + s(n - 1)."
+    "q": "Funcția g(n) returnează g(n + 1) dacă n < 10 și 0 altfel. Se oprește pentru orice n întreg?",
+    "a": "Da, n crește până la 10. Pentru valori negative foarte mici se poate depăși însă limita de apeluri."
+   },
+   {
+    "q": "Definește recursiv numărul de segmente care unesc două câte două n puncte.",
+    "a": "Este problema strângerilor de mână: d(1) = 0, d(n) = d(n - 1) + n - 1."
    }
   ],
   "faq": [
    {
-    "q": "Ce este cazul de bază?",
-    "a": "Condiția în care funcția se oprește și întoarce un rezultat fără să se mai autoapeleze."
+    "q": "Este recursivitatea același lucru cu o buclă?",
+    "a": "Ambele repetă ceva. Bucla repetă instrucțiuni, recursivitatea repetă apelul, cu valori proprii pentru fiecare."
    },
    {
-    "q": "Când prefer recursivitatea în locul unei bucle?",
-    "a": "Când problema se împarte natural în subprobleme de același tip, ca la arbori sau backtracking."
+    "q": "Trebuie ca parametrul să scadă?",
+    "a": "Nu neapărat. Trebuie ca fiecare apel să se apropie de condiția de oprire. Uneori parametrul crește sau se micșorează un interval."
    },
    {
-    "q": "Pot mări limita de recursivitate?",
-    "a": "Da, cu sys.setrecursionlimit, dar adâncimile foarte mari pot bloca programul; de obicei e mai bine o variantă iterativă."
+    "q": "De ce să folosesc recursivitatea dacă am bucle?",
+    "a": "Pentru unele probleme, soluția recursivă este mult mai scurtă și mai clară: generări, Divide et Impera, umplerea unei zone."
+   },
+   {
+    "q": "Pot folosi variabile globale?",
+    "a": "Se poate, dar codul devine greu de urmărit. De obicei parametrii și valoarea returnată sunt suficienți."
    }
   ],
   "related": [
    {
-    "to": "/invata/subprograme/variabile-locale-si-globale",
-    "label": "Variabile locale și stiva de apeluri"
+    "to": "/invata/recursivitate/stiva-de-apeluri",
+    "label": "Stiva de apeluri"
+   },
+   {
+    "to": "/simulatoare/recursivitate-factorial",
+    "label": "Simulator: factorialul lui n"
+   },
+   {
+    "to": "/invata/subprograme/functii-def-apel-return",
+    "label": "Funcții: def, apel, return"
+   }
+  ]
+ },
+ {
+  "slug": "stiva-de-apeluri",
+  "chapterSlug": "recursivitate",
+  "title": "Stiva de apeluri în Python: ce se execută înainte și după apelul recursiv",
+  "description": "Cum memorează Python apelurile unei funcții recursive, de ce afișările de după apel apar în ordine inversă și ce este limita de recursivitate.",
+  "intro": [
+   "Două programe diferă printr-un singur lucru: afișarea este scrisă înainte sau după apelul recursiv. Unul afișează 3 2 1, celălalt 1 2 3. De ce?",
+   "Răspunsul stă în felul în care Python ține evidența apelurilor. Dacă înțelegi mecanismul, poți prezice ce afișează orice funcție recursivă."
+  ],
+  "sections": [
+   {
+    "title": "Ce se întâmplă la un apel",
+    "paragraphs": [
+     "La fiecare apel, Python creează o zonă de memorie numită cadru. Cadrul conține parametrii și variabilele locale ale apelului, precum și locul de unde continuă execuția după terminare.",
+     "Cadrele se așază unul peste altul, într-o stivă. Este activ numai cel din vârf. Când funcția se termină, cadrul ei este eliminat, iar execuția continuă în cel de dedesubt.",
+     "Figura 1 arată stiva pentru fact(3) în momentul în care s-a ajuns la cazul de bază."
+    ],
+    "figure": {
+     "src": "/images/lectii/stiva-fact.svg",
+     "alt": "Stiva are, de jos în sus, cadrele programului principal, fact(3), fact(2), fact(1) și fact(0). Fiecare are propriul n.",
+     "caption": "Figura 1. Fiecare apel are propria variabilă n. Este activ numai cadrul din vârf.",
+     "width": 720,
+     "height": 400
+    }
+   },
+   {
+    "title": "Fiecare apel are propriile variabile",
+    "paragraphs": [
+     "Variabila n din fact(3) nu este aceeași cu n din fact(2), deși au același nume. După întoarcerea din fact(2), n are din nou valoarea 3.",
+     "Programul arată acest lucru: valoarea lui n este afișată înainte și după apel, în același cadru."
+    ],
+    "code": "def f(n):\n    print(\"  \" * (3 - n) + f\"intrare n={n}\")\n    if n > 1:\n        f(n - 1)\n    print(\"  \" * (3 - n) + f\"ieșire  n={n}\")\n\nf(3)",
+    "output": "intrare n=3\n  intrare n=2\n    intrare n=1\n    ieșire  n=1\n  ieșire  n=2\nieșire  n=3"
+   },
+   {
+    "title": "Înainte și după apel",
+    "paragraphs": [
+     "Instrucțiunile scrise înaintea apelului recursiv se execută la coborâre, în ordinea apelurilor. Cele scrise după apel așteaptă terminarea lui, deci se execută la întoarcere, în ordine inversă.",
+     "În funcția inainte, 3 este afișat primul. În funcția dupa, 3 este afișat ultimul, deoarece apelul f(3) se termină ultimul."
+    ],
+    "code": "def inainte(n):\n    if n > 0:\n        print(n, end=\" \")\n        inainte(n - 1)\n\ndef dupa(n):\n    if n > 0:\n        dupa(n - 1)\n        print(n, end=\" \")\n\ninainte(3)\nprint(\"|\", end=\" \")\ndupa(3)",
+    "output": "3 2 1 | 1 2 3"
+   },
+   {
+    "title": "Aplicație: cifrele în ambele ordini",
+    "paragraphs": [
+     "n % 10 dă ultima cifră, deci o buclă obține cifrele de la dreapta la stânga. Recursiv, este suficient să mutăm afișarea după apel pentru a le obține de la stânga la dreapta.",
+     "Stiva păstrează cifrele până la întoarcere, deci nu avem nevoie de o listă."
+    ],
+    "code": "def stanga_dreapta(n):\n    if n >= 10:\n        stanga_dreapta(n // 10)\n    print(n % 10, end=\" \")\n\ndef dreapta_stanga(n):\n    print(n % 10, end=\" \")\n    if n >= 10:\n        dreapta_stanga(n // 10)\n\nstanga_dreapta(2026)\nprint(\"|\", end=\" \")\ndreapta_stanga(2026)",
+    "output": "2 0 2 6 | 6 2 0 2"
+   },
+   {
+    "title": "Afișare și înainte, și după",
+    "paragraphs": [
+     "Dacă avem instrucțiuni în ambele locuri, rezultatul are formă simetrică. Coborârea produce prima jumătate, întoarcerea pe a doua.",
+     "Exemplul afișează un triunghi dublu. Linia cu o singură steluță apare de două ori, la coborâre și la întoarcere, în același cadru."
+    ],
+    "code": "def desen(n):\n    if n == 0:\n        return\n    print(\"*\" * n)\n    desen(n - 1)\n    print(\"*\" * n)\n\ndesen(3)",
+    "output": "***\n**\n*\n*\n**\n***"
+   },
+   {
+    "title": "Inversarea unei secvențe fără listă",
+    "paragraphs": [
+     "Citim numere până la 0 și le afișăm în ordine inversă, fără să folosim o listă. Fiecare apel citește un număr în propria variabilă locală, apelează funcția pentru rest și abia apoi îl afișează.",
+     "În exemplu, numerele sunt luate dintr-un iterator, care ține locul tastaturii. Valorile stau, de fapt, în stivă, deci memoria folosită este tot proporțională cu numărul lor."
+    ],
+    "code": "date = iter([5, 8, 2, 0])\n\ndef invers():\n    x = next(date)\n    if x != 0:\n        invers()\n        print(x, end=\" \")\n\ninvers()",
+    "output": "2 8 5"
+   },
+   {
+    "title": "Limita de recursivitate",
+    "paragraphs": [
+     "Stiva are dimensiune limitată. Python oprește programul cu RecursionError când numărul apelurilor active depășește o limită, implicit 1000.",
+     "Limita se referă la adâncime, adică la apelurile active în același timp, nu la numărul total de apeluri. O funcție poate face milioane de apeluri, dacă adâncimea rămâne mică.",
+     "Exemplul face 2047 de apeluri cu adâncimea maximă 11, fără nicio problemă."
+    ],
+    "code": "import sys\n\nprint(sys.getrecursionlimit())\napeluri = 0\n\ndef f(n):\n    global apeluri\n    apeluri += 1\n    if n > 0:\n        f(n - 1)\n        f(n - 1)\n\nf(10)\nprint(apeluri)",
+    "output": "1000\n2047"
+   },
+   {
+    "title": "Greșeala de evitat: recursivitate prea adâncă",
+    "paragraphs": [
+     "Suma primelor n numere, scrisă recursiv, are adâncimea n + 1. Pentru n = 5000 programul se oprește, deși funcția este corectă din punct de vedere logic.",
+     "Limita se poate mări cu sys.setrecursionlimit, dar o valoare prea mare poate duce la oprirea bruscă a interpretorului. Soluția bună este o buclă sau o recursivitate care înjumătățește problema."
+    ],
+    "warning": "Program nepotrivit pentru valori mari. Folosește o buclă sau formula n(n + 1)/2.",
+    "code": "# PROGRAM GREȘIT\ndef suma(n):\n    if n == 0:\n        return 0\n    return n + suma(n - 1)\n\nprint(suma(100))\nprint(suma(5000))    # GREȘIT: adâncime prea mare",
+    "output": "5050\nRecursionError: maximum recursion depth exceeded"
+   },
+   {
+    "title": "Aceeași sumă, cu adâncime mică",
+    "paragraphs": [
+     "Împărțim intervalul [a, b] în două jumătăți și adunăm rezultatele. La fiecare nivel lungimea se înjumătățește, deci adâncimea este de ordinul lui log₂ n.",
+     "Pentru un milion de numere, adâncimea este 21, deși numărul total de apeluri este de aproape două milioane. Metoda se numește Divide et Impera și are un capitol separat. Aici alegem 100000, ca programul să răspundă imediat."
+    ],
+    "code": "def suma(a, b, nivel=1):\n    global maxim\n    maxim = max(maxim, nivel)\n    if a == b:\n        return a\n    m = (a + b) // 2\n    return suma(a, m, nivel + 1) + suma(m + 1, b, nivel + 1)\n\nmaxim = 0\nprint(suma(1, 100000), \"adâncime:\", maxim)",
+    "output": "5000050000 adâncime: 18"
+   },
+   {
+    "title": "Cum urmărești o funcție recursivă pe hârtie",
+    "paragraphs": [
+     "Scrie fiecare apel pe un rând nou, cu câteva spații mai la dreapta decât apelul care l-a produs. Notează valorile parametrilor. Când un apel se termină, scrie lângă el rezultatul.",
+     "Pentru verificare poți pune în program un parametru nivel, folosit numai pentru spațiile de la începutul rândului, ca în exemplu."
+    ],
+    "code": "def cmmdc(a, b, nivel=0):\n    print(\"  \" * nivel + f\"cmmdc({a}, {b})\")\n    if b == 0:\n        return a\n    return cmmdc(b, a % b, nivel + 1)\n\nprint(cmmdc(84, 36))",
+    "output": "cmmdc(84, 36)\n  cmmdc(36, 12)\n    cmmdc(12, 0)\n12"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "f(3) afișează 3, apoi apelează f(2). Acesta afișează 2, apelează f(1), care afișează 1, apelează f(0), care nu face nimic, apoi afișează 1 din nou.",
+     "La întoarcere, f(2) afișează numai numerele impare, deci nimic, iar f(3) afișează 3."
+    ],
+    "code": "def f(n):\n    if n > 0:\n        print(n, end=\" \")\n        f(n - 1)\n        if n % 2 == 1:\n            print(n, end=\" \")\n\nf(3)",
+    "output": "3 2 1 1 3"
+   }
+  ],
+  "pitfalls": [
+   "Crezi că toate apelurile folosesc aceeași variabilă n.",
+   "Ignori instrucțiunile scrise după apelul recursiv.",
+   "Confunzi adâncimea cu numărul total de apeluri.",
+   "Mărești limita de recursivitate în loc să schimbi algoritmul.",
+   "Folosești recursivitate liniară pentru mii de pași.",
+   "Uiți că stiva ocupă memorie, chiar dacă nu folosești liste."
+  ],
+  "exercises": [
+   {
+    "q": "Ce afișează funcția dupa(4)?",
+    "a": "1 2 3 4"
+   },
+   {
+    "q": "Ce adâncime are fact(5), numărând și apelul inițial?",
+    "a": "6: pentru n = 5, 4, 3, 2, 1, 0."
+   },
+   {
+    "q": "Modifică funcția numara astfel încât să afișeze n ... 2 1 2 ... n.",
+    "a": "def f(n):\n    print(n, end=\" \")\n    if n > 1:\n        f(n - 1)\n        print(n, end=\" \")"
+   },
+   {
+    "q": "Scrie recursiv o funcție care afișează literele unui șir în ordine inversă.",
+    "a": "def invers(s, i=0):\n    if i < len(s):\n        invers(s, i + 1)\n        print(s[i], end=\"\")"
+   },
+   {
+    "q": "De ce desen(3) afișează linia cu o steluță de două ori?",
+    "a": "Apelul desen(1) o afișează o dată înainte și o dată după desen(0)."
+   },
+   {
+    "q": "O funcție apelează f(n // 2) până la 0. Ce adâncime are pentru n = 1000?",
+    "a": "11: valorile sunt 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1, 0."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ce legătură are stiva de apeluri cu stiva studiată la liste?",
+    "a": "Este aceeași idee: ultimul introdus este primul eliminat. Aici elementele sunt cadrele apelurilor."
+   },
+   {
+    "q": "De ce are Python o limită?",
+    "a": "Ca o recursivitate infinită să producă o eroare clară, nu blocarea programului."
+   },
+   {
+    "q": "Variabilele globale sunt în cadru?",
+    "a": "Nu. Sunt comune tuturor apelurilor, ca apeluri din exemplul de numărare."
+   },
+   {
+    "q": "Cum văd stiva când apare o eroare?",
+    "a": "Mesajul Traceback enumeră apelurile active, de la programul principal până la cel în care a apărut eroarea."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/recursivitate/recursivitate-prelucrari-numerice",
+    "label": "Prelucrări numerice recursive"
+   },
+   {
+    "to": "/simulatoare/recursivitate-afisare-cifre-stanga-dreapta",
+    "label": "Simulator: cifrele de la stânga la dreapta"
+   },
+   {
+    "to": "/invata/liste-organizare/stiva-si-coada",
+    "label": "Stiva și coada"
+   }
+  ]
+ },
+ {
+  "slug": "recursivitate-prelucrari-numerice",
+  "chapterSlug": "recursivitate",
+  "title": "Prelucrări numerice recursive: cifre, cmmdc, Fibonacci, puteri și combinări",
+  "description": "Funcții recursive pentru cifrele unui număr, algoritmul lui Euclid, șirul Fibonacci, puterea rapidă și combinări, cu numărul de apeluri.",
+  "intro": [
+   "Multe prelucrări din clasa a IX-a au o formulare recursivă scurtă: scoatem ultima cifră și rămâne un număr mai mic, micșorăm perechea de la cmmdc, reducem exponentul.",
+   "La fiecare problemă căutăm relația de recurență și cazul de bază. Apoi ne întrebăm câte apeluri se fac, fiindcă două formule corecte pot avea costuri foarte diferite."
+  ],
+  "sections": [
+   {
+    "title": "Suma și numărul cifrelor",
+    "paragraphs": [
+     "Un număr cu cel puțin două cifre este format din ultima cifră, n % 10, și restul, n // 10. Suma cifrelor este n % 10 plus suma cifrelor restului.",
+     "Pentru sumă, cazul de bază poate fi n == 0, cu rezultatul 0. Pentru numărul de cifre folosim n < 10, cu rezultatul 1, altfel numărul 0 ar avea 0 cifre."
+    ],
+    "code": "def suma_cifre(n):\n    if n == 0:\n        return 0\n    return n % 10 + suma_cifre(n // 10)\n\ndef nr_cifre(n):\n    if n < 10:\n        return 1\n    return 1 + nr_cifre(n // 10)\n\nprint(suma_cifre(4096), nr_cifre(4096), nr_cifre(0))",
+    "output": "19 4 1"
+   },
+   {
+    "title": "Cifre care respectă o condiție",
+    "paragraphs": [
+     "Tiparul rămâne același, dar cifra curentă contribuie numai dacă respectă condiția. Calculăm întâi rezultatul pentru rest, apoi decidem.",
+     "Pentru cea mai mare cifră comparăm ultima cifră cu maximul restului."
+    ],
+    "code": "def suma_pare(n):\n    if n == 0:\n        return 0\n    rest = suma_pare(n // 10)\n    c = n % 10\n    return rest + c if c % 2 == 0 else rest\n\ndef cifra_maxima(n):\n    if n < 10:\n        return n\n    return max(n % 10, cifra_maxima(n // 10))\n\nprint(suma_pare(2745), cifra_maxima(2745))",
+    "output": "6 7"
+   },
+   {
+    "title": "Construirea unui număr nou",
+    "paragraphs": [
+     "Eliminăm cifrele impare din n. Dacă r este rezultatul pentru n // 10, atunci cifra c, dacă este păstrată, se adaugă la dreapta: r * 10 + c.",
+     "Pentru oglindit avem nevoie de informație care coboară odată cu apelurile: un parametru în care construim rezultatul. Se numește acumulator. Valoarea lui implicită este 0."
+    ],
+    "code": "def numai_pare(n):\n    if n == 0:\n        return 0\n    r = numai_pare(n // 10)\n    c = n % 10\n    return r * 10 + c if c % 2 == 0 else r\n\ndef oglindit(n, r=0):\n    if n == 0:\n        return r\n    return oglindit(n // 10, r * 10 + n % 10)\n\nprint(numai_pare(274586), oglindit(1234), oglindit(120))",
+    "output": "2486 4321 21"
+   },
+   {
+    "title": "Algoritmul lui Euclid",
+    "paragraphs": [
+     "Relația este cmmdc(a, b) = cmmdc(b, a % b), cu cazul de bază cmmdc(a, 0) = a. Restul este mereu mai mic decât b, deci al doilea parametru scade până la 0.",
+     "Numărul de apeluri este mic și pentru numere foarte mari: crește proporțional cu numărul de cifre.",
+     "Varianta cu scăderi repetate este corectă, dar poate depăși limita de recursivitate pentru perechi precum (100000, 1)."
+    ],
+    "code": "def cmmdc(a, b):\n    if b == 0:\n        return a\n    return cmmdc(b, a % b)\n\nprint(cmmdc(84, 36), cmmdc(17, 5), cmmdc(0, 9))\nprint(cmmdc(123456789012, 987654321098))",
+    "output": "12 1 9\n2"
+   },
+   {
+    "title": "Puterea: două formule",
+    "paragraphs": [
+     "Formula aⁿ = a · aⁿ⁻¹ face n înmulțiri. O observație simplă o face mult mai rapidă: dacă n este par, aⁿ = (aⁿᐟ²)². Dacă este impar, mai înmulțim o dată cu a.",
+     "Exponentul se înjumătățește la fiecare apel, deci pentru n = 1000 sunt suficiente 11 apeluri, inclusiv cel pentru n = 0. Rezultatul apelului se păstrează într-o variabilă, ca să nu fie calculat de două ori."
+    ],
+    "code": "apeluri = 0\n\ndef putere(a, n):\n    global apeluri\n    apeluri += 1\n    if n == 0:\n        return 1\n    p = putere(a, n // 2)\n    return p * p if n % 2 == 0 else p * p * a\n\nprint(putere(2, 10), putere(3, 5))\napeluri = 0\nprint(putere(2, 1000) == 2 ** 1000, apeluri)",
+    "output": "1024 243\nTrue 11"
+   },
+   {
+    "title": "Greșeala de evitat: același apel scris de două ori",
+    "paragraphs": [
+     "Dacă scriem putere(a, n // 2) * putere(a, n // 2), fiecare apel produce alte două. Rezultatul este corect, dar numărul de apeluri redevine de ordinul lui n, deci câștigul se pierde.",
+     "Păstrăm rezultatul într-o variabilă și folosim p * p."
+    ],
+    "warning": "Rezultat corect, program ineficient: 2047 de apeluri în loc de 11.",
+    "code": "# PROGRAM INEFICIENT\napeluri = 0\n\ndef putere(a, n):\n    global apeluri\n    apeluri += 1\n    if n == 0:\n        return 1\n    r = putere(a, n // 2) * putere(a, n // 2)    # GREȘIT: două apeluri identice\n    return r if n % 2 == 0 else r * a\n\nprint(putere(2, 1000) == 2 ** 1000, apeluri)",
+    "output": "True 2047"
+   },
+   {
+    "title": "Șirul lui Fibonacci",
+    "paragraphs": [
+     "Definim F(0) = 0, F(1) = 1 și F(n) = F(n - 1) + F(n - 2). Funcția recursivă copiază definiția și are nevoie de două cazuri de bază.",
+     "Problema este că aceleași valori sunt calculate de multe ori. În figura 1, pentru F(5), F(2) este calculat de trei ori.",
+     "Numărul de apeluri pentru F(n) este 2 · F(n + 1) - 1. Pentru F(25) înseamnă aproape un sfert de milion."
+    ],
+    "figure": {
+     "src": "/images/lectii/fibonacci-arbore.svg",
+     "alt": "Arborele apelurilor pentru F(5), cu 15 noduri. F(3) apare de două ori, F(2) de trei ori.",
+     "caption": "Figura 1. Aceleași valori sunt recalculate. F(2), cu portocaliu, apare de trei ori.",
+     "width": 720,
+     "height": 420
+    },
+    "code": "apeluri = 0\n\ndef fib(n):\n    global apeluri\n    apeluri += 1\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(n) for n in range(10)])\nfor n in 5, 10, 25:\n    apeluri = 0\n    print(n, fib(n), \"apeluri:\", apeluri)",
+    "output": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n5 5 apeluri: 15\n10 55 apeluri: 177\n25 75025 apeluri: 242785"
+   },
+   {
+    "title": "Fibonacci cu valori memorate",
+    "paragraphs": [
+     "Păstrăm rezultatele într-un dicționar. Înainte de calcul verificăm dacă valoarea există deja. Fiecare F(k) este calculat o singură dată, deci numărul de apeluri crește proporțional cu n.",
+     "Tehnica se numește memoizare. Pentru F(100), varianta simplă nu s-ar termina în timpul vieții noastre."
+    ],
+    "code": "memo = {0: 0, 1: 1}\napeluri = 0\n\ndef fib(n):\n    global apeluri\n    apeluri += 1\n    if n not in memo:\n        memo[n] = fib(n - 1) + fib(n - 2)\n    return memo[n]\n\nprint(fib(100), \"apeluri:\", apeluri)",
+    "output": "354224848179261915075 apeluri: 199"
+   },
+   {
+    "title": "Combinări",
+    "paragraphs": [
+     "C(n, k) este numărul de moduri în care alegem k obiecte din n, fără să conteze ordinea. Privim ultimul obiect: dacă îl alegem, mai avem de ales k - 1 din celelalte n - 1. Dacă nu, alegem k din n - 1.",
+     "Rezultă C(n, k) = C(n - 1, k - 1) + C(n - 1, k). Cazuri de bază: C(n, 0) = 1 și C(n, n) = 1. Dacă k > n, rezultatul este 0.",
+     "Valorile sunt cele din triunghiul lui Pascal. Pentru numere mari folosim memorarea, ca la Fibonacci."
+    ],
+    "code": "def comb(n, k):\n    if k > n:\n        return 0\n    if k == 0 or k == n:\n        return 1\n    return comb(n - 1, k - 1) + comb(n - 1, k)\n\nprint(comb(5, 2), comb(6, 3), comb(4, 0), comb(3, 5))\nprint([comb(4, k) for k in range(5)])",
+    "output": "10 20 1 0\n[1, 4, 6, 4, 1]"
+   },
+   {
+    "title": "O problemă rezolvată: scrierea în altă bază",
+    "paragraphs": [
+     "Pentru baza 2, ultima cifră este n % 2, iar celelalte sunt cifrele lui n // 2. Recursivitatea rezolvă ordinea: întâi scrierea restului, apoi ultima cifră.",
+     "Funcția returnează un șir și funcționează pentru baze între 2 și 16. Cifrele peste 9 sunt luate din șirul C."
+    ],
+    "code": "C = \"0123456789ABCDEF\"\n\ndef in_baza(n, b):\n    if n < b:\n        return C[n]\n    return in_baza(n // b, b) + C[n % b]\n\nprint(in_baza(10, 2), in_baza(255, 16), in_baza(0, 2))\nprint(int(in_baza(2026, 2), 2))",
+    "output": "1010 FF 0\n2026"
+   },
+   {
+    "title": "Exemplu rezolvat: ce returnează funcția?",
+    "paragraphs": [
+     "Funcția înmulțește cifrele nenule. f(3052) = 2 · f(305) = 2 · 5 · f(30). Pentru 30, ultima cifră este 0, deci se returnează f(3) = 3 · f(0) = 3.",
+     "Rezultatul este 2 · 5 · 3 = 30."
+    ],
+    "code": "def f(n):\n    if n == 0:\n        return 1\n    c = n % 10\n    if c == 0:\n        return f(n // 10)\n    return c * f(n // 10)\n\nprint(f(3052))",
+    "output": "30"
+   }
+  ],
+  "pitfalls": [
+   "Numeri 0 cifre pentru n = 0.",
+   "Folosești n / 10 în loc de n // 10. Numărul nu mai ajunge la 0 decât după foarte multe apeluri.",
+   "Scrii același apel recursiv de două ori.",
+   "Pui un singur caz de bază la Fibonacci.",
+   "Folosești funcțiile pentru numere negative fără să le tratezi separat.",
+   "Uiți că zerourile de la sfârșit se pierd la oglindit."
+  ],
+  "exercises": [
+   {
+    "q": "Ce returnează suma_cifre(909)?",
+    "a": "18"
+   },
+   {
+    "q": "Câte apeluri face cmmdc(10, 5), inclusiv cel inițial?",
+    "a": "2: cmmdc(10, 5) și cmmdc(5, 0)."
+   },
+   {
+    "q": "Scrie recursiv o funcție care numără aparițiile cifrei c în numărul n.",
+    "a": "def aparitii(n, c):\n    ultima = 1 if n % 10 == c else 0\n    if n < 10:\n        return ultima\n    return ultima + aparitii(n // 10, c)"
+   },
+   {
+    "q": "Câte apeluri face fib(6) în varianta simplă?",
+    "a": "25, deoarece 2 · F(7) - 1 = 2 · 13 - 1."
+   },
+   {
+    "q": "Scrie recursiv o funcție care verifică dacă toate cifrele lui n sunt egale.",
+    "a": "def egale(n):\n    if n < 10:\n        return True\n    return n % 10 == n // 10 % 10 and egale(n // 10)"
+   },
+   {
+    "q": "Folosind relația de recurență, calculează C(5, 3) din C(4, 2) și C(4, 3).",
+    "a": "6 + 4 = 10"
+   }
+  ],
+  "faq": [
+   {
+    "q": "De ce este memoizarea atât de eficientă?",
+    "a": "Fiecare valoare se calculează o singură dată. Apelurile următoare o găsesc direct în dicționar."
+   },
+   {
+    "q": "Există ceva gata făcut?",
+    "a": "Da, decoratorul functools.cache memorează singur rezultatele unei funcții. Pentru combinări există math.comb."
+   },
+   {
+    "q": "Ce este un acumulator?",
+    "a": "Un parametru care poartă rezultatul parțial spre apelurile următoare, ca r la oglindit."
+   },
+   {
+    "q": "Trebuie să știu formula numărului de apeluri?",
+    "a": "Nu pe de rost. Trebuie să recunoști că două apeluri recursive pentru probleme aproape la fel de mari duc la foarte mulți pași."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/recursivitate/recursiv-sau-iterativ",
+    "label": "Recursiv sau iterativ?"
+   },
+   {
+    "to": "/simulatoare/recursivitate-suma-cifrelor",
+    "label": "Simulator: suma cifrelor"
+   },
+   {
+    "to": "/invata/prelucrari-numerice/cmmdc-cmmmc-algoritmul-lui-euclid",
+    "label": "Algoritmul lui Euclid"
+   }
+  ]
+ },
+ {
+  "slug": "recursiv-sau-iterativ",
+  "chapterSlug": "recursivitate",
+  "title": "Recursiv sau iterativ? Comparație, liste și șiruri prelucrate recursiv în Python",
+  "description": "Cum transformi o funcție recursivă într-o buclă și invers, cum prelucrezi recursiv liste și șiruri și ce variantă alegi, cu costuri comparate.",
+  "intro": [
+   "Aceeași problemă se poate rezolva cu o buclă sau cu apeluri recursive. Niciuna nu este mereu mai bună. Diferă memoria folosită, claritatea și, uneori, numărul de pași.",
+   "Învățăm să trecem dintr-o formă în alta și să prelucrăm recursiv liste și șiruri fără copii inutile."
+  ],
+  "sections": [
+   {
+    "title": "Aceeași problemă, două forme",
+    "paragraphs": [
+     "Varianta iterativă pornește de la valoarea cazului de bază și aplică pasul de mai multe ori. Varianta recursivă pornește de la problema mare și coboară.",
+     "Ambele fac n înmulțiri. Varianta recursivă folosește în plus n + 1 cadre în stivă, deci memorie O(n), față de O(1) la buclă. Figura 1 rezumă diferențele."
+    ],
+    "figure": {
+     "src": "/images/lectii/recursiv-iterativ.svg",
+     "alt": "Tabel: bucla folosește memorie constantă și nu are limită de adâncime; recursivitatea folosește stiva, are limita 1000, dar este mai clară pentru probleme cu ramificații.",
+     "caption": "Figura 1. Criteriile de alegere.",
+     "width": 720,
+     "height": 380
+    },
+    "code": "def fact_iterativ(n):\n    p = 1\n    for i in range(2, n + 1):\n        p *= i\n    return p\n\ndef fact_recursiv(n):\n    return 1 if n == 0 else n * fact_recursiv(n - 1)\n\nprint(all(fact_iterativ(n) == fact_recursiv(n) for n in range(50)))\nprint(len(str(fact_iterativ(1000))), \"cifre\")",
+    "output": "True\n2568 cifre"
+   },
+   {
+    "title": "De la recursiv la iterativ",
+    "paragraphs": [
+     "Dacă apelul recursiv este ultima operație și rezultatul lui se returnează direct, transformarea este simplă. Parametrii devin variabile, condiția de oprire devine condiția lui while, iar noile valori ale parametrilor devin atribuiri.",
+     "La cmmdc, apelul cmmdc(b, a % b) devine a, b = b, a % b. Atribuirea simultană este importantă, deoarece ambele valori noi se calculează din cele vechi."
+    ],
+    "code": "def cmmdc_r(a, b):\n    if b == 0:\n        return a\n    return cmmdc_r(b, a % b)\n\ndef cmmdc_i(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nprint(cmmdc_r(84, 36), cmmdc_i(84, 36))",
+    "output": "12 12"
+   },
+   {
+    "title": "Liste: primul element și restul",
+    "paragraphs": [
+     "O listă este fie vidă, fie formată din primul element și restul listei. Suma este L[0] + suma(L[1:]), cu suma listei vide egală cu 0.",
+     "Formularea este elegantă, dar L[1:] copiază lista la fiecare apel. Pentru n elemente se copiază în total (n - 1) + (n - 2) + ... + 0 elemente, deci algoritmul devine O(n²)."
+    ],
+    "code": "def suma(L):\n    if not L:\n        return 0\n    return L[0] + suma(L[1:])\n\ndef maxim(L):\n    if len(L) == 1:\n        return L[0]\n    m = maxim(L[1:])\n    return L[0] if L[0] > m else m\n\nprint(suma([4, 17, 2, 9]), maxim([4, 17, 2, 9]))",
+    "output": "32 17"
+   },
+   {
+    "title": "Liste: cu indice, fără copii",
+    "paragraphs": [
+     "Transmitem lista întreagă și un indice care arată de unde începe porțiunea neprelucrată. La fiecare apel indicele crește cu 1. Nu se copiază nimic, deoarece toate apelurile folosesc aceeași listă.",
+     "Valoarea implicită i=0 permite apelul simplu suma(L)."
+    ],
+    "code": "def suma(L, i=0):\n    if i == len(L):\n        return 0\n    return L[i] + suma(L, i + 1)\n\ndef cauta(L, x, i=0):\n    if i == len(L):\n        return -1\n    if L[i] == x:\n        return i\n    return cauta(L, x, i + 1)\n\nL = [4, 17, 2, 9]\nprint(suma(L), cauta(L, 2), cauta(L, 5))",
+    "output": "32 2 -1"
+   },
+   {
+    "title": "Greșeala de evitat: lista ca valoare implicită",
+    "paragraphs": [
+     "Valoarea implicită a unui parametru este creată o singură dată, la definirea funcției. Dacă este o listă și o modificăm, modificările rămân pentru apelurile următoare.",
+     "Folosim None ca valoare implicită și creăm lista în interiorul funcției. O altă soluție este să returnăm liste noi."
+    ],
+    "warning": "Rezultat greșit la al doilea apel. Scrie R=None, apoi if R is None: R = [].",
+    "code": "# PROGRAM GREȘIT\ndef cifre(n, R=[]):    # GREȘIT: aceeași listă la fiecare apel\n    if n >= 10:\n        cifre(n // 10, R)\n    R.append(n % 10)\n    return R\n\nprint(cifre(25))\nprint(cifre(73))",
+    "output": "[2, 5]\n[2, 5, 7, 3]"
+   },
+   {
+    "title": "Șiruri: palindrom",
+    "paragraphs": [
+     "Un șir cu cel mult un caracter este palindrom. Altfel, primul și ultimul caracter trebuie să fie egale, iar interiorul să fie palindrom.",
+     "Varianta cu doi indici, st și dr, nu creează șiruri noi. Operatorul and oprește evaluarea la prima diferență, deci restul nu mai este verificat."
+    ],
+    "code": "def pal(s):\n    if len(s) <= 1:\n        return True\n    return s[0] == s[-1] and pal(s[1:-1])\n\ndef pal2(s, st, dr):\n    if st >= dr:\n        return True\n    return s[st] == s[dr] and pal2(s, st + 1, dr - 1)\n\nfor s in \"radar\", \"capac\", \"casa\", \"\":\n    print([s], pal(s), pal2(s, 0, len(s) - 1))",
+    "output": "['radar'] True True\n['capac'] True True\n['casa'] False False\n[''] True True"
+   },
+   {
+    "title": "Șiruri: transformări",
+    "paragraphs": [
+     "Pentru inversare, ultimul caracter trece în față: invers(s) = s[-1] + invers(s[:-1]). Pentru eliminarea unui caracter, decidem dacă primul caracter se păstrează și continuăm cu restul.",
+     "Fiecare apel construiește un șir nou, deci pentru texte lungi preferăm metodele clasei str."
+    ],
+    "code": "def invers(s):\n    if s == \"\":\n        return \"\"\n    return s[-1] + invers(s[:-1])\n\ndef elimina(s, c):\n    if s == \"\":\n        return \"\"\n    rest = elimina(s[1:], c)\n    return rest if s[0] == c else s[0] + rest\n\nprint(invers(\"PyRo\"), elimina(\"banana\", \"a\"))",
+    "output": "oRyP bnn"
+   },
+   {
+    "title": "Unde recursivitatea câștigă: liste imbricate",
+    "paragraphs": [
+     "O listă poate conține numere și alte liste, pe oricâte niveluri. Cu bucle ar trebui să știm dinainte câte niveluri sunt.",
+     "Recursiv, regula este scurtă: dacă elementul este listă, îi calculăm suma cu aceeași funcție. Altfel îl adunăm. Funcția isinstance verifică tipul."
+    ],
+    "code": "def suma(L):\n    s = 0\n    for x in L:\n        if isinstance(x, list):\n            s += suma(x)\n        else:\n            s += x\n    return s\n\ndef adancime(L):\n    return 1 + max([adancime(x) for x in L if isinstance(x, list)], default=0)\n\nA = [1, [2, 3], [4, [5, [6]]], 7]\nprint(suma(A), adancime(A), adancime([]))",
+    "output": "28 4 1"
+   },
+   {
+    "title": "De la recursiv la o stivă proprie",
+    "paragraphs": [
+     "Dacă recursivitatea este potrivită ca idee, dar adâncimea ar fi prea mare, păstrăm noi o stivă: o listă cu problemele nerezolvate.",
+     "Cât timp stiva nu este goală, scoatem o problemă și adăugăm subproblemele ei. Ordinea prelucrării poate fi alta, dar suma nu depinde de ordine."
+    ],
+    "code": "def suma(L):\n    stiva = [L]\n    s = 0\n    while stiva:\n        x = stiva.pop()\n        if isinstance(x, list):\n            stiva.extend(x)\n        else:\n            s += x\n    return s\n\nA = 1\nfor _ in range(5000):\n    A = [A, 1]\nprint(suma(A))",
+    "output": "5001"
+   },
+   {
+    "title": "Cum alegi",
+    "paragraphs": [
+     "Alege bucla pentru prelucrări liniare: sume, numărări, căutări, factorial. Este la fel de clară și nu are limită de adâncime.",
+     "Alege recursivitatea când problema se ramifică sau are niveluri: liste imbricate, generarea tuturor variantelor, Divide et Impera, umplerea unei zone.",
+     "Dacă funcția recursivă recalculează aceleași valori, adaugă memorarea rezultatelor sau scrie varianta iterativă. Pentru Fibonacci, bucla de mai jos face numai n pași."
+    ],
+    "code": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nprint([fib(n) for n in range(10)])\nprint(len(str(fib(10000))), \"cifre\")",
+    "output": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n2090 cifre"
+   },
+   {
+    "title": "Exemplu rezolvat: rescrierea cu while",
+    "paragraphs": [
+     "Funcția f(n, r) returnează r dacă n este 0, altfel f(n // 10, r + n % 10). Apelul recursiv este ultima operație, deci se transformă direct.",
+     "Parametrii devin variabile, iar funcția calculează suma cifrelor. Pentru 5083, ambele dau 16."
+    ],
+    "code": "def f(n, r=0):\n    if n == 0:\n        return r\n    return f(n // 10, r + n % 10)\n\ndef g(n):\n    r = 0\n    while n != 0:\n        n, r = n // 10, r + n % 10\n    return r\n\nprint(f(5083), g(5083))",
+    "output": "16 16"
+   }
+  ],
+  "pitfalls": [
+   "Crezi că varianta recursivă este mereu mai lentă sau mereu mai bună.",
+   "Copiezi lista la fiecare apel, deși un indice ar fi suficient.",
+   "Folosești o listă ca valoare implicită.",
+   "Transformi parametrii pe rând, a = b, apoi b = a % b, și pierzi valoarea veche.",
+   "Uiți cazul listei vide.",
+   "Folosești recursivitate liniară pentru liste cu mii de elemente."
+  ],
+  "exercises": [
+   {
+    "q": "Scrie recursiv numărul elementelor pare dintr-o listă, cu indice.",
+    "a": "def pare(L, i=0):\n    if i == len(L):\n        return 0\n    return (1 if L[i] % 2 == 0 else 0) + pare(L, i + 1)"
+   },
+   {
+    "q": "Scrie recursiv o funcție care verifică dacă o listă este ordonată crescător.",
+    "a": "def ordonata(L, i=0):\n    if i >= len(L) - 1:\n        return True\n    return L[i] <= L[i + 1] and ordonata(L, i + 1)"
+   },
+   {
+    "q": "Rescrie cu while funcția: def h(n): return n if n < 10 else h(n // 10).",
+    "a": "def h(n):\n    while n >= 10:\n        n //= 10\n    return n"
+   },
+   {
+    "q": "Câte cadre ocupă suma(L, 0) pentru o listă cu 8 elemente?",
+    "a": "9, câte unul pentru i de la 0 la 8."
+   },
+   {
+    "q": "Scrie recursiv o funcție care aplatizează o listă imbricată.",
+    "a": "def aplatizeaza(L):\n    R = []\n    for x in L:\n        if isinstance(x, list):\n            R += aplatizeaza(x)\n        else:\n            R.append(x)\n    return R"
+   },
+   {
+    "q": "De ce nu apare RecursionError la suma cu stivă proprie, pentru 5000 de niveluri?",
+    "a": "Funcția se apelează o singură dată. Subproblemele sunt păstrate într-o listă obișnuită, care poate crește mult."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Orice funcție recursivă se poate scrie iterativ?",
+    "a": "Da, la nevoie cu o stivă proprie. Uneori codul devine însă mult mai greu de citit."
+   },
+   {
+    "q": "Python optimizează apelul recursiv de la final?",
+    "a": "Nu. Unele limbaje îl transformă automat într-o buclă, dar Python păstrează toate cadrele."
+   },
+   {
+    "q": "La test pot alege varianta?",
+    "a": "Numai dacă enunțul nu precizează. „Subprogram recursiv” înseamnă că trebuie să se apeleze pe el însuși."
+   },
+   {
+    "q": "Este apelul de funcție costisitor?",
+    "a": "Da, mai mult decât un pas de buclă. Diferența contează când sunt milioane de apeluri."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/recursivitate/probleme-rezolvate-recursivitate",
+    "label": "Probleme rezolvate recursiv"
+   },
+   {
+    "to": "/simulatoare/programare-dinamica-fibonacci",
+    "label": "Simulator: Fibonacci cu memorare"
+   },
+   {
+    "to": "/invata/matrice/structuri-imbricate",
+    "label": "Structuri imbricate"
    }
   ]
  },
  {
   "slug": "probleme-rezolvate-recursivitate",
   "chapterSlug": "recursivitate",
-  "title": "Probleme rezolvate recursiv: cifre, cmmdc, putere rapidă și șiruri",
-  "description": "Funcții recursive clasice de bacalaureat: suma și inversul cifrelor, algoritmul lui Euclid, puterea rapidă, palindromul.",
+  "title": "Probleme rezolvate cu recursivitate în Python: generări, numărări și umplerea unei zone",
+  "description": "Zece probleme rezolvate recursiv: șiruri binare, submulțimi, descompuneri, scări, umplerea unei zone din matrice și decodificarea unui text.",
   "intro": [
-   "Exemplele de mai jos arată tiparele recursive care apar cel mai des: prelucrarea cifrelor, reducerea problemei la una mai mică și împărțirea în jumătăți."
+   "Problemele sunt ordonate de la simplu la complex. La primele avem un singur apel recursiv, la celelalte fiecare apel deschide mai multe variante.",
+   "La fiecare scriem întâi cazul de bază și relația, apoi programul. Încearcă să le găsești singur înainte de a citi mai departe."
   ],
   "sections": [
    {
-    "title": "1. Cifrele unui număr",
+    "title": "Problema 1: separarea miilor",
     "paragraphs": [
-     "Ultima cifră este n % 10, restul numărului n // 10."
+     "Se afișează un număr natural cu câte un punct între grupele de trei cifre: 1234567 devine 1.234.567.",
+     "Dacă n < 1000, rezultatul este chiar numărul. Altfel, rezolvăm problema pentru n // 1000 și adăugăm ultimele trei cifre, completate cu zerouri la stânga."
     ],
-    "code": "def suma(n):\n    return 0 if n == 0 else n % 10 + suma(n // 10)\ndef nr_pare(n):\n    if n == 0:\n        return 0\n    return (n % 10 % 2 == 0) + nr_pare(n // 10)\nprint(suma(2025), nr_pare(2468135))",
-    "output": "9 4"
+    "code": "def mii(n):\n    if n < 1000:\n        return str(n)\n    return mii(n // 1000) + \".\" + f\"{n % 1000:03d}\"\n\nprint(mii(1234567), mii(1002003), mii(45))",
+    "output": "1.234.567 1.002.003 45"
    },
    {
-    "title": "2. Euclid recursiv",
+    "title": "Problema 2: șirul Collatz",
     "paragraphs": [
-     "cmmdc(a, b) = cmmdc(b, a % b), iar cmmdc(a, 0) = a."
+     "Pornind de la un număr natural nenul: dacă este par, îl împărțim la 2. Dacă este impar, îl înlocuim cu 3n + 1. Câți pași sunt până la 1?",
+     "Relația este pasi(n) = 1 + pasi(următorul), cu pasi(1) = 0. Nimeni nu a demonstrat că se ajunge la 1 pentru orice n, dar s-a verificat pentru numere foarte mari."
     ],
-    "code": "def cmmdc(a, b):\n    return a if b == 0 else cmmdc(b, a % b)\nprint(cmmdc(84, 36))",
-    "output": "12"
+    "code": "def pasi(n):\n    if n == 1:\n        return 0\n    return 1 + pasi(n // 2 if n % 2 == 0 else 3 * n + 1)\n\nprint(pasi(6), pasi(7), pasi(27))",
+    "output": "8 16 111"
    },
    {
-    "title": "3. Puterea rapidă",
+    "title": "Problema 3: urcarea scărilor",
     "paragraphs": [
-     "a^n = (a^(n/2))² pentru n par; numărul de apeluri este doar log₂ n."
+     "O scară are n trepte. Putem urca o treaptă sau două la un pas. În câte moduri ajungem sus?",
+     "Ultimul pas a fost de o treaptă, deci venim de la n - 1, sau de două, deci venim de la n - 2. Așadar m(n) = m(n - 1) + m(n - 2), cu m(0) = 1 și m(1) = 1.",
+     "Valorile sunt cele din șirul Fibonacci, deplasate. Memorăm rezultatele într-un dicționar."
     ],
-    "code": "def putere(a, n):\n    if n == 0:\n        return 1\n    p = putere(a, n // 2)\n    return p * p if n % 2 == 0 else p * p * a\nprint(putere(2, 10), putere(3, 5))",
-    "output": "1024 243"
+    "code": "memo = {0: 1, 1: 1}\n\ndef moduri(n):\n    if n not in memo:\n        memo[n] = moduri(n - 1) + moduri(n - 2)\n    return memo[n]\n\nprint([moduri(n) for n in range(8)])\nprint(moduri(50))",
+    "output": "[1, 1, 2, 3, 5, 8, 13, 21]\n20365011074"
    },
    {
-    "title": "4. Palindrom recursiv",
+    "title": "Problema 4: toate șirurile binare",
     "paragraphs": [
-     "Comparăm capetele și apelăm pentru interior."
+     "Se afișează toate șirurile de lungime n formate din 0 și 1. Construim șirul de la stânga la dreapta: la fiecare apel adăugăm 0 sau 1 și continuăm până la lungimea n.",
+     "Apelurile formează un arbore, ca în figura 1. Sunt 2ⁿ șiruri, iar ele apar în ordine lexicografică, deoarece încercăm întâi 0."
     ],
-    "code": "def pal(s):\n    if len(s) <= 1:\n        return True\n    return s[0] == s[-1] and pal(s[1:-1])\nprint(pal(\"radar\"), pal(\"rac\"))",
-    "output": "True False"
+    "figure": {
+     "src": "/images/lectii/siruri-binare-arbore.svg",
+     "alt": "Arborele construirii șirurilor binare de lungime 2: din șirul vid se ramifică 0 și 1, apoi 00, 01, 10, 11.",
+     "caption": "Figura 1. Fiecare apel deschide două ramuri. Frunzele sunt soluțiile.",
+     "width": 720,
+     "height": 330
+    },
+    "code": "def binare(n, s=\"\"):\n    if len(s) == n:\n        print(s, end=\" \")\n        return\n    binare(n, s + \"0\")\n    binare(n, s + \"1\")\n\nbinare(3)",
+    "output": "000 001 010 011 100 101 110 111"
+   },
+   {
+    "title": "Greșeala de evitat: lista comună tuturor ramurilor",
+    "paragraphs": [
+     "Dacă folosim o listă în loc de șir și adăugăm în ea la fiecare apel, modificările făcute pe o ramură rămân vizibile pe celelalte.",
+     "După fiecare apel trebuie să eliminăm elementul adăugat, cu pop. La șiruri problema nu apare, deoarece s + \"0\" creează un șir nou."
+    ],
+    "warning": "Rezultat greșit: ar trebui 00, 01, 10, 11. Adaugă L.pop() după binare(n, L).",
+    "code": "# PROGRAM GREȘIT\ndef binare(n, L):\n    if len(L) >= n:\n        print(L[:n], len(L))\n        return\n    for c in 0, 1:\n        L.append(c)    # GREȘIT: lipsește L.pop() după apel\n        binare(n, L)\n\nbinare(2, [])",
+    "output": "[0, 0] 2\n[0, 0] 3\n[0, 0] 4"
+   },
+   {
+    "title": "Problema 5: submulțimile unei liste",
+    "paragraphs": [
+     "Pentru primul element avem două variante: îl includem sau nu. Submulțimile listei sunt submulțimile restului, plus aceleași submulțimi cu primul element adăugat.",
+     "Lista vidă are o singură submulțime, cea vidă. O listă cu n elemente distincte are 2ⁿ submulțimi."
+    ],
+    "code": "def submultimi(L):\n    if not L:\n        return [[]]\n    fara = submultimi(L[1:])\n    return fara + [[L[0]] + x for x in fara]\n\nR = submultimi([1, 2, 3])\nprint(len(R))\nprint(sorted(R))",
+    "output": "8\n[[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]"
+   },
+   {
+    "title": "Problema 6: se poate obține suma?",
+    "paragraphs": [
+     "Avem greutăți date și vrem să aflăm dacă o parte dintre ele au suma exact s. Fiecare greutate se folosește cel mult o dată.",
+     "Pentru greutatea i încercăm ambele variante: o folosim, deci rămâne suma s - L[i], sau nu. Dacă s ajunge la 0, am reușit. Dacă s-au terminat greutățile sau suma a devenit negativă, ramura nu duce la soluție.",
+     "Condițiile presupun greutăți pozitive."
+    ],
+    "code": "def se_poate(L, s, i=0):\n    if s == 0:\n        return True\n    if s < 0 or i == len(L):\n        return False\n    return se_poate(L, s - L[i], i + 1) or se_poate(L, s, i + 1)\n\nL = [7, 3, 12, 5]\nprint(se_poate(L, 15), se_poate(L, 11), se_poate(L, 27))",
+    "output": "True False True"
+   },
+   {
+    "title": "Problema 7: descompunerea unui număr în termeni",
+    "paragraphs": [
+     "În câte moduri se scrie n ca sumă de numere naturale nenule, dacă ordinea nu contează? Pentru 4 sunt 5: 4, 3 + 1, 2 + 2, 2 + 1 + 1, 1 + 1 + 1 + 1.",
+     "Adăugăm un parametru: cel mai mare termen permis, m. Fie folosim un termen egal cu m și rămâne n - m, fie nu îl folosim și trecem la m - 1. Astfel termenii apar numai în ordine descrescătoare, deci nicio scriere nu se repetă."
+    ],
+    "code": "def p(n, m):\n    if n == 0:\n        return 1\n    if n < 0 or m == 0:\n        return 0\n    return p(n - m, m) + p(n, m - 1)\n\nprint([p(n, n) for n in range(1, 9)])",
+    "output": "[1, 2, 3, 5, 7, 11, 15, 22]"
+   },
+   {
+    "title": "Problema 8: umplerea unei zone",
+    "paragraphs": [
+     "Matricea conține 0 pentru apă și 1 pentru uscat. Colorăm cu 2 toată zona de apă care conține poziția dată. Așa funcționează găleata dintr-un program de desen.",
+     "Dacă poziția iese din matrice sau nu conține 0, nu facem nimic. Altfel o colorăm și apelăm funcția pentru cei patru vecini.",
+     "Colorarea se face înaintea apelurilor. Altfel două celule vecine s-ar apela una pe alta la nesfârșit."
+    ],
+    "code": "def umple(a, i, j):\n    if not (0 <= i < len(a) and 0 <= j < len(a[0])) or a[i][j] != 0:\n        return\n    a[i][j] = 2\n    umple(a, i - 1, j)\n    umple(a, i, j + 1)\n    umple(a, i + 1, j)\n    umple(a, i, j - 1)\n\na = [[0, 0, 1, 0],\n     [1, 0, 1, 0],\n     [0, 1, 0, 0]]\numple(a, 0, 0)\nfor linie in a:\n    print(*linie)",
+    "output": "2 2 1 0\n1 2 1 0\n0 1 0 0"
+   },
+   {
+    "title": "Problema 9: numărul zonelor",
+    "paragraphs": [
+     "Câte zone separate de apă are matricea? Parcurgem toate celulele. Când găsim una cu 0, am descoperit o zonă nouă: o numărăm și o umplem, ca să nu fie numărată din nou.",
+     "Funcția de umplere poate returna și aria zonei: 1 pentru celula curentă plus ariile returnate de vecini."
+    ],
+    "code": "def arie(a, i, j):\n    if not (0 <= i < len(a) and 0 <= j < len(a[0])) or a[i][j] != 0:\n        return 0\n    a[i][j] = 2\n    return 1 + sum(arie(a, i + x, j + y) for x, y in ((-1, 0), (0, 1), (1, 0), (0, -1)))\n\na = [[0, 0, 1, 0], [1, 0, 1, 0], [0, 1, 0, 0]]\narii = []\nfor i in range(3):\n    for j in range(4):\n        if a[i][j] == 0:\n            arii.append(arie(a, i, j))\nprint(len(arii), arii)",
+    "output": "3 [3, 4, 1]"
+   },
+   {
+    "title": "Problema 10: decodificarea unui text",
+    "paragraphs": [
+     "Textul 3[ab]c înseamnă ababab urmat de c. Grupele pot fi imbricate: 2[a2[b]] înseamnă abbabb. Refacem textul.",
+     "Funcția pornește de la poziția i și returnează textul decodificat și poziția la care s-a oprit. La „[” se apelează pe ea însăși, iar la „]” se întoarce la apelul anterior. Numărul de dinaintea parantezei poate avea mai multe cifre."
+    ],
+    "code": "def decodifica(s, i=0):\n    r = \"\"\n    nr = 0\n    while i < len(s) and s[i] != \"]\":\n        if \"0\" <= s[i] <= \"9\":\n            nr = nr * 10 + int(s[i])\n        elif s[i] == \"[\":\n            interior, i = decodifica(s, i + 1)\n            r += nr * interior\n            nr = 0\n        else:\n            r += s[i]\n        i += 1\n    return r, i\n\nfor s in \"3[ab]c\", \"2[a2[b]]\", \"x10[y]\":\n    print(decodifica(s)[0])",
+    "output": "abababc\nabbabb\nxyyyyyyyyyy"
+   },
+   {
+    "title": "Exemplu rezolvat: ce afișează programul?",
+    "paragraphs": [
+     "f(2, \"\") apelează f(1, \"a\") și f(0, \"b\"). f(1, \"a\") apelează f(0, \"aa\"), care afișează aa, și f(-1, \"ab\"), care nu afișează nimic. f(0, \"b\") afișează b.",
+     "Programul scrie toate șirurile în care a valorează 1, b valorează 2, iar suma este 2."
+    ],
+    "code": "def f(n, s):\n    if n < 0:\n        return\n    if n == 0:\n        print(s, end=\" \")\n        return\n    f(n - 1, s + \"a\")\n    f(n - 2, s + \"b\")\n\nf(2, \"\")",
+    "output": "aa b"
    }
   ],
   "pitfalls": [
-   "Fibonacci recursiv simplu este exponențial; folosește iterație sau memoizare.",
-   "Nu calcula de două ori putere(a, n//2) — păstrează rezultatul în p."
+   "Uiți să anulezi modificarea făcută în listă după apel.",
+   "Colorezi celula după apelurile pentru vecini.",
+   "Verifici limitele după ce ai accesat matricea.",
+   "Numeri aceeași soluție de mai multe ori, pentru că ordinea nu este fixată.",
+   "Generezi toate variantele pentru n mare: 2³⁰ înseamnă peste un miliard.",
+   "Uiți cazul în care nu mai sunt elemente, dar suma nu este 0."
   ],
   "exercises": [
    {
-    "q": "Ce întoarce suma(909)?",
-    "a": "18."
+    "q": "Câte șiruri de lungime 5 se pot forma cu literele a, b, c?",
+    "a": "3⁵ = 243"
    },
    {
-    "q": "Câte apeluri face cmmdc(10, 5)?",
-    "a": "2."
+    "q": "Modifică problema 4 astfel încât să afișeze numai șirurile fără două cifre 1 alăturate.",
+    "a": "def binare(n, s=\"\"):\n    if len(s) == n:\n        print(s, end=\" \")\n        return\n    binare(n, s + \"0\")\n    if not s.endswith(\"1\"):\n        binare(n, s + \"1\")"
    },
    {
-    "q": "Ce întoarce putere(5, 0)?",
-    "a": "1."
+    "q": "Scrie o funcție care returnează toate permutările literelor unui șir cu litere distincte.",
+    "a": "def perm(s):\n    if len(s) <= 1:\n        return [s]\n    return [c + p for i, c in enumerate(s) for p in perm(s[:i] + s[i + 1:])]"
    },
    {
-    "q": "Scrie recursiv inversul unui șir.",
-    "a": "return s if len(s) <= 1 else inv(s[1:]) + s[0]."
+    "q": "În câte moduri se urcă 4 trepte, cu pași de 1, 2 sau 3?",
+    "a": "7: m(4) = m(3) + m(2) + m(1) = 4 + 2 + 1."
    },
    {
-    "q": "Ce afișează nr_pare(0)?",
-    "a": "0."
+    "q": "Scrie recursiv o funcție care numără câte submulțimi ale listei L au suma s.",
+    "a": "def nr(L, s, i=0):\n    if i == len(L):\n        return 1 if s == 0 else 0\n    return nr(L, s - L[i], i + 1) + nr(L, s, i + 1)"
+   },
+   {
+    "q": "Ce matrice poate produce RecursionError la umplere?",
+    "a": "Una mare, cu o zonă de peste aproximativ 1000 de celule. Atunci folosim o stivă proprie."
    }
   ],
   "faq": [
    {
-    "q": "De ce putere rapidă e mai eficientă?",
-    "a": "Înjumătățește exponentul la fiecare pas, deci face aproximativ log₂(n) înmulțiri în loc de n."
+    "q": "Este generarea tuturor variantelor același lucru cu backtracking?",
+    "a": "Este prima formă a lui. Backtracking adaugă verificări care abandonează din timp ramurile fără soluție."
    },
    {
-    "q": "Cum funcționează cmmdc recursiv?",
-    "a": "cmmdc(a, b) = a dacă b == 0, altfel cmmdc(b, a % b) — algoritmul lui Euclid."
+    "q": "Cum estimez numărul de variante?",
+    "a": "Înmulțești numărul alegerilor de la fiecare pas. Pentru n pași cu două alegeri, 2ⁿ."
    },
    {
-    "q": "Cum inversez recursiv un șir?",
-    "a": "inv(s) = s dacă len(s) <= 1, altfel inv(s[1:]) + s[0]."
+    "q": "Pot opri recursivitatea la prima soluție?",
+    "a": "Da: returnezi True când o găsești și folosești or între ramuri, ca la problema 6."
+   },
+   {
+    "q": "De ce primesc funcțiile parametri în plus?",
+    "a": "Ei descriu subproblema: poziția curentă, suma rămasă, textul construit până atunci."
+   }
+  ],
+  "related": [
+   {
+    "to": "/invata/recursivitate/recursiv-sau-iterativ",
+    "label": "Recursiv sau iterativ?"
+   },
+   {
+    "to": "/invata/matrice/vecinii-unei-celule-in-matrice",
+    "label": "Vecinii unei celule"
+   },
+   {
+    "to": "/simulatoare/backtracking-submultimi",
+    "label": "Simulator: submulțimi"
    }
   ]
  },

@@ -183,6 +183,13 @@ describe("lesson articles", () => {
       "tablouri-bidimensionale-numpy · Greșeala de evitat: secvența nu este o copie",
       "structuri-imbricate · Greșeala de evitat: modificarea unui caracter din listă",
       "structuri-imbricate · Greșeala de evitat: același dicționar adăugat de mai multe ori",
+      "cum-functioneaza-recursivitatea · Greșeala de evitat: lipsa condiției de oprire",
+      "cum-functioneaza-recursivitatea · Greșeala de evitat: cazul de bază ocolit",
+      "cum-functioneaza-recursivitatea · Greșeala de evitat: rezultatul nereturnat",
+      "stiva-de-apeluri · Greșeala de evitat: recursivitate prea adâncă",
+      "recursivitate-prelucrari-numerice · Greșeala de evitat: același apel scris de două ori",
+      "recursiv-sau-iterativ · Greșeala de evitat: lista ca valoare implicită",
+      "probleme-rezolvate-recursivitate · Greșeala de evitat: lista comună tuturor ramurilor",
     ]);
   });
 
