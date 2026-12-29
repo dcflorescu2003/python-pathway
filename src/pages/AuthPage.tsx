@@ -1,4 +1,5 @@
 import { GradeSelection } from '@/components/onboarding/GradeOnboarding';
+import SchoolPicker from '@/components/account/SchoolPicker';
 import { useState, useEffect } from "react";
 import { setRememberMe as persistRememberMe } from "@/lib/rememberMe";
 import { Capacitor } from "@capacitor/core";
@@ -324,7 +325,7 @@ const AccountView = () => {
           </TabsList>
 
           <TabsContent value="profile" className="mt-4">
-            {flagsLoaded && !isTeacher && <div className="mb-5"><GradeSelection compact /></div>}
+            {flagsLoaded && !isTeacher && <div className="mb-5 space-y-4"><GradeSelection compact /><SchoolPicker /></div>}
             <AccountProfileTab
               teacherStatus={teacherStatus}
               isClassMember={isClassMember}

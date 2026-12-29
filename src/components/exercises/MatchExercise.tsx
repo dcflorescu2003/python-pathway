@@ -170,7 +170,7 @@ const MatchExercise = ({ exercise, onAnswer, feedback }: Props) => {
               transition={{ delay: i * 0.08, type: "spring", stiffness: 400, damping: 25 }}
               disabled={submitted}
               onClick={() => handleLeftClick(p.id)}
-              className={`w-full rounded-xl border-2 px-3 py-3 text-sm font-medium transition-all duration-200 text-left relative overflow-hidden ${getLeftStyle(p.id)} ${submitted ? "cursor-default" : "cursor-pointer active:scale-[0.97]"}`}
+              className={`option-3d w-full rounded-xl border-2 px-3 py-3 text-sm font-medium transition-all duration-200 text-left relative overflow-hidden ${getLeftStyle(p.id)} ${submitted ? "cursor-default" : "cursor-pointer active:scale-[0.97]"}`}
             >
               <div className="flex items-center gap-2">
                 {submitted && results.has(p.id) && (
@@ -226,7 +226,7 @@ const MatchExercise = ({ exercise, onAnswer, feedback }: Props) => {
                 transition={{ delay: i * 0.08, type: "spring", stiffness: 400, damping: 25 }}
                 disabled={submitted}
                 onClick={() => handleRightClick(p.id)}
-                className={`w-full rounded-xl border-2 px-3 py-3 text-sm font-medium transition-all duration-200 text-left relative overflow-hidden ${getRightStyle(p.id)} ${submitted ? "cursor-default" : "cursor-pointer active:scale-[0.97]"}`}
+                className={`option-3d w-full rounded-xl border-2 px-3 py-3 text-sm font-medium transition-all duration-200 text-left relative overflow-hidden ${getRightStyle(p.id)} ${submitted ? "cursor-default" : "cursor-pointer active:scale-[0.97]"}`}
               >
                 <div className="flex items-center gap-2">
                   {submitted && matchEntry && results.has(matchEntry[0]) && (

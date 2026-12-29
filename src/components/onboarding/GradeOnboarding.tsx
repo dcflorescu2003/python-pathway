@@ -27,7 +27,7 @@ export function GradeSelection({ onComplete, compact = false }: { onComplete?: (
       onComplete?.();
     } catch { toast.error('Nu am putut salva alegerea. Încearcă din nou.'); }
   };
-  return <section className="w-full max-w-md rounded-2xl border border-border bg-card p-5 space-y-5">
+  return <section className="surface-3d w-full max-w-md rounded-2xl border border-border bg-card p-5 space-y-5">
     <GraduationCap className="h-10 w-10 text-primary" />
     <div><h2 className="text-xl font-bold">{compact ? 'Clasa și parcursul tău' : step === 0 ? 'În ce clasă ești?' : 'De unde vrei să începi?'}</h2>
       <p className="text-sm text-muted-foreground mt-2">Poți schimba alegerea oricând din Cont. Progresul tău se păstrează.</p></div>

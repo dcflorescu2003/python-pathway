@@ -15,6 +15,8 @@ import TrueFalseExercise from "@/components/exercises/TrueFalseExercise";
 import MatchExercise from "@/components/exercises/MatchExercise";
 import CardExercise from "@/components/exercises/CardExercise";
 import ProblemExercise from "@/components/exercises/ProblemExercise";
+import LessonComplete from "@/components/lesson/LessonComplete";
+import { nextLessonInChapter } from "@/lib/nextLesson";
 import LoadingScreen from "@/components/states/LoadingScreen";
 import StreakCelebrationDialog from "@/components/StreakCelebrationDialog";
 import RichContent from "@/components/RichContent";
@@ -192,7 +194,7 @@ const LessonPage = () => {
   if (noLives && !lessonStarted && !isFinished) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-background p-6 safe-top safe-bottom">
-        <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-sm rounded-xl border border-border bg-card p-6 text-center">
+        <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="surface-3d w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center">
           <div className="text-5xl mb-4">💔</div>
           <h2 className="text-xl font-bold text-foreground mb-2">Nu ai inimi</h2>
           <p className="text-sm text-muted-foreground mb-4">
@@ -255,7 +257,7 @@ const LessonPage = () => {
     if (!passed) {
       return (
         <div className="fixed inset-0 flex items-center justify-center bg-background p-6 safe-top safe-bottom">
-          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-sm rounded-xl border border-border bg-card p-6 text-center">
+          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="surface-3d w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center">
             <div className="text-5xl mb-4">📚</div>
             <h2 className="text-xl font-bold text-foreground mb-2">Nu ai promovat lecția</h2>
             <p className="text-sm text-muted-foreground mb-2">
@@ -303,32 +305,26 @@ const LessonPage = () => {
       );
     }
 
+    const next = nextLessonInChapter(
+      chapter, lesson.id, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher, progress.skipUnlockedLessons,
+    );
+
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-background p-6 safe-top safe-bottom">
-        <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-sm rounded-xl border border-border bg-card p-6 text-center">
-          <div className="text-5xl mb-4">🎉</div>
-          <h2 className="text-xl font-bold text-foreground mb-2">Lecție completă!</h2>
-          <p className="text-sm text-muted-foreground mb-4">Ai răspuns corect la {correctCount}/{total} exerciții</p>
-          {awardedXp > 0 ? (
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-primary font-bold mb-2">+{awardedXp} XP</div>
-          ) : (
-            <div className="inline-flex items-center gap-2 rounded-full bg-muted px-4 py-2 text-muted-foreground font-bold mb-2">0 XP</div>
-          )}
-          {awardedXp === 0 && isRedo ? (
-            <p className="text-xs text-muted-foreground mb-6">
-              Ai deja scorul maxim la această lecție ({Math.max(previousBest ?? 0, percent)}%), așa că reluarea nu mai acordă XP. Progresul rămâne salvat.
-            </p>
-          ) : isRedo && awardedXp > 0 ? (
-            <p className="text-xs text-muted-foreground mb-6">Bonus de {awardedXp} XP pentru scor îmbunătățit la reluare.</p>
-          ) : wrongCount > 0 ? (
-            <p className="text-xs text-muted-foreground mb-6">−1 XP pentru fiecare greșeală ({wrongCount} {wrongCount === 1 ? "greșeală" : "greșeli"})</p>
-          ) : (
-            <div className="mb-6" />
-          )}
-          <div className="flex gap-3">
-            <Button variant="outline" className="flex-1 touch-target" onClick={() => navigate(`/chapter/${chapter.id}`)}>Înapoi</Button>
-            <Button className="flex-1 touch-target" onClick={() => navigate(`/chapter/${chapter.id}`)}>Continuă</Button>
-          </div>
+        <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="surface-3d w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center">
+          <LessonComplete
+            percent={percent} correct={correctCount} total={total} xp={awardedXp} totalXp={progress.xp}
+            nextTitle={next?.title ?? null}
+            onNext={() => next && navigate(`/lesson/${next.id}`)}
+            onBack={() => navigate(`/chapter/${chapter.id}`)}
+            note={awardedXp === 0 && isRedo
+              ? `Ai deja scorul maxim la această lecție (${Math.max(previousBest ?? 0, percent)}%), așa că reluarea nu mai acordă XP. Progresul rămâne salvat.`
+              : isRedo && awardedXp > 0
+                ? `Bonus de ${awardedXp} XP pentru scor îmbunătățit la reluare.`
+                : wrongCount > 0
+                  ? `−1 XP pentru fiecare greșeală (${wrongCount} ${wrongCount === 1 ? "greșeală" : "greșeli"})`
+                  : null}
+          />
           <StreakCelebrationDialog open={streakJustIncreased} streakCount={newStreakCount} onClose={dismissStreakCelebration} />
           <NicknamePromptDialog trigger={!streakJustIncreased} />
         </motion.div>
@@ -347,7 +343,7 @@ const LessonPage = () => {
           <button onClick={() => navigate(`/chapter/${chapter.id}`)} className="touch-target flex items-center justify-center">
             <X className="h-6 w-6 text-muted-foreground" />
           </button>
-          <Progress value={progressPercent} className="h-2.5 flex-1" />
+          <Progress value={progressPercent} className="h-3.5 flex-1" />
           <div className="flex items-center gap-1 text-destructive">
             {Array.from({ length: 5 }).map((_, i) => (
               <Heart key={i} className={`h-4 w-4 ${i < lives ? "fill-current" : "opacity-30"}`} />

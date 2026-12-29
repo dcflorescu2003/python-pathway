@@ -48,14 +48,14 @@ const TrueFalseExercise = ({ exercise, onAnswer, feedback }: Props) => {
         <button
           disabled={feedback !== null}
           onClick={() => setSelected(true)}
-          className={`rounded-lg border p-4 text-center font-bold transition-all ${getButtonClasses(true)}`}
+          className={`option-3d rounded-xl border p-4 text-center font-bold transition-all ${getButtonClasses(true)}`}
         >
           {feedback && exercise.isTrue === true && "✅ "}Adevărat
         </button>
         <button
           disabled={feedback !== null}
           onClick={() => setSelected(false)}
-          className={`rounded-lg border p-4 text-center font-bold transition-all ${getButtonClasses(false)}`}
+          className={`option-3d rounded-xl border p-4 text-center font-bold transition-all ${getButtonClasses(false)}`}
         >
           {feedback && exercise.isTrue === false && "✅ "}Fals
         </button>

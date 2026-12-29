@@ -12,7 +12,7 @@ interface Props {
 
 const CardExercise = ({ exercise, onContinue }: Props) => {
   return (
-    <div className="rounded-xl border-2 border-primary/20 bg-primary/5 p-6 space-y-4">
+    <div className="surface-3d rounded-2xl border-2 border-primary/20 bg-primary/5 p-6 space-y-4">
       <div className="flex items-start gap-2 text-primary">
         <BookOpen className="h-6 w-6 mt-1 shrink-0" />
         <div className="text-xl font-bold flex-1">

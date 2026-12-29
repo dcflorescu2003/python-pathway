@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { Capacitor } from "@capacitor/core";
 import { App as CapApp } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
@@ -86,6 +86,12 @@ const AppRoutes = () => {
   // Pe "/" fără cont se afișează pagina publică de prezentare, fără bara de jos.
   const isPublicLanding = location.pathname === "/" && !authLoading && !user;
   const isMainPage = MAIN_PAGES.includes(location.pathname) && !isPublicLanding;
+
+  // Aspectul în relief (index.css) e doar pentru aplicație, nu și pentru paginile publice văzute fără cont.
+  const isAppUi = !!user || Capacitor.isNativePlatform();
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-app-ui", isAppUi);
+  }, [isAppUi]);
 
   const content = (
     <Suspense fallback={<LoadingScreen />}>
@@ -293,7 +299,7 @@ const AppComponent = () => {
           <Toaster />
           <Sonner />
           <BrowserRouter>
-            <AppRoutes />
+            <MotionConfig reducedMotion="user"><AppRoutes /></MotionConfig>
           </BrowserRouter>
         </TooltipProvider>
         </PushNotificationsProvider>

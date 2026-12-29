@@ -1,5 +1,5 @@
 import { useStudentGrade } from '@/hooks/useStudentGrade';
-import { normalizeGrade, isGradeLocked, chapterProgressLock } from '@/lib/gradePath';
+import { chaptersForGrade, gradeLabel, normalizeGrade, isGradeLocked, chapterProgressLock } from '@/lib/gradePath';
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useChapters } from "@/hooks/useChapters";
@@ -325,39 +325,32 @@ const ChapterPage = () => {
             return (
               <div key={lesson.id} className="flex flex-col items-center w-full" ref={lesson.id === firstUncompletedId ? currentLessonRef : undefined}>
                 {isSectionStart && <SectionDivider section={section} isFirst={idx === 0} />}
-                {idx > 0 && !isSectionStart && <div className={`h-8 w-0.5 ${isCompleted ? "bg-primary/40" : "bg-border"}`} />}
+                {idx > 0 && !isSectionStart && <div className={`mb-1 h-8 w-1 rounded-full ${isCompleted ? "bg-primary/40" : "bg-border"}`} />}
                 {(() => {
-                  const hueShift = idx * 30;
-                  const baseHue = parseInt(chapter.color) + hueShift;
-                  const sat = isCompleted ? 35 : 70;
-                  const lightness = isCompleted ? 45 : 50;
-                  const lessonColor = `hsl(${baseHue}, ${sat}%, ${lightness}%)`;
-                  const lessonColorBg = `hsl(${baseHue}, ${sat}%, ${lightness}%, ${isCompleted ? 0.08 : 0.18})`;
-                  const lessonColorBorder = `hsl(${baseHue}, ${sat}%, ${lightness}%, ${isCompleted ? 0.35 : 0.7})`;
-                  const sizeClass = isCurrent && !isPremiumLocked ? "h-20 w-20" : "h-[72px] w-[72px]";
-                  const completedFade = isCompleted ? "opacity-60" : "";
-                  const currentGlow = isCurrent && !isPremiumLocked
-                    ? { boxShadow: `0 0 28px ${lessonColor}, 0 0 12px ${lessonColor}` }
-                    : {};
+                  // Nod în relief: culoarea capitolului, cu o margine mai închisă jos.
+                  const hue = parseInt(chapter.color) + idx * 8;
+                  const [sat, light] = isCompleted ? [45, 38] : [80, 48];
+                  const lit = isCurrent && !isPremiumLocked;
+                  const nodeStyle = isLocked
+                    ? { background: "hsl(230 16% 17%)", boxShadow: "inset 0 1px 0 hsl(0 0% 100% / 0.07), 0 5px 0 hsl(230 18% 11%)" }
+                    : {
+                        background: `linear-gradient(hsl(${hue} ${sat}% ${light + 7}%), hsl(${hue} ${sat}% ${light}%))`,
+                        boxShadow: `inset 0 2px 0 hsl(0 0% 100% / 0.3), 0 6px 0 hsl(${hue} ${sat}% ${light - 18}%)${lit ? `, 0 0 0 6px hsl(${hue} ${sat}% ${light}% / 0.22), 0 14px 28px -6px hsl(${hue} ${sat}% ${light}% / 0.5)` : ", 0 12px 18px -8px hsl(0 0% 0% / 0.7)"}`,
+                      };
                   return (
                     <motion.button
                       initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: idx * 0.06 }}
                       onClick={handleClick}
-                      className={`relative flex ${sizeClass} items-center justify-center rounded-full border-4 transition-all active:scale-95 ${
-                        isPremiumLocked ? "border-border bg-card text-muted-foreground opacity-50 cursor-not-allowed" : ""
-                      } ${isLocked && !isPremiumLocked ? "border-yellow-500/40 bg-card text-muted-foreground hover:border-yellow-500/70 hover:opacity-90 opacity-60 cursor-pointer" : ""} ${isCurrent && !isPremiumLocked ? "animate-pulse-glow" : ""} ${completedFade}`}
-                      style={!isLocked && !isPremiumLocked ? { borderColor: lessonColorBorder, backgroundColor: lessonColorBg, color: lessonColor, ...currentGlow } : undefined}
+                      aria-label={`${lesson.title}${isCompleted ? ", terminată" : isLocked ? ", blocată" : ""}`}
+                      whileTap={{ y: 5 }}
+                      className={`relative flex items-center justify-center rounded-full ${lit ? "h-20 w-20" : "h-[72px] w-[72px]"} ${isLocked ? "text-muted-foreground" : !isCompleted && hue % 360 > 35 && hue % 360 < 200 ? "text-background" : "text-white"} ${isPremiumLocked ? "opacity-50 cursor-not-allowed" : ""}`}
+                      style={nodeStyle}
                     >
-                      {isPremiumLocked ? <Crown className="h-6 w-6 text-yellow-500" /> : isCompleted ? <Check className="h-7 w-7" /> : isLocked ? <Lock className="h-6 w-6" /> : isStarted ? <RotateCcw className={`${isCurrent ? "h-7 w-7" : "h-6 w-6"}`} /> : <Play className={`${isCurrent ? "h-8 w-8" : "h-7 w-7"} ml-1`} />}
-                      {isLocked && !isPremiumLocked && (
-                        <span className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-yellow-500 text-black shadow-md">
-                          <Zap className="h-3.5 w-3.5" />
-                        </span>
-                      )}
+                      {isPremiumLocked ? <Crown className="h-6 w-6 text-yellow-500" /> : isCompleted ? <Check className="h-7 w-7" /> : isLocked ? <Lock className="h-6 w-6" /> : isStarted ? <RotateCcw className={`${isCurrent ? "h-7 w-7" : "h-6 w-6"}`} /> : <Play className={`${isCurrent ? "h-8 w-8" : "h-7 w-7"} ml-1 fill-current`} />}
                     </motion.button>
                   );
                 })()}
-                <div className="mt-2 mb-2 text-center max-w-[200px]">
+                <div className="mt-4 mb-2 text-center max-w-[240px]">
                   <p className={`text-base font-bold flex items-center justify-center gap-1 ${isCompleted ? "text-muted-foreground" : "text-foreground"}`}>
                     {lesson.title}
                     {isOptional && (
@@ -385,8 +378,8 @@ const ChapterPage = () => {
           {(() => {
             const allDone = chapter.lessons.length > 0 && chapter.lessons.every(l => progress.completedLessons[l.id]?.completed);
             if (!allDone) return null;
-            const sorted = [...chapters].sort((a, b) => a.number - b.number);
-            const nextChapter = sorted.find(c => c.number > chapter.number);
+            const sameGrade = chaptersForGrade(chapters, normalizeGrade(chapter.grade));
+            const nextChapter = sameGrade[sameGrade.indexOf(chapter) + 1];
             return (
               <motion.div
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
@@ -408,7 +401,7 @@ const ChapterPage = () => {
                 ) : (
                   <>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Incredibil! Ai terminat toată programa. Ești un adevărat <span className="font-semibold text-foreground">Master of Python</span>! 🐍
+                      Incredibil! Ai terminat toate lecțiile din <span className="font-semibold text-foreground">{gradeLabel(normalizeGrade(chapter.grade)).replace("Clasa", "clasa")}</span>! 🐍
                     </p>
                     <Button onClick={() => navigate("/")} variant="outline" className="w-full gap-2 touch-target">
                       <Map className="h-4 w-4" /> Înapoi la harta
