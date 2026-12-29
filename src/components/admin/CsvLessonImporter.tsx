@@ -6,6 +6,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Upload, FileText, AlertCircle, Check, Download, BookOpen, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { parseLessonCSV, exerciseToDbRow, getLessonTemplateCSV, getContentLessonTemplateCSV, downloadCSV, splitCompetencyCodes, CONTENT_TYPES, EVAL_TYPES, type ParsedExercise, type ParsedLessonMeta } from "./csvParser";
+import { parseBankFile } from "./bankCsvFile";
 import { questionLooksLikeItNeedsCode } from "./codeTemplateRepair";
 import { lessonCount } from "@/lib/nextLesson";
 import MicrocompetenciesReference from "./MicrocompetenciesReference";
@@ -33,13 +34,16 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
   const [batch, setBatch] = useState<({ name: string } & ReturnType<typeof parseLessonCSV>)[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // Banca primește și fișiere fără [META]: numai exerciții sau numai probleme.
+  const parseFile = mode === "eval" ? parseBankFile : (_name: string, text: string) => parseLessonCSV(text);
+
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     e.target.value = "";
     if (files.length > 1) {
       // Mai multe lecții odată, în ordinea numelor de fișiere.
       files.sort((a, b) => a.name.localeCompare(b.name, "ro", { numeric: true }));
-      Promise.all(files.map(async (f) => ({ name: f.name, ...parseLessonCSV(await f.text()) }))).then((list) => {
+      Promise.all(files.map(async (f) => ({ name: f.name, ...parseFile(f.name, await f.text()) }))).then((list) => {
         setMeta(null); setParsed([]); setErrors([]);
         setBatch(list);
       });
@@ -51,7 +55,7 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
     const reader = new FileReader();
     reader.onload = (ev) => {
       const text = ev.target?.result as string;
-      const result = parseLessonCSV(text);
+      const result = parseFile(file.name, text);
       setMeta(result.meta);
       setParsed(result.exercises);
       setErrors(result.errors);

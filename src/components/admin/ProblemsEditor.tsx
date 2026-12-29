@@ -509,11 +509,11 @@ const ProblemsEditor = () => {
                   {editingChapter === ch.id ? (
                     <div className="p-4 space-y-3">
                       <h3 className="font-bold text-foreground text-sm">Editează capitol</h3>
-                      <div className="flex gap-2">
-                        <Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} className="w-16 text-center" placeholder="📘" />
-                        <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
-                        <Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} className="flex-1" placeholder="Titlu capitol" />
+                      <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3">
+                        <div><Label htmlFor="problem-chapter-icon" className="text-foreground text-xs">Icon</Label><Input id="problem-chapter-icon" value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} className="text-center" placeholder="📘" /></div>
+                        <div><Label htmlFor="problem-chapter-title" className="text-foreground text-xs">Titlu</Label><Input id="problem-chapter-title" value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} placeholder="Ex: Liste ordonate" /></div>
                       </div>
+                      <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
                       <div className="flex gap-2">
                         <Button size="sm" onClick={saveChapter} className="flex-1"><Save className="h-4 w-4 mr-1" />Salvează</Button>
                         <Button size="sm" variant="outline" onClick={() => setEditingChapter(null)} className="flex-1">Anulează</Button>
@@ -626,11 +626,11 @@ const ProblemsEditor = () => {
       {creatingChapter ? (
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-3">
           <h3 className="font-bold text-foreground text-sm">Capitol nou</h3>
-          <div className="flex gap-2">
-            <Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} className="w-16 text-center" placeholder="📘" />
-            <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
-                        <Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} className="flex-1" placeholder="Titlu capitol" />
+          <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3">
+            <div><Label htmlFor="problem-chapter-icon" className="text-foreground text-xs">Icon</Label><Input id="problem-chapter-icon" value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} className="text-center" placeholder="📘" /></div>
+            <div><Label htmlFor="problem-chapter-title" className="text-foreground text-xs">Titlu</Label><Input id="problem-chapter-title" value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} placeholder="Ex: Liste ordonate" /></div>
           </div>
+          <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
           <div className="flex gap-2">
             <Button size="sm" onClick={saveChapter} className="flex-1"><Save className="h-4 w-4 mr-1" />Salvează</Button>
             <Button size="sm" variant="outline" onClick={() => setCreatingChapter(false)} className="flex-1">Anulează</Button>
