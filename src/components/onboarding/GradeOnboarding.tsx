@@ -3,11 +3,14 @@ import { GraduationCap, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useStudentGrade } from '@/hooks/useStudentGrade';
-import { gradeLabel, studyGrades } from '@/lib/gradePath';
+import { useChapters } from '@/hooks/useChapters';
+import { defaultStartGrade, gradeLabel, normalizeGrade, studyGrades } from '@/lib/gradePath';
 import { toast } from 'sonner';
 
 export function GradeSelection({ onComplete, compact = false }: { onComplete?: () => void; compact?: boolean }) {
   const settings = useStudentGrade();
+  const { data: chapters } = useChapters();
+  const available = (chapters ?? []).filter(c => c.lessons.length > 0).map(c => normalizeGrade(c.grade));
   const [study, setStudy] = useState(settings.studyGrade);
   const [start, setStart] = useState(settings.startGrade);
   const [step, setStep] = useState(compact ? 1 : 0);
@@ -30,7 +33,7 @@ export function GradeSelection({ onComplete, compact = false }: { onComplete?: (
       <p className="text-sm text-muted-foreground mt-2">Poți schimba alegerea oricând din Cont. Progresul tău se păstrează.</p></div>
     {(compact || step === 0) && <div className="space-y-2">
       <label id="study-grade-label" className="text-sm font-medium">Clasa studiată</label>
-      <Select value={String(study)} onValueChange={v => { const g = Number(v) as typeof study; setStudy(g); setStart(g); }}>
+      <Select value={String(study)} onValueChange={v => { const g = Number(v) as typeof study; setStudy(g); setStart(defaultStartGrade(g, available)); }}>
         <SelectTrigger aria-labelledby="study-grade-label" className="min-h-14"><SelectValue /></SelectTrigger>
         <SelectContent>{studyGrades.map(g => <SelectItem key={g} value={String(g)}>{gradeLabel(g)}</SelectItem>)}</SelectContent>
       </Select></div>}

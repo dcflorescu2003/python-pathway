@@ -29,6 +29,10 @@ export function chaptersForGrade<T extends { grade?: number }>(chapters: T[], gr
 export function validGradePath(study: number, start: number) {
   return studyGrades.includes(study as StudyGrade) && studyGrades.includes(start as StudyGrade) && start <= study;
 }
+/** Cea mai apropiată clasă cu lecții publicate, cel mult cea studiată. */
+export function defaultStartGrade(study: StudyGrade, available: number[]): StudyGrade {
+  return [...studyGrades].reverse().find(g => g <= study && available.includes(g)) ?? 9;
+}
 export function chapterProgressLock<T extends { grade?: number; lessons: { id: string; title: string }[] }>(
   chapters: T[], chapter: T, completed: Record<string, { completed?: boolean }>, start: number, teacher: boolean,
 ) {

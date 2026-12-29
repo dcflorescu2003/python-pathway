@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterProgressLock, chaptersForGrade, isGradeLocked, isGradeMinimized, isGradeOpen, normalizeGrade, validGradePath, learningTracks } from './gradePath';
+import { defaultStartGrade, chapterProgressLock, chaptersForGrade, isGradeLocked, isGradeMinimized, isGradeOpen, normalizeGrade, validGradePath, learningTracks } from './gradePath';
 describe('parcurs pe clase', () => {
   it('elevul de X are X deschisă, IX minimizată și XI blocată', () => {
     expect(isGradeOpen(10, 10, false)).toBe(true);
@@ -19,6 +19,12 @@ describe('parcurs pe clase', () => {
       expect(isGradeLocked(grade, 9, true)).toBe(false);
       expect(isGradeMinimized(grade, 12, true)).toBe(false);
     }
+  });
+  it('punctul de start implicit este o clasă care are lecții', () => {
+    expect(defaultStartGrade(10, [9])).toBe(9);
+    expect(defaultStartGrade(10, [9, 10])).toBe(10);
+    expect(defaultStartGrade(12, [9, 10])).toBe(10);
+    expect(defaultStartGrade(9, [])).toBe(9);
   });
   it('catalogul nativ vechi rămâne la IX', () => {
     expect(normalizeGrade(undefined)).toBe(9);

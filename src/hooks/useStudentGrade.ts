@@ -34,6 +34,8 @@ export function useStudentGrade() {
   });
   return {
     ...query, save,
+    // O reîmprospătare eșuată nu ascunde lecția dacă profilul a fost deja încărcat.
+    isError: query.isError && !query.data,
     studyGrade: normalizeGrade(query.data?.study_grade),
     startGrade: normalizeGrade(query.data?.start_grade),
     isTeacher: !!query.data && (query.data.is_teacher || !!query.data.teacher_status),

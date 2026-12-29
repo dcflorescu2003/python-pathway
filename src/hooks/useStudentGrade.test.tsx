@@ -33,6 +33,14 @@ describe('preferința elevului în Cloud', () => {
     await act(async () => { await expect(result.current.save.mutateAsync({ study: 10, start: 10 })).rejects.toThrow('save failed'); });
     expect(result.current.studyGrade).toBe(9);
   });
+  it('o reîmprospătare eșuată păstrează clasa și nu afișează eroare', async () => {
+    const { result } = renderHook(useStudentGrade, { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    mocks.single.mockResolvedValue({ data: null, error: new Error('rețea') });
+    await act(async () => { await result.current.refetch(); });
+    expect(result.current.isError).toBe(false);
+    expect(result.current.startGrade).toBe(9);
+  });
   it('profesorul fără clasă nu primește alegerea obligatorie', async () => {
     mocks.single.mockResolvedValue({ data: { study_grade: null, start_grade: null, is_teacher: true, teacher_status: 'unverified' }, error: null });
     const { result } = renderHook(useStudentGrade, { wrapper });
