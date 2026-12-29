@@ -1,3 +1,4 @@
+import IconPicker from "./IconPicker";
 import { useState } from "react";
 import { usePredefinedTests, usePredefinedTestItems, usePredefinedTestMutations, PredefinedTest } from "@/hooks/usePredefinedTests";
 import { useTestChapters, useTestChapterMutations, TestChapter } from "@/hooks/useTestChapters";
@@ -317,7 +318,7 @@ function ChapterDialog({ chapter, existingIds, nextSortOrder, onClose, mutations
           )}
           <div><Label className="text-xs text-foreground">Titlu</Label><Input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
           <div className="grid grid-cols-2 gap-3">
-            <div><Label className="text-xs text-foreground">Icon</Label><Input value={icon} onChange={(e) => setIcon(e.target.value)} /></div>
+            <div><Label className="text-xs text-foreground">Icon</Label><IconPicker value={icon} onChange={setIcon} /></div>
             <div><Label className="text-xs text-foreground">Ordine</Label><Input type="number" value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} /></div>
           </div>
           <div className="flex gap-2 justify-end">

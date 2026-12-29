@@ -1,3 +1,4 @@
+import IconPicker from "./IconPicker";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -138,7 +139,7 @@ const EvalBankEditor = () => {
         <div className="rounded-xl border border-border bg-card p-4 space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div><Label className="text-xs text-foreground">Titlu</Label><Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} placeholder="Numele capitolului" /></div>
-            <div><Label className="text-xs text-foreground">Icon</Label><Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} /></div>
+            <div><Label className="text-xs text-foreground">Icon</Label><IconPicker value={chapterForm.icon} onChange={icon => setChapterForm(f => ({ ...f, icon }))} /></div>
           </div>
           <div className="flex gap-2">
             <Button size="sm" onClick={async () => {
@@ -185,7 +186,7 @@ function ChapterBlock({ chapter, isExpanded, onToggle, isEditing, onStartEdit, o
         <div className="border-t border-border p-4 space-y-3 bg-secondary/20">
           <div className="grid grid-cols-2 gap-3">
             <div><Label className="text-xs text-foreground">Titlu</Label><Input value={editForm.title} onChange={e => setEditForm((f: any) => ({ ...f, title: e.target.value }))} /></div>
-            <div><Label className="text-xs text-foreground">Icon</Label><Input value={editForm.icon} onChange={e => setEditForm((f: any) => ({ ...f, icon: e.target.value }))} /></div>
+            <div><Label className="text-xs text-foreground">Icon</Label><IconPicker value={editForm.icon} onChange={icon => setEditForm((f: any) => ({ ...f, icon }))} /></div>
           </div>
           <div className="flex gap-2">
             <Button size="sm" onClick={onSaveEdit}><Save className="h-4 w-4 mr-1" />Salvează</Button>

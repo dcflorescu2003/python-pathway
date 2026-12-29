@@ -1,3 +1,4 @@
+import IconPicker from "./IconPicker";
 import GradePicker from '@/components/onboarding/GradePicker';
 import React, { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -330,7 +331,7 @@ const ContentEditor = () => {
                     <div className="border-t border-border p-4 space-y-3 bg-secondary/20">
                       <div className="grid grid-cols-2 gap-3">
                         <div><Label className="text-foreground text-xs">Titlu</Label><Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} /></div>
-                        <div><Label className="text-foreground text-xs">Icon</Label><Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} /></div>
+                        <div><Label className="text-foreground text-xs">Icon</Label><IconPicker value={chapterForm.icon} onChange={icon => setChapterForm(f => ({ ...f, icon }))} /></div>
                       </div>
                       <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
                       <div><Label className="text-foreground text-xs">Descriere</Label><Textarea value={chapterForm.description} onChange={e => setChapterForm(f => ({ ...f, description: e.target.value }))} rows={2} /></div>
@@ -505,7 +506,7 @@ const ContentEditor = () => {
           <h3 className="font-bold text-foreground text-sm">Capitol nou</h3>
           <div className="grid grid-cols-2 gap-3">
             <div><Label className="text-foreground text-xs">Titlu</Label><Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} placeholder="Ex: Funcții" /></div>
-            <div><Label className="text-foreground text-xs">Icon (emoji)</Label><Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} placeholder="📘" /></div>
+            <div><Label className="text-foreground text-xs">Icon</Label><IconPicker value={chapterForm.icon} onChange={icon => setChapterForm(f => ({ ...f, icon }))} /></div>
           </div>
           <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
                       <div><Label className="text-foreground text-xs">Descriere</Label><Textarea value={chapterForm.description} onChange={e => setChapterForm(f => ({ ...f, description: e.target.value }))} rows={2} placeholder="Descriere scurtă a capitolului..." /></div>
