@@ -186,8 +186,8 @@ const Index = (): JSX.Element => {
     checkOnboarding();
   }, [user]);
 
-  const { xpPerLevel } = useXPThresholds();
-  const level = getLevelFromXP(progress.xp, xpPerLevel);
+  const { xpPerLevel, maxLevel } = useXPThresholds();
+  const level = getLevelFromXP(progress.xp, xpPerLevel, maxLevel);
   const levelInfo = getLevelInfo(level);
 
   // Show premium popup max once per day for non-premium users
@@ -375,7 +375,7 @@ const Index = (): JSX.Element => {
         )}
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          <LevelCard level={level} xp={progress.xp} xpPerLevel={xpPerLevel} isPremium={progress.isPremium} onOpen={() => setShowRoadmap(true)} />
+          <LevelCard level={level} xp={progress.xp} xpPerLevel={xpPerLevel} maxLevel={maxLevel} isPremium={progress.isPremium} onOpen={() => setShowRoadmap(true)} />
         </motion.div>
 
         {/* Active challenges */}
@@ -522,7 +522,7 @@ const Index = (): JSX.Element => {
 
       <PremiumDialog open={showPremium || showPremiumPopup} onOpenChange={(open) => { setShowPremium(open); setShowPremiumPopup(open); }} />
       <TeacherPremiumDialog open={showTeacherPremium || showTeacherPremiumPopup} onOpenChange={(open) => { setShowTeacherPremium(open); setShowTeacherPremiumPopup(open); }} />
-      <LevelRoadmap open={showRoadmap} onOpenChange={setShowRoadmap} currentLevel={level} xp={progress.xp} xpPerLevel={xpPerLevel} />
+      <LevelRoadmap open={showRoadmap} onOpenChange={setShowRoadmap} currentLevel={level} xp={progress.xp} xpPerLevel={xpPerLevel} maxLevel={maxLevel} />
       <CouponExpiredDialog open={couponExpired} onOpenChange={(open) => { if (!open) dismissCouponExpired(); }} onSubscribe={startCheckout} onStayFree={dismissCouponExpired} couponType={couponType} />
       <LevelUpDialog open={showLevelUp} onOpenChange={setShowLevelUp} levelInfo={levelInfo} newLevel={level} />
       <StreakDialog open={showStreak} onOpenChange={setShowStreak} streak={progress.streak} bestStreak={Math.max(bestStreak, progress.streak)} lastActivityDate={progress.lastActivityDate} />

@@ -50,7 +50,7 @@ const AccountProfileTab = ({
 }: AccountProfileTabProps) => {
   const { user } = useAuth();
   const { progress, resyncFromCloud } = useProgress();
-  const { xpPerLevel } = useXPThresholds();
+  const { xpPerLevel, maxLevel } = useXPThresholds();
   const [showRoadmap, setShowRoadmap] = useState(false);
   const [resyncing, setResyncing] = useState(false);
   const [syncInfo, setSyncInfo] = useState<string | null>(null);
@@ -175,8 +175,8 @@ const AccountProfileTab = ({
       {/* Stats */}
       {!teacherStatus && (
         <>
-          <LevelCard level={getLevelFromXP(progress.xp, xpPerLevel)} xp={progress.xp} xpPerLevel={xpPerLevel} isPremium={progress.isPremium} onOpen={() => setShowRoadmap(true)} />
-          <LevelRoadmap open={showRoadmap} onOpenChange={setShowRoadmap} currentLevel={getLevelFromXP(progress.xp, xpPerLevel)} xp={progress.xp} xpPerLevel={xpPerLevel} />
+          <LevelCard level={getLevelFromXP(progress.xp, xpPerLevel, maxLevel)} xp={progress.xp} xpPerLevel={xpPerLevel} maxLevel={maxLevel} isPremium={progress.isPremium} onOpen={() => setShowRoadmap(true)} />
+          <LevelRoadmap open={showRoadmap} onOpenChange={setShowRoadmap} currentLevel={getLevelFromXP(progress.xp, xpPerLevel, maxLevel)} xp={progress.xp} xpPerLevel={xpPerLevel} maxLevel={maxLevel} />
           <dl className="grid grid-cols-2 gap-3">
             {stats.map(({ icon: Icon, label, value, color }) => (
               <div key={label} className="surface-3d rounded-2xl border border-border bg-card p-4">

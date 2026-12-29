@@ -22,8 +22,8 @@ const LENGTH = 2 * Math.PI * R;
 
 const LessonComplete = ({ percent, correct, total, xp, totalXp, note, nextTitle, onNext, onBack }: Props) => {
   const still = useReducedMotion();
-  const { xpPerLevel } = useXPThresholds();
-  const avatar = getLevelInfo(getLevelFromXP(totalXp, xpPerLevel));
+  const { xpPerLevel, maxLevel } = useXPThresholds();
+  const avatar = getLevelInfo(getLevelFromXP(totalXp, xpPerLevel, maxLevel));
   const [shownXp, setShownXp] = useState(still ? xp : 0);
 
   useEffect(() => {

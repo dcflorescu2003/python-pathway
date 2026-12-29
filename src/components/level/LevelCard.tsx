@@ -6,14 +6,15 @@ interface Props {
   level: number;
   xp: number;
   xpPerLevel: number;
+  maxLevel: number;
   isPremium: boolean;
   onOpen: () => void;
 }
 
 /** Cardul de pe prima pagină: nivelul curent și cât mai este până la treapta următoare. */
-const LevelCard = ({ level, xp, xpPerLevel, isPremium, onOpen }: Props) => {
+const LevelCard = ({ level, xp, xpPerLevel, maxLevel, isPremium, onOpen }: Props) => {
   const tier = getLevelInfo(level);
-  const next = getNextTier(level);
+  const next = getNextTier(level, maxLevel);
   const start = (tier.minLevel - 1) * xpPerLevel;
   const end = next ? (next.minLevel - 1) * xpPerLevel : start;
   const steps = next ? next.minLevel - tier.minLevel : 1;

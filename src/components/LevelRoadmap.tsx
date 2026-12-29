@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Check, Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { getAllLevelTiers } from "@/data/levels";
+import { getAllLevelTiers, LEVELS_PER_GRADE } from "@/data/levels";
 import LevelBadge from "@/components/level/LevelBadge";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +10,8 @@ interface LevelRoadmapProps {
   onOpenChange: (open: boolean) => void;
   currentLevel: number;
   xp: number;
-  xpPerLevel?: number;
+  xpPerLevel: number;
+  maxLevel: number;
 }
 
 /** Pornește de la elev: la deschidere, treapta curentă este adusă în mijlocul ferestrei. */
@@ -20,8 +21,10 @@ const CurrentStep = ({ children }: { children: React.ReactNode }) => {
   return <div ref={ref}>{children}</div>;
 };
 
-const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel = 100 }: LevelRoadmapProps) => {
-  const tiers = getAllLevelTiers();
+const GRADE_NAMES: Record<number, string> = { 9: "IX", 10: "X", 11: "XI", 12: "XII" };
+
+const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel, maxLevel }: LevelRoadmapProps) => {
+  const tiers = getAllLevelTiers().filter((tier) => tier.minLevel <= maxLevel);
   const xpForLevel = (lvl: number) => Math.round((lvl - 1) * xpPerLevel);
 
   return (
@@ -78,7 +81,15 @@ const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel = 100 }
                 </div>
               </div>
             );
-            return <li key={tier.minLevel}>{current ? <CurrentStep>{row}</CurrentStep> : row}</li>;
+            const opensGrade = maxLevel > LEVELS_PER_GRADE && tier.grade !== tiers[idx - 1]?.grade;
+            return (
+              <li key={tier.minLevel}>
+                {opensGrade && (
+                  <h3 className="mb-3 mt-1 text-sm font-bold text-foreground">Clasa a {GRADE_NAMES[tier.grade]}-a</h3>
+                )}
+                {current ? <CurrentStep>{row}</CurrentStep> : row}
+              </li>
+            );
           })}
         </ol>
       </DialogContent>

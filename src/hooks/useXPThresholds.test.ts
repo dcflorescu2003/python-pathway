@@ -13,12 +13,23 @@ describe("scara nivelurilor", () => {
   it("nu se schimbă când apar lecții și probleme la clasele mai mari", () => {
     const before = computeXPThresholds(nine, problems, groups);
     const after = computeXPThresholds([...nine, chapter("b", 10, 200)], [...problems, problem("pb", 9000)], groups);
-    expect(after).toEqual(before);
+    expect(after.xpPerLevel).toBe(before.xpPerLevel);
     expect(getLevelFromXP(3000, after.xpPerLevel)).toBe(getLevelFromXP(3000, before.xpPerLevel));
   });
 
   it("duce la nivelul 25 cine termină clasa a IX-a", () => {
     const { totalMaxXP, xpPerLevel } = computeXPThresholds(nine, problems, groups);
     expect(getLevelFromXP(totalMaxXP + 1, xpPerLevel)).toBe(25);
+  });
+
+  it("deschide nivelurile 26–50 numai după ce apar lecții la clasa a X-a", () => {
+    const { xpPerLevel, maxLevel } = computeXPThresholds(nine, problems, groups);
+    expect(maxLevel).toBe(25);
+    expect(computeXPThresholds([...nine, chapter("b", 10, 0)], problems, groups).maxLevel).toBe(25);
+    const ten = computeXPThresholds([...nine, chapter("b", 10, 1)], problems, groups).maxLevel;
+    expect(ten).toBe(50);
+    for (let xp = 0; xp < 30000; xp += 97) {
+      expect(getLevelFromXP(xp, xpPerLevel, ten)).toBeGreaterThanOrEqual(getLevelFromXP(xp, xpPerLevel, maxLevel));
+    }
   });
 });

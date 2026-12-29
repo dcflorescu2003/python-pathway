@@ -1,7 +1,7 @@
 import { useChapters, Chapter } from "@/hooks/useChapters";
 import { useProblems, Problem, ProblemChapter } from "@/hooks/useProblems";
+import { LAST_TIER_GRADE, LEVELS_PER_GRADE } from "@/data/levels";
 
-const MAX_LEVEL = 25;
 const PROBLEM_WEIGHT = 0.3;
 const FALLBACK_XP_PER_LEVEL = 100;
 /**
@@ -14,6 +14,8 @@ const LEVEL_SCALE_GRADE = 9;
 export interface XPThresholds {
   totalMaxXP: number;
   xpPerLevel: number;
+  /** Ultimul nivel care se poate atinge: crește când apar lecții pentru o clasă nouă. */
+  maxLevel: number;
 }
 
 export function computeXPThresholds(
@@ -22,8 +24,13 @@ export function computeXPThresholds(
   problemChapters?: ProblemChapter[]
 ): XPThresholds {
   const scaleChapters = (chapters ?? []).filter((c) => (c.grade ?? LEVEL_SCALE_GRADE) === LEVEL_SCALE_GRADE);
+  const lastGrade = Math.max(
+    LEVEL_SCALE_GRADE,
+    ...(chapters ?? []).filter((c) => c.lessons.length > 0).map((c) => c.grade ?? LEVEL_SCALE_GRADE)
+  );
+  const maxLevel = LEVELS_PER_GRADE * (Math.min(lastGrade, LAST_TIER_GRADE) - LEVEL_SCALE_GRADE + 1);
   if (!scaleChapters.length) {
-    return { totalMaxXP: MAX_LEVEL * FALLBACK_XP_PER_LEVEL, xpPerLevel: FALLBACK_XP_PER_LEVEL };
+    return { totalMaxXP: LEVELS_PER_GRADE * FALLBACK_XP_PER_LEVEL, xpPerLevel: FALLBACK_XP_PER_LEVEL, maxLevel };
   }
 
   const lessonsXP = scaleChapters.reduce(
@@ -37,13 +44,13 @@ export function computeXPThresholds(
   const problemsXP = (problems ?? []).filter((p) => !otherGrades.has(p.chapter)).reduce((sum, p) => sum + p.xpReward, 0);
 
   const totalMaxXP = lessonsXP + PROBLEM_WEIGHT * problemsXP;
-  const xpPerLevel = Math.max(FALLBACK_XP_PER_LEVEL, totalMaxXP / (MAX_LEVEL - 1));
+  const xpPerLevel = Math.max(FALLBACK_XP_PER_LEVEL, totalMaxXP / (LEVELS_PER_GRADE - 1));
 
-  return { totalMaxXP, xpPerLevel };
+  return { totalMaxXP, xpPerLevel, maxLevel };
 }
 
-export function getLevelFromXP(xp: number, xpPerLevel: number = FALLBACK_XP_PER_LEVEL): number {
-  return Math.min(MAX_LEVEL, Math.floor(xp / xpPerLevel) + 1);
+export function getLevelFromXP(xp: number, xpPerLevel: number = FALLBACK_XP_PER_LEVEL, maxLevel: number = LEVELS_PER_GRADE): number {
+  return Math.min(maxLevel, Math.floor(xp / xpPerLevel) + 1);
 }
 
 export function getXPForNextLevel(xp: number, xpPerLevel: number = FALLBACK_XP_PER_LEVEL): number {
