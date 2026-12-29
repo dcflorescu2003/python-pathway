@@ -42,9 +42,9 @@
 
 ## Ce se întâmplă cu elevii care au deja cont
 
-- La prima deschidere după publicare li se afișează **o singură dată** o ecran simplu: „În ce clasă ești?" + „De unde vrei să începi?".
-- Până răspund, aplicația se comportă **exact ca azi** (toate capitolele disponibile), deci nimeni nu pierde accesul la progres.
-- Alegerea se salvează în cont și poate fi schimbată oricând din ecranul de start.
+- Toți elevii care au deja cont primesc **automat clasa a IX-a**, atât ca clasă studiată, cât și ca punct de start.
+- Nimeni nu vede un ecran nou la intrare și nimeni nu pierde accesul la progresul existent.
+- Își pot schimba clasa oricând din ecranul **Cont**.
 
 ## Ce se schimbă în baza de date
 
@@ -56,6 +56,7 @@
 | `profiles` | `start_grade smallint` | clasa de care a ales să înceapă |
 
 - Cele 6 capitole existente rămân `grade = 9`.
+- Toate conturile existente primesc `study_grade = 9` și `start_grade = 9`.
 - CAPITOLELE DE CLASA A X-A EXISTĂ AZI DOAR CA DATE STATICE PE WEB (17 capitole în `src/data/learnChapters.ts`, cu `grade: 9 | 10 | 11`). În baza de date sunt doar 6 capitole, toate de clasa a IX-a. Ca un elev de a X-a să aibă lecții în aplicație, capitolele și lecțiile de clasa a X-a trebuie introduse în baza de date cu `grade = 10`.
 - Politicile RLS rămân neschimbate: `chapters` și `lessons` sunt deja citite de toți utilizatorii autentificați; filtrarea pe clasă se face în aplicație, nu prin politique.
 
@@ -67,8 +68,9 @@
 
 **Cont și onboarding**
 - `src/hooks/useAuth.tsx` / un hook nou `useStudentGrade()`: citește `study_grade` și `start_grade` din `profiles`.
-- Componentă nouă `src/components/onboarding/GradeOnboarding.tsx`: doi pași (clasă → punct de start), cu aceleași reguli vizuale ca `SchoolOnboarding` (confetti, butoane de 48 px, safe-area).
-- `src/pages/Index.tsx`: după selectarea liceului, dacă `study_grade` este `null`, se afișează ecranul de clasă.
+- Componentă nouă `src/components/onboarding/GradeOnboarding.tsx`: doi pași (clasă → punct de start), cu aceleași reguli vizuale ca `SchoolOnboarding` (confetti, butoane de 48 px, safe-area). Se afișează doar pentru conturile noi.
+- `src/pages/Index.tsx`: după selectarea liceului, dacă contul nu are încă o clasă, se afișează ecranul de clasă.
+- Ecranul **Cont** (`/auth`): selector de clasă și de punct de start, ca să poată schimba oricând.
 
 **Ecranul de start**
 - `src/hooks/useChapters.ts`: adaugă `grade` la tipul `Chapter` și la maparea din baza de date.
@@ -104,8 +106,7 @@
 ## Decizii
 
 - **Elev de a X-a care alege să înceapă de la a IX-a** — confirmat: a IX-a devine clasa deschisă, iar a X-a se deblochează când o termină sau când alege el să treacă.
-- Până primesc răspuns la celelalte două întrebări, construiesc cu aceste valori:
-  - **Elevii existenți** → li se cere clasa o singură dată, iar până răspund văd exact ce văd azi.
-  - **Profesorii** → ecran propriu de profesor, cu buton „Vezi ca elev".
+- **Elevii existenți** — confirmat: rămân automat la clasa a IX-a și își pot schimba clasa din Cont.
+- Până primesc răspuns la întrebarea despre profesori, construiesc cu: ecran propriu de profesor, cu buton „Vezi ca elev".
 
 Spune-mi dacă vrei altfel pe oricare dintre ele.
