@@ -112,12 +112,13 @@ function autoRepairRow(values: string[], headerCount: number, headers: string[])
 }
 
 /**
- * Înlocuiește un singur `|` cu `,`, dar păstrează `||` (operator OR în Python/JS).
- * Ex: ">|>=" → ">,>=" ; "ana|mimi" → "ana,mimi" ; "x>0 || y>0" → "x>0 || y>0".
+ * Înlocuiește un singur `|` lipit de text cu `,`. Păstrează `||` și `|` cu spațiu sau cu
+ * apostrof invers lângă el (reuniunea mulțimilor, `case 1 | 2`, caracterul `|` citat).
+ * Ex: ">|>=" → ">,>=" ; "ana|mimi" → "ana,mimi" ; "A | B" → "A | B" ; "A |= B" → "A |= B".
  */
 export function convertSinglePipes(s: string): string {
   if (!s || s.indexOf("|") === -1) return s;
-  return s.replace(/(?<!\|)\|(?!\|)/g, ",");
+  return s.replace(/(?<![|\s`])\|(?![|\s`])/g, ",");
 }
 
 /**
@@ -139,8 +140,10 @@ export function splitCompetencyCodes(raw: string | string[] | undefined | null):
   return out;
 }
 
-// Coloane care folosesc `|` ca separator real — NU le procesăm.
+// Coloane în care `|` are rolul lui (separator real sau operator) — NU le procesăm.
 const PIPE_SEPARATOR_COLUMNS = new Set([
+  "code_template", // cod Python: `|` este operator, nu virgulă
+  "solution",
   "lines",
   "groups",
   "test_cases",
@@ -197,6 +200,11 @@ function preserveLineBreaks(text: string): string {
     .join("");
 }
 
+/** Păstrează indentarea liniei de cod; un singur spațiu în față vine din scrierea „a | b”. */
+function cleanOrderLine(text: string): string {
+  return text.trimEnd().replace(/^ (?=\S)/, "");
+}
+
 function rowToExercise(row: Record<string, string>): ParsedExercise {
   const type = row.type?.toLowerCase().trim();
   if (!type || !VALID_TYPES.includes(type)) {
@@ -247,7 +255,8 @@ function rowToExercise(row: Record<string, string>): ParsedExercise {
       // (FillExercise acceptă intern variante separate prin `,`)
       ex.blanks = blanksStr.split(";").map((b, i) => ({
         id: `b${i + 1}`,
-        answer: b.split("|").map(a => a.trim()).filter(Boolean).join(","),
+        // Răspunsul „|” singur este chiar operatorul, nu separator.
+        answer: b.trim() === "|" ? "|" : b.split("|").map(a => a.trim()).filter(Boolean).join(","),
       }));
       break;
     }
@@ -258,7 +267,7 @@ function rowToExercise(row: Record<string, string>): ParsedExercise {
       const groupsStr = row.groups || "";
       const groups = groupsStr ? groupsStr.split("|").map(g => g.trim() ? Number(g.trim()) : undefined) : [];
       ex.lines = lineTexts.map((text, i) => ({
-        id: `l${i + 1}`, text: text.trim(), order: i + 1,
+        id: `l${i + 1}`, text: cleanOrderLine(text), order: i + 1,
         group: groups[i] !== undefined ? groups[i] : undefined,
       }));
       break;
@@ -520,14 +529,14 @@ quiz,"Ce returnează len([1,2,3])?",1,2,3,4,c,"len() returnează numărul de ele
 # --- TRUEFALSE ---
 truefalse,,,,,,,"Tuplurile sunt mutabile.",,,,Tuplurile sunt mutabile,False,,,,M21
 # --- FILL: variante alternative separate prin | (ex: print('Salut')|print(\"Salut\")) ---
-fill,"Afișează pe ecran textul Salut:",,,,,,"Folosește funcția print().","___(\"Salut\")",print,,,,,,,M18
+fill,"Afișează pe ecran textul Salut:",,,,,,"Folosește funcția print().","___(""Salut"")",print,,,,,,,M18
 # --- ORDER cu groups: liniile cu același group sunt interschimbabile ---
-order,"Ordonează deschiderea, citirea și închiderea unui fișier:",,,,,,,"f = open('date.txt')|continut = f.read()|f.close()",,,1|2|3,,,M10
+order,"Ordonează deschiderea, citirea și închiderea unui fișier:",,,,,,,,,"f = open('date.txt')|continut = f.read()|f.close()",,,1|2|3,,,M10
 # --- OPEN_ANSWER: răspuns liber (corectare manuală sau AI) ---
 open_answer,"Explică, în 2-3 fraze, diferența dintre o listă și un tuplu.",,,,,,"Răspunsul ideal menționează mutabilitatea și sintaxa.",,,,,,,,,M61;M21
 # --- PROBLEM: cod Python, "solution" = referință, "test_cases" = input:output|input2:output2 ---
 #       Inputul poate fi reprezentare Python a argumentului (ex: [1,2,3,4]).
-problem,"Scrie funcția suma_pare(lista) care returnează suma numerelor pare din listă.",,,,,,,,"def suma_pare(lista):\\n    return sum(x for x in lista if x % 2 == 0)",,,,,"[1,2,3,4]:6|[2,4,6]:12|[1,3,5]:0",M61;M82`;
+problem,"Scrie funcția suma_pare(lista) care returnează suma numerelor pare din listă.",,,,,,,,,,,,,"def suma_pare(lista):\\n    return sum(x for x in lista if x % 2 == 0)","[1,2,3,4]:6|[2,4,6]:12|[1,3,5]:0",M61;M82`;
 }
 
 export function downloadCSV(content: string, filename: string) {

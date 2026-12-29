@@ -856,11 +856,20 @@ async function batchAIReview(
       } catch {
         return truncate(String(tc), 200);
       }
+      if (arr.length === 1 && Array.isArray(arr[0]?.testCases)) {
+        // Învelișul { kind, testCases, staticChecks } folosit la importul problemelor
+        const checks = (arr[0].staticChecks ?? []).slice(0, 6).map((c: any) => `cerință: ${truncate(String(c?.description ?? ""), 120)}`);
+        if (checks.length > 0) return checks.join("\n");
+        arr = arr[0].testCases;
+      }
       if (!Array.isArray(arr)) arr = [arr];
+      const files = (f: any) => f && typeof f === "object"
+        ? Object.entries(f).map(([n, c]) => ` [${n}: ${truncate(String(c), 80)}]`).join("")
+        : "";
       const shown = arr.slice(0, 3).map((c: any) => {
         const input = truncate(String(c?.input ?? c?.stdin ?? ""), 80);
-        const output = truncate(String(c?.expected_output ?? c?.output ?? c?.stdout ?? ""), 80);
-        return `in: ${input} | out: ${output}`;
+        const output = truncate(String(c?.expected_output ?? c?.expectedOutput ?? c?.output ?? c?.stdout ?? ""), 80);
+        return `in: ${input}${files(c?.inputFiles)} | out: ${output}${files(c?.expectedFiles)}`;
       });
       return shown.join("\n") + (arr.length > 3 ? `\n(+${arr.length - 3} cazuri)` : "");
     };

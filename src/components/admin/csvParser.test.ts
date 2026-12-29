@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { convertSinglePipes, parseExercisesCSV, splitCompetencyCodes } from "./csvParser";
+import { convertSinglePipes, parseExercisesCSV, parseLessonCSV, splitCompetencyCodes, getContentLessonTemplateCSV, getExercisesTemplateCSV, getLessonTemplateCSV } from "./csvParser";
 
 describe("splitCompetencyCodes", () => {
   it("splits a single string on any of ; , | or whitespace", () => {
@@ -85,5 +85,35 @@ describe("parseExercisesCSV — competencies separators", () => {
       const { exercises } = parseExercisesCSV(csv);
       expect(exercises[0].competencies).toEqual(["M91", "M92", "M93"]);
     }
+  });
+});
+
+describe("cod Python în CSV", () => {
+  const one = (head: string, row: string) => parseExercisesCSV(`${head}\n${row}`).exercises[0];
+  it("păstrează operatorul | la mulțimi", () => {
+    const ex = one("type,question,option_a,option_b,correct,code_template,explanation",
+      'quiz,"Ce face `A | B`?",A | B,A & B,a,"print({1}|{2})","A |= B modifică A"');
+    expect(ex.question).toBe("Ce face `A | B`?");
+    expect(ex.options?.[0].text).toBe("A | B");
+    expect(ex.code_template).toBe("print({1}|{2})");
+    expect(ex.explanation).toBe("A |= B modifică A");
+  });
+  it("păstrează | citat și răspunsul format numai din |", () => {
+    expect(one("type,question,option_a,option_b,correct", "quiz,Ce rol are `|` în `case 1 | 2:`?,sau,și,a").question)
+      .toBe("Ce rol are `|` în `case 1 | 2:`?");
+    expect(one("type,question,code_template,blanks", "fill,q,case 1 ___ 2:,|").blanks).toEqual([{ id: "b1", answer: "|" }]);
+    expect(one("type,question,code_template,blanks", "fill,q,l.___(5),append|adauga").blanks?.[0].answer).toBe("append,adauga");
+  });
+  it("păstrează indentarea la ordonare", () => {
+    expect(one("type,question,lines", 'order,"q","for x in l:|    if x:|        print(x)"').lines?.map((l) => l.text))
+      .toEqual(["for x in l:", "    if x:", "        print(x)"]);
+    expect(one("type,question,lines", 'order,"q","a | b"').lines?.map((l) => l.text)).toEqual(["a", "b"]);
+  });
+  it("modelele descărcabile se importă fără erori", () => {
+    expect(parseExercisesCSV(getExercisesTemplateCSV()).errors).toEqual([]);
+    expect(parseLessonCSV(getContentLessonTemplateCSV()).errors).toEqual([]);
+    const evalTpl = parseLessonCSV(getLessonTemplateCSV());
+    expect(evalTpl.errors).toEqual([]);
+    expect(evalTpl.exercises.at(-1)?.test_cases?.length).toBe(3);
   });
 });

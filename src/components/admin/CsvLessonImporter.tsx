@@ -142,13 +142,19 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
           const { solution, test_cases, ...rest } = dbRow;
           return { ...rest, pairs: null };
         }
-        return dbRow;
+        // eval_exercises nu are coloana xp
+        const { xp, ...rest } = dbRow;
+        return rest;
       });
 
       let insertedCount = cleaned.length;
       if (cleaned.length > 0) {
         const { data: insertedRows, error } = await supabase.from(table).insert(cleaned as any).select("id");
-        if (error) throw error;
+        if (error) {
+          // Nu lăsăm în urmă lecția goală creată mai sus.
+          await supabase.from(mode === "eval" ? "eval_lessons" : "lessons").delete().eq("id", lessonId);
+          throw error;
+        }
         insertedCount = insertedRows?.length ?? cleaned.length;
       }
 
@@ -177,7 +183,7 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
               const microId = codeToId.get(code.toUpperCase());
               if (microId) {
                 mappingRows.push({
-                  item_type: "exercise",
+                  item_type: mode === "eval" ? "eval_exercise" : "exercise",
                   item_id: dbRow.id,
                   microcompetency_id: microId,
                   weight: 1.0,

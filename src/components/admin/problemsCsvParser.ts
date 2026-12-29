@@ -97,8 +97,14 @@ function parseCSVLine(line: string, sep: string): string[] {
 }
 
 // Convert literal \n / \t escapes within a cell into real characters.
+// A doubled backslash stands for one backslash, so `\\n` stays the Python escape `\n`.
 function unescapeCell(s: string): string {
-  return s.replace(/\\n/g, "\n").replace(/\\t/g, "\t").replace(/\\r/g, "");
+  return s.replace(/\\([\\ntr])/g, (_, c) => (c === "n" ? "\n" : c === "t" ? "\t" : c === "r" ? "" : "\\"));
+}
+
+// Text written on several real lines is taken as it is: there `\n` belongs to the Python code.
+function unescapeText(s: string): string {
+  return s.includes("\n") ? s : unescapeCell(s);
 }
 
 // Parse a files-cell into per-case file maps.
@@ -183,13 +189,13 @@ export function parseProblemsCSV(text: string): ParseResult {
       continue;
     }
 
-    const description = unescapeCell(get("description"));
+    const description = unescapeText(get("description"));
     const difficulty = normalizeDifficulty(get("difficulty"));
     const xpRaw = get("xp_reward").trim();
     const xp_reward = xpRaw ? parseInt(xpRaw, 10) : 10;
-    const hintRaw = unescapeCell(get("hint")).trim();
+    const hintRaw = unescapeText(get("hint")).trim();
     const hint = hintRaw.length > 0 ? hintRaw : null;
-    const solution = unescapeCell(get("solution"));
+    const solution = unescapeText(get("solution"));
     const isPremRaw = get("is_premium").trim().toLowerCase();
     const is_premium = isPremRaw === "true" || isPremRaw === "1" || isPremRaw === "yes" || isPremRaw === "da";
 
@@ -280,13 +286,13 @@ export function parseProblemsCSV(text: string): ParseResult {
 
 function csvEscape(s: string): string {
   if (s == null) return "";
-  const needs = /["\n;]/.test(s);
+  const needs = /["\n;,]/.test(s);
   const escaped = s.replace(/"/g, '""');
   return needs ? `"${escaped}"` : escaped;
 }
 
 function escapeCell(s: string): string {
-  return (s || "").replace(/\r/g, "").replace(/\n/g, "\\n");
+  return (s || "").replace(/\r/g, "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n");
 }
 
 export function generateProblemsExportCSV(
