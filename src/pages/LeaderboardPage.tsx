@@ -6,7 +6,7 @@ import { getSelectedSchool, setSelectedSchool, schools } from "@/data/schools";
 import { filterAndSortSchools, isBucharestSchool } from "@/lib/searchUtils";
 import { getLevelInfo } from "@/data/levels";
 import LevelBadge from "@/components/level/LevelBadge";
-import { getLevelFromXP, useXPThresholds } from "@/hooks/useXPThresholds";
+import { getLevelFromXP, getLevelPoints, useXPThresholds, type UpperGradeXP } from "@/hooks/useXPThresholds";
 import { Flame, Zap, Medal, Loader2, Search } from "lucide-react";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
@@ -301,8 +301,28 @@ const LeaderboardPage = () => {
   const userInTop15 = user ? entries.some(e => e.user_id === user.id) : false;
   const showUserBelow = !!rankEntry && !userInTop15 && !isTeacherAccount;
 
+  // XP-ul câștigat la clasele de după a IX-a, din care vin nivelurile 26+.
+  // Fără el (funcția lipsește sau rețeaua cade), treptele se opresc la Master of Python.
+  const shownIds = [...new Set([...entries.map((e) => e.user_id), ...(user ? [user.id] : [])])].sort();
+  const { data: upperXp } = useQuery({
+    queryKey: ["leaderboard-upper-xp", shownIds],
+    enabled: maxLevel > 25 && shownIds.length > 0,
+    staleTime: 15_000,
+    queryFn: async () => {
+      const { data, error } = await (supabase.rpc as any)("get_upper_grade_xp", { p_user_ids: shownIds });
+      if (error) throw error;
+      const result: Record<string, UpperGradeXP> = {};
+      for (const row of (data ?? []) as { user_id: string; grade: number; xp: number }[]) {
+        (result[row.user_id] ??= {})[row.grade] = row.xp;
+      }
+      return result;
+    },
+  });
+  const levelOf = (entry: LeaderboardEntry) =>
+    getLevelFromXP(getLevelPoints(entry.xp, upperXp?.[entry.user_id], xpPerLevel), xpPerLevel, maxLevel);
+
   const renderTeacherCard = (entry: LeaderboardEntry) => {
-    const level = getLevelFromXP(entry.xp, xpPerLevel, maxLevel);
+    const level = levelOf(entry);
     const tier = getLevelInfo(level);
     return (
       <div className="flex items-center gap-3 rounded-xl border border-dashed border-primary/50 bg-primary/5 p-3">
@@ -338,7 +358,7 @@ const LeaderboardPage = () => {
     const displayName = tab === "class"
       ? getClassLeaderboardName(entry, isTeacherAccount || isTeacherClassView)
       : getPublicName(entry);
-    const level = getLevelFromXP(entry.xp, xpPerLevel, maxLevel);
+    const level = levelOf(entry);
     const tier = getLevelInfo(level);
     return (
       <motion.div
@@ -403,7 +423,7 @@ const LeaderboardPage = () => {
         transition={{ delay: (2 - place) * 0.1 }}
         className={`flex min-w-0 flex-col items-center ${["order-2", "order-1", "order-3"][place]}`}
       >
-        <LevelBadge tier={getLevelInfo(getLevelFromXP(entry.xp, xpPerLevel, maxLevel))} size={place === 0 ? 76 : 58} />
+        <LevelBadge tier={getLevelInfo(levelOf(entry))} size={place === 0 ? 76 : 58} />
         <p className={`mt-2 w-full truncate text-center text-sm font-bold ${isUser ? "text-primary" : "text-foreground"}`}>{isUser ? "Tu" : name}</p>
         <p className="mb-2 text-xs text-muted-foreground">{entry.xp} XP</p>
         <div
@@ -429,11 +449,11 @@ const LeaderboardPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
-        <div className="flex items-center gap-3 px-4 py-3">
+        <div className="app-col flex items-center gap-3 px-4 py-3">
           <span className="text-xl">🏆</span>
           <h1 className="text-lg font-bold text-foreground">Clasament</h1>
         </div>
-        <div className="flex px-4 pb-2 gap-2">
+        <div className="app-col flex px-4 pb-2 gap-2">
           {hasClassTab && (
             <button onClick={() => setTab("class")} className={tabBtnClass(tab === "class")}>
               👥 Clasă
@@ -451,7 +471,7 @@ const LeaderboardPage = () => {
         </div>
       </header>
 
-      <main className="px-4 py-4">
+      <main className="app-col px-4 py-4 pb-28">
         {tab === "class" && activeClassName && (
           <div className="rounded-xl border border-border bg-card px-4 py-2.5 mb-4">
             <p className="text-xs text-muted-foreground">

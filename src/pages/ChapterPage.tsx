@@ -218,7 +218,7 @@ const ChapterPage = () => {
       <div className="min-h-screen bg-background flex flex-col">
         <OfflineBanner />
         <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
-          <div className="flex items-center gap-3 px-4 py-3">
+          <div className="app-col flex items-center gap-3 px-4 py-3">
             <Button variant="ghost" size="icon" className="touch-target" onClick={() => navigate("/")}>
               <ArrowLeft className="h-5 w-5" />
             </Button>
@@ -262,7 +262,7 @@ const ChapterPage = () => {
       <ConfettiCanvas active={showConfetti} />
       <OfflineBanner />
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
-        <div className="flex items-center gap-3 px-4 py-3">
+        <div className="app-col flex items-center gap-3 px-4 py-3">
           <Button variant="ghost" size="icon" className="touch-target" onClick={() => navigate("/")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
@@ -276,7 +276,7 @@ const ChapterPage = () => {
         </div>
       </header>
 
-      <main className="px-4 py-8">
+      <main className="app-col px-4 py-8">
         <div className="flex flex-col items-center">
           {(() => {
             const total = chapter.lessons.length;

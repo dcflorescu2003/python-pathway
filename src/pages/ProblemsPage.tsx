@@ -130,7 +130,7 @@ const ProblemsPage = () => {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="min-h-screen bg-background pb-24">
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
-        <div className="flex items-center gap-3 px-4 py-3">
+        <div className="app-col flex items-center gap-3 px-4 py-3">
           {selectedChapter ? (
             <button onClick={() => setSelectedChapter(null)} className="active:scale-90 transition-transform">
               <ArrowLeft className="h-6 w-6 text-foreground" />
@@ -143,7 +143,7 @@ const ProblemsPage = () => {
             <p className="text-xs text-muted-foreground">{selectedChapter ? "Alege o problemă de rezolvat" : "Rezolvă probleme Python și câștigă XP"}</p>
           </div>
         </div>
-        <div className="px-4 pb-3">
+        <div className="app-col px-4 pb-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
@@ -155,7 +155,7 @@ const ProblemsPage = () => {
           </div>
         </div>
         {selectedChapter && (
-          <div className="px-4 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <div className="app-col px-4 pb-3 flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-1.5 flex-wrap">
               {(["all", ...DIFFICULTIES] as const).map((d) => (
                 <button
@@ -179,7 +179,7 @@ const ProblemsPage = () => {
         )}
       </header>
 
-      <div className="px-4 pt-3 space-y-3">
+      <div className="app-col px-4 pt-3 space-y-3">
         {selectedChapter ? (
           filteredChapterProblems.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">Niciun rezultat.</p>

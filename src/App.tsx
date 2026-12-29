@@ -1,3 +1,4 @@
+import { watchPhoneDesktopMode } from "@/lib/phoneDesktopMode";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -91,6 +92,7 @@ const AppRoutes = () => {
   const isAppUi = !!user || Capacitor.isNativePlatform();
   useEffect(() => {
     document.documentElement.toggleAttribute("data-app-ui", isAppUi);
+    if (isAppUi) return watchPhoneDesktopMode();
   }, [isAppUi]);
 
   const content = (

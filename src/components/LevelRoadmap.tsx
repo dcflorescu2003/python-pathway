@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Check, Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { getAllLevelTiers, LEVELS_PER_GRADE } from "@/data/levels";
+import { getAllLevelTiers, GRADE_NAMES, LEVELS_PER_GRADE } from "@/data/levels";
 import LevelBadge from "@/components/level/LevelBadge";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +9,8 @@ interface LevelRoadmapProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentLevel: number;
+  /** Punctele din getLevelPoints. */
+  points: number;
   xp: number;
   xpPerLevel: number;
   maxLevel: number;
@@ -21,9 +23,7 @@ const CurrentStep = ({ children }: { children: React.ReactNode }) => {
   return <div ref={ref}>{children}</div>;
 };
 
-const GRADE_NAMES: Record<number, string> = { 9: "IX", 10: "X", 11: "XI", 12: "XII" };
-
-const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel, maxLevel }: LevelRoadmapProps) => {
+const LevelRoadmap = ({ open, onOpenChange, currentLevel, points, xp, xpPerLevel, maxLevel }: LevelRoadmapProps) => {
   const tiers = getAllLevelTiers().filter((tier) => tier.minLevel <= maxLevel);
   const xpForLevel = (lvl: number) => Math.round((lvl - 1) * xpPerLevel);
 
@@ -44,7 +44,8 @@ const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel, maxLev
             const current = reached && (!next || currentLevel < next.minLevel);
             const from = xpForLevel(tier.minLevel);
             const to = next ? xpForLevel(next.minLevel) : from;
-            const done = !next ? 100 : Math.min(100, Math.max(0, ((xp - from) / (to - from)) * 100));
+            const crossesGrade = !!next && next.grade !== tier.grade;
+            const done = !next || crossesGrade ? 100 : Math.min(100, Math.max(0, ((points - from) / (to - from)) * 100));
             const size = current ? 84 : 60;
 
             const row = (
@@ -54,7 +55,7 @@ const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel, maxLev
                   {next && (
                     <div className="my-1.5 min-h-5 w-1.5 flex-1 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
                       <div className="w-full rounded-full"
-                        style={{ height: `${reached ? done : 0}%`, backgroundColor: `hsl(${tier.color})` }} />
+                        style={{ height: `${reached && !(crossesGrade && current) ? done : 0}%`, backgroundColor: `hsl(${tier.color})` }} />
                     </div>
                   )}
                 </div>
@@ -71,11 +72,11 @@ const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel, maxLev
                     {!reached && <Lock className="h-3.5 w-3.5" aria-label="Treaptă neatinsă" />}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {!next ? `Nivelul ${tier.minLevel}` : next.minLevel - 1 === tier.minLevel ? `Nivelul ${tier.minLevel}` : `Nivelurile ${tier.minLevel}–${next.minLevel - 1}`} · de la {from} XP
+                    {!next ? `Nivelul ${tier.minLevel}` : next.minLevel - 1 === tier.minLevel ? `Nivelul ${tier.minLevel}` : `Nivelurile ${tier.minLevel}–${next.minLevel - 1}`} · de la {xpForLevel(((tier.minLevel - 1) % LEVELS_PER_GRADE) + 1)} XP
                   </p>
                   {current && (
                     <p className="mt-1 text-xs font-semibold" style={{ color: `hsl(${tier.color})` }}>
-                      {next ? `Ești aici. Încă ${Math.max(1, to - xp)} XP până la ${next.name}.` : "Ești aici, în vârf."}
+                      {!next ? "Ești aici, în vârf." : crossesGrade ? `Ești aici. ${next.name} te așteaptă la prima lecție de clasa a ${GRADE_NAMES[next.grade]}-a.` : `Ești aici. Încă ${Math.max(1, Math.ceil(to - points))} XP până la ${next.name}.`}
                     </p>
                   )}
                 </div>
@@ -85,7 +86,10 @@ const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel, maxLev
             return (
               <li key={tier.minLevel}>
                 {opensGrade && (
-                  <h3 className="mb-3 mt-1 text-sm font-bold text-foreground">Clasa a {GRADE_NAMES[tier.grade]}-a</h3>
+                  <div className="mb-3 mt-1">
+                    <h3 className="text-sm font-bold text-foreground">Clasa a {GRADE_NAMES[tier.grade]}-a</h3>
+                    {tier.grade > 9 && <p className="text-xs text-muted-foreground">Contează XP-ul câștigat la această clasă.</p>}
+                  </div>
                 )}
                 {current ? <CurrentStep>{row}</CurrentStep> : row}
               </li>

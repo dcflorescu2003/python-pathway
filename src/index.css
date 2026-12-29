@@ -142,6 +142,16 @@
 /* Aspect în relief pentru aplicație (elev/profesor conectat sau aplicația de mobil).
    Doar umbre și transformări: dimensiunile elementelor nu se schimbă. */
 @layer components {
+  /* Pe ecrane late, conținutul aplicației rămâne o coloană ușor de citit. */
+  .app-col { width: 100%; max-width: 48rem; margin-inline: auto; }
+
+  /* Telefon cu „Site pentru computer” (src/lib/phoneDesktopMode.ts). */
+  html[data-phone-desktop] { zoom: var(--phone-zoom); }
+  html[data-phone-desktop] .min-h-screen { min-height: calc(100vh / var(--phone-zoom)); }
+  html[data-phone-desktop] .h-screen { height: calc(100vh / var(--phone-zoom)); }
+  html[data-phone-desktop] [role="dialog"],
+  html[data-phone-desktop] [role="alertdialog"] { max-height: calc(88vh / var(--phone-zoom)); overflow-y: auto; }
+
   html[data-app-ui] .surface-3d {
     --tw-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.07), 0 3px 0 hsl(230 25% 4%), 0 10px 24px -10px hsl(0 0% 0% / 0.7);
     box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);

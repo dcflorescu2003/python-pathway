@@ -33,6 +33,7 @@ export interface LevelInfo {
 /** Fiecare clasă aduce 25 de niveluri: a IX-a 1–25, a X-a 26–50, a XI-a 51–75. */
 export const LEVELS_PER_GRADE = 25;
 const FIRST_GRADE = 9;
+export const GRADE_NAMES: Record<number, string> = { 9: "IX", 10: "X", 11: "XI", 12: "XII" };
 
 const tierData: Omit<LevelInfo, "grade">[] = [
   { minLevel: 50, name: "Grandmaster of Python", emoji: "💎", image: level19, scale: 1.6, color: "250 100% 84%" },

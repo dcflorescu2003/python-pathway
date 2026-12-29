@@ -3,7 +3,7 @@ import { animate, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getLevelInfo } from "@/data/levels";
-import { getLevelFromXP, useXPThresholds } from "@/hooks/useXPThresholds";
+import { useMyLevel } from "@/hooks/useXPThresholds";
 
 interface Props {
   percent: number;
@@ -22,8 +22,7 @@ const LENGTH = 2 * Math.PI * R;
 
 const LessonComplete = ({ percent, correct, total, xp, totalXp, note, nextTitle, onNext, onBack }: Props) => {
   const still = useReducedMotion();
-  const { xpPerLevel, maxLevel } = useXPThresholds();
-  const avatar = getLevelInfo(getLevelFromXP(totalXp, xpPerLevel, maxLevel));
+  const avatar = getLevelInfo(useMyLevel().level);
   const [shownXp, setShownXp] = useState(still ? xp : 0);
 
   useEffect(() => {
