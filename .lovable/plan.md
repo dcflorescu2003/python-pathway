@@ -4,7 +4,7 @@
 
 1. Un elev își alege **clasa** (a IX-a … a XII-a) și **punctul de start** (de la clasa a IX-a sau direct de la clasa lui).
 2. Ecranul de start se schimbă: capitolele clasei curente sunt **deschise**, clasele anterioare apar **minimizate**, clasele următoare sunt **blocate**.
-3. Profesorii au un **ecran de start propriu**, separat de cel al elevilor.
+3. Profesorii nu aleg o clasă: văd **toate clasele deschise**, cu acces la lecțiile fiecăreia.
 4. Adăugarea unei clase noi (a XI-a, a XII-a, Bac, Admitere) devine o **modificare de date**, nu de cod.
 
 ## Cum arată pentru un elev
@@ -35,10 +35,12 @@
 
 ## Cum arată pentru un profesor
 
-- Conturile cu `is_teacher = true` primesc un **tablou de bord de profesor**: clasele lor, teste de corectat, provocări, statistici.
-- Lista de capitole pentru elevi nu apare pe acest ecran.
-- Rămâne un buton **„Vezi ca elev"** care deschide traseul elevului (cu clasa pe care profesorul o alege), ca să poată verifica exact ce vede un elev.
-- Meniul de jos păstrează eticheta „Prof".
+- Profesorii nu trec prin alegerea clasei sau a punctului de start.
+- Toate clasele cu conținut publicat apar **deschise**, în ordinea a IX-a, a X-a, apoi cele următoare pe măsură ce sunt disponibile.
+- Pot consulta lecțiile oricărei clase fără restricțiile de progres ale elevilor și pot trece rapid între clase.
+- Traseele fără conținut sunt marcate „În pregătire”, nu afișate ca lecții disponibile.
+- Instrumentele pentru clasele de elevi, teste și provocări rămân separate, accesibile prin „Prof”. Nu se adaugă un tablou de bord nou în locul lecțiilor.
+- Drepturile de verificare, notare și abonament ale profesorilor rămân neschimbate.
 
 ## Ce se întâmplă cu elevii care au deja cont
 
@@ -84,12 +86,15 @@
 - În datele din cache fără `grade`, valoarea lipsă se tratează ca `9`, ca să nu dispară capitolele.
 
 **Profesori**
-- `src/components/home/TeacherWorkspace.tsx` (nou): clase, teste de corectat, provocări, statistici — refolosește componentele existente din `src/components/teacher/`.
-- `src/pages/Index.tsx`: dacă `is_teacher`, randează spațiul de profesor în loc de lista de capitole.
+- Refolosim identificarea rolului de profesor, după verificarea tuturor stărilor de cont relevante înainte de implementare.
+- `src/pages/Index.tsx`: pentru profesori, toate secțiunile de clasă cu conținut publicat sunt deschise, fără selector obligatoriu de clasă și fără blocare după progres.
+- `src/pages/ProblemsPage.tsx`: profesorii pot consulta problemele tuturor claselor disponibile.
+- Nu introducem `TeacherWorkspace`; păstrăm accesul separat la instrumentele profesorilor.
 
 ## Teste
 
-- `src/lib/gradePath.test.ts`: o clasă deschisă, clasele mai mici minimizate, clasele mai mari blocate; elev de a X-a care începe de la a IX-a; profesor fără listă de capitole.
+- `src/lib/gradePath.test.ts`: o clasă deschisă, clasele mai mici minimizate, clasele mai mari blocate; elev de a X-a care începe de la a IX-a; profesor cu toate clasele disponibile deschise, fără blocare după progres.
+- Verificare pentru profesori: fără alegere obligatorie de clasă, acces la lecțiile din IX și X, păstrarea accesului separat la instrumentele de profesor.
 - `src/data/learnGrades.test.ts`: fiecare trasee are titlu, descriere și ordone unică; capitolele se mapează pe un trasee existent.
 - `src/hooks/useChapters.test.ts` (sau test pe mapare): un rând de capitol fără `grade` este tratat ca clasa a IX-a.
 - Teste existente care ating `Index.tsx` și catalogul rămân verzi.
@@ -99,7 +104,7 @@
 1. Migrare bază de date (coloane noi + valori implicite).
 2. Hook-uri și logică de trasee + teste.
 3. Ecran de onboarding pentru clasă.
-4. Noul ecran de start (elev) și spațiul de profesor.
+4. Noul ecran de start: clasă selectată pentru elev, toate clasele disponibile deschise pentru profesor.
 5. Filtrarea problemelor.
 6. Bump de versiune, `npx cap sync`, publicare.
 
@@ -107,6 +112,4 @@
 
 - **Elev de a X-a care alege să înceapă de la a IX-a** — confirmat: a IX-a devine clasa deschisă, iar a X-a se deblochează când o termină sau când alege el să treacă.
 - **Elevii existenți** — confirmat: rămân automat la clasa a IX-a și își pot schimba clasa din Cont.
-- Până primesc răspuns la întrebarea despre profesori, construiesc cu: ecran propriu de profesor, cu buton „Vezi ca elev".
-
-Spune-mi dacă vrei altfel pe oricare dintre ele.
+- **Profesori** — confirmat: nu aleg o clasă; văd toate clasele disponibile deschise și pot consulta lecțiile din fiecare.
