@@ -162,6 +162,13 @@
       "when": 1798573826979,
       "tag": "0022_competente_clasa_10",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798582088162,
+      "tag": "0023_xp_pe_clasa",
+      "breakpoints": true
     }
   ]
 }
