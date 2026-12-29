@@ -5,8 +5,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Upload, FileText, AlertCircle, Check, Download, BookOpen, Sparkles } from "lucide-react";
 import { toast } from "sonner";
-import { parseLessonCSV, exerciseToDbRow, getLessonTemplateCSV, getContentLessonTemplateCSV, downloadCSV, splitCompetencyCodes, CONTENT_TYPES, EVAL_TYPES, type ParsedExercise } from "./csvParser";
+import { parseLessonCSV, exerciseToDbRow, getLessonTemplateCSV, getContentLessonTemplateCSV, downloadCSV, splitCompetencyCodes, CONTENT_TYPES, EVAL_TYPES, type ParsedExercise, type ParsedLessonMeta } from "./csvParser";
 import { questionLooksLikeItNeedsCode } from "./codeTemplateRepair";
+import { lessonCount } from "@/lib/nextLesson";
 import MicrocompetenciesReference from "./MicrocompetenciesReference";
 
 interface CsvLessonImporterProps {
@@ -29,10 +30,23 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
   const [parsed, setParsed] = useState<ParsedExercise[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [importing, setImporting] = useState(false);
+  const [batch, setBatch] = useState<({ name: string } & ReturnType<typeof parseLessonCSV>)[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (files.length > 1) {
+      // Mai multe lecții odată, în ordinea numelor de fișiere.
+      files.sort((a, b) => a.name.localeCompare(b.name, "ro", { numeric: true }));
+      Promise.all(files.map(async (f) => ({ name: f.name, ...parseLessonCSV(await f.text()) }))).then((list) => {
+        setMeta(null); setParsed([]); setErrors([]);
+        setBatch(list);
+      });
+      return;
+    }
+    setBatch([]);
+    const file = files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -106,25 +120,66 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
 
   const unknownCodesPreview = competencyAggregate.filter(([c]) => !microInfo.has(c)).map(([c]) => c);
 
+  const batchReady = batch.length > 0 && batch.every((b) => b.meta && b.errors.length === 0 && b.exercises.every((ex) => allowedTypes.includes(ex.type)));
+
   const handleImport = async () => {
     if (!meta || importableExercises.length === 0) return;
     setImporting(true);
     try {
+      await importLesson(meta, importableExercises, existingLessonCount);
+      closeDialog();
+    } catch (err: any) {
+      toast.error(err.message || "Eroare la import");
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const handleImportBatch = async () => {
+    if (!batchReady) return;
+    setImporting(true);
+    let done = 0;
+    try {
+      for (const b of batch) {
+        await importLesson(b.meta!, b.exercises, existingLessonCount + done);
+        done++;
+      }
+      closeDialog();
+    } catch (err: any) {
+      // Lecțiile deja create rămân; păstrăm în listă numai ce nu s-a importat.
+      setBatch(batch.slice(done));
+      if (done > 0) onSuccess();
+      toast.error(`S-au importat ${done} din ${batch.length} lecții. ${err.message || "Eroare la import"}`);
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const closeDialog = () => {
+    setOpen(false);
+    setMeta(null);
+    setParsed([]);
+    setErrors([]);
+    setBatch([]);
+    onSuccess();
+  };
+
+  const importLesson = async (meta: ParsedLessonMeta, importableExercises: ParsedExercise[], sortOrder: number) => {
       const lessonId = mode === "eval"
-        ? `eval-l-${Date.now()}`
-        : `${chapterId}-l${Date.now()}`;
+        ? `eval-l-${Date.now()}-${sortOrder}`
+        : `${chapterId}-l${Date.now()}-${sortOrder}`;
 
       // Create lesson
       if (mode === "eval") {
         const { error } = await supabase.from("eval_lessons").insert({
-          id: lessonId, chapter_id: chapterId, title: meta.title, sort_order: existingLessonCount,
+          id: lessonId, chapter_id: chapterId, title: meta.title, sort_order: sortOrder,
         });
         if (error) throw error;
       } else {
         const { error } = await supabase.from("lessons").insert({
           id: lessonId, chapter_id: chapterId, title: meta.title,
           description: meta.description || "", xp_reward: meta.xp_reward || 20,
-          sort_order: existingLessonCount,
+          sort_order: sortOrder,
         });
         if (error) throw error;
       }
@@ -220,17 +275,6 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
       if (unknownCodes.size > 0) {
         toast.warning(`Coduri necunoscute (ignorate): ${Array.from(unknownCodes).join(", ")}`);
       }
-
-      setOpen(false);
-      setMeta(null);
-      setParsed([]);
-      setErrors([]);
-      onSuccess();
-    } catch (err: any) {
-      toast.error(err.message || "Eroare la import");
-    } finally {
-      setImporting(false);
-    }
   };
 
   return (
@@ -239,7 +283,7 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
         <Upload className="h-3 w-3 mr-1" />Import lecție CSV
       </Button>
 
-      <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setMeta(null); setParsed([]); setErrors([]); } }}>
+      <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setMeta(null); setParsed([]); setErrors([]); setBatch([]); } }}>
         <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Import lecție din CSV</DialogTitle>
@@ -249,10 +293,28 @@ export default function CsvLessonImporter({ mode, chapterId, existingLessonCount
             </DialogDescription>
           </DialogHeader>
 
-          <input ref={fileRef} type="file" accept=".csv,.txt" onChange={handleFile} className="hidden" />
+          <input ref={fileRef} type="file" multiple accept=".csv,.txt" onChange={handleFile} className="hidden" />
           <Button variant="outline" onClick={() => fileRef.current?.click()} className="w-full">
-            <FileText className="h-4 w-4 mr-2" />Alege fișier CSV
+            <FileText className="h-4 w-4 mr-2" />Alege unul sau mai multe fișiere CSV
           </Button>
+
+          {batch.length > 0 && (
+            <div className="space-y-3">
+              <ul className="max-h-60 space-y-1 overflow-y-auto">
+                {batch.map((b) => (
+                  <li key={b.name} className="rounded border border-border bg-secondary/20 p-2 text-xs">
+                    <span className="font-medium text-foreground">{b.meta?.title ?? b.name}</span>{" "}
+                    <span className="text-muted-foreground">· {b.exercises.length} exerciții</span>
+                    {b.errors.map((err, i) => <p key={i} className="text-destructive">⚠ {err}</p>)}
+                    {b.exercises.some((ex) => !allowedTypes.includes(ex.type)) && <p className="text-destructive">⚠ Conține tipuri de exerciții nepermise aici.</p>}
+                  </li>
+                ))}
+              </ul>
+              <Button onClick={handleImportBatch} disabled={importing || !batchReady} className="w-full">
+                {importing ? "Se importă..." : `Creează ${lessonCount(batch.length)}`}
+              </Button>
+            </div>
+          )}
 
           {meta && (
             <div className="rounded border border-border bg-secondary/20 p-3 space-y-1">
