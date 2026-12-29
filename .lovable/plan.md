@@ -31,7 +31,7 @@
 - **Clasa deschisă** = clasa din care ai ales să începi. Aici se aplică lanțul actual de deblocare (50% din lecțiile capitolului anterior).
 - **Clasele mai mici** = minimizate, dar accesibile: le poți oricând deschide și recapitula, fără blocare.
 - **Clasele mai mari** = blocate, cu eticheta „revine".
-- Dacă un elev de a X-a alege să înceapă de la a IX-a, atunci a IX-a devine clasa deschisă, iar a X-a se deblochează la fel ca orice clasă următoare.
+- Dacă un elev de a X-a alege să înceapă de la a IX-a, atunci a IX-a devine clasa deschisă, iar a X-a se deblochează când o termină sau când alege el să treacă.
 
 ## Cum arată pentru un profesor
 
@@ -101,12 +101,11 @@
 5. Filtrarea problemelor.
 6. Bump de versiune, `npx cap sync`, publicare.
 
-## Decizii pe care le poți schimba
+## Decizii
 
-Până primesc răspuns la cele trei întrebări rămase, construiesc cu aceste valori:
-
-- **Elev de a X-a care alege să înceapă de la a IX-a** → a IX-a devine clasa deschisă, a X-a se deblochează după ce termină a IX-a.
-- **Elevii existenți** → li se cere clasa o singură dată, iar până răspund văd exact ce văd azi.
-- **Profesorii** → ecran propriu de profesor, cu buton „Vezi ca elev".
+- **Elev de a X-a care alege să înceapă de la a IX-a** — confirmat: a IX-a devine clasa deschisă, iar a X-a se deblochează când o termină sau când alege el să treacă.
+- Până primesc răspuns la celelalte două întrebări, construiesc cu aceste valori:
+  - **Elevii existenți** → li se cere clasa o singură dată, iar până răspund văd exact ce văd azi.
+  - **Profesorii** → ecran propriu de profesor, cu buton „Vezi ca elev".
 
 Spune-mi dacă vrei altfel pe oricare dintre ele.
