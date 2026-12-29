@@ -173,6 +173,7 @@ export type Database = {
           color: string
           created_at: string
           description: string
+          grade: number
           icon: string
           id: string
           number: number
@@ -183,6 +184,7 @@ export type Database = {
           color?: string
           created_at?: string
           description: string
+          grade?: number
           icon?: string
           id: string
           number: number
@@ -192,6 +194,7 @@ export type Database = {
           color?: string
           created_at?: string
           description?: string
+          grade?: number
           icon?: string
           id?: string
           number?: number
@@ -1197,6 +1200,7 @@ export type Database = {
       }
       problem_chapters: {
         Row: {
+          grade: number
           icon: string
           id: string
           sort_order: number
@@ -1204,12 +1208,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          grade?: number
           icon?: string
           id: string
           sort_order?: number
           title: string
         }
         Update: {
+          grade?: number
           icon?: string
           id?: string
           sort_order?: number
@@ -1298,7 +1304,9 @@ export type Database = {
           premium_manual_by: string | null
           premium_manual_until: string | null
           school_id: string | null
+          start_grade: number | null
           streak: number
+          study_grade: number | null
           teacher_status: string | null
           updated_at: string
           user_id: string
@@ -1335,7 +1343,9 @@ export type Database = {
           premium_manual_by?: string | null
           premium_manual_until?: string | null
           school_id?: string | null
+          start_grade?: number | null
           streak?: number
+          study_grade?: number | null
           teacher_status?: string | null
           updated_at?: string
           user_id: string
@@ -1371,7 +1381,9 @@ export type Database = {
           premium_manual_by?: string | null
           premium_manual_until?: string | null
           school_id?: string | null
+          start_grade?: number | null
           streak?: number
+          study_grade?: number | null
           teacher_status?: string | null
           updated_at?: string
           user_id?: string

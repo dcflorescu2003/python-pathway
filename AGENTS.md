@@ -15,3 +15,5 @@
 - Resolve tandem identities in the private `_tandem_alias` helper used only by class-scoped RPCs; never grant direct client access — exposes roster identity only within authorized challenges, not leaderboards.
 - Keep manual premium expiration dates after cleanup, and consolidate AI expiry reminders in the existing daily cleanup job; deduplicate per effective expiration and reminder stage — expired grants must remain detectable without extra polling or duplicate alerts.
 - Challenge drafts set publish_at to infinity server-side, retaining the planned date in draft_publish_at; edits use save_challenge_group atomically and preserve existing row IDs — old clients and tandem RPCs cannot expose drafts, and progress survives edits.
+
+- App grade grouping and progress locks use src/lib/gradePath.ts with cloud-stored profile preferences; public SEO grade hubs stay separate, preserving their URLs and content.

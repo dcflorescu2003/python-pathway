@@ -1,3 +1,5 @@
+import { useStudentGrade } from '@/hooks/useStudentGrade';
+import { normalizeGrade, isGradeLocked, chapterProgressLock } from '@/lib/gradePath';
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useChapters } from "@/hooks/useChapters";
@@ -144,6 +146,7 @@ const ChapterPage = () => {
   const navigate = useNavigate();
   const { progress } = useProgress();
   const { user } = useAuth();
+  const gradeSettings = useStudentGrade();
   const [showPremium, setShowPremium] = useState(false);
   const [skipDialog, setSkipDialog] = useState<{ lessonId: string; title: string; cooldownMs: number } | null>(null);
   const [lockedInfo, setLockedInfo] = useState<{ lessonId: string; title: string; previousTitle: string | null; cooldownMs: number } | null>(null);
@@ -156,15 +159,10 @@ const ChapterPage = () => {
 
   // Capitolul este blocat dacă elevul nu a terminat ≥50% din capitolul anterior (excluzând „Practică:")
   const chapterLock = useMemo(() => {
-    if (!chapters || chapterIdx <= 0) return null;
-    const prev = chapters[chapterIdx - 1];
-    const prevNonPractice = prev.lessons.filter((l) => !l.title.startsWith("Practică:"));
-    if (prevNonPractice.length === 0) return null;
-    const prevCompleted = prevNonPractice.filter((l) => progress.completedLessons[l.id]?.completed).length;
-    const required = Math.ceil(prevNonPractice.length * 0.5);
-    if (prevCompleted >= required) return null;
-    return { prevTitle: prev.title, prevCompleted, required, total: prevNonPractice.length };
-  }, [chapters, chapterIdx, progress.completedLessons]);
+    if (!chapters || !chapter) return null;
+    const lock = chapterProgressLock(chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher);
+    return lock ? { previous: lock.previous, prevTitle: lock.previous.title, prevCompleted: lock.done, required: lock.required, total: lock.total } : null;
+  }, [chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher]);
 
   const allDone = useMemo(
     () => !!chapter && chapter.lessons.length > 0 && chapter.lessons.every(l => progress.completedLessons[l.id]?.completed),
@@ -208,8 +206,11 @@ const ChapterPage = () => {
     return () => clearTimeout(t);
   }, [allDone, chapter, user?.id]);
 
-  if (isLoading || !chapters) return <LoadingScreen />;
+  if (isLoading || gradeSettings.isLoading || !chapters) return <LoadingScreen />;
   if (!chapter) return <div className="p-8 text-center text-foreground">Capitol negăsit</div>;
+
+  if (gradeSettings.isError) return <div className="p-8" role="alert">Nu am putut încărca profilul.</div>;
+  if (isGradeLocked(normalizeGrade(chapter.grade), gradeSettings.startGrade, gradeSettings.isTeacher)) return <div className="p-8 space-y-4"><h1>Alege această clasă din Cont pentru a începe.</h1><Button onClick={() => navigate('/auth?tab=profile')}>Schimbă clasa</Button></div>;
 
   // Cazul special: capitolul în sine este blocat (utilizatorul a ajuns aici prin deep-link / istoric)
   if (chapterLock) {
@@ -244,7 +245,7 @@ const ChapterPage = () => {
                 Progres curent: <span className="font-mono font-semibold">{chapterLock.prevCompleted}/{chapterLock.required}</span>
               </p>
             </div>
-            <Button onClick={() => navigate(`/chapter/${chapters[chapterIdx - 1].id}`)} className="w-full gap-2 touch-target">
+            <Button onClick={() => navigate(`/chapter/${chapterLock.previous.id}`)} className="w-full gap-2 touch-target">
               <ArrowLeft className="h-4 w-4" /> Mergi la capitolul anterior
             </Button>
             <Button variant="ghost" onClick={() => navigate("/")} className="w-full mt-2 touch-target">
@@ -300,7 +301,7 @@ const ChapterPage = () => {
               .slice(0, idx)
               .every(p => p.isOptional || !!progress.completedLessons[p.id]?.completed);
             const skipUnlocked = !!progress.skipUnlockedLessons?.[lesson.id];
-            const isLocked = !previousDone && !skipUnlocked && !isOptional;
+            const isLocked = !gradeSettings.isTeacher && normalizeGrade(chapter.grade) >= gradeSettings.startGrade && !previousDone && !skipUnlocked && !isOptional;
             const isCurrent = !isCompleted && !isLocked;
             const isPremiumLocked = false;
             const showSkipBadge = skipUnlocked && !isCompleted && !previousDone;

@@ -1,3 +1,4 @@
+import GradePicker from '@/components/onboarding/GradePicker';
 import React, { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useChapters, Chapter, Lesson, Exercise } from "@/hooks/useChapters";
@@ -78,7 +79,7 @@ const ContentEditor = () => {
   const [expandedLesson, setExpandedLesson] = useState<string | null>(null);
   const [editingExercise, setEditingExercise] = useState<{ lessonId: string; exercise?: Exercise } | null>(null);
   const [editingChapter, setEditingChapter] = useState<string | null>(null);
-  const [chapterForm, setChapterForm] = useState({ title: "", description: "", icon: "📘", color: "200 100% 50%" });
+  const [chapterForm, setChapterForm] = useState({ title: "", description: "", icon: "📘", color: "200 100% 50%", grade: 9 });
   const [newLessonChapter, setNewLessonChapter] = useState<string | null>(null);
   const [editingLesson, setEditingLesson] = useState<string | null>(null);
   const [lessonForm, setLessonForm] = useState({ title: "", description: "", xpReward: 20, isPremium: false, isOptional: false });
@@ -142,12 +143,12 @@ const ContentEditor = () => {
   // --- Chapter CRUD ---
   const startEditChapter = (ch: Chapter) => {
     setEditingChapter(ch.id);
-    setChapterForm({ title: ch.title, description: ch.description, icon: ch.icon, color: ch.color });
+    setChapterForm({ title: ch.title, description: ch.description, icon: ch.icon, color: ch.color, grade: ch.grade ?? 9 });
   };
 
   const saveChapter = async (id: string) => {
     const { error } = await supabase.from("chapters").update({
-      title: chapterForm.title, description: chapterForm.description, icon: chapterForm.icon, color: chapterForm.color,
+      title: chapterForm.title, description: chapterForm.description, icon: chapterForm.icon, color: chapterForm.color, grade: chapterForm.grade,
     }).eq("id", id);
     if (error) { toast.error(error.message); return; }
     toast.success("Capitol salvat!");
@@ -157,11 +158,12 @@ const ContentEditor = () => {
 
   const createChapter = async () => {
     if (!chapterForm.title.trim()) return;
-    const maxNumber = realChapters ? Math.max(0, ...realChapters.map(c => c.number)) : 0;
+    const maxNumber = realChapters ? Math.max(0, ...realChapters.filter(c => (c.grade ?? 9) === chapterForm.grade).map(c => c.number)) : 0;
     const newId = `ch-${Date.now()}`;
     const { error } = await supabase.from("chapters").insert({
       id: newId,
       number: maxNumber + 1,
+      grade: chapterForm.grade,
       title: chapterForm.title.trim(),
       description: chapterForm.description.trim(),
       icon: chapterForm.icon || "📘",
@@ -170,7 +172,7 @@ const ContentEditor = () => {
     if (error) { toast.error(error.message); return; }
     toast.success("Capitol creat!");
     setCreatingChapter(false);
-    setChapterForm({ title: "", description: "", icon: "📘", color: "200 100% 50%" });
+    setChapterForm({ title: "", description: "", icon: "📘", color: "200 100% 50%", grade: 9 });
     invalidate();
   };
 
@@ -330,6 +332,7 @@ const ContentEditor = () => {
                         <div><Label className="text-foreground text-xs">Titlu</Label><Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} /></div>
                         <div><Label className="text-foreground text-xs">Icon</Label><Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} /></div>
                       </div>
+                      <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
                       <div><Label className="text-foreground text-xs">Descriere</Label><Textarea value={chapterForm.description} onChange={e => setChapterForm(f => ({ ...f, description: e.target.value }))} rows={2} /></div>
                       <div className="flex gap-2">
                         <Button size="sm" onClick={() => saveChapter(chapter.id)}><Save className="h-4 w-4 mr-1" />Salvează</Button>
@@ -504,14 +507,15 @@ const ContentEditor = () => {
             <div><Label className="text-foreground text-xs">Titlu</Label><Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} placeholder="Ex: Funcții" /></div>
             <div><Label className="text-foreground text-xs">Icon (emoji)</Label><Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} placeholder="📘" /></div>
           </div>
-          <div><Label className="text-foreground text-xs">Descriere</Label><Textarea value={chapterForm.description} onChange={e => setChapterForm(f => ({ ...f, description: e.target.value }))} rows={2} placeholder="Descriere scurtă a capitolului..." /></div>
+          <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
+                      <div><Label className="text-foreground text-xs">Descriere</Label><Textarea value={chapterForm.description} onChange={e => setChapterForm(f => ({ ...f, description: e.target.value }))} rows={2} placeholder="Descriere scurtă a capitolului..." /></div>
           <div className="flex gap-2">
             <Button size="sm" onClick={createChapter} className="flex-1"><Plus className="h-4 w-4 mr-1" />Creează capitol</Button>
-            <Button size="sm" variant="outline" onClick={() => { setCreatingChapter(false); setChapterForm({ title: "", description: "", icon: "📘", color: "200 100% 50%" }); }} className="flex-1"><X className="h-4 w-4 mr-1" />Anulează</Button>
+            <Button size="sm" variant="outline" onClick={() => { setCreatingChapter(false); setChapterForm({ title: "", description: "", icon: "📘", color: "200 100% 50%", grade: 9 }); }} className="flex-1"><X className="h-4 w-4 mr-1" />Anulează</Button>
           </div>
         </div>
       ) : (
-        <Button variant="outline" className="w-full" onClick={() => { setCreatingChapter(true); setChapterForm({ title: "", description: "", icon: "📘", color: "200 100% 50%" }); }}>
+        <Button variant="outline" className="w-full" onClick={() => { setCreatingChapter(true); setChapterForm({ title: "", description: "", icon: "📘", color: "200 100% 50%", grade: 9 }); }}>
           <Plus className="h-4 w-4 mr-1" /> Adaugă capitol
         </Button>
       )}

@@ -1,3 +1,6 @@
+import GradeSections from '@/components/home/GradeSections';
+import { useStudentGrade } from '@/hooks/useStudentGrade';
+import { normalizeGrade, isGradeLocked } from '@/lib/gradePath';
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -28,6 +31,7 @@ const ProblemsPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { progress } = useProgress();
+  const gradeSettings = useStudentGrade();
   const { data, isLoading } = useProblems();
   const { subscribed } = useSubscription();
   const [selectedChapter, setSelectedChapter] = useState<string | null>(
@@ -61,9 +65,11 @@ const ProblemsPage = () => {
     }
   };
 
-  if (isLoading || !data) return <LoadingScreen />;
+  if (isLoading || gradeSettings.isLoading || !data) return <LoadingScreen />;
 
-  const { problems, problemChapters } = data;
+  if (gradeSettings.isError) return <div className="p-8" role="alert">Nu am putut încărca profilul.</div>;
+  const problemChapters = data.problemChapters.filter(c => !isGradeLocked(normalizeGrade(c.grade), gradeSettings.startGrade, gradeSettings.isTeacher));
+  const problems = data.problems.filter(p => problemChapters.some(c => c.id === p.chapter));
   const isSearching = searchQuery.trim().length > 0;
   const problemMatches = (p: typeof problems[0]) =>
     matchesSearch(p.title, searchQuery) || matchesSearch(p.id, searchQuery);
@@ -188,7 +194,8 @@ const ProblemsPage = () => {
             globalSearchResults.map((problem, index) => renderProblemCard(problem, index, true))
           )
         ) : (
-          problemChapters.map((chapter, index) => {
+          <GradeSections availableGrades={[...new Set(data.problemChapters.map(c => normalizeGrade(c.grade)))]}>
+          {(grade) => problemChapters.filter(c => normalizeGrade(c.grade) === grade).map((chapter, index) => {
             const chProblems = problems.filter((p) => p.chapter === chapter.id);
             const solvedCount = chProblems.filter((p) => progress.completedLessons[`problem-${p.id}`]?.completed).length;
             return (
@@ -209,7 +216,8 @@ const ProblemsPage = () => {
                 </Card>
               </motion.div>
             );
-          })
+          })}
+          </GradeSections>
         )}
       </div>
 

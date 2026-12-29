@@ -1,3 +1,7 @@
+import GradeSections from '@/components/home/GradeSections';
+import GradeOnboarding from '@/components/onboarding/GradeOnboarding';
+import { useStudentGrade } from '@/hooks/useStudentGrade';
+import { chaptersForGrade, chapterProgressLock } from '@/lib/gradePath';
 import { isChallengeExpired } from "@/lib/challengeDeadline";
 import { useState, useEffect, useRef } from "react";
 import { Capacitor } from "@capacitor/core";
@@ -62,6 +66,7 @@ import { useSeoHead } from "@/hooks/useSeoHead";
 const Index = (): JSX.Element => {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+  const gradeSettings = useStudentGrade();
   // Descrierea tabloului de bord doar pentru utilizatori conectați; vizitatorii
   // (și crawlerele) primesc descrierea paginii publice din LandingPage.
   useSeoHead({
@@ -235,12 +240,18 @@ const Index = (): JSX.Element => {
     }
   }, [level, progress.xp, user]);
 
+  if (user && gradeSettings.isLoading) return <LoadingScreen />;
+  if (user && gradeSettings.isError) return <div className="p-8" role="alert">Nu am putut încărca profilul. <Button onClick={() => gradeSettings.refetch()}>Reîncearcă</Button></div>;
+
   if (needsOnboarding === true) {
-    return <SchoolOnboarding onComplete={() => {
+    return <SchoolOnboarding onComplete={async () => {
+      await gradeSettings.refetch();
       setNeedsOnboarding(false);
       setSchool(getSelectedSchool());
     }} />;
   }
+
+  if (user && gradeSettings.needsSelection) return <GradeOnboarding />;
 
   const isReady = !chaptersLoading && !!chapters;
 
@@ -396,8 +407,8 @@ const Index = (): JSX.Element => {
         </div>
       </header>
 
-      <main className="px-4 py-6">
-        <h1 className="text-2xl font-bold text-foreground mb-4">Tablou de bord PyRo</h1>
+      <main className="px-4 pt-6 pb-32">
+        <h1 className="text-2xl font-bold text-foreground mb-4">{gradeSettings.isTeacher ? "Lecții pentru toate clasele" : "Parcursul tău Python"}</h1>
         <TeacherTestsCard />
 
 
@@ -534,17 +545,13 @@ const Index = (): JSX.Element => {
           <PersonalizedSummary chapters={chapters} progress={progress} />
         )}
 
-        <div className="space-y-3">
-          {chapters.map((chapter, idx) => {
+        <GradeSections availableGrades={[...new Set(chapters.filter(c => c.lessons.length > 0).map(c => c.grade ?? 9))]}>
+          {(grade) => chaptersForGrade(chapters, grade).map((chapter, idx) => {
             const completedCount = chapter.lessons.filter((l) => !!progress.completedLessons[l.id]).length;
             const totalLessons = chapter.lessons.length;
             
-            const isLocked = idx > 0 && (() => {
-              const prevChapter = chapters[idx - 1];
-              const prevNonPractice = prevChapter.lessons.filter((l) => !l.title.startsWith("Practică:"));
-              const prevCompleted = prevNonPractice.filter((l) => !!progress.completedLessons[l.id]).length;
-              return prevCompleted < Math.ceil(prevNonPractice.length * 0.5);
-            })();
+            const lock = chapterProgressLock(chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher);
+            const isLocked = !!lock;
 
             const handleChapterClick = () => {
               if (!isLocked) {
@@ -558,7 +565,7 @@ const Index = (): JSX.Element => {
                 const stored = localStorage.getItem(`${COOLDOWN_KEY_PREFIX}${firstLesson.id}`);
                 if (stored) cooldownMs = Math.max(0, parseInt(stored, 10) - Date.now());
               } catch {}
-              const prevChapter = chapters[idx - 1];
+              const prevChapter = lock?.previous;
               setLockedChapterInfo({
                 chapterTitle: chapter.title,
                 firstLessonId: firstLesson.id,
@@ -583,7 +590,7 @@ const Index = (): JSX.Element => {
                     <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Capitol {chapter.number}</p>
                     <h2 className="text-base font-bold text-foreground truncate">{chapter.title}</h2>
                     <div className="mt-2 flex items-center gap-2">
-                      <Progress value={(completedCount / totalLessons) * 100} className="h-1.5 flex-1" />
+                      <Progress value={totalLessons ? (completedCount / totalLessons) * 100 : 0} className="h-1.5 flex-1" />
                       <span className="text-[10px] font-mono text-muted-foreground whitespace-nowrap">{completedCount}/{totalLessons}</span>
                     </div>
                   </div>
@@ -600,7 +607,7 @@ const Index = (): JSX.Element => {
               </motion.div>
             );
           })}
-        </div>
+        </GradeSections>
 
         {/* Support footer link */}
         <div className="mt-8 pt-6 border-t border-border flex flex-col items-center gap-2">

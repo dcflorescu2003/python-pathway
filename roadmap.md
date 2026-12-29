@@ -59,3 +59,12 @@
 - [x] Ordine nouă a capitolelor (numere 1–17), huburile claselor și textele adaptate din teorie și exerciții.
 - [x] Opt articole exacte, 22 de figuri SVG, legătură nouă din „Introducere în clase și obiecte”, sitemap cu 143 de adrese unice.
 - [x] Verificare în browser, prerender regenerat (143/143) și toate testele trecute.
+
+# Alegerea clasei și ecranul de început
+- [x] Clasa capitolelor și preferințele elevilor în Lovable Cloud; elevii existenți rămân la IX.
+- [x] Alegerea clasei pentru elevii noi și modificare din Cont.
+- [x] Lecții și probleme grupate pe clase; profesori cu toate clasele deschise.
+- [x] Reguli comune pentru accesul direct; 944 teste trecute, profesor verificat desktop/mobil și elevi verificați cu răspunsuri simulate, fără modificarea contului real.
+- [x] Versiune 1.257 pe web, Android și iOS; sincronizare nativă finalizată și compilare fără erori.
+- [ ] Publicarea site-ului și distribuirea versiunii 1.257 în magazine — așteaptă publicarea și trimiterea versiunilor de către proprietar.
+- [ ] Conținutul interactiv de clasa a X-a și al traseelor ulterioare — așteaptă lecțiile viitoare; nu au fost inventate în această actualizare.

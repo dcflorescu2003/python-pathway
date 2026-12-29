@@ -1,3 +1,4 @@
+import GradePicker from '@/components/onboarding/GradePicker';
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProblems, Problem, ProblemChapter } from "@/hooks/useProblems";
@@ -85,7 +86,7 @@ const ProblemsEditor = () => {
   // Chapter CRUD state
   const [editingChapter, setEditingChapter] = useState<string | null>(null);
   const [creatingChapter, setCreatingChapter] = useState(false);
-  const [chapterForm, setChapterForm] = useState({ title: "", icon: "📘" });
+  const [chapterForm, setChapterForm] = useState({ title: "", icon: "📘", grade: 9 });
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
@@ -98,19 +99,19 @@ const ProblemsEditor = () => {
   const startEditChapter = (ch: ProblemChapter) => {
     setEditingChapter(ch.id);
     setCreatingChapter(false);
-    setChapterForm({ title: ch.title, icon: ch.icon });
+    setChapterForm({ title: ch.title, icon: ch.icon, grade: ch.grade ?? 9 });
   };
 
   const saveChapter = async () => {
     if (!chapterForm.title.trim()) { toast.error("Titlul e obligatoriu"); return; }
     if (editingChapter) {
-      const { error } = await supabase.from("problem_chapters").update({ title: chapterForm.title, icon: chapterForm.icon }).eq("id", editingChapter);
+      const { error } = await supabase.from("problem_chapters").update({ title: chapterForm.title, icon: chapterForm.icon, grade: chapterForm.grade }).eq("id", editingChapter);
       if (error) { toast.error(error.message); return; }
       toast.success("Capitol salvat!");
     } else {
       const newId = `pc-${Date.now()}`;
       const sortOrder = data?.problemChapters.length || 0;
-      const { error } = await supabase.from("problem_chapters").insert({ id: newId, title: chapterForm.title, icon: chapterForm.icon, sort_order: sortOrder });
+      const { error } = await supabase.from("problem_chapters").insert({ id: newId, title: chapterForm.title, icon: chapterForm.icon, grade: chapterForm.grade, sort_order: sortOrder });
       if (error) { toast.error(error.message); return; }
       toast.success("Capitol creat!");
     }
@@ -510,6 +511,7 @@ const ProblemsEditor = () => {
                       <h3 className="font-bold text-foreground text-sm">Editează capitol</h3>
                       <div className="flex gap-2">
                         <Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} className="w-16 text-center" placeholder="📘" />
+                        <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
                         <Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} className="flex-1" placeholder="Titlu capitol" />
                       </div>
                       <div className="flex gap-2">
@@ -626,7 +628,8 @@ const ProblemsEditor = () => {
           <h3 className="font-bold text-foreground text-sm">Capitol nou</h3>
           <div className="flex gap-2">
             <Input value={chapterForm.icon} onChange={e => setChapterForm(f => ({ ...f, icon: e.target.value }))} className="w-16 text-center" placeholder="📘" />
-            <Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} className="flex-1" placeholder="Titlu capitol" />
+            <GradePicker value={chapterForm.grade} onChange={grade => setChapterForm(f => ({ ...f, grade }))} />
+                        <Input value={chapterForm.title} onChange={e => setChapterForm(f => ({ ...f, title: e.target.value }))} className="flex-1" placeholder="Titlu capitol" />
           </div>
           <div className="flex gap-2">
             <Button size="sm" onClick={saveChapter} className="flex-1"><Save className="h-4 w-4 mr-1" />Salvează</Button>
@@ -634,7 +637,7 @@ const ProblemsEditor = () => {
           </div>
         </div>
       ) : (
-        <Button variant="outline" className="w-full" onClick={() => { setCreatingChapter(true); setEditingChapter(null); setChapterForm({ title: "", icon: "📘" }); }}>
+        <Button variant="outline" className="w-full" onClick={() => { setCreatingChapter(true); setEditingChapter(null); setChapterForm({ title: "", icon: "📘", grade: 9 }); }}>
           <Plus className="h-4 w-4 mr-1" /> Adaugă capitol
         </Button>
       )}

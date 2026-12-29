@@ -1,3 +1,5 @@
+import { useStudentGrade } from '@/hooks/useStudentGrade';
+import { isGradeLocked, normalizeGrade } from '@/lib/gradePath';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -24,6 +26,7 @@ const ProblemSolvePage = () => {
   const location = useLocation();
   const fromChapter = (location.state as { fromChapter?: string } | null)?.fromChapter;
   const { data, isLoading: problemsLoading, refetch: refetchProblems } = useProblems();
+  const gradeSettings = useStudentGrade();
   const problem = data?.problems.find((p) => p.id === problemId);
   const { loading, running, runCode, runStaticChecks } = usePyodide();
   const { progress, completeLesson, revealSolution, recordActivity, streakJustIncreased, newStreakCount, dismissStreakCelebration } = useProgress();
@@ -74,8 +77,10 @@ const ProblemSolvePage = () => {
   }, [problem, subscribed, checkSubscription, refetchProblems]);
 
 
-  if (problemsLoading) return <LoadingScreen />;
+  if (problemsLoading || gradeSettings.isLoading) return <LoadingScreen />;
 
+  if (gradeSettings.isError) return <div className="p-8" role="alert">Nu am putut încărca profilul.</div>;
+  if (problem && isGradeLocked(normalizeGrade(data?.problemChapters.find(c => c.id === problem.chapter)?.grade), gradeSettings.startGrade, gradeSettings.isTeacher)) return <div className="p-8 space-y-4"><h1>Alege această clasă din Cont pentru a începe.</h1><Button onClick={() => navigate('/auth?tab=profile')}>Schimbă clasa</Button></div>;
   if (!problem) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">

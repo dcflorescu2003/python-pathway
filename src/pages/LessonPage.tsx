@@ -1,3 +1,5 @@
+import { useStudentGrade } from '@/hooks/useStudentGrade';
+import { isGradeLocked, normalizeGrade } from '@/lib/gradePath';
 import { useState, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useChapters, type Exercise } from "@/hooks/useChapters";
@@ -53,6 +55,7 @@ const LessonPage = () => {
   const { lessonId } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const gradeSettings = useStudentGrade();
   const { progress, completeLesson, loseLife, setLivesFromReward, recordActivity, markLessonStarted, streakJustIncreased, newStreakCount, dismissStreakCelebration, lastAward } = useProgress();
   const activityRecordedRef = useRef(false);
   const lessonStartedRef = useRef(false);
@@ -179,8 +182,11 @@ const LessonPage = () => {
     }
   }, [currentIndex, lives, lesson, feedback, finishLesson]);
 
-  if (isLoading || !chapters) return <LoadingScreen />;
+  if (isLoading || gradeSettings.isLoading || !chapters) return <LoadingScreen />;
   if (!lesson || !chapter) return <div className="p-8 text-center text-foreground">Lecție negăsită</div>;
+
+  if (gradeSettings.isError) return <div className="p-8" role="alert">Nu am putut încărca profilul.</div>;
+  if (isGradeLocked(normalizeGrade(chapter.grade), gradeSettings.startGrade, gradeSettings.isTeacher)) return <div className="p-8 space-y-4"><h1>Alege această clasă din Cont pentru a începe.</h1><Button onClick={() => navigate('/auth?tab=profile')}>Schimbă clasa</Button></div>;
 
   // Gate: nu poți începe lecția dacă nu ai inimi
   if (noLives && !lessonStarted && !isFinished) {

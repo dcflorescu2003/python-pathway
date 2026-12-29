@@ -41,6 +41,7 @@ export interface ProblemChapter {
   title: string;
   icon: string;
   sortOrder: number;
+  grade?: number;
 }
 
 async function fetchProblems(): Promise<{ problems: Problem[]; problemChapters: ProblemChapter[] }> {
@@ -57,6 +58,7 @@ async function fetchProblems(): Promise<{ problems: Problem[]; problemChapters: 
 
   const problemChapters: ProblemChapter[] = (chaptersData || []).map((ch: any) => ({
     id: ch.id,
+    grade: ch.grade ?? 9,
     title: ch.title,
     icon: ch.icon,
     sortOrder: ch.sort_order,

@@ -52,6 +52,7 @@ export interface Chapter {
   icon: string;
   color: string;
   lessons: Lesson[];
+  grade?: number;
 }
 
 const SUPPORTED_EXERCISE_TYPES: ExerciseType[] = [
@@ -71,6 +72,7 @@ function getNativeFallbackChapters() {
   // real lesson rows and cannot be persisted as progress.
   return localChapters.map((chapter) => ({
     ...chapter,
+    grade: 9,
     lessons: chapter.lessons.filter((lesson) => !lesson.id.endsWith("f")),
   })) as Chapter[];
 }
@@ -194,6 +196,7 @@ async function fetchChapters(): Promise<Chapter[]> {
 
   const result = chaptersData.map(ch => ({
     id: ch.id,
+    grade: ch.grade ?? 9,
     number: ch.number,
     title: ch.title,
     description: ch.description,

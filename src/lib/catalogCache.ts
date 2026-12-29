@@ -25,7 +25,7 @@ export async function withCatalogCache<T>(
   fetcher: () => Promise<T>,
   shouldCache: (data: T) => boolean = () => true,
 ): Promise<T> {
-  const key = `pyro-catalog-v1-${name}`;
+  const key = `pyro-catalog-v2-${name}`;
   const version = await fetchCatalogVersion();
 
   if (version !== null) {
