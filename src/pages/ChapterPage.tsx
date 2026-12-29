@@ -1,3 +1,4 @@
+import { theoryForChapter } from "@/data/chapterTheory";
 import { useStudentGrade } from '@/hooks/useStudentGrade';
 import { chaptersForGrade, gradeLabel, normalizeGrade, isGradeLocked, chapterProgressLock } from '@/lib/gradePath';
 import { useState, useEffect, useRef, useMemo } from "react";
@@ -270,9 +271,11 @@ const ChapterPage = () => {
             <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Capitol {chapter.number}</p>
             <h1 className="text-lg font-bold text-foreground truncate">{chapter.title}</h1>
           </div>
-          <Button variant="outline" size="sm" onClick={() => navigate(`/chapter/${chapter.id}/theory`)} className="gap-1.5 touch-target">
-            <BookOpen className="h-4 w-4" /> Teorie
-          </Button>
+          {theoryForChapter(chapter) && (
+            <Button variant="outline" size="sm" onClick={() => navigate(`/chapter/${chapter.id}/theory`)} className="gap-1.5 touch-target">
+              <BookOpen className="h-4 w-4" /> Teorie
+            </Button>
+          )}
         </div>
       </header>
 

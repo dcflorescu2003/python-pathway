@@ -194,10 +194,13 @@ async function fetchChapters(): Promise<Chapter[]> {
     });
   }
 
+  // Numerotarea reîncepe la fiecare clasă, chiar dacă în baza de date au rămas goluri
+  // (de exemplu după mutarea unui capitol la altă clasă). chaptersData vine ordonat după număr.
+  const numberInGrade: Record<number, number> = {};
   const result = chaptersData.map(ch => ({
     id: ch.id,
     grade: ch.grade ?? 9,
-    number: ch.number,
+    number: (numberInGrade[ch.grade ?? 9] = (numberInGrade[ch.grade ?? 9] ?? 0) + 1),
     title: ch.title,
     description: ch.description,
     icon: ch.icon,

@@ -96,15 +96,23 @@ const ContentEditor = () => {
   const typeLabels: Record<string, string> = { quiz: "Quiz", fill: "Completare", order: "Ordonare", truefalse: "A/F", match: "Asociere", card: "📖 Cartonaș" };
 
   // --- Chapter reorder ---
+  /** Scrie numărul fiecărui capitol, de la 1 la fiecare clasă, în ordinea dată. */
+  const saveChapterNumbers = async (ordered: { id: string; grade?: number }[]) => {
+    const count: Record<number, number> = {};
+    await Promise.all(ordered.map((ch) => {
+      const grade = ch.grade ?? 9;
+      count[grade] = (count[grade] ?? 0) + 1;
+      return supabase.from("chapters").update({ number: count[grade] }).eq("id", ch.id);
+    }));
+  };
+
   const handleChapterReorder = async (event: DragEndEvent) => {
     const { active, over } = event;
     if (!over || active.id === over.id || !realChapters) return;
     const oldIndex = realChapters.findIndex(c => c.id === active.id);
     const newIndex = realChapters.findIndex(c => c.id === over.id);
     if (oldIndex === -1 || newIndex === -1) return;
-    const reordered = arrayMove(realChapters, oldIndex, newIndex);
-    const updates = reordered.map((ch, i) => supabase.from("chapters").update({ number: i + 1 }).eq("id", ch.id));
-    await Promise.all(updates);
+    await saveChapterNumbers(arrayMove(realChapters, oldIndex, newIndex));
     toast.success("Ordine capitole actualizată!");
     invalidate();
   };
@@ -152,6 +160,11 @@ const ContentEditor = () => {
       title: chapterForm.title, description: chapterForm.description, icon: chapterForm.icon, color: chapterForm.color, grade: chapterForm.grade,
     }).eq("id", id);
     if (error) { toast.error(error.message); return; }
+    if (realChapters && realChapters.some((c) => c.id === id && (c.grade ?? 9) !== chapterForm.grade)) {
+      // Mutat la altă clasă: trece la sfârșitul ei, iar ambele clase se renumerotează.
+      const moved = realChapters.find((c) => c.id === id)!;
+      await saveChapterNumbers([...realChapters.filter((c) => c.id !== id), { ...moved, grade: chapterForm.grade }]);
+    }
     toast.success("Capitol salvat!");
     setEditingChapter(null);
     invalidate();
@@ -159,6 +172,8 @@ const ContentEditor = () => {
 
   const createChapter = async () => {
     if (!chapterForm.title.trim()) return;
+    // Numerele afișate pot diferi de cele din baza de date; le aliniem înainte de a adăuga.
+    if (realChapters) await saveChapterNumbers(realChapters);
     const maxNumber = realChapters ? Math.max(0, ...realChapters.filter(c => (c.grade ?? 9) === chapterForm.grade).map(c => c.number)) : 0;
     const newId = `ch-${Date.now()}`;
     const { error } = await supabase.from("chapters").insert({

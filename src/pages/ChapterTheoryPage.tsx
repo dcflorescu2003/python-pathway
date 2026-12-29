@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useChapters } from "@/hooks/useChapters";
-import { chapterTheories } from "@/data/chapterTheory";
+import { theoryForChapter } from "@/data/chapterTheory";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { motion } from "framer-motion";
@@ -15,11 +15,7 @@ const ChapterTheoryPage = () => {
   if (isLoading || !chapters) return <LoadingScreen />;
 
   const chapter = chapters.find((c) => c.id === chapterId);
-  // Match theory by id first (hardcoded "ch1"..."ch6"), then by chapter number
-  // (DB chapters have dynamic ids like "ch-1778012338147").
-  const theory =
-    chapterTheories.find((t) => t.chapterId === chapterId) ??
-    (chapter ? chapterTheories.find((t) => t.chapterId === `ch${chapter.number}`) : undefined);
+  const theory = chapter ? theoryForChapter(chapter) : undefined;
 
   if (!chapter || !theory) {
     return <div className="p-8 text-center text-foreground">Teorie negăsită</div>;

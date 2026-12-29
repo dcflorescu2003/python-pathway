@@ -252,3 +252,11 @@ export const chapterTheories: ChapterTheory[] = [
     ],
   },
 ];
+
+/**
+ * Teoria din aplicație a unui capitol. Capitolele din baza de date au id-uri dinamice, deci se
+ * caută și după număr, dar numai la clasa a IX-a: capitolul 1 de la altă clasă are alt conținut.
+ */
+export const theoryForChapter = (chapter: { id: string; number: number; grade?: number }) =>
+  chapterTheories.find((t) => t.chapterId === chapter.id) ??
+  ((chapter.grade ?? 9) === 9 ? chapterTheories.find((t) => t.chapterId === `ch${chapter.number}`) : undefined);
