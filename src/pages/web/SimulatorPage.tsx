@@ -9,6 +9,8 @@ import { simulators, getSimTheory, getSimContext } from "@/data/simulators";
 import { learnChapters } from "@/data/learnChapters";
 import { getSimArticle } from "@/data/simArticles";
 import SimArticleView from "@/components/web/SimArticleView";
+import SimExtraView from "@/components/web/SimExtraView";
+import { simExtras } from "@/data/simExtras";
 
 const LABELS = ["Ce rezolvă", "Cum funcționează", "Exemplu", "Ce urmărești în simulare", "Complexitate", "Încearcă singur"];
 
@@ -69,6 +71,7 @@ export default function SimulatorPage() {
   const theory = getSimTheory(sim.key) ?? [];
   const context = getSimContext(sim.key);
   const article = getSimArticle(sim.key);
+  const extra = simExtras[sim.key];
   const siblings = simulators.filter((s) => s.group === sim.group);
   const i = siblings.indexOf(sim);
   const prev = siblings[i - 1];
@@ -125,6 +128,7 @@ export default function SimulatorPage() {
               <p className="mt-2 leading-relaxed text-foreground/90">{t}</p>
             </section>
           ))}
+          {extra && <SimExtraView e={extra} />}
           {article && <SimArticleView a={article} />}
           {chapters.length > 0 && (
             <section>
@@ -138,9 +142,9 @@ export default function SimulatorPage() {
           )}
         </article>
 
-        <nav className="mx-auto mt-10 flex max-w-3xl items-center justify-between gap-4 border-t border-border/60 pt-6">
-          {prev ? <Button asChild variant="outline" size="sm" className="gap-1"><Link to={`/simulatoare/${prev.slug}`}><ArrowLeft className="h-4 w-4" />{prev.title}</Link></Button> : <span />}
-          {next && <Button asChild variant="outline" size="sm" className="gap-1"><Link to={`/simulatoare/${next.slug}`}>{next.title}<ArrowRight className="h-4 w-4" /></Link></Button>}
+        <nav className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 border-t sm:flex-row sm:items-center sm:justify-between border-border/60 pt-6">
+          {prev ? <Button asChild variant="outline" size="sm" className="h-auto min-h-12 max-w-full gap-1 whitespace-normal py-2 text-left"><Link to={`/simulatoare/${prev.slug}`}><ArrowLeft className="h-4 w-4" />{prev.title}</Link></Button> : <span />}
+          {next && <Button asChild variant="outline" size="sm" className="h-auto min-h-12 max-w-full gap-1 whitespace-normal py-2 text-left"><Link to={`/simulatoare/${next.slug}`}>{next.title}<ArrowRight className="h-4 w-4" /></Link></Button>}
         </nav>
       </main>
     </WebLayout>

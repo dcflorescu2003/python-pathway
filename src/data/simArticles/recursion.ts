@@ -3,16 +3,15 @@ import type { SimArticle } from "./types";
 export const articles: Record<string, SimArticle> = {
   "rstanga": {
     intro: [
-  "Afișarea cifrelor de la stânga la dreapta urmărește afișarea separată a cifrelor unui număr natural, în ordinea obișnuită de citire. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este afișarea separată a cifrelor unui număr natural, în ordinea obișnuită de citire, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Funcția afișează cifrele unui număr în ordinea în care le citim. Pentru 2026 rezultatul este 2 0 2 6. Dificultatea este că % și // ne dau întâi ultima cifră, adică exact pe cea care trebuie afișată la final.",
+      "Fiecare apel își reține propria ultimă cifră și o afișează abia după ce restul numărului a fost afișat. Cifrele așteaptă în stiva de apeluri, fără să avem nevoie de o listă."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: afișarea separată a cifrelor unui număr natural, în ordinea obișnuită de citire. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Mai întâi rezolvăm prefixul n // 10, dacă n are cel puțin două cifre, apoi afișăm ultima cifră n % 10. Pentru o singură cifră nu mai există apel recursiv, dar cifra se afișează. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă n are o singură cifră, o afișăm. Acesta este cazul de bază și funcționează și pentru n = 0.",
+      "Altfel apelăm funcția pentru n // 10, adică pentru numărul fără ultima cifră.",
+      "După ce apelul s-a încheiat, afișăm n % 10.",
+      "Numărul pierde câte o cifră la fiecare apel, deci ajungem sigur la o singură cifră.",
+      "Pe ecran nu apare nimic până la apelul cel mai adânc. Acolo se afișează prima cifră, iar celelalte apar la revenire."
 ],
     example: {
   "input": "2026",
@@ -105,16 +104,16 @@ int main() {
   },
   "rdreapta": {
     intro: [
-  "Afișarea cifrelor de la dreapta la stânga urmărește afișarea cifrelor unui număr natural în ordine inversă. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este afișarea cifrelor unui număr natural în ordine inversă, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Aici afișăm cifrele în ordinea în care le obținem: ultima, apoi penultima și așa mai departe. Pentru 2026 rezultatul este 6 2 0 2.",
+      "Față de afișarea de la stânga la dreapta se schimbă poziția unei singure instrucțiuni. Afișarea stă înaintea apelului, deci fiecare cifră apare la coborâre.",
+      "La revenire nu mai este nimic de făcut. De aceea funcția se transformă ușor într-o buclă while: stiva nu reține nimic util."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: afișarea cifrelor unui număr natural în ordine inversă. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Afișăm imediat n % 10 și apoi, numai dacă n≥10, apelăm funcția pentru n // 10. Toate afișările au loc la coborâre; după întoarcerea copilului nu mai avem operații utile. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Afișăm imediat ultima cifră, n % 10.",
+      "Dacă numărul mai are cifre, adică n ≥ 10, apelăm funcția pentru n // 10.",
+      "Dacă n are o singură cifră, funcția se încheie. Cifra a fost deja afișată.",
+      "Testul n ≥ 10 oprește apelurile. Fără el, funcția s-ar apela la nesfârșit pentru 0.",
+      "Compară în simulator momentul afișării cu numărul de apeluri active: după primul apel avem deja o cifră pe ecran."
 ],
     example: {
   "input": "2026",
@@ -206,16 +205,15 @@ int main() {
   },
   "rfact": {
     intro: [
-  "Factorialul recursiv urmărește calcularea produsului numerelor naturale de la 1 la n, cu convenția 0!=1. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este calcularea produsului numerelor naturale de la 1 la n, cu convenția 0!=1, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Factorialul lui n este produsul 1·2·…·n. El numără, de exemplu, în câte moduri putem așeza n cărți pe un raft. Pentru 4 cărți sunt 24 de moduri.",
+      "Definiția este deja recursivă: n! = n·(n−1)!. Programul copiază formula. Prin convenție 0! = 1, pentru că un raft gol are o singură așezare posibilă."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: calcularea produsului numerelor naturale de la 1 la n, cu convenția 0!=1. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Pentru n≤1 întoarcem 1. Altfel cerem rezultatul pentru n−1, îl memorăm în r și întoarcem n*r. Apelul părinte nu poate face înmulțirea înainte de obținerea rezultatului copilului. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă n ≤ 1, întoarcem 1.",
+      "Altfel cerem factorialul lui n − 1 și îl reținem în r.",
+      "Întoarcem n · r. Înmulțirea nu se poate face mai devreme, pentru că r nu este încă cunoscut.",
+      "Argumentul scade cu 1 la fiecare apel, deci ajunge la 1.",
+      "Urmărește în simulator cele două faze: la coborâre se deschid apeluri, iar produsele apar numai la revenire."
 ],
     example: {
   "input": "4",
@@ -306,16 +304,15 @@ int main() {
   },
   "rsuma": {
     intro: [
-  "Suma recursivă a cifrelor urmărește calcularea sumei tuturor cifrelor zecimale ale unui număr natural. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este calcularea sumei tuturor cifrelor zecimale ale unui număr natural, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Suma cifrelor lui 4096 este 4 + 0 + 9 + 6 = 19. O folosim, de exemplu, la criteriile de divizibilitate: un număr se împarte exact la 9 numai dacă suma cifrelor lui se împarte exact la 9.",
+      "Recurența are două părți: ultima cifră și suma cifrelor numărului rămas. Pentru 4096 înseamnă 6 + suma(409)."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: calcularea sumei tuturor cifrelor zecimale ale unui număr natural. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Pentru n=0 întoarcem 0. În rest separăm c=n%10, calculăm r=suma(n//10), apoi întoarcem c+r. Zero este aici suma prefixului gol; valoarea numerică a rezultatului rămâne corectă și pentru intrarea zero. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă n = 0, întoarcem 0: nu mai sunt cifre de adunat.",
+      "Separăm ultima cifră, c = n % 10.",
+      "Cerem suma cifrelor pentru n // 10 și o reținem în r.",
+      "Întoarcem c + r.",
+      "Observă apelul pentru 40 din exemplu: cifra 0 nu oprește calculul. Ne oprim numai când întregul număr a ajuns 0."
 ],
     example: {
   "input": "4096",
@@ -408,16 +405,15 @@ int main() {
   },
   "rpare": {
     intro: [
-  "Suma recursivă a cifrelor pare urmărește calcularea sumei cifrelor pare, ignorând contribuția cifrelor impare. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este calcularea sumei cifrelor pare, ignorând contribuția cifrelor impare, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Adunăm numai cifrele pare. Pentru 2738 rămân 2 și 8, deci rezultatul este 10. Cifrele 7 și 3 sunt citite, dar nu contribuie.",
+      "Este un tipar des întâlnit: parcurgem toate elementele și le folosim numai pe cele care respectă o condiție. Atenția cade pe ramura „altfel”, care trebuie să transmită mai departe suma deja calculată."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: calcularea sumei cifrelor pare, ignorând contribuția cifrelor impare. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Pentru n=0 întoarcem 0. Memorăm c=n%10 și rezultatul r pentru n//10. Dacă c%2==0 întoarcem c+r, altfel întoarcem r. Decizia de includere se ia după revenirea apelului, ca în simulator. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă n = 0, întoarcem 0.",
+      "Reținem ultima cifră în c și suma pentru n // 10 în r.",
+      "Dacă c este pară, întoarcem c + r.",
+      "Dacă c este impară, întoarcem r. Cifra este ignorată, dar suma celorlalte se păstrează.",
+      "În simulator, compară r înainte și după o cifră impară: valoarea rămâne neschimbată."
 ],
     example: {
   "input": "2738",
@@ -514,16 +510,16 @@ int main() {
   },
   "decount": {
     intro: [
-  "Numărarea elementelor pare prin Divide et Impera urmărește numărarea valorilor pare dintr-un vector prin împărțirea intervalului în două jumătăți. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este numărarea valorilor pare dintr-un vector prin împărțirea intervalului în două jumătăți, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Numărăm elementele pare ale unei liste împărțind-o mereu în două jumătăți. Pentru 4 7 2 9 răspunsul este 2.",
+      "O buclă obișnuită rezolvă problema la fel de repede. Exemplul este ales pentru că aici combinarea înseamnă o singură adunare, deci structura metodei se vede foarte clar.",
+      "Cele două jumătăți nu depind una de alta. Două persoane ar putea număra în același timp, iar la final ar aduna rezultatele."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: numărarea valorilor pare dintr-un vector prin împărțirea intervalului în două jumătăți. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Lucrăm pe intervalul închis [l,r]. Pentru l=r întoarcem 1 dacă a[l] este par, altfel 0. Pentru l<r calculăm m=l+(r-l)//2, rezolvăm [l,m] și [m+1,r], apoi adunăm cele două rezultate. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă secvența are un singur element, întoarcem 1 pentru par și 0 pentru impar.",
+      "Altfel calculăm mijlocul m și formăm intervalele [l, m] și [m + 1, r].",
+      "Rezolvăm întâi jumătatea stângă, apoi pe cea dreaptă.",
+      "Adunăm cele două rezultate.",
+      "Pentru n elemente vei număra în simulator 2n − 1 apeluri: n pentru elemente și n − 1 pentru combinări."
 ],
     example: {
   "input": "4\n4 7 2 9",
@@ -623,16 +619,15 @@ int main() {
   },
   "demax": {
     intro: [
-  "Maximul prin Divide et Impera urmărește determinarea celei mai mari valori dintr-un vector nevid. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este determinarea celei mai mari valori dintr-un vector nevid, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Căutăm cel mai mare element comparând câștigătorii celor două jumătăți. Seamănă cu un turneu: fiecare meci elimină un element, iar campionul este maximul.",
+      "Cu n elemente se joacă n − 1 meciuri, pentru că toate celelalte trebuie eliminate. O buclă face tot n − 1 comparații, deci aici nu câștigăm timp. Învățăm însă cum se combină două rezultate."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: determinarea celei mai mari valori dintr-un vector nevid. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Pentru intervalul închis [l,r], dacă l=r întoarcem a[l]. În rest împărțim la m=l+(r-l)//2, calculăm x pentru [l,m] și y pentru [m+1,r], apoi întoarcem valoarea mai mare dintre x și y. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă secvența are un singur element, el este maximul.",
+      "Altfel împărțim secvența la mijloc.",
+      "Aflăm maximul din stânga, x, și maximul din dreapta, y.",
+      "Întoarcem valoarea mai mare dintre x și y.",
+      "Încearcă o listă numai cu numere negative. Rezultatul rămâne corect, pentru că pornim de la elemente reale, nu de la 0."
 ],
     example: {
   "input": "4\n3 8 2 5",
@@ -731,16 +726,16 @@ int main() {
   },
   "merge": {
     intro: [
-  "Merge Sort: sortarea prin interclasare urmărește sortarea crescătoare a unui vector prin împărțire și interclasarea jumătăților deja sortate. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este sortarea crescătoare a unui vector prin împărțire și interclasarea jumătăților deja sortate, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Merge Sort pornește de la o observație simplă: două liste deja sortate se unesc ușor. Comparăm primele elemente rămase și îl luăm pe cel mai mic.",
+      "Listele sortate le obținem tot recursiv. Împărțim până rămâne un singur element, iar o listă cu un element este deja sortată.",
+      "Timpul nu depinde de ordinea inițială a datelor. Prețul plătit este memoria: interclasarea are nevoie de o a doua listă."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: sortarea crescătoare a unui vector prin împărțire și interclasarea jumătăților deja sortate. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Pentru l≥r nu avem nimic de sortat. Altfel sortăm [l,m] și [m+1,r], apoi interclasăm folosind doi indici. La egalitate alegem din stânga, pentru stabilitate. Copiem rezultatul auxiliar în intervalul original numai după terminarea interclasării. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă secvența are cel mult un element, nu avem ce sorta.",
+      "Împărțim secvența la mijloc și sortăm recursiv fiecare jumătate.",
+      "Interclasăm: comparăm elementele curente din cele două jumătăți și îl copiem pe cel mai mic.",
+      "Când o jumătate s-a terminat, copiem restul celeilalte.",
+      "La valori egale luăm întâi elementul din stânga. Așa păstrăm ordinea inițială a elementelor egale."
 ],
     example: {
   "input": "4\n7 2 5 1",
@@ -869,16 +864,16 @@ int main() {
   },
   "quick": {
     intro: [
-  "Quick Sort: sortarea prin partiționare urmărește sortarea crescătoare prin așezarea unui pivot pe poziția sa finală și sortarea separată a părților. Problema este suficient de mică pentru a observa fiecare apel, dar conține mecanismul central al recursivității: un apel rezolvă o parte locală și deleagă o problemă mai mică aceleiași funcții. La bacalaureat, asemenea funcții apar atât în cerințe de scriere a unui subprogram, cât și în exerciții în care trebuie stabilit rezultatul unei secvențe. Nu este suficient să recunoaștem formula; trebuie să știm când se execută fiecare instrucțiune și ce informație rămâne în așteptare.",
-  "Contractul funcției trebuie citit înaintea codului. În această lecție, cerința este sortarea crescătoare prin așezarea unui pivot pe poziția sa finală și sortarea separată a părților, nu aproximarea unui rezultat și nici simpla numărare a apelurilor. Datele sunt validate în programul principal, iar funcția recursivă primește numai argumente din domeniul precizat. Indicii vectorilor, acolo unde apar, încep de la zero, iar intervalele sunt închise la ambele capete. Exemplele Python și C++ folosesc aceeași descompunere, astfel încât diferențele de sintaxă să nu ascundă ideea matematică.",
-  "Imaginează fiecare apel ca pe o fișă separată: are argumente proprii, variabile locale și un loc exact din care va continua după terminarea copilului. Stiva păstrează numai fișele active. Un rezultat întors nu se distribuie tuturor apelurilor, ci ajunge la apelantul direct. În simulator, coborârea și revenirea trebuie urmărite separat; o linie de cod aflată după apelul recursiv nu se execută imediat. Această disciplină ajută ulterior la înțelegerea parcurgerilor de arbori, a strategiilor Divide et Impera și a depanării funcțiilor recursive mai ample."
+      "Quick Sort alege un element, numit pivot, și îl așază pe locul lui definitiv. În stânga rămân valorile mai mici, în dreapta celelalte. Apoi repetă pe cele două părți.",
+      "Munca se face înaintea apelurilor, la partiționare. La Merge Sort era invers: întâi apelurile, apoi interclasarea.",
+      "Viteza depinde de pivot. Dacă el împarte lista în părți apropiate ca mărime, sortarea este rapidă. Dacă nimerește mereu minimul sau maximul, timpul devine pătratic."
 ],
     steps: [
-  "Precizează exact semnificația unui apel înainte de a-l executa: sortarea crescătoare prin așezarea unui pivot pe poziția sa finală și sortarea separată a părților. Separă rezultatul cerut de informațiile auxiliare folosite pentru calcul. Într-un tabel de trasare poți avea coloane pentru argumente, operația curentă și rezultatul întors; pentru o funcție de afișare, ultima coloană va reprezenta ieșirea produsă până în acel moment.",
-  "Aplică regula locală fără să amesteci nivelurile: Alegem pivotul a[l], memorat într-o variabilă. Scanăm pozițiile l+1..r; p delimitează elementele strict mai mici. Când găsim unul, mărim p și îl schimbăm cu a[p]. La sfârșit schimbăm a[l] cu a[p]. Recursia continuă numai în [l,p−1] și [p+1,r]. Aceasta este specificația operațională a funcției. Citește toate condițiile înainte de primul apel nou, deoarece cazul de bază trebuie să fie recunoscut înainte de folosirea unei descompuneri care nu mai este valabilă.",
-  "Verifică micșorarea problemei. Pentru cifre scade numărul de cifre, pentru factorial scade argumentul, iar pentru intervale scade lungimea fiecărui subinterval neterminal. Nu este suficient ca o variabilă oarecare să se schimbe: trebuie să existe o mărime nenegativă care descrește până la cazul de bază. Astfel justificăm terminarea, separat de corectitudinea rezultatului.",
-  "Execută apelurile în ordinea scrisă și păstrează separat datele fiecărui cadru. Dacă există doi copii, al doilea începe numai după terminarea primului în programele prezentate. Când un copil se încheie, revino la instrucțiunea imediat următoare din părinte. Nu reporni funcția părinte de la prima linie și nu înlocui argumentul său cu argumentul copilului.",
-  "Justifică rezultatul prin inducție asupra dimensiunii problemei. Verifică direct cazul de bază, apoi presupune corecte răspunsurile subproblemelor strict mai mici. Arată că regula locală le transformă exact în rezultatul promis de contract. Această demonstrație explică de ce funcționează algoritmul pentru toate datele admise; exemplul numeric este o verificare utilă, dar nu ține locul demonstrației."
+      "Dacă secvența are cel mult un element, ne oprim.",
+      "Alegem ca pivot primul element.",
+      "Parcurgem restul și mutăm în față valorile strict mai mici decât pivotul.",
+      "Așezăm pivotul imediat după ele. Poziția lui este deja cea finală.",
+      "Repetăm separat pentru partea din stânga și pentru cea din dreapta, fără pivot."
 ],
     example: {
   "input": "6\n4 1 6 3 2 5",

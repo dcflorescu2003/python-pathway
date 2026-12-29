@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+  <title>La revenire, suma crește de la prima cifră spre ultima.</title>
+  <desc>cifre</desc>
+  <rect x="0" y="0" width="720" height="300" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="126" y="96" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#7f869e" text-anchor="end">cifra</text>
+  <text x="126" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#7f869e" text-anchor="end">suma</text>
+  <rect x="150" y="64" width="90" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="195" y="99" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">4</text>
+  <path d="M195 122 L195 170 M200 159 L195 170 L190 159" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="206" y="150" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="start">+4</text>
+  <rect x="150" y="176" width="90" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="195" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <path d="M241 200 L259 200 M248 195 L259 200 L248 205" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="260" y="64" width="90" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="305" y="99" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">0</text>
+  <path d="M305 122 L305 170 M310 159 L305 170 L300 159" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="316" y="150" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="start">+0</text>
+  <rect x="260" y="176" width="90" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="305" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <path d="M351 200 L369 200 M358 195 L369 200 L358 205" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="370" y="64" width="90" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="415" y="99" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">9</text>
+  <path d="M415 122 L415 170 M420 159 L415 170 L410 159" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="426" y="150" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="start">+9</text>
+  <rect x="370" y="176" width="90" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="415" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">13</text>
+  <path d="M461 200 L479 200 M468 195 L479 200 L468 205" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="480" y="64" width="90" height="54" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="525" y="99" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="24" font-weight="600" fill="#00e5a0" text-anchor="middle">6</text>
+  <path d="M525 122 L525 170 M530 159 L525 170 L520 159" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="536" y="150" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="start">+6</text>
+  <rect x="480" y="176" width="90" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="525" y="206" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">19</text>
+  <text x="360" y="276" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">La revenire, suma crește de la prima cifră spre ultima.</text>
+</svg>

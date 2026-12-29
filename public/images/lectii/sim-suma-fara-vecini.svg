@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img">
+  <title>Suma maximă fără vecini</title>
+  <desc>dp</desc>
+  <rect x="0" y="0" width="720" height="290" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="96" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="end">a</text>
+  <text x="96" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="16" font-weight="600" fill="#7f869e" text-anchor="end">dp</text>
+  <rect x="192" y="56" width="70" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="227" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">4</text>
+  <rect x="272" y="56" width="70" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="307" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">7</text>
+  <rect x="352" y="56" width="70" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="387" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">3</text>
+  <rect x="432" y="56" width="70" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="467" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">9</text>
+  <rect x="512" y="56" width="70" height="48" rx="10" fill="none" stroke="#2a2f44" stroke-width="2"/>
+  <text x="547" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7f869e" text-anchor="middle">-2</text>
+  <rect x="592" y="56" width="70" height="48" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="627" y="86" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#00e5a0" text-anchor="middle">5</text>
+  <rect x="112" y="156" width="70" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="147" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">0</text>
+  <text x="147" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">0</text>
+  <rect x="192" y="156" width="70" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="227" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">4</text>
+  <text x="227" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">1</text>
+  <rect x="272" y="156" width="70" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="307" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <text x="307" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">2</text>
+  <rect x="352" y="156" width="70" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="387" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">7</text>
+  <text x="387" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">3</text>
+  <rect x="432" y="156" width="70" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="467" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">16</text>
+  <text x="467" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">4</text>
+  <rect x="512" y="156" width="70" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="547" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">16</text>
+  <text x="547" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">5</text>
+  <rect x="592" y="156" width="70" height="48" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="627" y="186" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#7cc4ff" text-anchor="middle">21</text>
+  <text x="627" y="228" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">6</text>
+  <text x="360" y="264" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Alegem 7, 9 și 5. Între două elemente alese rămâne cel puțin unul liber.</text>
+</svg>

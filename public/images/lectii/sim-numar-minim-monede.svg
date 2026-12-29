@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img">
+  <title>Numărul minim de monede</title>
+  <desc>monede 1 3 4</desc>
+  <rect x="0" y="0" width="720" height="290" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <rect x="74" y="130" width="74" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="111" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">0</text>
+  <text x="111" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">s = 0</text>
+  <rect x="158" y="130" width="74" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="195" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <text x="195" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">s = 1</text>
+  <rect x="242" y="130" width="74" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="279" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#7cc4ff" text-anchor="middle">2</text>
+  <text x="279" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">s = 2</text>
+  <rect x="326" y="130" width="74" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="363" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">1</text>
+  <text x="363" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">s = 3</text>
+  <rect x="410" y="130" width="74" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="447" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#7cc4ff" text-anchor="middle">1</text>
+  <text x="447" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">s = 4</text>
+  <rect x="494" y="130" width="74" height="52" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="531" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#7cc4ff" text-anchor="middle">2</text>
+  <text x="531" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">s = 5</text>
+  <rect x="578" y="130" width="74" height="52" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="615" y="163" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="600" fill="#00e5a0" text-anchor="middle">2</text>
+  <text x="615" y="208" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#7f869e" text-anchor="middle">s = 6</text>
+  <path d="M111 124 Q237 40 357 116" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M345 103 L360 124 M358 112 L360 124 L349 118" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="237" y="66" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">moneda 3</text>
+  <path d="M363 124 Q489 40 609 116" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <path d="M597 103 L612 124 M610 112 L612 124 L601 118" fill="none" stroke="#00e5a0" stroke-width="2"/>
+  <text x="489" y="66" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#00e5a0" text-anchor="middle">moneda 3</text>
+  <text x="360" y="250" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">dp[6] = dp[3] + 1 = 2, adică 3 + 3.</text>
+</svg>

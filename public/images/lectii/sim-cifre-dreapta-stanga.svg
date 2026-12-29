@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 354" width="720" height="354" role="img">
+  <title>Fiecare apel afișează înainte să coboare: 6 2 0 2.</title>
+  <desc>invers</desc>
+  <rect x="0" y="0" width="720" height="354" rx="16" fill="#131622" stroke="none" stroke-width="2"/>
+  <text x="200" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#7cc4ff" text-anchor="middle">apel</text>
+  <text x="520" y="36" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#00e5a0" text-anchor="middle">afișare</text>
+  <rect x="110" y="52" width="180" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="200" y="79" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">invers(2026)</text>
+  <rect x="430" y="52" width="180" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="79" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">primul: 6</text>
+  <path d="M296 74 L424 74" stroke="#7a84a8" stroke-width="1.5"/>
+  <path d="M200 98 L206 112 M207 100 L206 112 L197 104" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="128" y="114" width="180" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="218" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">invers(202)</text>
+  <rect x="430" y="114" width="180" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="141" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">al 2-lea: 2</text>
+  <path d="M314 136 L424 136" stroke="#7a84a8" stroke-width="1.5"/>
+  <path d="M218 160 L224 174 M225 162 L224 174 L215 166" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="146" y="176" width="180" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="236" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">invers(20)</text>
+  <rect x="430" y="176" width="180" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="203" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">al 3-lea: 0</text>
+  <path d="M332 198 L424 198" stroke="#7a84a8" stroke-width="1.5"/>
+  <path d="M236 222 L242 236 M243 224 L242 236 L233 228" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+  <rect x="164" y="238" width="180" height="44" rx="10" fill="#16263a" stroke="#7cc4ff" stroke-width="2"/>
+  <text x="254" y="265" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#7cc4ff" text-anchor="middle">invers(2)</text>
+  <rect x="430" y="238" width="180" height="44" rx="10" fill="#0f2f26" stroke="#00e5a0" stroke-width="2"/>
+  <text x="520" y="265" font-family="'Fira Code',ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="#00e5a0" text-anchor="middle">al 4-lea: 2</text>
+  <path d="M350 260 L424 260" stroke="#7a84a8" stroke-width="1.5"/>
+  <text x="360" y="338" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#aeb4c8" text-anchor="middle">Fiecare apel afișează înainte să coboare: 6 2 0 2.</text>
+</svg>
