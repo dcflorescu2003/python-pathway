@@ -4,8 +4,8 @@ import { normalizeGrade, isGradeLocked } from '@/lib/gradePath';
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Code, ChevronRight, ArrowLeft, Lock, Search } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Code, ChevronRight, ArrowLeft, Check, Lock, Search } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -104,26 +104,25 @@ const ProblemsPage = () => {
     const chapterTitle = showChapter ? problemChapters.find(c => c.id === problem.chapter)?.title : null;
     return (
       <motion.div key={problem.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(index * 0.03, 0.3) }}>
-        <Card className={`cursor-pointer active:scale-[0.98] transition-transform border-border hover:border-primary/30 ${locked ? "opacity-70" : ""}`} onClick={() => handleProblemClick(problem)}>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-semibold text-foreground truncate">{problem.title}</span>
-                  {solved && <span className="text-xs text-primary font-bold">✓</span>}
-                  {locked && <Lock className="h-3.5 w-3.5 text-warning" />}
-                </div>
-                <p className="text-[10px] font-mono text-muted-foreground truncate mb-1">{problem.id}{chapterTitle ? ` · ${chapterTitle}` : ""}</p>
-                <div className="flex items-center gap-3">
-                  <Badge variant="outline" className={`text-[10px] ${config.color}`}>{problem.difficulty}</Badge>
-                  <span className="text-xs text-muted-foreground">{problem.xpReward} XP</span>
-                  {problem.isPremium && <Badge variant="outline" className="text-[10px] bg-warning/10 text-warning border-warning/30">Premium</Badge>}
-                </div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-            </div>
-          </CardContent>
-        </Card>
+        <button
+          type="button"
+          onClick={() => handleProblemClick(problem)}
+          className={`surface-3d flex w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-transform active:scale-[0.98] ${solved ? "border-primary/40" : "border-border"} ${locked ? "opacity-70" : ""}`}
+        >
+          <span className={`icon-3d flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${solved ? "bg-primary text-primary-foreground" : locked ? "bg-warning/15 text-warning" : "bg-secondary text-muted-foreground"}`}>
+            {solved ? <Check className="h-6 w-6" aria-label="Rezolvată" /> : locked ? <Lock className="h-5 w-5" aria-label="Premium" /> : <Code className="h-5 w-5" aria-hidden="true" />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold leading-snug text-foreground">{problem.title}</span>
+            <span className="block truncate font-mono text-[11px] text-muted-foreground">{problem.id}{chapterTitle ? ` · ${chapterTitle}` : ""}</span>
+            <span className="mt-1.5 flex flex-wrap items-center gap-2">
+              <Badge variant="outline" className={`text-[11px] ${config.color}`}>{problem.difficulty}</Badge>
+              <span className="text-xs font-semibold text-xp">{problem.xpReward} XP</span>
+              {problem.isPremium && <Badge variant="outline" className="border-warning/30 bg-warning/10 text-[11px] text-warning">Premium</Badge>}
+            </span>
+          </span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        </button>
       </motion.div>
     );
   };
@@ -200,20 +199,21 @@ const ProblemsPage = () => {
             const solvedCount = chProblems.filter((p) => progress.completedLessons[`problem-${p.id}`]?.completed).length;
             return (
               <motion.div key={chapter.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
-                <Card className="cursor-pointer active:scale-[0.98] transition-transform border-border hover:border-primary/30" onClick={() => setSelectedChapter(chapter.id)}>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <span className="text-2xl">{chapter.icon}</span>
-                        <div>
-                          <span className="font-semibold text-foreground">{chapter.title}</span>
-                          <p className="text-xs text-muted-foreground">{solvedCount}/{chProblems.length} rezolvate</p>
-                        </div>
-                      </div>
-                      <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                    </div>
-                  </CardContent>
-                </Card>
+                <button
+                  type="button"
+                  onClick={() => setSelectedChapter(chapter.id)}
+                  className="surface-3d flex w-full items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left transition-transform active:scale-[0.98]"
+                >
+                  <span className="icon-3d flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-2xl" aria-hidden="true">{chapter.icon}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-bold leading-snug text-foreground">{chapter.title}</span>
+                    <span className="mt-2 flex items-center gap-3">
+                      <Progress value={chProblems.length ? (solvedCount / chProblems.length) * 100 : 0} color="hsl(var(--accent))" className="h-2.5 flex-1" aria-hidden="true" />
+                      <span className="shrink-0 text-xs text-muted-foreground">{solvedCount} din {chProblems.length}</span>
+                    </span>
+                  </span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                </button>
               </motion.div>
             );
           })}

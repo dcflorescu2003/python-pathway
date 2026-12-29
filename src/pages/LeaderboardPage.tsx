@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getSelectedSchool, setSelectedSchool, schools } from "@/data/schools";
 import { filterAndSortSchools, isBucharestSchool } from "@/lib/searchUtils";
 import { getLevelInfo } from "@/data/levels";
+import LevelBadge from "@/components/level/LevelBadge";
 import { getLevelFromXP, useXPThresholds } from "@/hooks/useXPThresholds";
 import { Flame, Zap, Medal, Loader2, Search } from "lucide-react";
 import { motion } from "framer-motion";
@@ -30,6 +31,9 @@ interface LeaderboardEntry {
   school_id: string | null;
   is_teacher?: boolean | null;
 }
+
+/** Aur, argint, bronz (HSL). */
+const PODIUM_COLORS = ["45 95% 58%", "215 20% 75%", "25 70% 55%"];
 
 const LeaderboardPage = () => {
   const { user } = useAuth();
@@ -306,7 +310,7 @@ const LeaderboardPage = () => {
           src={tier.image}
           alt={tier.name}
           title={tier.name}
-          className="h-8 w-8 shrink-0 rounded-full object-cover bg-card border border-border"
+          className="h-11 w-11 shrink-0 rounded-full object-contain"
         />
         <div className="flex-1 min-w-0">
           <p className="text-sm font-bold text-primary">Tu</p>
@@ -345,7 +349,7 @@ const LeaderboardPage = () => {
         className={`flex items-center gap-3 rounded-xl border p-3 active:scale-[0.98] transition-all ${
           isUser
             ? "border-primary bg-primary/10 glow-primary"
-            : "border-border bg-card"
+            : "surface-3d border-border bg-card"
         }`}
       >
         <div className="flex h-8 w-8 shrink-0 items-center justify-center">
@@ -362,7 +366,7 @@ const LeaderboardPage = () => {
           src={tier.image}
           alt={tier.name}
           title={tier.name}
-          className="h-8 w-8 shrink-0 rounded-full object-cover bg-card border border-border"
+          className="h-11 w-11 shrink-0 rounded-full object-contain"
         />
 
         <div className="flex-1 min-w-0">
@@ -370,21 +374,50 @@ const LeaderboardPage = () => {
             {isUser ? "Tu" : displayName}
           </p>
           <div className="flex items-center gap-3 mt-0.5">
-            <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
-              <Zap className="h-3 w-3 text-xp" />
-              {entry.xp} XP
-            </span>
-            <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
-              <Flame className="h-3 w-3 text-warning" />
-              {entry.streak}d
+            <span className="flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
+              <span className="hidden whitespace-nowrap min-[360px]:inline">{tier.name} ·</span> <Flame className="h-3 w-3 shrink-0 text-warning" aria-hidden="true" /> {entry.streak === 1 ? "o zi" : `${entry.streak} zile`}
             </span>
           </div>
         </div>
 
         <div className="shrink-0 rounded-full bg-secondary px-2.5 py-1">
-          <span className="text-xs font-mono font-bold text-xp">{entry.xp}</span>
+          <span className="text-xs font-mono font-bold text-xp">{entry.xp} XP</span>
         </div>
       </motion.div>
+    );
+  };
+
+  const hasPodium = entries.length >= 3;
+
+  const renderPodium = (entry: LeaderboardEntry, place: number) => {
+    const isUser = entry.user_id === user?.id;
+    const name = tab === "class"
+      ? getClassLeaderboardName(entry, isTeacherAccount || isTeacherClassView)
+      : getPublicName(entry);
+    const color = PODIUM_COLORS[place];
+    return (
+      <motion.li
+        key={entry.user_id}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: (2 - place) * 0.1 }}
+        className={`flex min-w-0 flex-col items-center ${["order-2", "order-1", "order-3"][place]}`}
+      >
+        <LevelBadge tier={getLevelInfo(getLevelFromXP(entry.xp, xpPerLevel))} size={place === 0 ? 76 : 58} />
+        <p className={`mt-2 w-full truncate text-center text-sm font-bold ${isUser ? "text-primary" : "text-foreground"}`}>{isUser ? "Tu" : name}</p>
+        <p className="mb-2 text-xs text-muted-foreground">{entry.xp} XP</p>
+        <div
+          className="surface-3d flex w-full items-start justify-center rounded-t-xl border-x border-t pt-2 text-2xl font-extrabold"
+          style={{
+            height: [96, 72, 56][place],
+            color: `hsl(${color})`,
+            borderColor: `hsl(${color} / 0.5)`,
+            backgroundImage: `linear-gradient(hsl(${color} / 0.3), hsl(${color} / 0.06))`,
+          }}
+        >
+          <span className="sr-only">Locul </span>{place + 1}
+        </div>
+      </motion.li>
     );
   };
 
@@ -548,7 +581,12 @@ const LeaderboardPage = () => {
           </div>
         ) : (
           <div className="space-y-2">
-            {entries.map((entry, idx) => renderRow(entry, idx, idx))}
+            {hasPodium && (
+              <ol className="mb-5 grid grid-cols-3 items-end gap-2" aria-label="Primele trei locuri">
+                {[1, 0, 2].map((place) => renderPodium(entries[place], place))}
+              </ol>
+            )}
+            {entries.map((entry, idx) => (hasPodium && idx < 3 ? null : renderRow(entry, idx, idx)))}
 
             {showUserBelow && rankEntry && (
               <>

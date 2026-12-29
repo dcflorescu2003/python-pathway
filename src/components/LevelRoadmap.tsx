@@ -1,87 +1,86 @@
+import { useEffect, useRef } from "react";
+import { Check, Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { getAllLevelTiers } from "@/data/levels";
+import LevelBadge from "@/components/level/LevelBadge";
 import { cn } from "@/lib/utils";
 
 interface LevelRoadmapProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentLevel: number;
+  xp: number;
   xpPerLevel?: number;
 }
 
-const LevelRoadmap = ({ open, onOpenChange, currentLevel, xpPerLevel = 100 }: LevelRoadmapProps) => {
-  const tiers = getAllLevelTiers();
+/** Pornește de la elev: la deschidere, treapta curentă este adusă în mijlocul ferestrei. */
+const CurrentStep = ({ children }: { children: React.ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.scrollIntoView?.({ block: "center" }); }, []);
+  return <div ref={ref}>{children}</div>;
+};
 
+const LevelRoadmap = ({ open, onOpenChange, currentLevel, xp, xpPerLevel = 100 }: LevelRoadmapProps) => {
+  const tiers = getAllLevelTiers();
   const xpForLevel = (lvl: number) => Math.round((lvl - 1) * xpPerLevel);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm max-h-[80vh] overflow-y-auto rounded-2xl">
+      <DialogContent className="max-w-sm max-h-[85vh] overflow-y-auto rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="text-center text-lg font-bold">Drumul spre Master 🐍</DialogTitle>
+          <DialogTitle className="text-center text-xl font-extrabold">Drumul spre Master</DialogTitle>
           <DialogDescription className="text-center text-sm text-muted-foreground">
-            Evoluția ta de la ou la legendă
+            Ai {xp} XP. Fiecare lecție și fiecare problemă te duc mai aproape.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="relative pl-8 pb-2">
-          {/* Vertical line */}
-          <div className="absolute left-[18px] top-2 bottom-2 w-0.5 bg-border" />
-
+        <ol className="pb-2">
           {tiers.map((tier, idx) => {
-            const isActive = currentLevel >= tier.minLevel;
-            const isCurrent =
-              idx < tiers.length - 1
-                ? currentLevel >= tier.minLevel && currentLevel < tiers[idx + 1].minLevel
-                : currentLevel >= tier.minLevel;
+            const next = tiers[idx + 1];
+            const reached = currentLevel >= tier.minLevel;
+            const current = reached && (!next || currentLevel < next.minLevel);
+            const from = xpForLevel(tier.minLevel);
+            const to = next ? xpForLevel(next.minLevel) : from;
+            const done = !next ? 100 : Math.min(100, Math.max(0, ((xp - from) / (to - from)) * 100));
+            const size = current ? 84 : 60;
 
-            const nextTierMin = tiers[idx + 1]?.minLevel ?? 26;
-
-            return (
-              <div key={tier.minLevel} className="relative flex items-start gap-3 mb-5 last:mb-0">
-                {/* Dot */}
-                <div
-                  className={cn(
-                    "absolute -left-8 top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 z-10",
-                    isCurrent
-                      ? "border-primary bg-primary text-primary-foreground scale-125"
-                      : isActive
-                        ? "border-primary bg-primary/20"
-                        : "border-border bg-card"
-                  )}
-                >
-                  {isCurrent && <span className="h-2 w-2 rounded-full bg-primary-foreground" />}
-                </div>
-
-                {/* Content */}
-                <div
-                  className={cn(
-                    "flex-1 rounded-xl border p-3 transition-all",
-                    isCurrent
-                      ? "border-primary bg-primary/5 shadow-sm"
-                      : isActive
-                        ? "border-border bg-card"
-                        : "border-border/50 bg-card/50 opacity-60"
-                  )}
-                >
-                  <div className="flex items-center gap-2">
-                    <img src={tier.image} alt={tier.name}
-                      className="rounded-full object-cover"
-                      style={{ width: `${Math.round(36 * tier.scale)}px`, height: `${Math.round(36 * tier.scale)}px` }} />
-                    <div>
-                      <p className={cn("text-sm font-bold", isCurrent ? "text-primary" : "text-foreground")}>
-                        {tier.name}
-                      </p>
-                      <p className="text-[10px] font-mono text-muted-foreground">
-                        Nivel {tier.minLevel}{tier.minLevel < 25 ? `–${nextTierMin - 1}` : "+"} · {xpForLevel(tier.minLevel)} XP
-                      </p>
+            const row = (
+              <div className="flex items-stretch gap-4">
+                <div className="flex w-[84px] shrink-0 flex-col items-center">
+                  <LevelBadge tier={tier} size={size} progress={current ? done : undefined} locked={!reached} />
+                  {next && (
+                    <div className="my-1.5 min-h-5 w-1.5 flex-1 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
+                      <div className="w-full rounded-full"
+                        style={{ height: `${reached ? done : 0}%`, backgroundColor: `hsl(${tier.color})` }} />
                     </div>
-                  </div>
+                  )}
+                </div>
+                <div
+                  className={cn("mb-3 min-w-0 flex-1 self-start rounded-2xl", current ? "surface-3d border bg-card p-3" : "py-2")}
+                  style={current ? {
+                    borderColor: `hsl(${tier.color} / 0.5)`,
+                    backgroundImage: `linear-gradient(135deg, hsl(${tier.color} / 0.2), transparent 70%)`,
+                  } : undefined}
+                >
+                  <p className={cn("flex items-center gap-1.5 font-bold", reached ? "text-foreground" : "text-muted-foreground")}>
+                    {tier.name}
+                    {reached && !current && <Check className="h-4 w-4 text-primary" aria-label="Treaptă atinsă" />}
+                    {!reached && <Lock className="h-3.5 w-3.5" aria-label="Treaptă neatinsă" />}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {!next ? `Nivelul ${tier.minLevel}` : next.minLevel - 1 === tier.minLevel ? `Nivelul ${tier.minLevel}` : `Nivelurile ${tier.minLevel}–${next.minLevel - 1}`} · de la {from} XP
+                  </p>
+                  {current && (
+                    <p className="mt-1 text-xs font-semibold" style={{ color: `hsl(${tier.color})` }}>
+                      {next ? `Ești aici. Încă ${Math.max(1, to - xp)} XP până la ${next.name}.` : "Ești aici, în vârf."}
+                    </p>
+                  )}
                 </div>
               </div>
             );
+            return <li key={tier.minLevel}>{current ? <CurrentStep>{row}</CurrentStep> : row}</li>;
           })}
-        </div>
+        </ol>
       </DialogContent>
     </Dialog>
   );

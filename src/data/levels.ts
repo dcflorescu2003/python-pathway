@@ -15,19 +15,21 @@ export interface LevelInfo {
   emoji: string;
   image: string;
   scale: number;
+  /** Nuanța treptei (HSL fără hsl()), folosită la inel, bară și drumul spre Master. */
+  color: string;
 }
 
 const levelTiers: LevelInfo[] = [
-  { minLevel: 25, name: "Master of Python", emoji: "👑🐍", image: level10, scale: 1.6 },
-  { minLevel: 22, name: "Recursion King", emoji: "🐉", image: level9, scale: 1.5 },
-  { minLevel: 19, name: "Algorithm Anaconda", emoji: "🐍", image: level8, scale: 1.4 },
-  { minLevel: 16, name: "Data Cobra", emoji: "🐍", image: level7, scale: 1.3 },
-  { minLevel: 13, name: "Loop Viper", emoji: "🐍", image: level6, scale: 1.2 },
-  { minLevel: 10, name: "Script Serpent", emoji: "🐍", image: level5, scale: 1.15 },
-  { minLevel: 7, name: "Code Crawler", emoji: "🐍", image: level4, scale: 1.1 },
-  { minLevel: 4, name: "Little Snake", emoji: "🐍", image: level3, scale: 1.05 },
-  { minLevel: 2, name: "Baby Python", emoji: "🐣", image: level2, scale: 1.0 },
-  { minLevel: 1, name: "Oul Misterios", emoji: "🥚", image: level1, scale: 0.9 },
+  { minLevel: 25, name: "Master of Python", emoji: "👑🐍", image: level10, scale: 1.6, color: "48 100% 60%" },
+  { minLevel: 22, name: "Recursion King", emoji: "🐉", image: level9, scale: 1.5, color: "44 95% 58%" },
+  { minLevel: 19, name: "Algorithm Anaconda", emoji: "🐍", image: level8, scale: 1.4, color: "40 95% 57%" },
+  { minLevel: 16, name: "Data Cobra", emoji: "🐍", image: level7, scale: 1.3, color: "34 95% 58%" },
+  { minLevel: 13, name: "Loop Viper", emoji: "🐍", image: level6, scale: 1.2, color: "208 95% 60%" },
+  { minLevel: 10, name: "Script Serpent", emoji: "🐍", image: level5, scale: 1.15, color: "192 95% 55%" },
+  { minLevel: 7, name: "Code Crawler", emoji: "🐍", image: level4, scale: 1.1, color: "140 60% 50%" },
+  { minLevel: 4, name: "Little Snake", emoji: "🐍", image: level3, scale: 1.05, color: "92 60% 55%" },
+  { minLevel: 2, name: "Baby Python", emoji: "🐣", image: level2, scale: 1.0, color: "200 90% 66%" },
+  { minLevel: 1, name: "Oul Misterios", emoji: "🥚", image: level1, scale: 0.9, color: "224 85% 70%" },
 ];
 
 export const getLevelInfo = (level: number): LevelInfo => {
@@ -38,3 +40,7 @@ export const getLevelInfo = (level: number): LevelInfo => {
 };
 
 export const getAllLevelTiers = (): LevelInfo[] => [...levelTiers].reverse();
+
+/** Treapta următoare sau null, dacă s-a ajuns la Master of Python. */
+export const getNextTier = (level: number): LevelInfo | null =>
+  getAllLevelTiers().find((tier) => tier.minLevel > level) ?? null;

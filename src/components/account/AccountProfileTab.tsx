@@ -2,12 +2,15 @@ import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useProgress } from "@/hooks/useProgress";
 import { useChapters } from "@/hooks/useChapters";
+import { getLevelFromXP, useXPThresholds } from "@/hooks/useXPThresholds";
+import LevelCard from "@/components/level/LevelCard";
+import LevelRoadmap from "@/components/LevelRoadmap";
 import { useSubscription } from "@/hooks/useSubscription";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, XCircle, Code, Zap, Flame, Crown, CreditCard, Sparkles, GraduationCap, UserPlus, Shield, Clock, MessageSquare, Check, X, Pencil, Users, Copy, CheckCircle, ShieldCheck } from "lucide-react";
+import { BookOpen, XCircle, Code, Flame, Crown, CreditCard, Sparkles, GraduationCap, UserPlus, Shield, Clock, MessageSquare, Check, X, Pencil, Users, Copy, CheckCircle, ShieldCheck } from "lucide-react";
 import { useAdMob } from "@/hooks/useAdMob";
 import { useTeacherReferralCodes } from "@/hooks/useTeacher";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
@@ -47,6 +50,8 @@ const AccountProfileTab = ({
 }: AccountProfileTabProps) => {
   const { user } = useAuth();
   const { progress, resyncFromCloud } = useProgress();
+  const { xpPerLevel } = useXPThresholds();
+  const [showRoadmap, setShowRoadmap] = useState(false);
   const [resyncing, setResyncing] = useState(false);
   const [syncInfo, setSyncInfo] = useState<string | null>(null);
 
@@ -67,7 +72,9 @@ const AccountProfileTab = ({
   const [savingNickname, setSavingNickname] = useState(false);
 
   const totalLessons = (chapters || []).reduce((sum, ch) => sum + ch.lessons.length, 0);
-  const completedCount = Object.values(progress.completedLessons).filter(l => l.completed).length;
+  // Problemele rezolvate stau în aceeași listă, cu prefixul „problem-”, și se numără separat.
+  const completedCount = Object.entries(progress.completedLessons)
+    .filter(([id, l]) => l.completed && !id.startsWith("problem-")).length;
   const totalMistakes = Object.values(progress.completedLessons)
     .filter(l => l.completed)
     .reduce((sum, l) => sum + Math.max(0, 100 - l.score), 0);
@@ -77,8 +84,7 @@ const AccountProfileTab = ({
   const stats = [
     { icon: BookOpen, label: "Lecții completate", value: `${completedCount}/${totalLessons}`, color: "text-primary" },
     { icon: XCircle, label: "Puncte pierdute", value: totalMistakes, color: "text-destructive" },
-    { icon: Code, label: "Probleme rezolvate", value: problemsSolved, color: "text-accent-foreground" },
-    { icon: Zap, label: "XP total", value: progress.xp, color: "text-xp" },
+    { icon: Code, label: "Probleme rezolvate", value: problemsSolved, color: "text-accent" },
     { icon: Flame, label: "Serie zilnică", value: `${progress.streak} zile`, color: "text-warning" },
   ];
 
@@ -168,22 +174,20 @@ const AccountProfileTab = ({
 
       {/* Stats */}
       {!teacherStatus && (
-        <Card className="border-border">
-          <CardContent className="p-4 space-y-3">
-            {stats.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div key={stat.label} className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <Icon className={`h-5 w-5 ${stat.color}`} />
-                    <span className="text-sm text-foreground">{stat.label}</span>
-                  </div>
-                  <span className="text-sm font-bold text-foreground">{stat.value}</span>
-                </div>
-              );
-            })}
-          </CardContent>
-        </Card>
+        <>
+          <LevelCard level={getLevelFromXP(progress.xp, xpPerLevel)} xp={progress.xp} xpPerLevel={xpPerLevel} isPremium={progress.isPremium} onOpen={() => setShowRoadmap(true)} />
+          <LevelRoadmap open={showRoadmap} onOpenChange={setShowRoadmap} currentLevel={getLevelFromXP(progress.xp, xpPerLevel)} xp={progress.xp} xpPerLevel={xpPerLevel} />
+          <dl className="grid grid-cols-2 gap-3">
+            {stats.map(({ icon: Icon, label, value, color }) => (
+              <div key={label} className="surface-3d rounded-2xl border border-border bg-card p-4">
+                <dt className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Icon className={`h-4 w-4 shrink-0 ${color}`} aria-hidden="true" /> {label}
+                </dt>
+                <dd className="mt-1.5 text-2xl font-extrabold leading-none text-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
       )}
 
       {/* Resync progress button - always available */}

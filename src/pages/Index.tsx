@@ -10,7 +10,7 @@ import PyroLogo from "@/components/brand/PyroLogo";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useChapters } from "@/hooks/useChapters";
-import { useXPThresholds, getLevelFromXP, getXPForNextLevel } from "@/hooks/useXPThresholds";
+import { useXPThresholds, getLevelFromXP } from "@/hooks/useXPThresholds";
 import { getLevelInfo } from "@/data/levels";
 import { useProgress } from "@/hooks/useProgress";
 import { useChallenges } from "@/hooks/useChallenges";
@@ -39,6 +39,7 @@ import { toast } from "@/hooks/use-toast";
 import PremiumDialog from "@/components/PremiumDialog";
 import TeacherPremiumDialog from "@/components/TeacherPremiumDialog";
 import LevelRoadmap from "@/components/LevelRoadmap";
+import LevelCard from "@/components/level/LevelCard";
 import SchoolOnboarding from "@/components/onboarding/SchoolOnboarding";
 
 import { useSubscription } from "@/hooks/useSubscription";
@@ -187,8 +188,6 @@ const Index = (): JSX.Element => {
 
   const { xpPerLevel } = useXPThresholds();
   const level = getLevelFromXP(progress.xp, xpPerLevel);
-  const xpToNext = getXPForNextLevel(progress.xp, xpPerLevel);
-  const xpInLevel = Math.round(xpPerLevel) - xpToNext;
   const levelInfo = getLevelInfo(level);
 
   // Show premium popup max once per day for non-premium users
@@ -375,24 +374,8 @@ const Index = (): JSX.Element => {
           </motion.div>
         )}
 
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
-          onClick={() => setShowRoadmap(true)}
-          className="surface-3d mb-6 rounded-2xl border border-border bg-card p-5 cursor-pointer active:scale-[0.98] transition-transform">
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <p className="text-sm text-muted-foreground">Nivel {level}</p>
-              <p className="text-lg font-bold text-foreground">
-                {levelInfo.name} {progress.isPremium && <span className="text-yellow-500">👑</span>}
-              </p>
-            </div>
-            <img src={levelInfo.image} alt={levelInfo.name}
-              className="rounded-full object-cover"
-              style={{ width: `${Math.round(48 * levelInfo.scale)}px`, height: `${Math.round(48 * levelInfo.scale)}px` }} />
-          </div>
-          <button onClick={() => setShowRoadmap(true)} className="w-full text-left active:scale-[0.98] transition-transform">
-            <Progress value={(xpInLevel / Math.round(xpPerLevel)) * 100} className="h-3 cursor-pointer" />
-            <p className="mt-1 text-xs text-muted-foreground">{xpInLevel}/{Math.round(xpPerLevel)} XP pentru nivelul {level + 1} · <span className="text-primary">Drumul spre Master of Python →</span></p>
-          </button>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
+          <LevelCard level={level} xp={progress.xp} xpPerLevel={xpPerLevel} isPremium={progress.isPremium} onOpen={() => setShowRoadmap(true)} />
         </motion.div>
 
         {/* Active challenges */}
@@ -539,7 +522,7 @@ const Index = (): JSX.Element => {
 
       <PremiumDialog open={showPremium || showPremiumPopup} onOpenChange={(open) => { setShowPremium(open); setShowPremiumPopup(open); }} />
       <TeacherPremiumDialog open={showTeacherPremium || showTeacherPremiumPopup} onOpenChange={(open) => { setShowTeacherPremium(open); setShowTeacherPremiumPopup(open); }} />
-      <LevelRoadmap open={showRoadmap} onOpenChange={setShowRoadmap} currentLevel={level} xpPerLevel={xpPerLevel} />
+      <LevelRoadmap open={showRoadmap} onOpenChange={setShowRoadmap} currentLevel={level} xp={progress.xp} xpPerLevel={xpPerLevel} />
       <CouponExpiredDialog open={couponExpired} onOpenChange={(open) => { if (!open) dismissCouponExpired(); }} onSubscribe={startCheckout} onStayFree={dismissCouponExpired} couponType={couponType} />
       <LevelUpDialog open={showLevelUp} onOpenChange={setShowLevelUp} levelInfo={levelInfo} newLevel={level} />
       <StreakDialog open={showStreak} onOpenChange={setShowStreak} streak={progress.streak} bestStreak={Math.max(bestStreak, progress.streak)} lastActivityDate={progress.lastActivityDate} />
