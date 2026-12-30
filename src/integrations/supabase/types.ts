@@ -2663,6 +2663,14 @@ export type Database = {
           variant: string
         }[]
       }
+      get_upper_grade_xp: {
+        Args: { p_user_ids: string[] }
+        Returns: {
+          grade: number
+          user_id: string
+          xp: number
+        }[]
+      }
       has_premium_access: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
