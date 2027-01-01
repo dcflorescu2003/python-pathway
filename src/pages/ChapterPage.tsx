@@ -161,9 +161,9 @@ const ChapterPage = () => {
   // Capitolul este blocat dacă elevul nu a terminat ≥50% din capitolul anterior (excluzând „Practică:")
   const chapterLock = useMemo(() => {
     if (!chapters || !chapter) return null;
-    const lock = chapterProgressLock(chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher);
+    const lock = chapterProgressLock(chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher, progress.skipUnlockedLessons);
     return lock ? { previous: lock.previous, prevTitle: lock.previous.title, prevCompleted: lock.done, required: lock.required, total: lock.total } : null;
-  }, [chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher]);
+  }, [chapters, chapter, progress.completedLessons, progress.skipUnlockedLessons, gradeSettings.startGrade, gradeSettings.isTeacher]);
 
   const allDone = useMemo(
     () => !!chapter && chapter.lessons.length > 0 && chapter.lessons.every(l => progress.completedLessons[l.id]?.completed),

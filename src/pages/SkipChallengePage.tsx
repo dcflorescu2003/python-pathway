@@ -14,6 +14,7 @@ import MatchExercise from "@/components/exercises/MatchExercise";
 import LoadingScreen from "@/components/states/LoadingScreen";
 import React from "react";
 import RichContent from "@/components/RichContent";
+import { skipChallengePath } from "@/lib/skipChallenge";
 
 const CHALLENGE_LIVES = 3;
 const TOTAL_QUESTIONS = 20;
@@ -64,14 +65,9 @@ const SkipChallengePage = () => {
   // Compute pool of previous exercises + lessons-to-unlock list
   const { questions, lessonsToUnlock, targetLesson, chapterId } = useMemo(() => {
     if (!chapters || !lessonId) return { questions: [] as Exercise[], lessonsToUnlock: [] as string[], targetLesson: null as any, chapterId: null as string | null };
-    const allLessons = chapters.flatMap((c) => c.lessons.map((l) => ({ ...l, chapterId: c.id, chapterNumber: c.number })));
-    const ordered = allLessons.sort((a, b) => a.chapterNumber - b.chapterNumber);
-    const targetIdx = ordered.findIndex((l) => l.id === lessonId);
-    if (targetIdx < 0) return { questions: [], lessonsToUnlock: [], targetLesson: null, chapterId: null };
-    const target = ordered[targetIdx];
-    const previous = ordered.slice(0, targetIdx);
-    const pool = previous
-      .filter((l) => !l.isOptional)
+    const path = skipChallengePath(chapters, lessonId, progress.completedLessons);
+    if (!path) return { questions: [], lessonsToUnlock: [], targetLesson: null, chapterId: null };
+    const pool = path.previous
       .flatMap((l) => l.exercises)
       .filter((ex) => ex.type !== "card" && ex.type !== "problem");
     let selected: Exercise[];
@@ -87,14 +83,7 @@ const SkipChallengePage = () => {
       selected = [];
     }
 
-    // Lessons to unlock = all lessons from first incomplete up to and including target
-    const toUnlock: string[] = [];
-    for (let i = 0; i <= targetIdx; i++) {
-      const l = ordered[i];
-      if (l.isOptional) continue;
-      if (!progress.completedLessons[l.id]?.completed) toUnlock.push(l.id);
-    }
-    return { questions: selected, lessonsToUnlock: toUnlock, targetLesson: target, chapterId: target.chapterId };
+    return { questions: selected, lessonsToUnlock: path.toUnlock, targetLesson: path.target, chapterId: path.chapterId };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapters, lessonId]);
 

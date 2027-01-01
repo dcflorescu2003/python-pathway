@@ -45,6 +45,10 @@ describe('parcurs pe clase', () => {
     expect(chapterProgressLock([ninth, tenth, next], next, {}, 10, false)?.required).toBe(1);
     expect(chapterProgressLock([ninth, tenth, next], next, { c: { completed: true } }, 10, false)).toBeNull();
   });
+  it('provocarea de skip trecută deschide capitolul', () => {
+    expect(chapterProgressLock([ninth, tenth, next], next, {}, 10, false, { d: true })).toBeNull();
+    expect(chapterProgressLock([ninth, tenth, next], next, {}, 10, false, { c: true })).not.toBeNull();
+  });
   it('profesorul și recapitularea claselor anterioare nu au blocări de progres', () => {
     const nextNinth = { grade: 9, lessons: [] };
     expect(chapterProgressLock([ninth, nextNinth], nextNinth, {}, 10, false)).toBeNull();

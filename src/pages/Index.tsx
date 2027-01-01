@@ -436,7 +436,7 @@ const Index = (): JSX.Element => {
             const completedCount = chapter.lessons.filter((l) => !!progress.completedLessons[l.id]).length;
             const totalLessons = chapter.lessons.length;
             
-            const lock = chapterProgressLock(chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher);
+            const lock = chapterProgressLock(chapters, chapter, progress.completedLessons, gradeSettings.startGrade, gradeSettings.isTeacher, progress.skipUnlockedLessons);
             const isLocked = !!lock;
 
             const handleChapterClick = () => {

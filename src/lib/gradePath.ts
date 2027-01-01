@@ -35,7 +35,10 @@ export function defaultStartGrade(study: StudyGrade, available: number[]): Study
 }
 export function chapterProgressLock<T extends { grade?: number; lessons: { id: string; title: string }[] }>(
   chapters: T[], chapter: T, completed: Record<string, { completed?: boolean }>, start: number, teacher: boolean,
+  skipUnlocked?: Record<string, true>,
 ) {
+  // Provocarea de skip trecută deschide și capitolul, nu numai lecțiile din el.
+  if (skipUnlocked && chapter.lessons.some(l => skipUnlocked[l.id])) return null;
   if (teacher || normalizeGrade(chapter.grade) < start) return null;
   const group = chaptersForGrade(chapters, normalizeGrade(chapter.grade));
   const index = group.indexOf(chapter);
