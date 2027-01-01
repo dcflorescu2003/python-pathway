@@ -218,7 +218,7 @@ const ChapterPage = () => {
     return (
       <div className="min-h-screen bg-background flex flex-col">
         <OfflineBanner />
-        <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
+        <header className="app-topbar sticky top-0 z-40 backdrop-blur-md pt-[var(--sat)]">
           <div className="app-col flex items-center gap-3 px-4 py-3">
             <Button variant="ghost" size="icon" className="touch-target" onClick={() => navigate("/")}>
               <ArrowLeft className="h-5 w-5" />
@@ -262,7 +262,7 @@ const ChapterPage = () => {
     <div className="min-h-screen bg-background">
       <ConfettiCanvas active={showConfetti} />
       <OfflineBanner />
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
+      <header className="app-topbar sticky top-0 z-40 backdrop-blur-md pt-[var(--sat)]">
         <div className="app-col flex items-center gap-3 px-4 py-3">
           <Button variant="ghost" size="icon" className="touch-target" onClick={() => navigate("/")}>
             <ArrowLeft className="h-5 w-5" />

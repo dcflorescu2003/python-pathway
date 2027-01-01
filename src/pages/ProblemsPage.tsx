@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import GradeSections from '@/components/home/GradeSections';
 import { useStudentGrade } from '@/hooks/useStudentGrade';
 import { normalizeGrade, isGradeLocked } from '@/lib/gradePath';
@@ -129,14 +130,14 @@ const ProblemsPage = () => {
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="min-h-screen bg-background pb-24">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
+      <header className="app-topbar sticky top-0 z-40 backdrop-blur-md pt-[var(--sat)]">
         <div className="app-col flex items-center gap-3 px-4 py-3">
           {selectedChapter ? (
             <button onClick={() => setSelectedChapter(null)} className="active:scale-90 transition-transform">
               <ArrowLeft className="h-6 w-6 text-foreground" />
             </button>
           ) : (
-            <Code className="h-7 w-7 text-accent" />
+            <span className="topbar-icon" style={{ "--tab": "var(--accent)" } as CSSProperties}><Code className="h-5 w-5" /></span>
           )}
           <div>
             <h1 className="text-lg font-bold text-foreground">{selectedChapter ? selectedChapterData?.title : "Probleme"}</h1>

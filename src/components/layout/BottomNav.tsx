@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Home, Trophy, Code, UserCircle } from "lucide-react";
 import { motion } from "framer-motion";
@@ -9,15 +10,18 @@ const BottomNav = () => {
   const { isTeacher } = useIsTeacher();
 
   const tabs = [
-    { path: "/", icon: Home, label: "Acasă" },
-    { path: "/problems", icon: Code, label: "Probleme" },
-    { path: "/leaderboard", icon: Trophy, label: "Clasament" },
-    { path: "/auth", icon: UserCircle, label: isTeacher ? "Prof" : "Cont" },
+    { path: "/", icon: Home, label: "Acasă", color: "--primary" },
+    { path: "/problems", icon: Code, label: "Probleme", color: "--accent" },
+    { path: "/leaderboard", icon: Trophy, label: "Clasament", color: "--warning" },
+    { path: "/auth", icon: UserCircle, label: isTeacher ? "Prof" : "Cont", color: "--xp" },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-md pb-[var(--sab)]">
-      <div className="flex items-center justify-around h-16 max-w-lg mx-auto">
+    <nav
+      aria-label="Navigare principală"
+      className="app-dock-wrap pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pt-6 pb-[calc(var(--sab)-12px)]"
+    >
+      <div className="app-dock pointer-events-auto mx-auto flex h-16 max-w-md items-stretch gap-1 rounded-[1.4rem] p-1.5">
         {tabs.map((tab) => {
           const isActive = location.pathname === tab.path;
           const Icon = tab.icon;
@@ -26,25 +30,26 @@ const BottomNav = () => {
             <button
               key={tab.path}
               onClick={() => navigate(tab.path)}
-              className="relative flex flex-col items-center justify-center w-full h-full gap-0.5 active:scale-95 transition-transform"
+              aria-current={isActive ? "page" : undefined}
+              style={{ "--tab": `var(${tab.color})` } as CSSProperties}
+              className="relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl active:scale-95 transition-transform"
             >
-              <div className="relative">
-                <Icon
-                  className={`h-6 w-6 transition-colors ${
-                    isActive ? "text-primary" : "text-muted-foreground"
-                  }`}
+              {isActive && (
+                <motion.span
+                  layoutId="bottomNavIndicator"
+                  className="app-dock-active absolute inset-0 rounded-2xl"
+                  transition={{ type: "spring", stiffness: 500, damping: 34 }}
                 />
-                {isActive && (
-                  <motion.div
-                    layoutId="bottomNavIndicator"
-                    className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-0.5 w-4 rounded-full bg-primary"
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                  />
-                )}
-              </div>
+              )}
+              <Icon
+                strokeWidth={isActive ? 2.5 : 2}
+                className={`relative h-[22px] w-[22px] transition-colors ${
+                  isActive ? "app-dock-icon" : "text-muted-foreground"
+                }`}
+              />
               <span
-                className={`text-[10px] font-medium transition-colors ${
-                  isActive ? "text-primary" : "text-muted-foreground"
+                className={`relative text-[11px] leading-tight transition-colors ${
+                  isActive ? "font-bold text-foreground" : "font-medium text-muted-foreground"
                 }`}
               >
                 {tab.label}

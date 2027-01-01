@@ -3,7 +3,7 @@ import GradeOnboarding from '@/components/onboarding/GradeOnboarding';
 import { useStudentGrade } from '@/hooks/useStudentGrade';
 import { chaptersForGrade, chapterProgressLock } from '@/lib/gradePath';
 import { isChallengeExpired } from "@/lib/challengeDeadline";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { Capacitor } from "@capacitor/core";
 import LandingPage from "@/pages/web/LandingPage";
 import PyroLogo from "@/components/brand/PyroLogo";
@@ -304,30 +304,26 @@ const Index = (): JSX.Element => {
         )}
       </AnimatePresence>
 
-      <header className={`sticky top-0 z-40 border-b backdrop-blur-md pt-[var(--sat)] ${
-        progress.isPremium 
-          ? "border-yellow-500/30 bg-gradient-to-r from-yellow-500/10 via-background/90 to-yellow-500/10" 
-          : "border-border bg-background/80"
-      }`}>
+      <header data-premium={progress.isPremium} className="app-topbar sticky top-0 z-40 backdrop-blur-md pt-[var(--sat)]">
         <div className="app-col flex items-center justify-between px-4 py-3">
-          <PyroLogo size="sm" premium={progress.isPremium} />
+          <PyroLogo size="sm" premium={progress.isPremium} className="max-[345px]:[&_span]:hidden" />
 
-          <div className="flex items-center gap-2 min-[360px]:gap-3">
+          <div className="flex items-center gap-1.5 min-[380px]:gap-2">
             <NotificationBell />
             {!progress.isPremium && (
               <button onClick={() => teacherStatus === "verified" ? setShowTeacherPremium(true) : setShowPremium(true)} className="text-yellow-500 active:scale-95 transition-transform" aria-label="Upgrade la Premium">
                 <Crown className="h-5 w-5" />
               </button>
             )}
-            <button onClick={() => setShowStreak(true)} className="flex items-center gap-1 text-warning relative" aria-label={`Streak: ${progress.streak} zile`}>
+            <button onClick={() => setShowStreak(true)} className="stat-pill" style={{ "--tab": progress.streak > 0 ? "25 95% 58%" : "var(--muted-foreground)" } as CSSProperties} aria-label={`Streak: ${progress.streak} zile`}>
               <motion.div
                 key={progress.streak}
                 animate={progress.streak > 0 ? { scale: [1, 1.25, 1], rotate: [0, -6, 6, 0] } : {}}
                 transition={{ duration: 0.8, ease: "easeInOut" }}
               >
-                <Flame className={`h-5 w-5 ${progress.streak > 0 ? "text-orange-500 drop-shadow-[0_0_6px_rgba(249,115,22,0.6)]" : "text-muted-foreground"}`} />
+                <Flame className={`h-4 w-4 ${progress.streak > 0 ? "fill-current drop-shadow-[0_0_6px_rgba(249,115,22,0.6)]" : ""}`} />
               </motion.div>
-              <span className={`text-sm font-bold ${progress.streak > 0 ? "text-orange-500" : "text-muted-foreground"}`}>{progress.streak}</span>
+              <span>{progress.streak}</span>
             </button>
             <button
               type="button"
@@ -345,15 +341,19 @@ const Index = (): JSX.Element => {
                 }
                 setShowRefillLives(true);
               }}
-              className="flex items-center gap-1 text-destructive touch-target px-1 -mx-1 rounded-md hover:bg-destructive/10 active:scale-95 transition-all"
+              className="stat-pill"
+              style={{ "--tab": "350 89% 66%" } as CSSProperties}
               aria-label="Reîncarcă inimile"
             >
-              <Heart className="h-5 w-5" />
-              <span className="text-sm font-bold">{progress.hasUnlimitedLives ? "∞" : progress.lives}</span>
+              <Heart className="h-4 w-4 fill-current" />
+              <span className={progress.hasUnlimitedLives ? "text-lg leading-none" : undefined}>{progress.hasUnlimitedLives ? "∞" : progress.lives}</span>
             </button>
-            <div className="flex items-center gap-1 text-xp" title={pendingAwards > 0 ? "Se sincronizează XP-ul…" : undefined}>
-              <Zap className="h-5 w-5" />
-              <span className="text-sm font-bold">{progress.xp}</span>
+            <div className="stat-pill" style={{ "--tab": "270 100% 74%" } as CSSProperties} title={pendingAwards > 0 ? "Se sincronizează XP-ul…" : undefined}>
+              <Zap className="h-4 w-4 fill-current" />
+              {progress.xp >= 10000 && (
+                <span className="min-[400px]:hidden" aria-hidden="true">{(Math.floor(progress.xp / 100) / 10).toLocaleString("ro-RO")}k</span>
+              )}
+              <span className={progress.xp >= 10000 ? "max-[399px]:sr-only" : undefined}>{progress.xp.toLocaleString("ro-RO")}</span>
               {pendingAwards > 0 && (
                 <span className="ml-0.5 h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground" aria-label="Se sincronizează XP-ul" />
               )}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,7 +8,7 @@ import { filterAndSortSchools, isBucharestSchool } from "@/lib/searchUtils";
 import { getLevelInfo } from "@/data/levels";
 import LevelBadge from "@/components/level/LevelBadge";
 import { getLevelFromXP, getLevelPoints, useXPThresholds, type UpperGradeXP } from "@/hooks/useXPThresholds";
-import { Flame, Zap, Medal, Loader2, Search } from "lucide-react";
+import { Flame, Zap, Medal, Loader2, Search, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -448,9 +449,9 @@ const LeaderboardPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md pt-[var(--sat)]">
+      <header className="app-topbar sticky top-0 z-40 backdrop-blur-md pt-[var(--sat)]">
         <div className="app-col flex items-center gap-3 px-4 py-3">
-          <span className="text-xl">🏆</span>
+          <span className="topbar-icon" style={{ "--tab": "var(--warning)" } as CSSProperties}><Trophy className="h-5 w-5" /></span>
           <h1 className="text-lg font-bold text-foreground">Clasament</h1>
         </div>
         <div className="app-col flex px-4 pb-2 gap-2">

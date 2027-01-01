@@ -122,7 +122,7 @@
   }
 
   .text-tricolor {
-    background: linear-gradient(90deg, #002B7F 0%, #002B7F 33%, #FCD116 33%, #FCD116 66%, #CE1126 66%, #CE1126 100%);
+    background: linear-gradient(90deg, #2F62E0 0%, #2F62E0 33%, #FCD116 33%, #FCD116 66%, #CE1126 66%, #CE1126 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -186,6 +186,53 @@
   html[data-app-ui] .bar-3d > * {
     background-image: linear-gradient(hsl(0 0% 100% / 0.35), hsl(0 0% 100% / 0) 50%, hsl(0 0% 0% / 0.15));
   }
+
+  /* Bara de sus: linie luminoasă sub antet; premium = auriu. */
+  .app-topbar { background: linear-gradient(hsl(230 20% 10% / 0.96), hsl(var(--background) / 0.9)); }
+  .app-topbar::after {
+    content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.7) 35%, hsl(var(--accent) / 0.7) 50%, hsl(var(--xp) / 0.7) 65%, transparent);
+    max-width: 64rem; margin-inline: auto;
+  }
+  .app-topbar[data-premium="true"]::after {
+    background: linear-gradient(90deg, transparent, hsl(45 95% 55% / 0.85) 50%, transparent);
+  }
+
+  /* Indicatorii din antet (serie, inimi, XP). --tab = culoarea lor, ca triplet HSL. */
+  .stat-pill {
+    display: inline-flex; align-items: center; gap: 0.25rem; height: 2rem; padding-inline: 0.5rem; border-radius: 9999px;
+    border: 1px solid hsl(var(--tab) / 0.35); color: hsl(var(--tab)); font-weight: 700; font-size: 0.875rem; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(hsl(var(--tab) / 0.22), hsl(var(--tab) / 0.08));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.12), 0 2px 0 hsl(var(--tab) / 0.28);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  @media (max-width: 379px) { .stat-pill { padding-inline: 0.4rem; gap: 0.2rem; } }
+  button.stat-pill { position: relative; }
+  /* Zona de atingere rămâne de 48px, deși indicatorul are 32px. */
+  button.stat-pill::before { content: ""; position: absolute; inset: -8px -2px; }
+  button.stat-pill:active { transform: translateY(2px); box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08); }
+
+  .topbar-icon {
+    display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0;
+    border-radius: 0.75rem; border: 1px solid hsl(var(--tab) / 0.4); color: hsl(var(--tab));
+    background: linear-gradient(hsl(var(--tab) / 0.26), hsl(var(--tab) / 0.1));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.14), 0 2px 0 hsl(var(--tab) / 0.3);
+  }
+
+  /* Bara de jos: panou suspendat, cu fila activă în relief. */
+  .app-dock-wrap { background: linear-gradient(transparent, hsl(var(--background) / 0.92) 55%); }
+  .app-dock {
+    border: 1px solid hsl(0 0% 100% / 0.1);
+    background: linear-gradient(hsl(230 18% 17% / 0.97), hsl(230 20% 11% / 0.97));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08), 0 3px 0 hsl(230 25% 4%), 0 14px 30px -8px hsl(0 0% 0% / 0.75);
+  }
+  .app-dock-active {
+    border: 1px solid hsl(var(--tab) / 0.45);
+    background: linear-gradient(hsl(var(--tab) / 0.28), hsl(var(--tab) / 0.1));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.14), 0 2px 0 hsl(var(--tab) / 0.3), 0 0 18px -4px hsl(var(--tab) / 0.5);
+  }
+  .app-dock-icon { color: hsl(var(--tab)); filter: drop-shadow(0 0 6px hsl(var(--tab) / 0.55)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
