@@ -1,3 +1,4 @@
+import { GradeHeading, sameGrade, sortByGrade } from "./gradeOrder";
 import IconPicker from "./IconPicker";
 import GradePicker from '@/components/onboarding/GradePicker';
 import React, { useState } from "react";
@@ -112,6 +113,7 @@ const ContentEditor = () => {
     const oldIndex = realChapters.findIndex(c => c.id === active.id);
     const newIndex = realChapters.findIndex(c => c.id === over.id);
     if (oldIndex === -1 || newIndex === -1) return;
+    if (!sameGrade(realChapters[oldIndex], realChapters[newIndex])) { toast.info("Capitolele se mută numai în interiorul clasei. Pentru altă clasă, editează capitolul."); return; }
     await saveChapterNumbers(arrayMove(realChapters, oldIndex, newIndex));
     toast.success("Ordine capitole actualizată!");
     invalidate();
@@ -295,21 +297,23 @@ const ContentEditor = () => {
   if (isLoading) return <p className="text-sm text-muted-foreground p-4">Se încarcă...</p>;
   if (!chapters) return <p className="text-sm text-destructive p-4">Eroare la încărcare.</p>;
 
-  const realChapters = chapters.map(ch => ({
+  const realChapters = sortByGrade(chapters.map(ch => ({
     ...ch,
     lessons: ch.lessons.filter(l => !l.id.endsWith("f")),
-  }));
+  })));
 
   return (
     <div className="space-y-3">
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleChapterReorder}>
         <SortableContext items={realChapters.map(c => c.id)} strategy={verticalListSortingStrategy}>
-          {realChapters.map(chapter => {
+          {realChapters.map((chapter, chapterIndex) => {
             const isExpanded = expandedChapter === chapter.id;
             const isEditing = editingChapter === chapter.id;
 
             return (
-              <SortableChapter key={chapter.id} chapter={chapter}>
+              <React.Fragment key={chapter.id}>
+              <GradeHeading chapters={realChapters} index={chapterIndex} />
+              <SortableChapter chapter={chapter}>
                 <div className="rounded-xl border border-border bg-card overflow-hidden">
                   <div className="flex items-center gap-3 p-4">
                     <button onClick={() => setExpandedChapter(isExpanded ? null : chapter.id)} className="flex items-center gap-3 flex-1 text-left">
@@ -510,6 +514,7 @@ const ContentEditor = () => {
                   </AnimatePresence>
                 </div>
               </SortableChapter>
+              </React.Fragment>
             );
           })}
         </SortableContext>

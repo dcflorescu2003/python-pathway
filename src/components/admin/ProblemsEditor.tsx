@@ -1,6 +1,7 @@
+import { GradeHeading, sameGrade, sortByGrade } from "./gradeOrder";
 import IconPicker from "./IconPicker";
 import GradePicker from '@/components/onboarding/GradePicker';
-import { useState } from "react";
+import React, { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProblems, Problem, ProblemChapter } from "@/hooks/useProblems";
 import { useQueryClient } from "@tanstack/react-query";
@@ -231,10 +232,11 @@ const ProblemsEditor = () => {
   const handleChapterReorder = async (event: DragEndEvent) => {
     const { active, over } = event;
     if (!over || active.id === over.id || !data) return;
-    const { problemChapters } = data;
+    const problemChapters = sortByGrade(data.problemChapters);
     const oldIndex = problemChapters.findIndex(c => c.id === active.id);
     const newIndex = problemChapters.findIndex(c => c.id === over.id);
     if (oldIndex === -1 || newIndex === -1) return;
+    if (!sameGrade(problemChapters[oldIndex], problemChapters[newIndex])) { toast.info("Capitolele se mută numai în interiorul clasei. Pentru altă clasă, editează capitolul."); return; }
     const reordered = arrayMove(problemChapters, oldIndex, newIndex);
     const updates = reordered.map((ch, i) => supabase.from("problem_chapters").update({ sort_order: i } as any).eq("id", ch.id));
     await Promise.all(updates);
@@ -259,7 +261,8 @@ const ProblemsEditor = () => {
   if (isLoading) return <p className="text-sm text-muted-foreground p-4">Se încarcă...</p>;
   if (!data) return <p className="text-sm text-destructive p-4">Eroare la încărcare.</p>;
 
-  const { problems, problemChapters } = data;
+  const { problems } = data;
+  const problemChapters = sortByGrade(data.problemChapters);
 
   const renderForm = () => (
     <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-3">
@@ -498,14 +501,16 @@ const ProblemsEditor = () => {
 
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={isSearching ? () => {} : handleChapterReorder}>
         <SortableContext items={problemChapters.map(c => c.id)} strategy={verticalListSortingStrategy} disabled={isSearching}>
-          {problemChapters.map(ch => {
+          {problemChapters.map((ch, chapterIndex) => {
             const allChapterProblems = problems.filter(p => p.chapter === ch.id);
             const chapterProblems = isSearching ? allChapterProblems.filter(problemMatches) : allChapterProblems;
             if (isSearching && chapterProblems.length === 0) return null;
             const isExpanded = isSearching ? true : expandedChapter === ch.id;
 
             return (
-              <SortableProblemChapter key={ch.id} id={ch.id}>
+              <React.Fragment key={ch.id}>
+              {!isSearching && <GradeHeading chapters={problemChapters} index={chapterIndex} />}
+              <SortableProblemChapter id={ch.id}>
                 <div className="rounded-xl border border-border bg-card overflow-hidden">
                   {editingChapter === ch.id ? (
                     <div className="p-4 space-y-3">
@@ -619,6 +624,7 @@ const ProblemsEditor = () => {
                   </AnimatePresence>
                 </div>
               </SortableProblemChapter>
+              </React.Fragment>
             );
           })}
         </SortableContext>
